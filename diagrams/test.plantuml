@@ -1,10 +1,15 @@
 @startuml test
 skinparam linetype ortho
 
+package "Screens" {
+    ["Ingenting her ennå!"]
+}
+
 package "ViewModels" {
     [ViewModel.kt]
 }
 
+[ViewModel.kt] -up-> ["Ingenting her ennå!"]
 [MasterRepository.kt] -up-> [ViewModel.kt]
 
 package "Frost" {
