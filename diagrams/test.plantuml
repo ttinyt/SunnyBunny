@@ -1,0 +1,31 @@
+@startuml test
+skinparam linetype ortho
+
+package "ViewModels" {
+    [ViewModel.kt]
+}
+
+[MasterRepository.kt] -up-> [ViewModel.kt]
+
+package "Frost" {
+    [ClimateDataSource.kt] -up-> [ClimateRepository.kt]
+}
+
+package "Photovoltaic" {
+    [HistoricSunrayDataSource.kt] -up-> [HistoricSunrayRepository.kt]
+}
+
+package "HvaKosterStrømmen" {
+    [EnergyPriceDataSource.kt] -up-> [EnergyPriceRepository.kt]
+}
+
+package "Elhub API" {
+    [HouseholdEnergyDataSouurce.kt] -up-> [HouseholdEnergyRepository.kt]
+}
+
+[ClimateRepository.kt] -up-> [MasterRepository.kt]
+[HistoricSunrayRepository.kt] -up-> [MasterRepository.kt]
+[EnergyPriceRepository.kt] -up-> [MasterRepository.kt]
+[HouseholdEnergyRepository.kt] -up-> [MasterRepository.kt]
+
+@enduml
