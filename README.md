@@ -11,3 +11,5 @@ testing!
 
 heihei :DD
 <3
+
+Test fra PC hjemme for commit-log
