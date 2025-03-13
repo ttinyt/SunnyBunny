@@ -14,4 +14,4 @@ heihei :DD
 
 Test fra PC hjemme for commit-log
 
-Tuva er også her!!:-)
+Tuva er også her!!
