@@ -1,36 +1,31 @@
 package in2000.prosjektoppgave.team_22.data.photovoltaic
 
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
+import com.google.gson.annotations.SerializedName
 
-
-@Serializable
 data class DailyIrradiation(
     val month: Int, //1-12 for January to December, 0 for the whole year
     val time: String,
 
-    @SerialName("G(i)")
+    @SerializedName("G(i)")
     val globalIrradiance: Double,
 
-    @SerialName("Gb(i)")
+    @SerializedName("Gb(i)")
     val directIrradiance: Double,
 
-    @SerialName("Gd(i)")
+    @SerializedName("Gd(i)")
     val diffuseIrradiance: Double,
 
-    @SerialName("T2m")
+    @SerializedName("T2m")
     val temperature: Double
 )
 
 
-@Serializable
 data class DailyIrradiationResponse(
     val outputs: DailyProfile
 )
 
-@Serializable
 data class DailyProfile(
-    @SerialName("daily_profile")
+    @SerializedName("daily_profile")
     val dailyProfile: List<DailyIrradiation>
 )
 

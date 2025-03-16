@@ -1,10 +1,12 @@
 package in2000.prosjektoppgave.team_22.data.photovoltaic
 
+import kotlinx.coroutines.coroutineScope
+
 
 class HistoricSunrayRepository {
     private val dataSource = HistoricSunrayDataSource()
 
-    suspend fun getDailyIrradiation(
+    suspend fun fetchDailyIrradiation(
         latitude: Double,
         longitude: Double,
         elevation: Double,
@@ -12,9 +14,9 @@ class HistoricSunrayRepository {
         global: Int,
         clearsky: Int,
         showtemperatures: Int
-    ): List<DailyIrradiation> {
-        return try {
-            dataSource.getDailyIrradiation(
+    ): List<DailyIrradiation> = coroutineScope {
+        try {
+            val result = dataSource.getDailyIrradiation(
                 latitude,
                 longitude,
                 elevation,
@@ -23,6 +25,8 @@ class HistoricSunrayRepository {
                 clearsky,
                 showtemperatures
             )
+            println("Repository result: $result")
+            result
         } catch (e: Exception) {
             println("Error fetching daily irradiation data: ${e.message}")
             emptyList()

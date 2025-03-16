@@ -11,7 +11,7 @@ class HistoricSunrayDataSourceTest {
     fun `test getDailyIrradiation with real API response`() = runBlocking {
         val repository = HistoricSunrayRepository()
 
-        val result = repository.getDailyIrradiation(
+        val result = repository.fetchDailyIrradiation(
             latitude = 59.943,
             longitude = 10.718,
             elevation = 91.0,
