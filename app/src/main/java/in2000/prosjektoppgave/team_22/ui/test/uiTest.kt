@@ -1,0 +1,134 @@
+package in2000.prosjektoppgave.team_22.ui.test
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Row
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
+
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.sp
+import in2000.prosjektoppgave.team_22.R
+
+@Composable
+fun SkjermMedKomponenter(modifier: Modifier = Modifier) {
+    Box(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        // Bakgrunnsbilde
+        Image(
+            painter = painterResource(id = R.drawable.getimage),
+            contentDescription = "Background Image",
+            modifier = Modifier.fillMaxSize(),
+            alignment = Alignment.Center,
+            contentScale = ContentScale.Crop // Bruk ContentScale for å fylle skjermen
+        )
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(16.dp), // Avstand mellom komponentene
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Spacer(modifier = Modifier.height(52.dp))
+        // Første komponent (Adresse + søkeikon)
+        Komponent()
+        Spacer(modifier = Modifier.weight(1f))
+        // Andre komponent (Tre ikoner)
+        IkonRad()
+    }
+}
+}
+@Composable
+fun Komponent() {
+    Row(
+        modifier = Modifier
+            .padding(0.dp)
+            .width(360.dp)
+            .height(56.dp)
+            .background(color = MaterialTheme.colorScheme.primary,
+                shape = RoundedCornerShape(size = 28.dp)),
+        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.Start),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        // Legg til child views her, f.eks. en ikon og en tekst
+
+        Text(
+            text = "Adresse",
+            color = Color.Black,
+            fontSize = 16.sp,
+            modifier = Modifier.padding(start = 24.dp)
+        )
+        Spacer(modifier = Modifier.weight(1f))
+
+        Icon(
+            imageVector = Icons.Default.Search, // Bytt til ønsket ikon
+            contentDescription = "Star Icon",
+            tint = Color.Black,
+            modifier = Modifier.padding(end = 24.dp)
+        )
+
+    }
+}
+
+@Composable
+fun IkonRad() {
+    Row(
+        modifier = Modifier
+            .width(412.dp)
+            .height(72.dp)
+            .background(color = Color(0xFFFFF9E7))
+            .padding(start = 48.dp, top = 20.dp, end = 48.dp, bottom = 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(80.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.Bottom
+    ) {
+        Icon(
+            painter = painterResource(id = R.drawable.info_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
+            contentDescription = "Info Icon",
+            modifier = Modifier.size(32.dp), // Setter størrelsen på ikonet
+            tint = Color.Black // Setter fargen på ikonet
+        )
+        Icon(
+            imageVector = Icons.Default.FavoriteBorder, // Bytt til ønsket ikon
+            contentDescription = "Favorite Icon",
+            tint = Color.Black,
+            modifier = Modifier.size(32.dp)
+        )
+        Icon(
+            painter = painterResource(id = R.drawable.settings_24dp_1f1f1f_fill0_wght400_grad0_opsz24), // Bruker painterResource for å laste ikonet
+            contentDescription = "Settings Icon",
+            modifier = Modifier.size(32.dp), // Setter størrelsen på ikonet
+            tint = Color.Black // Setter fargen på ikonet
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun KomponentPreview() {
+    Team_22Theme {
+        SkjermMedKomponenter()
+    }
+}

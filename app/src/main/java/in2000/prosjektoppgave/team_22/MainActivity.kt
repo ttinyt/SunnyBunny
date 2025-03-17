@@ -11,6 +11,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import in2000.prosjektoppgave.team_22.ui.test.Komponent
+import in2000.prosjektoppgave.team_22.ui.test.SkjermMedKomponenter
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 
 class MainActivity : ComponentActivity() {
@@ -20,28 +22,19 @@ class MainActivity : ComponentActivity() {
         setContent {
             Team_22Theme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    SkjermMedKomponenter(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
     }
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+
 
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
     Team_22Theme {
-        Greeting("Android")
+        SkjermMedKomponenter()
     }
 }
