@@ -16,7 +16,7 @@ class HistoricSunrayRepository {
         showtemperatures: Int
     ): List<DailyIrradiation> = coroutineScope {
         try {
-            val result = dataSource.getDailyIrradiation(
+            dataSource.getDailyIrradiation(
                 latitude,
                 longitude,
                 elevation,
@@ -25,8 +25,6 @@ class HistoricSunrayRepository {
                 clearsky,
                 showtemperatures
             )
-            println("Repository result: $result")
-            result
         } catch (e: Exception) {
             println("Error fetching daily irradiation data: ${e.message}")
             emptyList()
