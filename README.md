@@ -15,3 +15,5 @@ heihei :DD
 Test fra PC hjemme for commit-log
 
 Tuva er også her!!
+
+Simen her igjen, og igjen
