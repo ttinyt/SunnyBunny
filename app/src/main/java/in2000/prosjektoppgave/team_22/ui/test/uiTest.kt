@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 
@@ -27,9 +28,11 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.sp
+import com.mapbox.geojson.Point
+import com.mapbox.maps.extension.compose.MapboxMap
+import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
 import in2000.prosjektoppgave.team_22.R
 
 @Composable
@@ -37,13 +40,17 @@ fun SkjermMedKomponenter(modifier: Modifier = Modifier) {
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
-        // Bakgrunnsbilde
-        Image(
-            painter = painterResource(id = R.drawable.getimage),
-            contentDescription = "Background Image",
+        // Mapbox som bakgrunn
+        MapboxMap(
             modifier = Modifier.fillMaxSize(),
-            alignment = Alignment.Center,
-            contentScale = ContentScale.Crop // Bruk ContentScale for å fylle skjermen
+            mapViewportState = rememberMapViewportState {
+                setCameraOptions {
+                    zoom(10.0)
+                    center(Point.fromLngLat(10.75, 59.9)) // Sett ønsket startposisjon
+                    pitch(0.0)
+                    bearing(0.0)
+                }
+            }
         )
 
     Column(
@@ -52,11 +59,13 @@ fun SkjermMedKomponenter(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(16.dp), // Avstand mellom komponentene
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+
         Spacer(modifier = Modifier.height(52.dp))
-        // Første komponent (Adresse + søkeikon)
+        // 52.dp mellom top og søkefelt
         Komponent()
+
         Spacer(modifier = Modifier.weight(1f))
-        // Andre komponent (Tre ikoner)
+
         IkonRad()
     }
 }
@@ -97,7 +106,7 @@ fun Komponent() {
 fun IkonRad() {
     Row(
         modifier = Modifier
-            .width(412.dp)
+            .fillMaxWidth()
             .height(72.dp)
             .background(color = Color(0xFFFFF9E7))
             .padding(start = 48.dp, top = 20.dp, end = 48.dp, bottom = 20.dp),

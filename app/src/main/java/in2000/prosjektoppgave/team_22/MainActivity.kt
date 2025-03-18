@@ -14,6 +14,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import in2000.prosjektoppgave.team_22.ui.test.Komponent
 import in2000.prosjektoppgave.team_22.ui.test.SkjermMedKomponenter
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.fillMaxSize
+import com.mapbox.geojson.Point
+import com.mapbox.maps.extension.compose.MapboxMap
+import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,7 +35,6 @@ class MainActivity : ComponentActivity() {
 }
 
 
-
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
@@ -38,3 +42,4 @@ fun GreetingPreview() {
         SkjermMedKomponenter()
     }
 }
+
