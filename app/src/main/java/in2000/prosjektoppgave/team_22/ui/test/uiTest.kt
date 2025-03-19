@@ -31,8 +31,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.sp
 import com.mapbox.geojson.Point
+import com.mapbox.maps.Style
 import com.mapbox.maps.extension.compose.MapboxMap
 import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
+import com.mapbox.maps.extension.compose.style.MapStyle
 import in2000.prosjektoppgave.team_22.R
 
 @Composable
@@ -43,6 +45,7 @@ fun SkjermMedKomponenter(modifier: Modifier = Modifier) {
         // Mapbox som bakgrunn
         MapboxMap(
             modifier = Modifier.fillMaxSize(),
+            style = {MapStyle (style = Style.SATELLITE_STREETS)},
             mapViewportState = rememberMapViewportState {
                 setCameraOptions {
                     zoom(10.0)
@@ -74,7 +77,7 @@ fun SkjermMedKomponenter(modifier: Modifier = Modifier) {
 fun Komponent() {
     Row(
         modifier = Modifier
-            .padding(0.dp)
+            .padding(start = 28.dp, end = 28.dp)
             .width(360.dp)
             .height(56.dp)
             .background(color = MaterialTheme.colorScheme.primary,
@@ -94,7 +97,7 @@ fun Komponent() {
 
         Icon(
             imageVector = Icons.Default.Search, // Bytt til ønsket ikon
-            contentDescription = "Star Icon",
+            contentDescription = "Search",
             tint = Color.Black,
             modifier = Modifier.padding(end = 24.dp)
         )
@@ -116,19 +119,19 @@ fun IkonRad() {
         Icon(
             painter = painterResource(id = R.drawable.info_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
             contentDescription = "Info Icon",
-            modifier = Modifier.size(32.dp), // Setter størrelsen på ikonet
+            modifier = Modifier.size(24.dp), // Setter størrelsen på ikonet
             tint = Color.Black // Setter fargen på ikonet
         )
         Icon(
             imageVector = Icons.Default.FavoriteBorder, // Bytt til ønsket ikon
             contentDescription = "Favorite Icon",
             tint = Color.Black,
-            modifier = Modifier.size(32.dp)
+            modifier = Modifier.size(24.dp)
         )
         Icon(
             painter = painterResource(id = R.drawable.settings_24dp_1f1f1f_fill0_wght400_grad0_opsz24), // Bruker painterResource for å laste ikonet
             contentDescription = "Settings Icon",
-            modifier = Modifier.size(32.dp), // Setter størrelsen på ikonet
+            modifier = Modifier.size(24.dp), // Setter størrelsen på ikonet
             tint = Color.Black // Setter fargen på ikonet
         )
     }
