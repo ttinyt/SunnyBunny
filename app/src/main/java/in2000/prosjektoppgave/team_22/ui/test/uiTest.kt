@@ -15,6 +15,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -22,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,6 +42,7 @@ import com.mapbox.maps.extension.compose.MapboxMap
 import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
 import com.mapbox.maps.extension.compose.style.MapStyle
 import in2000.prosjektoppgave.team_22.R
+import in2000.prosjektoppgave.team_22.ui.theme.customFontFamily
 
 @Composable
 fun SkjermMedKomponenter(modifier: Modifier = Modifier) {
@@ -65,7 +72,10 @@ fun SkjermMedKomponenter(modifier: Modifier = Modifier) {
 
         Spacer(modifier = Modifier.height(52.dp))
         // 52.dp mellom top og søkefelt
-        Komponent()
+        SearchBar()
+
+        Spacer(modifier = Modifier.height(84.dp))
+        InputBeregn()
 
         Spacer(modifier = Modifier.weight(1f))
 
@@ -74,7 +84,7 @@ fun SkjermMedKomponenter(modifier: Modifier = Modifier) {
 }
 }
 @Composable
-fun Komponent() {
+fun SearchBar() {
     Row(
         modifier = Modifier
             .padding(start = 28.dp, end = 28.dp)
@@ -85,7 +95,6 @@ fun Komponent() {
         horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.Start),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Legg til child views her, f.eks. en ikon og en tekst
 
         Text(
             text = "Adresse",
@@ -96,12 +105,35 @@ fun Komponent() {
         Spacer(modifier = Modifier.weight(1f))
 
         Icon(
-            imageVector = Icons.Default.Search, // Bytt til ønsket ikon
+            imageVector = Icons.Default.Search, // Søk-ikon
             contentDescription = "Search",
             tint = Color.Black,
             modifier = Modifier.padding(end = 24.dp)
         )
 
+    }
+}
+
+@Composable
+fun InputBeregn() {
+    Row(
+        modifier = Modifier
+            .padding(start = 28.dp, end = 28.dp)
+            .width(311.dp)
+            .height(515.dp)
+            .background(color = Color(0xE5FFFFFF), shape = RoundedCornerShape(size = 28.dp))
+    ) {
+        Text(
+            modifier = Modifier
+                .padding(top = 26.dp, start = 40.dp, end = 40.dp),
+            text = "Arnljot Johnstadsveg 40\n2312, Ottestad, Norge",
+            style = TextStyle(
+                fontSize = 16.sp,
+                fontFamily = customFontFamily,
+                fontWeight = FontWeight.Normal,
+                color = Color.Black
+            )
+        )
     }
 }
 
@@ -119,19 +151,19 @@ fun IkonRad() {
         Icon(
             painter = painterResource(id = R.drawable.info_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
             contentDescription = "Info Icon",
-            modifier = Modifier.size(24.dp), // Setter størrelsen på ikonet
-            tint = Color.Black // Setter fargen på ikonet
+            modifier = Modifier.size(32.dp),
+            tint = Color.Black
         )
         Icon(
-            imageVector = Icons.Default.FavoriteBorder, // Bytt til ønsket ikon
+            imageVector = Icons.Default.FavoriteBorder,
             contentDescription = "Favorite Icon",
             tint = Color.Black,
-            modifier = Modifier.size(24.dp)
+            modifier = Modifier.size(32.dp)
         )
         Icon(
-            painter = painterResource(id = R.drawable.settings_24dp_1f1f1f_fill0_wght400_grad0_opsz24), // Bruker painterResource for å laste ikonet
+            painter = painterResource(id = R.drawable.settings_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
             contentDescription = "Settings Icon",
-            modifier = Modifier.size(24.dp), // Setter størrelsen på ikonet
+            modifier = Modifier.size(32.dp), // Setter størrelsen på ikonet
             tint = Color.Black // Setter fargen på ikonet
         )
     }
