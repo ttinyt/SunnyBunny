@@ -4,8 +4,8 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 
     // Hilt & Dagger
-    id("kotlin-kapt")
-    id("com.google.dagger.hilt.android")
+    alias(libs.plugins.dagger.hilt)
+    alias(libs.plugins.kotlin.ksp)
 }
 
 android {
@@ -78,10 +78,5 @@ dependencies {
     // Hilt & Dagger
     implementation(libs.hilt.android)
     implementation(libs.androidx.hilt.navigation.compose)
-    kapt(libs.hilt.android.compiler)
-}
-
-// For Hilt
-kapt {
-    correctErrorTypes = true
+    ksp(libs.hilt.android.compiler)
 }

@@ -1,19 +1,21 @@
 [versions]
-agp = "8.8.1"
-kotlin = "2.0.0"
+agp = "8.8.2"
+kotlin = "2.1.10"
 coreKtx = "1.15.0"
 junit = "4.13.2"
 junitVersion = "1.2.1"
 espressoCore = "3.6.1"
 lifecycleRuntimeKtx = "2.8.7"
-activityCompose = "1.10.0"
-composeBom = "2024.04.01"
+activityCompose = "1.10.1"
+composeBom = "2025.03.00"
 ktorVersion = "3.1.1"
 mapbox = "11.10.2"
 googleFontVersion = "1.7.8"
 # Hilt & Dagger
-hiltVersion = "2.51.1"
+hiltVersion = "2.56"
 hiltNavigationCompose = "1.2.0"
+ksp = "2.1.10-1.0.30"
+
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -53,3 +55,7 @@ ktor-serialization-gson = { group = "io.ktor", name = "ktor-serialization-gson",
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+
+#Hilt&Dagger
+dagger-hilt = { id = "com.google.dagger.hilt.android", version.ref = "hiltVersion" }
+kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }  # Nytt tillegg
