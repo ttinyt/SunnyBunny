@@ -56,10 +56,9 @@ dependencies {
     // MapBox
     implementation(libs.mapbox.sdk)
     implementation(libs.mapbox.compose)
+
     //implementation(libs.autofill) få ikke til å funke
-
     implementation(libs.androidx.ui.text.google.fonts)
-
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

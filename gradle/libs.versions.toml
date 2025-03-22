@@ -10,6 +10,7 @@ activityCompose = "1.10.0"
 composeBom = "2024.04.01"
 ktorVersion = "3.1.1"
 mapbox = "11.10.2"
+googleFontVersion = "1.7.8"
 # Hilt & Dagger
 hiltVersion = "2.51.1"
 hiltNavigationCompose = "1.2.0"
@@ -29,6 +30,7 @@ androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-toolin
 androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-ui-text-google-fonts = { group = "androidx.compose.ui", name = "ui-text-google-fonts", version.ref = "googleFontVersion" }
 
 # MapBox
 mapbox-sdk = { module = "com.mapbox.maps:android", version.ref = "mapbox" }
