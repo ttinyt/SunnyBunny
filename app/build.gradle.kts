@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    id("com.google.devtools.ksp")
 }
 
 android {
@@ -41,9 +42,12 @@ android {
 
 
 dependencies {
+
     //room
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx) //kotlin extensions / coroutine support
+    ksp(libs.androidx.room.compiler)
+
 
     //ktor
     implementation(libs.ktor.client.core)
