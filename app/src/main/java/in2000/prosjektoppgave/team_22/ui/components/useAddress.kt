@@ -26,9 +26,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-
-// Hardcoded variables that needs to be changed to use UIState.
-var address = "Arnljot Johnstadsveg 40\n2312, Ottestad, Norge"
+import in2000.prosjektoppgave.team_22.ui.components.Variables.address
 
 @Preview
 @Composable
@@ -80,11 +78,4 @@ fun UseAddress() {
             }
         }
     }
-}
-
-object Variables {
-    val Secondary: Color = Color(0xFFFFECB3)
-    val LabelLargeSize: TextUnit = 14.sp
-    val LabelLargeLineHeight: TextUnit = 20.sp
-    val LabelLargeTracking: TextUnit = 0.1.sp
 }
