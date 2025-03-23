@@ -13,7 +13,7 @@ data class SavedAddress(
     @ColumnInfo(name = "saved_name") val savedName: String,
     @ColumnInfo(name = "is_residency") val isResidency: Boolean = true,
     val address: String, //or save postnr, city, street etc. separately
-    val panels: List<SavedPanel>
+    val panels: List<SavedPanel> = emptyList()
 )
 
 

@@ -45,7 +45,9 @@ dependencies {
 
     //room
     implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx) //kotlin extensions / coroutine support
+    implementation(libs.androidx.room.ktx)
+    implementation(libs.androidx.junit.ktx)
+    implementation(libs.androidx.media3.test.utils) //kotlin extensions / coroutine support
     testImplementation(libs.androidx.room.testing)
     ksp(libs.androidx.room.compiler)
 
