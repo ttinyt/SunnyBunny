@@ -15,15 +15,12 @@ interface AddressDAO {
     @Delete
     fun delete(address: SavedAddress)
 
-    //kan returnere int for hvor mange rader som er endret
+    //can return the amount of elements changed (int)
     @Update
     fun updateUsers(vararg addresses: SavedAddress)
 
     //return list of saved addresses for favorite screen
-    @Query("SELECT * FROM savedaddress")
+    @Query("SELECT * FROM savedaddresses")
     fun getAll() : List<SavedAddress>
-
-
-
 
 }

@@ -6,7 +6,7 @@ import androidx.room.PrimaryKey
 import androidx.room.TypeConverters
 
 
-@Entity
+@Entity(tableName = "savedaddresses")
 @TypeConverters(ConvertSavedPanel::class)
 data class SavedAddress(
     @PrimaryKey val uid: Int,
