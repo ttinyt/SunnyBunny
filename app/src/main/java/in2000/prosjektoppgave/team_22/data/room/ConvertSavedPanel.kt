@@ -4,6 +4,7 @@ import androidx.room.TypeConverter
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 
+//converts the saved panel to JSON format
 class ConvertSavedPanel {
 
     @TypeConverter
