@@ -2,7 +2,10 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    id("com.google.devtools.ksp")
+
+    // Hilt & Dagger
+    alias(libs.plugins.dagger.hilt)
+    alias(libs.plugins.kotlin.ksp)
 }
 
 android {
@@ -43,16 +46,6 @@ android {
 
 dependencies {
 
-    //room
-    implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
-    implementation(libs.androidx.junit.ktx)
-    implementation(libs.androidx.media3.test.utils) //kotlin extensions / coroutine support
-    testImplementation(libs.androidx.room.testing)
-    ksp(libs.androidx.room.compiler)
-
-
-    //ktor
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.cio)
     implementation(libs.ktor.client.json)

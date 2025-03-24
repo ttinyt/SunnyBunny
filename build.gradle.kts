@@ -3,5 +3,8 @@ plugins {
     id("com.google.devtools.ksp") version "2.0.0-1.0.23" apply false
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.android) apply false
-    alias(libs.plugins.kotlin.compose) apply false
+
+    // For Hilt&Dagger
+    alias(libs.plugins.kotlin.ksp) apply false
+    alias(libs.plugins.dagger.hilt) apply false
 }

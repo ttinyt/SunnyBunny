@@ -25,12 +25,17 @@ package "HvaKosterStrømmen" {
 }
 
 package "Elhub API" {
-    [HouseholdEnergyDataSouurce.kt] -up-> [HouseholdEnergyRepository.kt]
+    [HouseholdEnergyDataSource.kt] -up-> [HouseholdEnergyRepository.kt]
+}
+
+package "Kartverket" {
+    [MunicipalityDataSource.kt] -up-> [MunicipalityRepository.kt]
 }
 
 [ClimateRepository.kt] -up-> [MasterRepository.kt]
 [HistoricSunrayRepository.kt] -up-> [MasterRepository.kt]
 [EnergyPriceRepository.kt] -up-> [MasterRepository.kt]
 [HouseholdEnergyRepository.kt] -up-> [MasterRepository.kt]
+[MunicipalityRepository.kt] -up-> [MasterRepository.kt]
 
 @enduml
