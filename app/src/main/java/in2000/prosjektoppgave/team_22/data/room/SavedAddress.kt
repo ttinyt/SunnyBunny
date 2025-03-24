@@ -12,7 +12,11 @@ data class SavedAddress(
     @PrimaryKey val uid: Int,
     @ColumnInfo(name = "saved_name") val savedName: String,
     @ColumnInfo(name = "is_residency") val isResidency: Boolean = true,
+    val longitude : Double = 0.0,
+    val latitude : Double = 0.0,
     val address: String, //or save postnr, city, street etc. separately
+    val city: String = "",
+    val postcode : Int = 0,
     val panels: List<SavedPanel> = emptyList()
 )
 
