@@ -1,0 +1,35 @@
+package in2000.prosjektoppgave.team_22.data.room
+
+import android.content.Context
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+class AddressRepository(
+    private val context: Context,
+    private val dao : AddressDAO
+    ) {
+
+    private var allAddresses : List<SavedAddress> = emptyList()
+    private val repoContext: Context = context
+
+    // suspend fun fetchAndInsertAll() = withContext(Dispatchers.IO) {}
+
+    suspend fun getAllAddresses() : List<SavedAddress> = withContext(Dispatchers.IO) {
+        if (allAddresses.isNotEmpty()) {
+            return@withContext allAddresses
+        } else {
+            allAddresses = dao.getAll()
+            return@withContext allAddresses
+        }
+    }
+
+    suspend fun deleteAddress(address: SavedAddress) {
+
+    }
+
+    suspend fun updateAddress(address: SavedAddress) {}
+
+
+
+
+}
