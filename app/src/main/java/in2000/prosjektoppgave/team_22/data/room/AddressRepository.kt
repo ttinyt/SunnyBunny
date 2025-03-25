@@ -23,6 +23,11 @@ class AddressRepository(
         }
     }
 
+    suspend fun insertAddress(address: SavedAddress) = withContext(Dispatchers.IO) {
+        dao.insertAll(address)
+        allAddresses = dao.getAll()
+    }
+
     suspend fun deleteAddress(address: SavedAddress) = withContext(Dispatchers.IO) {
         dao.delete(address)
         allAddresses = dao.getAll()
