@@ -26,7 +26,7 @@ class EnergyMunicipalityDataSource {
 
     //ConsumptionGroup is not an alternative because it doesnt work to aggregate on it.
     //getMuniciplaityId from MuniciplaityRepository.kt
-    //Needs latitude and longitude as a parameter to pass into getMuniciplaityId()
+    //Needs latitude and longitude as a parameter to pass into getMuniciplaityId().
     suspend fun fetchEnergyMunicipality(latitude: Double, longitude: Double, startDate: String, endDate: String) : String?{
 
         val municipalityId = getMunicipalityId(latitude, longitude)
