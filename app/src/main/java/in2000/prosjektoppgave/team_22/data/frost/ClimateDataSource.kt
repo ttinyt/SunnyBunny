@@ -38,9 +38,7 @@ suspend fun fetchAllStationIds(url: String): String {
     val jsonResponse = JsonParser.parseString(response).asJsonObject
     val dataArray = jsonResponse.getAsJsonArray("data")
 
-    // Sets max limit of response to 100 Station IDs.
     return dataArray
-//        .take(10)  // Sets how many IDs to use.
         .joinToString(",") {
             it.asJsonObject["sourceId"].asString.removeSuffix(":0")
         }
