@@ -1,13 +1,21 @@
 package in2000.prosjektoppgave.team_22.data.frost
 
+import com.google.gson.JsonParser
 import in2000.prosjektoppgave.team_22.data.client
 import io.ktor.client.call.body
 import io.ktor.client.request.get
+import io.ktor.client.request.headers
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.client.statement.HttpResponse
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.isSuccess
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import java.util.Calendar
 import java.util.Locale
-import io.ktor.client.request.*
-import com.google.gson.JsonParser
-import android.util.Base64
 
 // List of important element-ID's that are to be used for API fetching.
 val elementIDList = listOf(
@@ -16,15 +24,11 @@ val elementIDList = listOf(
     "mean(surface_snow_thickness%P1M)"
 )
 
-// Username and password for Frost API
-val username = "d4a2006c-ad76-41ae-9f70-2fb9bb6118bb"
-val password = "ca901a8a-08fb-46f8-aed9-bcb551550270"
+const val encodedCredentials = "ZDRhMjAwNmMtYWQ3Ni00MWFlLTlmNzAtMmZiOWJiNjExOGJiOmNhOTAxYThhLTA4ZmItNDZmOC1hZWQ5LWJjYjU1MTU1MDI3MA=="
 
-
-// Function that returns all stationsIDs from
-suspend fun fetchStationIds(url: String): List<String> {
-    val credentials = "${username}:${password}"
-    val encodedCredentials = Base64.encodeToString(credentials.toByteArray(), Base64.NO_WRAP)
+// Returns all stations that report for a given elementID. Returns String compatible
+// with further Frost API call.
+suspend fun fetchAllStationIds(url: String): String {
     val response: String = client.get(url) {
         headers {
             append("Authorization", "Basic $encodedCredentials")
@@ -34,9 +38,60 @@ suspend fun fetchStationIds(url: String): List<String> {
     val jsonResponse = JsonParser.parseString(response).asJsonObject
     val dataArray = jsonResponse.getAsJsonArray("data")
 
-    // Maps over dataArray and removes suffix.
-    return dataArray.map {it.asJsonObject["sourceId"].asString.removeSuffix(":0")}
+    // Sets max limit of response to 100 Station IDs.
+    return dataArray
+//        .take(10)  // Sets how many IDs to use.
+        .joinToString(",") {
+            it.asJsonObject["sourceId"].asString.removeSuffix(":0")
+        }
 }
+
+// Function to fetch closest relevant stations based on IDs
+suspend fun fetchClosestRelevantStations(allStationIds: String, latitude: Double, longitude: Double): String {
+    val url = "https://frost.met.no/sources/v0.jsonld"
+
+    val response: HttpResponse = client.post(url) {
+        headers {
+            append("Authorization", "Basic $encodedCredentials")
+            append("Content-Type", "application/json")
+        }
+        setBody(
+            buildJsonObject {
+                put("geometry", "nearest(POINT($longitude $latitude))")
+                put("nearestmaxcount", 5)
+                put("ids", JsonArray(allStationIds.split(",").map { JsonPrimitive(it) }))
+                put("stationholder", "met.no")
+            }.toString()
+        )
+    }
+
+    // Håndter feil (f.eks. 400 Bad Request)
+    if (!response.status.isSuccess()) {
+        throw Exception("HTTP error: ${response.status} - ${response.bodyAsText()}")
+    }
+
+    val jsonResponse = JsonParser.parseString(response.bodyAsText()).asJsonObject
+    return jsonResponse.getAsJsonArray("data").joinToString(",") {
+        it.asJsonObject["id"].asString
+    }
+}
+//suspend fun fetchClosestRelevantStations(url: String): String {
+//    val response: String = client.get(url) {
+//        headers {
+//            append("Authorization", "Basic $encodedCredentials")
+//        }
+//    }.body()
+//
+//    // Debug: Print response for å se hva du faktisk får
+//    println("Raw response: $response")
+//
+//    val jsonResponse = JsonParser.parseString(response).asJsonObject
+//    val dataArray = jsonResponse.getAsJsonArray("data")
+//
+//    return dataArray.joinToString(",") {
+//        it.asJsonObject["id"].asString
+//    }
+//}
 
 /* This functions takes
 */
@@ -44,24 +99,38 @@ suspend fun fetchClimateDataFromFrostAPI(
     latitude: Double,
     longitude: Double
 ): String {
+    // Declarations for StationId variables.
+    var allStationIds: String = ""
+    var relevantStationIds: String = ""
+
     // Gets the time interval for the last year.
     val interval = getLastYearInterval()
 
     // Gets the element for searches
-    val elementID = "mean(air_temperature%P1M)"
+    val elementID = "mean(air_temperature%20P1M)"
 
     // (1) Finds all stations in Norway that reports timeseries for this elementID.
-    val url = "https://frost.met.no/observations/availableTimeSeries/v0.jsonld?" +
+    var url = "https://frost.met.no/observations/availableTimeSeries/v0.jsonld?" +
             "referencetime=${interval}&elements=${elementID}&fields=sourceId"
     try {
-        val allStationIds = fetchStationIds(url)
-        println(allStationIds)
-
+        allStationIds = fetchAllStationIds(url)
+        println("Alle stasjoner er: $allStationIds") // MÅ FJERNE SENERE
     } catch (e: Exception) {
         println("Error with Frost (1): ${e.message}")
     }
 
-    // (2) Uses stationID's from (1) to find the closest 5 stations that are owned by MET.
+    // (2) Uses allStationIds from (1) to find the closest 5 stations that are owned by MET.
+    url = "https://frost.met.no/sources/v0.jsonld?geometry="+
+            "nearest(POINT(${longitude} ${latitude}))&nearestmaxcount=5&ids="+
+            "${allStationIds}&stationholder=met.no"
+    println("Url er følgende $url") // MÅ FJERNE
+    try {
+        relevantStationIds = fetchClosestRelevantStations(allStationIds, latitude, longitude)
+        println("Relevante stasjoner er: $relevantStationIds") // MÅ FJERNE SENERE
+    } catch(e: Exception) {
+        println("Error with Frost (2): ${e.message}")
+        println(relevantStationIds)
+    }
 
     // (3) Retrieves data from the five stations gotten from (2).
     return "test"

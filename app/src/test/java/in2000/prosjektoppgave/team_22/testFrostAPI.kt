@@ -7,13 +7,13 @@ class FrostApiTest {
     @Test
     fun testFetchClimateData() = runBlocking {
         // Arrange
-        val latitude = 60.0 // sett testverdier
-        val longitude = 10.0 // sett testverdier
+        val latitude = 61.599 // sett testverdier
+        val longitude = 5.034 // sett testverdier
 
         // Act
         val result = fetchClimateDataFromFrostAPI(latitude, longitude)
 
         // Print result for observation
-        println(result)
+//        println(result)
     }
 }
