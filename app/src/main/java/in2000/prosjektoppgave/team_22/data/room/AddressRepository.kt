@@ -23,13 +23,14 @@ class AddressRepository(
         }
     }
 
-    suspend fun deleteAddress(address: SavedAddress) {
-
+    suspend fun deleteAddress(address: SavedAddress) = withContext(Dispatchers.IO) {
+        dao.delete(address)
+        allAddresses = dao.getAll()
     }
 
-    suspend fun updateAddress(address: SavedAddress) {}
-
-
-
+    suspend fun updateAddress(address: SavedAddress) {
+        dao.updateAddress(address)
+        allAddresses = dao.getAll()
+    }
 
 }
