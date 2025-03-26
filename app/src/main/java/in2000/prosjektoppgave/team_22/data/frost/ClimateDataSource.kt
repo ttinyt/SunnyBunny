@@ -99,9 +99,8 @@ fun findIntersection(list1: List<String>, list2: List<String>): List<String> {
 
 // Functions that creates MeanAirTemperatureMonthly object
 suspend fun fetchMeanAirTemperatureMonthly(
-    relevantStationIds: List<String>, intervalLength: Int
+    relevantStationIds: List<String>, interval: String
 ): MeanAirTemperatureMonthly {
-    val interval = getYearInterval(intervalLength)
     val url = "https://frost.met.no/observations/v0.jsonld?" +
             "sources=${relevantStationIds.joinToString(",")}&" +
             "referencetime=${interval}" +
@@ -145,18 +144,164 @@ suspend fun fetchMeanAirTemperatureMonthly(
     }
 }
 
+// Functions that creates MeanCloudAreaFractionMonthly object
+suspend fun fetchMeanCloudAreaFractionMonthly(
+    relevantStationIds: List<String>, interval: String
+): MeanCloudAreaFractionMonthly {
+    val url = "https://frost.met.no/observations/v0.jsonld?" +
+            "sources=${relevantStationIds.joinToString(",")}&" +
+            "referencetime=${interval}" +
+            "&elements=mean(cloud_area_fraction%20P1M)"
+
+    println(url)
+    val response: String = client.get(url) {
+        headers {
+            append("Authorization", "Basic $encodedCredentials")
+        }
+    }.body()
+
+    val dataArray = JsonParser.parseString(response).asJsonObject.getAsJsonArray("data")
+
+    val monthlyValues = mutableMapOf<String, MutableList<Double>>()
+
+    for (dataElement in dataArray.map { it.asJsonObject }) {
+        val month = dataElement["referenceTime"].asString.substring(5, 7)
+        for (value in dataElement.getAsJsonArray("observations").map { it.asJsonObject["value"].asDouble }) {
+            monthlyValues.computeIfAbsent(month) { mutableListOf() }.add(value)
+        }
+    }
+
+    val formatter = DecimalFormat("#.##")
+
+    return monthlyValues.mapValues { it.value.average() }.let { averages ->
+        MeanCloudAreaFractionMonthly(
+            january = averages["01"]?.let { formatter.format(it).toDouble() },
+            february = averages["02"]?.let { formatter.format(it).toDouble() },
+            march = averages["03"]?.let { formatter.format(it).toDouble() },
+            april = averages["04"]?.let { formatter.format(it).toDouble() },
+            may = averages["05"]?.let { formatter.format(it).toDouble() },
+            june = averages["06"]?.let { formatter.format(it).toDouble() },
+            july = averages["07"]?.let { formatter.format(it).toDouble() },
+            august = averages["08"]?.let { formatter.format(it).toDouble() },
+            september = averages["09"]?.let { formatter.format(it).toDouble() },
+            october = averages["10"]?.let { formatter.format(it).toDouble() },
+            november = averages["11"]?.let { formatter.format(it).toDouble() },
+            december = averages["12"]?.let { formatter.format(it).toDouble() },
+            average = averages.values.average().let { formatter.format(it).toDouble() }
+        )
+    }
+}
+
+// Functions that creates MeanSurfaceSnowThicknessMonthly object
+suspend fun fetchMeanSnowThicknessMonthly(
+    relevantStationIds: List<String>, interval: String
+): MeanSurfaceSnowThicknessMonthly {
+    val url = "https://frost.met.no/observations/v0.jsonld?" +
+            "sources=${relevantStationIds.joinToString(",")}&" +
+            "referencetime=${interval}" +
+            "&elements=mean(cloud_area_fraction%20P1M)"
+
+    println(url)
+    val response: String = client.get(url) {
+        headers {
+            append("Authorization", "Basic $encodedCredentials")
+        }
+    }.body()
+
+    val dataArray = JsonParser.parseString(response).asJsonObject.getAsJsonArray("data")
+
+    val monthlyValues = mutableMapOf<String, MutableList<Double>>()
+
+    for (dataElement in dataArray.map { it.asJsonObject }) {
+        val month = dataElement["referenceTime"].asString.substring(5, 7)
+        for (value in dataElement.getAsJsonArray("observations").map { it.asJsonObject["value"].asDouble }) {
+            monthlyValues.computeIfAbsent(month) { mutableListOf() }.add(value)
+        }
+    }
+
+    val formatter = DecimalFormat("#.##")
+
+    return monthlyValues.mapValues { it.value.average() }.let { averages ->
+        MeanSurfaceSnowThicknessMonthly(
+            january = averages["01"]?.let { formatter.format(it).toDouble() },
+            february = averages["02"]?.let { formatter.format(it).toDouble() },
+            march = averages["03"]?.let { formatter.format(it).toDouble() },
+            april = averages["04"]?.let { formatter.format(it).toDouble() },
+            may = averages["05"]?.let { formatter.format(it).toDouble() },
+            june = averages["06"]?.let { formatter.format(it).toDouble() },
+            july = averages["07"]?.let { formatter.format(it).toDouble() },
+            august = averages["08"]?.let { formatter.format(it).toDouble() },
+            september = averages["09"]?.let { formatter.format(it).toDouble() },
+            october = averages["10"]?.let { formatter.format(it).toDouble() },
+            november = averages["11"]?.let { formatter.format(it).toDouble() },
+            december = averages["12"]?.let { formatter.format(it).toDouble() },
+            average = averages.values.average().let { formatter.format(it).toDouble() }
+        )
+    }
+}
+
+// Function that sets the correct meanAirTemperatureMonthly object.
+suspend fun setMeanTemperatureObject(
+    nearbyMetStations: List<String>,
+    interval: String,
+    weatherDataFrost: WeatherDataFrost
+) {
+    val relevantStationIds = findIntersection(nearbyMetStations, meanAirTemperatureStations)
+    if (relevantStationIds.isEmpty()) {
+        println("No relevant stations found for mean(air_temperature).")
+        return
+    }
+    // Debug print REMOVE LATER
+    println("Dette gjelder mean(air_temperature)")
+    println("RelevantStationIds: ${relevantStationIds}")
+    weatherDataFrost.meanAirTemperatureMonthly = fetchMeanAirTemperatureMonthly(relevantStationIds, interval)
+}
+
+// Function that sets the correct meanCloudAreaFractionMonthly object.
+suspend fun setMeanCloudFractionObject(
+    nearbyMetStations: List<String>,
+    interval: String,
+    weatherDataFrost: WeatherDataFrost
+) {
+    val relevantStationIds = findIntersection(nearbyMetStations, meanCloudAreaFractionStations)
+    if (relevantStationIds.isEmpty()) {
+        println("No relevant stations found for mean(cloud_area_fraction).")
+        return
+    }
+    // Debug print REMOVE LATER
+    println("Dette gjelder mean(cloud_fraction)")
+    println("RelevantStationIds: ${relevantStationIds}")
+    weatherDataFrost.meanCloudAreaFractionMonthly = fetchMeanCloudAreaFractionMonthly(relevantStationIds, interval)
+}
+
+// Function that sets the correct meanCloudAreaFractionMonthly object.
+suspend fun setMeanSnowThicknessObject(
+    nearbyMetStations: List<String>,
+    interval: String,
+    weatherDataFrost: WeatherDataFrost
+) {
+    val relevantStationIds = findIntersection(nearbyMetStations, meanSurfaceSnowThicknessStations)
+    if (relevantStationIds.isEmpty()) {
+        println("No relevant stations found for mean(snow_thickness).")
+        return
+    }
+    // Debug print REMOVE LATER
+    println("Dette gjelder mean(cloud_fraction)")
+    println("RelevantStationIds: ${relevantStationIds}")
+    weatherDataFrost.meanSurfaceSnowThicknessMonthly = fetchMeanSnowThicknessMonthly(relevantStationIds, interval)
+}
+
 /* Main-function for fetching data from Frost API.
 */
 suspend fun fetchClimateDataFromFrostAPI(
     latitude: Double,
     longitude: Double
-): String {
+): WeatherDataFrost {
     // Declaring WeatherDataFrost object.
-    var weatherDataFrost = WeatherDataFrost()
+    val weatherDataFrost = WeatherDataFrost()
 
     // Declarations for StationId variables.
     var nearbyMetStations = listOf<String>()
-    var relevantStationIds = listOf<String>()
 
     // Gets the time interval for the last year.
     val interval = getYearInterval(1)
@@ -168,36 +313,12 @@ suspend fun fetchClimateDataFromFrostAPI(
         println("Error with Frost (1): ${e.message}")
     }
 
-    // (2)Finds the intersection between the stations reporting observations and all MET-stations
-    for (element in elementIDList) {
-        val allStations = when (element) {
-            "mean(air_temperature%P1M)" -> meanAirTemperatureStations
-            "mean(cloud_area_fraction%P1M)" -> meanCloudAreaFractionStations
-            else -> meanSurfaceSnowThicknessStations
-        }
-        relevantStationIds = findIntersection(nearbyMetStations, allStations)
+    // Updates values of WeatherDataFrost object.
+    setMeanTemperatureObject(nearbyMetStations, interval, weatherDataFrost)
+    setMeanCloudFractionObject(nearbyMetStations, interval, weatherDataFrost)
+    setMeanSnowThicknessObject(nearbyMetStations, interval, weatherDataFrost)
 
-        // Kan fjerne dette senere.
-        println("Element er: $element")
-        println("Alle stasjoner er: $allStations")
-        println("Nære MET-stasjoner er: $nearbyMetStations") // MÅ FJERNE SENERE
-        println("Intersect-stasjoner er: $relevantStationIds")
-        println("")
-
-        // Calls the correct function for each elementID.
-        when (element) {
-            "mean(air_temperature%P1M)" -> {
-                weatherDataFrost.meanAirTemperatureMonthly = fetchMeanAirTemperatureMonthly(relevantStationIds, 1)
-            }
-            else -> println("Noe annet!")
-        }
-
-        println(weatherDataFrost)
-    }
-    // (3) Retrieves data from the relevant stations and creates
-
-    // (3) Retrieves data from the five stations gotten from (2).
-    return "test"
+    return weatherDataFrost
 }
 
 /* This function takes one parameter; how many years back you want the interval
@@ -222,8 +343,8 @@ fun getYearInterval(amountOfYears: Int): String {
 // Data classes for the API response
 data class WeatherDataFrost(
     var meanAirTemperatureMonthly: MeanAirTemperatureMonthly? = null,
-    val meanCloudAreaFractionMonthly: MeanCloudAreaFractionMonthly? = null,
-    val meanSurfaceSnowThicknessMonthly: MeanSurfaceSnowThicknessMonthly? = null,
+    var meanCloudAreaFractionMonthly: MeanCloudAreaFractionMonthly? = null,
+    var meanSurfaceSnowThicknessMonthly: MeanSurfaceSnowThicknessMonthly? = null,
 )
 
 data class MeanAirTemperatureMonthly(
