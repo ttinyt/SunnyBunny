@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.ui.components.Variables
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
+import in2000.prosjektoppgave.team_22.ui.test.IkonRad
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -83,7 +84,7 @@ fun MenuScreen (modifier: Modifier) {
         )
 
         //Column with each setting.
-        LazyColumn(modifier = Modifier.fillMaxSize()) {
+        LazyColumn() {
 
             item { SettingsCategory(title = "GENERELLE INNSTILLINGER") }
             item { DarkModeItem(isDarkMode, onDarkModeToggle = {isDarkMode = it}) }
@@ -93,6 +94,10 @@ fun MenuScreen (modifier: Modifier) {
             item { SettingsItem(Icons.Outlined.Info, "Om oss") }
 
         }
+
+        Spacer(modifier.weight(1f))
+
+        IkonRad()
     }
 }
 
