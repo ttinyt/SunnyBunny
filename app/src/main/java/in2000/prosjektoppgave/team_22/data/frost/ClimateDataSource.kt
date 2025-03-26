@@ -34,7 +34,6 @@ object ApiInitializer {
     }
 
     private suspend fun runOnceFunction() {
-        println("Finner alle stasjoner! Kjører én gang.") // REMOVE LATER
         meanAirTemperatureStations = fetchAllStationIds("mean(air_temperature%20P1M)")
         meanCloudAreaFractionStations = fetchAllStationIds("mean(cloud_area_fraction%20P1M)")
         meanSurfaceSnowThicknessStations = fetchAllStationIds("mean(surface_snow_thickness%20P1M)")
@@ -90,29 +89,29 @@ suspend fun fetchMetStations(latitude: Double, longitude: Double): List<String> 
     return uniqueIds.toList()
 }
 
-// Functions that creates MeanAirTemperatureMonthly object
+// Generic function that creates monthlyData object.
 suspend fun <T> fetchMonthlyData(
     relevantStationIds: List<String>,
     interval: String,
     element: String,
     constructor: (Map<String, Double>) -> T
 ): T {
+    // Creates correct URL for GET-call.
     val url = "https://frost.met.no/observations/v0.jsonld?" +
             "sources=${relevantStationIds.joinToString(",")}&" +
             "referencetime=$interval&elements=$element"
 
     val response: String = client.get(url) {
         headers {
-            append("Authorization", "Basic $encodedCredentials")
+            append("Authorization", "Basic $encodedCredentials") // Uses login credentials.
         }
     }.body()
 
     val dataArray = JsonParser.parseString(response).asJsonObject.getAsJsonArray("data")
-
     val monthlyValues = mutableMapOf<String, MutableList<Double>>()
 
     for (dataElement in dataArray.map { it.asJsonObject }) {
-        val month = dataElement["referenceTime"].asString.substring(5, 7)
+        val month = dataElement["referenceTime"].asString.substring(5, 7) // Gets month of observation.
         for (value in dataElement.getAsJsonArray("observations").map { it.asJsonObject["value"].asDouble }) {
             monthlyValues.computeIfAbsent(month) { mutableListOf() }.add(value)
         }
@@ -205,15 +204,15 @@ private suspend fun setWeatherData(
 ) {
     val relevantStations = nearbyStations.intersect(globalStations).toList()
     if (relevantStations.isEmpty()) {
-        println("Ingen stasjoner funnet for $typeName")
+        println("No stations found for $typeName. Sets value to null")
         return
     }
 
-    println("Henter data for $typeName")
     setter(fetchFunction(relevantStations, interval))
 }
 
 /* Main-function for fetching data from Frost API.
+This is the only function that should be called from repository.
 */
 suspend fun fetchClimateDataFromFrostAPI(
     latitude: Double,
