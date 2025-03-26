@@ -8,9 +8,15 @@ class FrostApiTest {
     @Test
     fun testFetchClimateData() = runBlocking {
         // Arrange
-        ApiInitializer
+
+        ApiInitializer // Loads all stations.
+        // For Florø
         val latitude = 61.599 // sett testverdier
         val longitude = 5.034 // sett testverdier
+
+        // For Oslo
+//        val longitude = 10.752 // sett testverdier
+//        val latitude = 59.913 // sett testverdier
 
         // Act
         val result = fetchClimateDataFromFrostAPI(latitude, longitude)
