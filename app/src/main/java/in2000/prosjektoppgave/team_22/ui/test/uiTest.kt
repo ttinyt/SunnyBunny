@@ -1,5 +1,6 @@
 package in2000.prosjektoppgave.team_22.ui.test
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -9,6 +10,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
+
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -23,16 +30,19 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mapbox.geojson.Point
@@ -41,13 +51,15 @@ import com.mapbox.maps.extension.compose.MapboxMap
 import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
 import com.mapbox.maps.extension.compose.style.MapStyle
 import in2000.prosjektoppgave.team_22.R
+import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 import in2000.prosjektoppgave.team_22.ui.components.Variables
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 import in2000.prosjektoppgave.team_22.ui.theme.customFontFamily
 
+
 @Composable
-fun SkjermMedKomponenter() {
+fun SkjermMedKomponenter(modifier: Modifier = Modifier) {
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -125,105 +137,19 @@ fun InputBeregn() {
             .height(515.dp)
             .background(color = Color(0xE5FFFFFF), shape = RoundedCornerShape(size = 28.dp))
     ) {
-
-        Column(
+        Text(
             modifier = Modifier
-                .padding(top = 26.dp, start = 40.dp, end = 40.dp)
-                .fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                modifier = Modifier
-                    .padding(bottom = 4.dp)
-                    .fillMaxWidth(),
-                text = "Arnljot Johnstadsveg 40\n2312, Ottestad, Norge",
-                style = TextStyle(
-                    fontSize = 16.sp,
-                    fontFamily = customFontFamily,
-                    fontWeight = FontWeight.Normal,
-                    color = Color.Black
-                )
+                .padding(top = 26.dp, start = 40.dp, end = 40.dp),
+            text = "Arnljot Johnstadsveg 40\n2312, Ottestad, Norge",
+            style = TextStyle(
+                fontSize = 16.sp,
+                fontFamily = customFontFamily,
+                fontWeight = FontWeight.Normal,
+                color = Color.Black
             )
-            OutlinedTextField(
-                value = "",
-                onValueChange = {},
-                label = { Text("Areal takoverflate") },
-                supportingText = { Text("Hvor mange kvm er flaten panelene skal installeres på?") },
-                colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = Color.Transparent,
-                    focusedContainerColor =  Color.Transparent,
-                    focusedIndicatorColor = Tertiary,
-                    unfocusedIndicatorColor = Tertiary
-                ),
-                shape = RoundedCornerShape(size = 4.dp),
-                modifier = Modifier
-                    .width(210.dp)
-                    .height(88.dp)
-                    .padding(top = 4.dp, bottom = 4.dp)
-            )
-            OutlinedTextField(
-                value = "",
-                onValueChange = {},
-                label = { Text("Takvinkel") },
-                supportingText = { Text("Hvordan mange grader heller taket?") },
-                colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = Color.Transparent,
-                    focusedContainerColor =  Color.Transparent,
-                    focusedIndicatorColor = Tertiary,
-                    unfocusedIndicatorColor = Tertiary
-                ),
-                shape = RoundedCornerShape(size = 4.dp),
-                modifier = Modifier
-                    .width(210.dp)
-                    .height(88.dp)
-                    .padding(top = 4.dp)
-            )
-            OutlinedTextField(
-                value = "",
-                onValueChange = {},
-                label = { Text("Retning") },
-                supportingText = { Text("Hvilken retning peker taket? ") },
-                colors = TextFieldDefaults.colors(
-                    unfocusedContainerColor = Color.Transparent,
-                    focusedContainerColor =  Color.Transparent,
-                    focusedIndicatorColor = Tertiary,
-                    unfocusedIndicatorColor = Tertiary
-                ),
-                shape = RoundedCornerShape(size = 4.dp),
-                modifier = Modifier
-                    .width(210.dp)
-                    .height(88.dp)
-                    .padding(bottom = 4.dp)
-            )
-
-            Spacer(modifier = Modifier.weight(1f))
-            Button(
-                onClick = { /*TODO*/ },
-                colors = ButtonDefaults.buttonColors(containerColor = Variables.Secondary),
-                modifier = Modifier
-                    .padding(19.dp)
-                    .border(width = 1.dp, color = Color(0xFF000000), shape = RoundedCornerShape(size = 100.dp))
-                    .padding(0.5.dp)
-                    .width(93.dp)
-                    .height(40.dp)
-            ) {
-                Text(
-                    text = "Beregn",
-                    style = TextStyle(
-                        fontSize = Variables.LabelLargeSize,
-                        lineHeight = Variables.LabelLargeLineHeight,
-                        fontWeight = FontWeight(500),
-                        color = Color(0xFF000000),
-                        textAlign = TextAlign.Center,
-                        letterSpacing = Variables.LabelLargeTracking,
-                    )
-                )
-            }
-        }
+        )
     }
 }
-
 
 @Composable
 fun IkonRad() {

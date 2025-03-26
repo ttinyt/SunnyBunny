@@ -17,6 +17,11 @@ hiltNavigationCompose = "1.2.0"
 ksp = "2.1.10-1.0.30"
 materialIconsCore = "1.7.8"
 materialIconsExtended = "1.7.8"
+mapbox-search-android-ui = "2.8.0-rc.1"
+mapsCompose = "4.3.3"
+places = "3.5.0"
+playServicesMaps = "19.0.0"
+timber = "5.0.1"
 
 
 [libraries]
@@ -38,6 +43,13 @@ androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit
 androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
 androidx-ui-text-google-fonts = { group = "androidx.compose.ui", name = "ui-text-google-fonts", version.ref = "googleFontVersion" }
 
+# Google Maps
+maps-compose = { module = "com.google.maps.android:maps-compose", version.ref = "mapsCompose" }
+places = { module = "com.google.android.libraries.places:places", version.ref = "places" }
+play-services-maps = { module = "com.google.android.gms:play-services-maps", version.ref = "playServicesMaps" }
+
+timber = { group = "com.jakewharton.timber", name = "timber", version.ref = "timber" }
+
 # MapBox
 mapbox-sdk = { module = "com.mapbox.maps:android", version.ref = "mapbox" }
 mapbox-compose = { module = "com.mapbox.extension:maps-compose", version.ref = "mapbox" }
@@ -54,6 +66,8 @@ ktor-client-json = { module = "io.ktor:ktor-client-json", version.ref = "ktorVer
 ktor-client-content-negotiation = { group = "io.ktor", name = "ktor-client-content-negotiation", version.ref = "ktorVersion" }
 ktor-client-serialization = { module = "io.ktor:ktor-client-serialization", version.ref = "ktorVersion" }
 ktor-serialization-gson = { group = "io.ktor", name = "ktor-serialization-gson", version.ref = "ktorVersion" }
+mapbox-search-android-ui = { module = "com.mapbox.search:mapbox-search-android-ui", version = "2.8.0-rc.1" }
+place-autocomplete = { module = "com.mapbox.search:place-autocomplete", version = "2.8.0-rc.1" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
