@@ -19,9 +19,12 @@ var meanAirTemperatureStations = listOf<String>()
 var meanCloudAreaFractionStations = listOf<String>()
 var meanSurfaceSnowThicknessStations = listOf<String>()
 
+// Formatter to get two decimal points on all doubles.
+val formatter = DecimalFormat("#.##")
+
 /* Initializer. This fetches all stations in Norway that have data for our specific
-element ids the last 10 years. This only has to run once in the whole project, then never again.
-Placed into an init block so the function is only called once.
+element ids the last 10 years. This only has to run once when opening app, then never again.
+Placed into an init block so the function is only called once during lifetime of app.
 */
 object ApiInitializer {
     init {
@@ -31,7 +34,6 @@ object ApiInitializer {
     }
 
     private suspend fun runOnceFunction() {
-//        Log.d("ApiInitializer", "Running once function")
         println("Finner alle stasjoner! Kjører én gang.") // REMOVE LATER
         meanAirTemperatureStations = fetchAllStationIds("mean(air_temperature%20P1M)")
         meanCloudAreaFractionStations = fetchAllStationIds("mean(cloud_area_fraction%20P1M)")
@@ -39,7 +41,9 @@ object ApiInitializer {
     }
 }
 
-// Returns all stations that report for a given elementID as a list of Strings.
+/* Returns all stations that report observations for a given elementID,
+regardless of station owner.
+ */
 suspend fun fetchAllStationIds(elementID: String): List<String> {
     val interval = getYearInterval(1)
     val url = "https://frost.met.no/observations/availableTimeSeries/v0.jsonld?" +
@@ -54,16 +58,18 @@ suspend fun fetchAllStationIds(elementID: String): List<String> {
     val dataArray = jsonResponse.getAsJsonArray("data")
 
     val uniqueIds = dataArray.map {
+        // Suffix is removed as API has this for some strange reason.
         it.asJsonObject["sourceId"].asString.removeSuffix(":0")
     }.toSet()  // Removes duplicates
 
     return uniqueIds.toList()
 }
 
-
-// Fetches all MET-stations within 50km.
+/* Fetches all MET-stations within a certain radius from a given point.
+This radius is initially set to 50km, but can be changed if needed.
+ */
 suspend fun fetchMetStations(latitude: Double, longitude: Double): List<String> {
-    val maxDistance = 50 // Max distance allowed for stations.
+    val maxDistance = 50
     val url = "https://frost.met.no/sources/v0.jsonld?geometry="+
             "nearest(POINT(${longitude}%20${latitude}))"+
             "&nearestmaxcount=1000&stationholder=met.no"
@@ -77,7 +83,6 @@ suspend fun fetchMetStations(latitude: Double, longitude: Double): List<String> 
     val jsonResponse = JsonParser.parseString(response).asJsonObject
     val dataArray = jsonResponse.getAsJsonArray("data")
 
-    // Starts by filtering all stations that are within 50km.
     val uniqueIds = dataArray.filter {it.asJsonObject["distance"].asDouble < maxDistance}
         .map{ it.asJsonObject["id"].asString }
         .toSet() // Removes duplicates.
@@ -85,203 +90,127 @@ suspend fun fetchMetStations(latitude: Double, longitude: Double): List<String> 
     return uniqueIds.toList()
 }
 
-// Functions that finds intersection between two StationID-lists.
-fun findIntersection(list1: List<String>, list2: List<String>): List<String> {
-    return list1.intersect(list2).toList()
-}
-
 // Functions that creates MeanAirTemperatureMonthly object
+suspend fun <T> fetchMonthlyData(
+    relevantStationIds: List<String>,
+    interval: String,
+    element: String,
+    constructor: (Map<String, Double>) -> T
+): T {
+    val url = "https://frost.met.no/observations/v0.jsonld?" +
+            "sources=${relevantStationIds.joinToString(",")}&" +
+            "referencetime=$interval&elements=$element"
+
+    val response: String = client.get(url) {
+        headers {
+            append("Authorization", "Basic $encodedCredentials")
+        }
+    }.body()
+
+    val dataArray = JsonParser.parseString(response).asJsonObject.getAsJsonArray("data")
+
+    val monthlyValues = mutableMapOf<String, MutableList<Double>>()
+
+    for (dataElement in dataArray.map { it.asJsonObject }) {
+        val month = dataElement["referenceTime"].asString.substring(5, 7)
+        for (value in dataElement.getAsJsonArray("observations").map { it.asJsonObject["value"].asDouble }) {
+            monthlyValues.computeIfAbsent(month) { mutableListOf() }.add(value)
+        }
+    }
+
+    val averages = monthlyValues.mapValues { it.value.average() }
+        .mapValues { formatter.format(it.value).toDouble() }
+
+    return constructor(averages)
+}
+
+// Bruk eksempler
 suspend fun fetchMeanAirTemperatureMonthly(
-    relevantStationIds: List<String>, interval: String
+    relevantStationIds: List<String>,
+    interval: String
 ): MeanAirTemperatureMonthly {
-    val url = "https://frost.met.no/observations/v0.jsonld?" +
-            "sources=${relevantStationIds.joinToString(",")}&" +
-            "referencetime=${interval}" +
-            "&elements=mean(air_temperature%20P1M)"
-
-    val response: String = client.get(url) {
-        headers {
-            append("Authorization", "Basic $encodedCredentials")
-        }
-    }.body()
-
-    val dataArray = JsonParser.parseString(response).asJsonObject.getAsJsonArray("data")
-
-    val monthlyValues = mutableMapOf<String, MutableList<Double>>()
-
-    for (dataElement in dataArray.map { it.asJsonObject }) {
-        val month = dataElement["referenceTime"].asString.substring(5, 7)
-        for (value in dataElement.getAsJsonArray("observations").map { it.asJsonObject["value"].asDouble }) {
-            monthlyValues.computeIfAbsent(month) { mutableListOf() }.add(value)
-        }
-    }
-
-    val formatter = DecimalFormat("#.##")
-
-    return monthlyValues.mapValues { it.value.average() }.let { averages ->
+    return fetchMonthlyData(relevantStationIds, interval, "mean(air_temperature%20P1M)") {
         MeanAirTemperatureMonthly(
-            january = averages["01"]?.let { formatter.format(it).toDouble() },
-            february = averages["02"]?.let { formatter.format(it).toDouble() },
-            march = averages["03"]?.let { formatter.format(it).toDouble() },
-            april = averages["04"]?.let { formatter.format(it).toDouble() },
-            may = averages["05"]?.let { formatter.format(it).toDouble() },
-            june = averages["06"]?.let { formatter.format(it).toDouble() },
-            july = averages["07"]?.let { formatter.format(it).toDouble() },
-            august = averages["08"]?.let { formatter.format(it).toDouble() },
-            september = averages["09"]?.let { formatter.format(it).toDouble() },
-            october = averages["10"]?.let { formatter.format(it).toDouble() },
-            november = averages["11"]?.let { formatter.format(it).toDouble() },
-            december = averages["12"]?.let { formatter.format(it).toDouble() },
-            average = averages.values.average().let { formatter.format(it).toDouble() }
+            january = it["01"],
+            february = it["02"],
+            march = it["03"],
+            april = it["04"],
+            may = it["05"],
+            june = it["06"],
+            july = it["07"],
+            august = it["08"],
+            september = it["09"],
+            october = it["10"],
+            november = it["11"],
+            december = it["12"],
+            average = it.values.average().let { formatter.format(it).toDouble() }
         )
     }
 }
 
-// Functions that creates MeanCloudAreaFractionMonthly object
 suspend fun fetchMeanCloudAreaFractionMonthly(
-    relevantStationIds: List<String>, interval: String
+    relevantStationIds: List<String>,
+    interval: String
 ): MeanCloudAreaFractionMonthly {
-    val url = "https://frost.met.no/observations/v0.jsonld?" +
-            "sources=${relevantStationIds.joinToString(",")}&" +
-            "referencetime=${interval}" +
-            "&elements=mean(cloud_area_fraction%20P1M)"
-
-    println(url)
-    val response: String = client.get(url) {
-        headers {
-            append("Authorization", "Basic $encodedCredentials")
-        }
-    }.body()
-
-    val dataArray = JsonParser.parseString(response).asJsonObject.getAsJsonArray("data")
-
-    val monthlyValues = mutableMapOf<String, MutableList<Double>>()
-
-    for (dataElement in dataArray.map { it.asJsonObject }) {
-        val month = dataElement["referenceTime"].asString.substring(5, 7)
-        for (value in dataElement.getAsJsonArray("observations").map { it.asJsonObject["value"].asDouble }) {
-            monthlyValues.computeIfAbsent(month) { mutableListOf() }.add(value)
-        }
-    }
-
-    val formatter = DecimalFormat("#.##")
-
-    return monthlyValues.mapValues { it.value.average() }.let { averages ->
+    return fetchMonthlyData(relevantStationIds, interval, "mean(cloud_area_fraction%20P1M)") {
         MeanCloudAreaFractionMonthly(
-            january = averages["01"]?.let { formatter.format(it).toDouble() },
-            february = averages["02"]?.let { formatter.format(it).toDouble() },
-            march = averages["03"]?.let { formatter.format(it).toDouble() },
-            april = averages["04"]?.let { formatter.format(it).toDouble() },
-            may = averages["05"]?.let { formatter.format(it).toDouble() },
-            june = averages["06"]?.let { formatter.format(it).toDouble() },
-            july = averages["07"]?.let { formatter.format(it).toDouble() },
-            august = averages["08"]?.let { formatter.format(it).toDouble() },
-            september = averages["09"]?.let { formatter.format(it).toDouble() },
-            october = averages["10"]?.let { formatter.format(it).toDouble() },
-            november = averages["11"]?.let { formatter.format(it).toDouble() },
-            december = averages["12"]?.let { formatter.format(it).toDouble() },
-            average = averages.values.average().let { formatter.format(it).toDouble() }
+            january = it["01"],
+            february = it["02"],
+            march = it["03"],
+            april = it["04"],
+            may = it["05"],
+            june = it["06"],
+            july = it["07"],
+            august = it["08"],
+            september = it["09"],
+            october = it["10"],
+            november = it["11"],
+            december = it["12"],
+            average = it.values.average().let { formatter.format(it).toDouble() }
         )
     }
 }
 
-// Functions that creates MeanSurfaceSnowThicknessMonthly object
 suspend fun fetchMeanSnowThicknessMonthly(
-    relevantStationIds: List<String>, interval: String
+    relevantStationIds: List<String>,
+    interval: String
 ): MeanSurfaceSnowThicknessMonthly {
-    val url = "https://frost.met.no/observations/v0.jsonld?" +
-            "sources=${relevantStationIds.joinToString(",")}&" +
-            "referencetime=${interval}" +
-            "&elements=mean(surface_snow_thickness%20P1M)"
-
-    println(url)
-    val response: String = client.get(url) {
-        headers {
-            append("Authorization", "Basic $encodedCredentials")
-        }
-    }.body()
-
-    val dataArray = JsonParser.parseString(response).asJsonObject.getAsJsonArray("data")
-
-    val monthlyValues = mutableMapOf<String, MutableList<Double>>()
-
-    for (dataElement in dataArray.map { it.asJsonObject }) {
-        val month = dataElement["referenceTime"].asString.substring(5, 7)
-        for (value in dataElement.getAsJsonArray("observations").map { it.asJsonObject["value"].asDouble }) {
-            monthlyValues.computeIfAbsent(month) { mutableListOf() }.add(value)
-        }
-    }
-
-    val formatter = DecimalFormat("#.##")
-
-    return monthlyValues.mapValues { it.value.average() }.let { averages ->
+    return fetchMonthlyData(relevantStationIds, interval, "mean(surface_snow_thickness%20P1M)") {
         MeanSurfaceSnowThicknessMonthly(
-            january = averages["01"]?.let { formatter.format(it).toDouble() },
-            february = averages["02"]?.let { formatter.format(it).toDouble() },
-            march = averages["03"]?.let { formatter.format(it).toDouble() },
-            april = averages["04"]?.let { formatter.format(it).toDouble() },
-            may = averages["05"]?.let { formatter.format(it).toDouble() },
-            june = averages["06"]?.let { formatter.format(it).toDouble() },
-            july = averages["07"]?.let { formatter.format(it).toDouble() },
-            august = averages["08"]?.let { formatter.format(it).toDouble() },
-            september = averages["09"]?.let { formatter.format(it).toDouble() },
-            october = averages["10"]?.let { formatter.format(it).toDouble() },
-            november = averages["11"]?.let { formatter.format(it).toDouble() },
-            december = averages["12"]?.let { formatter.format(it).toDouble() },
-            average = averages.values.average().let { formatter.format(it).toDouble() }
+            january = it["01"],
+            february = it["02"],
+            march = it["03"],
+            april = it["04"],
+            may = it["05"],
+            june = it["06"],
+            july = it["07"],
+            august = it["08"],
+            september = it["09"],
+            october = it["10"],
+            november = it["11"],
+            december = it["12"],
+            average = it.values.average().let { formatter.format(it).toDouble() }
         )
     }
 }
 
 // Function that sets the correct meanAirTemperatureMonthly object.
-suspend fun setMeanTemperatureObject(
-    nearbyMetStations: List<String>,
+private suspend fun setWeatherData(
+    nearbyStations: List<String>,
+    globalStations: List<String>,
     interval: String,
-    weatherDataFrost: WeatherDataFrost
+    fetchFunction: suspend (List<String>, String) -> Any?,
+    setter: (Any?) -> Unit,
+    typeName: String
 ) {
-    val relevantStationIds = findIntersection(nearbyMetStations, meanAirTemperatureStations)
-    if (relevantStationIds.isEmpty()) {
-        println("No relevant stations found for mean(air_temperature).")
+    val relevantStations = nearbyStations.intersect(globalStations).toList()
+    if (relevantStations.isEmpty()) {
+        println("Ingen stasjoner funnet for $typeName")
         return
     }
-    // Debug print REMOVE LATER
-    println("Dette gjelder mean(air_temperature)")
-    println("RelevantStationIds: ${relevantStationIds}")
-    weatherDataFrost.meanAirTemperatureMonthly = fetchMeanAirTemperatureMonthly(relevantStationIds, interval)
-}
 
-// Function that sets the correct meanCloudAreaFractionMonthly object.
-suspend fun setMeanCloudFractionObject(
-    nearbyMetStations: List<String>,
-    interval: String,
-    weatherDataFrost: WeatherDataFrost
-) {
-    val relevantStationIds = findIntersection(nearbyMetStations, meanCloudAreaFractionStations)
-    if (relevantStationIds.isEmpty()) {
-        println("No relevant stations found for mean(cloud_area_fraction).")
-        return
-    }
-    // Debug print REMOVE LATER
-    println("Dette gjelder mean(cloud_fraction)")
-    println("RelevantStationIds: ${relevantStationIds}")
-    weatherDataFrost.meanCloudAreaFractionMonthly = fetchMeanCloudAreaFractionMonthly(relevantStationIds, interval)
-}
-
-// Function that sets the correct meanCloudAreaFractionMonthly object.
-suspend fun setMeanSnowThicknessObject(
-    nearbyMetStations: List<String>,
-    interval: String,
-    weatherDataFrost: WeatherDataFrost
-) {
-    val relevantStationIds = findIntersection(nearbyMetStations, meanSurfaceSnowThicknessStations)
-    if (relevantStationIds.isEmpty()) {
-        println("No relevant stations found for mean(surface_snow_thickness).")
-        return
-    }
-    // Debug print REMOVE LATER
-    println("Dette gjelder mean(snow_thickness)")
-    println("RelevantStationIds: ${relevantStationIds}")
-    weatherDataFrost.meanSurfaceSnowThicknessMonthly = fetchMeanSnowThicknessMonthly(relevantStationIds, interval)
+    println("Henter data for $typeName")
+    setter(fetchFunction(relevantStations, interval))
 }
 
 /* Main-function for fetching data from Frost API.
@@ -290,27 +219,40 @@ suspend fun fetchClimateDataFromFrostAPI(
     latitude: Double,
     longitude: Double
 ): WeatherDataFrost {
-    // Declaring WeatherDataFrost object.
     val weatherDataFrost = WeatherDataFrost()
+    val interval = getYearInterval(1) // Interval for last 365 days.
+    var nearbyMetStations = listOf<String>() // All stations within 50km of coordinates.
 
-    // Declarations for StationId variables.
-    var nearbyMetStations = listOf<String>()
-
-    // Gets the time interval for the last year.
-    val interval = getYearInterval(1)
-
-    // (1) Finds all MET-stations within 50km of coordinates.
+    // Find nearby stations owned by MET.
     try {
         nearbyMetStations = fetchMetStations(latitude, longitude)
     } catch (e: Exception) {
         println("Error with Frost (1): ${e.message}")
     }
 
-    // Updates values of WeatherDataFrost object.
-    setMeanTemperatureObject(nearbyMetStations, interval, weatherDataFrost)
-    setMeanCloudFractionObject(nearbyMetStations, interval, weatherDataFrost)
-    setMeanSnowThicknessObject(nearbyMetStations, interval, weatherDataFrost)
+    // Updates the weatherDataFrost object with the correct data.
+    setWeatherData(
+        nearbyMetStations, meanAirTemperatureStations, interval,
+        ::fetchMeanAirTemperatureMonthly,
+        { weatherDataFrost.meanAirTemperatureMonthly = it as MeanAirTemperatureMonthly? },
+        "mean(air_temperature P1M)"
+    )
 
+    setWeatherData(
+        nearbyMetStations, meanCloudAreaFractionStations, interval,
+        ::fetchMeanCloudAreaFractionMonthly,
+        { weatherDataFrost.meanCloudAreaFractionMonthly = it as MeanCloudAreaFractionMonthly? },
+        "mean(cloud_area_fraction P1M)"
+    )
+
+    setWeatherData(
+        nearbyMetStations, meanSurfaceSnowThicknessStations, interval,
+        ::fetchMeanSnowThicknessMonthly,
+        { weatherDataFrost.meanSurfaceSnowThicknessMonthly = it as MeanSurfaceSnowThicknessMonthly? },
+        "mean(surface_snow_thickness P1M)"
+    )
+
+    // DEBUG prints that can be removes before release.
     println(weatherDataFrost.meanAirTemperatureMonthly)
     println(weatherDataFrost.meanCloudAreaFractionMonthly)
     println(weatherDataFrost.meanSurfaceSnowThicknessMonthly)
