@@ -11,13 +11,6 @@ import java.text.DecimalFormat
 import java.util.Calendar
 import java.util.Locale
 
-// List of important element-ID's that are to be used for API fetching.
-val elementIDList = listOf(
-    "mean(air_temperature%P1M)",
-    "mean(cloud_area_fraction%P1M)",
-    "mean(surface_snow_thickness%P1M)"
-)
-
 // Credentials needed for API calls.
 const val encodedCredentials = "ZDRhMjAwNmMtYWQ3Ni00MWFlLTlmNzAtMmZiOWJiNjExOGJiOmNhOTAxYThhLTA4ZmItNDZmOC1hZWQ5LWJjYjU1MTU1MDI3MA=="
 
@@ -199,7 +192,7 @@ suspend fun fetchMeanSnowThicknessMonthly(
     val url = "https://frost.met.no/observations/v0.jsonld?" +
             "sources=${relevantStationIds.joinToString(",")}&" +
             "referencetime=${interval}" +
-            "&elements=mean(cloud_area_fraction%20P1M)"
+            "&elements=mean(surface_snow_thickness%20P1M)"
 
     println(url)
     val response: String = client.get(url) {
@@ -282,11 +275,11 @@ suspend fun setMeanSnowThicknessObject(
 ) {
     val relevantStationIds = findIntersection(nearbyMetStations, meanSurfaceSnowThicknessStations)
     if (relevantStationIds.isEmpty()) {
-        println("No relevant stations found for mean(snow_thickness).")
+        println("No relevant stations found for mean(surface_snow_thickness).")
         return
     }
     // Debug print REMOVE LATER
-    println("Dette gjelder mean(cloud_fraction)")
+    println("Dette gjelder mean(snow_thickness)")
     println("RelevantStationIds: ${relevantStationIds}")
     weatherDataFrost.meanSurfaceSnowThicknessMonthly = fetchMeanSnowThicknessMonthly(relevantStationIds, interval)
 }
@@ -317,6 +310,10 @@ suspend fun fetchClimateDataFromFrostAPI(
     setMeanTemperatureObject(nearbyMetStations, interval, weatherDataFrost)
     setMeanCloudFractionObject(nearbyMetStations, interval, weatherDataFrost)
     setMeanSnowThicknessObject(nearbyMetStations, interval, weatherDataFrost)
+
+    println(weatherDataFrost.meanAirTemperatureMonthly)
+    println(weatherDataFrost.meanCloudAreaFractionMonthly)
+    println(weatherDataFrost.meanSurfaceSnowThicknessMonthly)
 
     return weatherDataFrost
 }
