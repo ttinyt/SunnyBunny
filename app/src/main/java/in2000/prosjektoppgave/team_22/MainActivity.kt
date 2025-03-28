@@ -4,15 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import in2000.prosjektoppgave.team_22.ui.test.SkjermMedKomponenter
+import in2000.prosjektoppgave.team_22.ui.AppNavigation
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
-import in2000.prosjektoppgave.team_22.ui.MenuScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,20 +13,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Team_22Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    MenuScreen(modifier = Modifier.padding(innerPadding))
-                }
+                AppNavigation()
             }
         }
     }
 }
-
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Team_22Theme {
-        SkjermMedKomponenter()
-    }
-}
-
