@@ -1,12 +1,9 @@
 package in2000.prosjektoppgave.team_22
 
 import android.content.Context
-import android.location.Address
-import androidx.room.Room.inMemoryDatabaseBuilder
 import androidx.test.core.app.ApplicationProvider
 import in2000.prosjektoppgave.team_22.data.room.AddressDAO
 import in2000.prosjektoppgave.team_22.data.room.AddressDatabase
-import in2000.prosjektoppgave.team_22.data.room.AddressRepository
 import in2000.prosjektoppgave.team_22.data.room.ConvertSavedPanel
 import in2000.prosjektoppgave.team_22.data.room.SavedAddress
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel

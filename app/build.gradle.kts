@@ -52,6 +52,7 @@ dependencies {
     implementation(libs.androidx.junit.ktx)
     implementation(libs.androidx.media3.test.utils) //kotlin extensions / coroutine support
     testImplementation(libs.androidx.room.testing)
+    testImplementation(libs.robolectric)
     ksp(libs.androidx.room.compiler)
 
     //ktor

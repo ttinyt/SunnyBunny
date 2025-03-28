@@ -17,7 +17,6 @@ abstract class AddressDatabase : RoomDatabase() {
     // Thread safe singleton pattern
     //TODO: Change to match Hilt
     companion object {
-        //ensure threads don't crash
         @Volatile
         private var INSTANCE: AddressDatabase? = null
 
