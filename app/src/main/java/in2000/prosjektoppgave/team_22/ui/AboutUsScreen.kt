@@ -15,19 +15,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.ui.test.IkonRad
-import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
-
 
 @Composable
-fun AboutUsScreen(modifier: Modifier){
+fun AboutUsScreen(navController: NavController){
 
     //The whole screen
     Column (
-        modifier
+        modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.primary),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -35,7 +33,7 @@ fun AboutUsScreen(modifier: Modifier){
 
         //The headline
         Column (
-            modifier
+            modifier = Modifier
                 .padding(top = 80.dp)
         )
         {
@@ -48,11 +46,11 @@ fun AboutUsScreen(modifier: Modifier){
             )
         }
 
-        Spacer(modifier.padding(20.dp))
+        Spacer(modifier = Modifier.padding(20.dp))
 
         //The Info itself
         Column (
-            modifier
+            modifier = Modifier
                 .fillMaxWidth(0.8f)
                 .fillMaxHeight(0.8f)
                 .background(MaterialTheme.colorScheme.secondary, shape = RoundedCornerShape(size = 16.dp))
@@ -67,17 +65,19 @@ fun AboutUsScreen(modifier: Modifier){
             )
         }
 
-        Spacer(modifier.weight(1f))
+        Spacer(modifier = Modifier.weight(1f))
 
         //Bottom app bar
         IkonRad()
     }
 }
 
+/*
 @Preview(showBackground = true)
 @Composable
 fun PreviewAboutUsScreen(){
     Team_22Theme {
-        AboutUsScreen(modifier = Modifier)
+        AboutUsScreen()
     }
 }
+ */
