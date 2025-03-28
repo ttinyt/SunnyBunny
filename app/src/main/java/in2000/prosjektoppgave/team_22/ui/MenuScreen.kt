@@ -38,11 +38,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import in2000.prosjektoppgave.team_22.ui.components.Variables
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 import in2000.prosjektoppgave.team_22.ui.test.IkonRad
 
@@ -57,50 +55,52 @@ fun MenuScreen (modifier: Modifier) {
     var isDarkMode: Boolean by remember { mutableStateOf(false) }
 
     //The whole screen itself
-    Column(
-        modifier
-            .fillMaxSize()
-            .background(Variables.Primary),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(20.dp)
-    ) {
+    Team_22Theme (darkTheme = isDarkMode) {
+        Column(
+            modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.primary),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(20.dp)
+        ) {
 
-        //Top bar - "Innstillinger"
-        LargeTopAppBar(
-            title = {
-                Text(
-                    text = "Innstillinger",
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.tertiary
-                )
-            },
-
-            navigationIcon = {
-                IconButton(onClick = {/* Gå tilbake funksjon? */ }) {
-                    Icon(
-                        imageVector = Icons.Outlined.ArrowBackIosNew,
-                        contentDescription = "Arrow Back"
+            //Top bar - "Innstillinger"
+            LargeTopAppBar(
+                title = {
+                    Text(
+                        text = "Innstillinger",
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.tertiary
                     )
-                }
-            },
-            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
-        )
+                },
 
-        //Column with each setting.
-        LazyColumn() {
+                navigationIcon = {
+                    IconButton(onClick = {/* Gå tilbake funksjon? */ }) {
+                        Icon(
+                            imageVector = Icons.Outlined.ArrowBackIosNew,
+                            contentDescription = "Arrow Back"
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
+            )
 
-            item { SettingsCategory(title = "GENERELLE INNSTILLINGER") }
-            item { DarkModeItem(isDarkMode, onDarkModeToggle = {isDarkMode = it}) }
+            //Column with each setting.
+            LazyColumn() {
 
-            item { SettingsCategory(title = "INFORMASJON") }
-            item { SettingsItem(Icons.Outlined.Bolt, "Om strømstøtten") }
-            item { SettingsItem(Icons.Outlined.Info, "Om oss") }
+                item { SettingsCategory(title = "GENERELLE INNSTILLINGER") }
+                item { DarkModeItem(isDarkMode, onDarkModeToggle = { isDarkMode = it }) }
 
+                item { SettingsCategory(title = "INFORMASJON") }
+                item { SettingsItem(Icons.Outlined.Bolt, "Om strømstøtten") }
+                item { SettingsItem(Icons.Outlined.Info, "Om oss") }
+
+            }
+
+            Spacer(modifier.weight(1f))
+
+            IkonRad()
         }
-
-        Spacer(modifier.weight(1f))
-
-        IkonRad()
     }
 }
 
@@ -118,7 +118,10 @@ fun SettingsCategory(title: String) {
 fun SettingsItem(
     icon: ImageVector,
     text: String,
-    iconColor: Color = MaterialTheme.colorScheme.tertiary) {
+    iconColor: Color = MaterialTheme.colorScheme.tertiary,
+    textColor: Color = MaterialTheme.colorScheme.onBackground)
+
+    {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -138,7 +141,9 @@ fun SettingsItem(
         Text(
             text = text,
             fontSize = 20.sp,
-            modifier = Modifier.weight(1f))
+            modifier = Modifier.weight(1f),
+            color = textColor
+        )
 
         Icon(
             imageVector = Icons.AutoMirrored.Outlined.ArrowForwardIos,
@@ -149,7 +154,14 @@ fun SettingsItem(
 }
 
 @Composable
-fun DarkModeItem(isDarkMode: Boolean, onDarkModeToggle: (Boolean) -> Unit){
+fun DarkModeItem(
+    isDarkMode: Boolean,
+    onDarkModeToggle: (Boolean) -> Unit,
+    textColor: Color = MaterialTheme.colorScheme.onBackground,
+    iconColor: Color = MaterialTheme.colorScheme.tertiary)
+
+    {
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -159,13 +171,14 @@ fun DarkModeItem(isDarkMode: Boolean, onDarkModeToggle: (Boolean) -> Unit){
         Icon(
             imageVector = if (isDarkMode) Icons.Default.DarkMode else Icons.Default.LightMode,
             contentDescription = "Dark Mode Icon",
-            tint = MaterialTheme.colorScheme.tertiary,
+            tint = iconColor,
             modifier = Modifier.size(35.dp)
         )
         Spacer(modifier = Modifier.weight(0.85f))
 
         Text(
             text = "Dark Mode",
+            color = textColor,
             fontSize = 20.sp,
             modifier = Modifier.weight(0.72f))
 
@@ -173,7 +186,7 @@ fun DarkModeItem(isDarkMode: Boolean, onDarkModeToggle: (Boolean) -> Unit){
             checked = isDarkMode,
             onCheckedChange = onDarkModeToggle,
             colors = SwitchDefaults.colors(
-                checkedThumbColor = MaterialTheme.colorScheme.primary,
+                checkedThumbColor = MaterialTheme.colorScheme.tertiary,
                 checkedTrackColor = MaterialTheme.colorScheme.secondary,
                 uncheckedThumbColor = MaterialTheme.colorScheme.tertiary,
                 uncheckedTrackColor = MaterialTheme.colorScheme.secondary
