@@ -38,15 +38,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 import in2000.prosjektoppgave.team_22.ui.test.IkonRad
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MenuScreen (modifier: Modifier) {
+fun MenuScreen (navController: NavController) {
 
     //Er dette korrekt bruk av Hilt?
     //val viewModel: MenuScreenViewModel = hiltViewModel()
@@ -57,7 +57,7 @@ fun MenuScreen (modifier: Modifier) {
     //The whole screen itself
     Team_22Theme (darkTheme = isDarkMode) {
         Column(
-            modifier
+            modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.primary),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -92,12 +92,17 @@ fun MenuScreen (modifier: Modifier) {
                 item { DarkModeItem(isDarkMode, onDarkModeToggle = { isDarkMode = it }) }
 
                 item { SettingsCategory(title = "INFORMASJON") }
-                item { SettingsItem(Icons.Outlined.Bolt, "Om strømstøtten") }
-                item { SettingsItem(Icons.Outlined.Info, "Om oss") }
-
+                item { SettingsItem(
+                    Icons.Outlined.Bolt, "Om strømstøtten",
+                    onClick = { navController.navigate("ElectricitySubsidyScreen")}
+                    ) }
+                item { SettingsItem(
+                    Icons.Outlined.Info, "Om oss",
+                    onClick = { navController.navigate("AboutUsScreen")}
+                ) }
             }
 
-            Spacer(modifier.weight(1f))
+            Spacer(modifier = Modifier.weight(1f))
 
             IkonRad()
         }
@@ -119,13 +124,14 @@ fun SettingsItem(
     icon: ImageVector,
     text: String,
     iconColor: Color = MaterialTheme.colorScheme.tertiary,
-    textColor: Color = MaterialTheme.colorScheme.onBackground)
-
+    textColor: Color = MaterialTheme.colorScheme.onBackground,
+    onClick: () -> Unit
+    )
     {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { /* Handle Click */ }
+            .clickable { onClick() }
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -195,10 +201,13 @@ fun DarkModeItem(
     }
 }
 
+/*
 @Preview(showBackground = true)
 @Composable
 fun MenuScreenPreview() {
     Team_22Theme {
-        MenuScreen(modifier = Modifier)
+        MenuScreen()
     }
 }
+
+ */
