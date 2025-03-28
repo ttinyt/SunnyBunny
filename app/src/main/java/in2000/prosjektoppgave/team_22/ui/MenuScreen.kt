@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForwardIos
@@ -37,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -68,7 +70,8 @@ fun MenuScreen (modifier: Modifier) {
             title = {
                 Text(
                     text = "Innstillinger",
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.tertiary
                 )
             },
 
@@ -80,7 +83,7 @@ fun MenuScreen (modifier: Modifier) {
                     )
                 }
             },
-            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.secondary)
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
         )
 
         //Column with each setting.
@@ -127,10 +130,20 @@ fun SettingsItem(
             imageVector = icon,
             contentDescription = text,
             tint = iconColor,
+            modifier = Modifier.size(35.dp)
         )
+
         Spacer(modifier = Modifier.weight(1f))
-        Text(text = text, fontSize = 16.sp, modifier = Modifier.weight(1f))
-        Icon(imageVector = Icons.AutoMirrored.Outlined.ArrowForwardIos, contentDescription = "Arrow", tint = Color.Gray)
+
+        Text(
+            text = text,
+            fontSize = 20.sp,
+            modifier = Modifier.weight(1f))
+
+        Icon(
+            imageVector = Icons.AutoMirrored.Outlined.ArrowForwardIos,
+            contentDescription = "Arrow", tint = Color.Gray,
+        )
     }
     HorizontalDivider(thickness = 0.5.dp, color = Color.LightGray)
 }
@@ -146,10 +159,16 @@ fun DarkModeItem(isDarkMode: Boolean, onDarkModeToggle: (Boolean) -> Unit){
         Icon(
             imageVector = if (isDarkMode) Icons.Default.DarkMode else Icons.Default.LightMode,
             contentDescription = "Dark Mode Icon",
-            tint = MaterialTheme.colorScheme.tertiary
+            tint = MaterialTheme.colorScheme.tertiary,
+            modifier = Modifier.size(35.dp)
         )
-        Spacer(modifier = Modifier.weight(0.9f))
-        Text(text = "Dark Mode", fontSize = 16.sp, modifier = Modifier.weight(0.72f))
+        Spacer(modifier = Modifier.weight(0.85f))
+
+        Text(
+            text = "Dark Mode",
+            fontSize = 20.sp,
+            modifier = Modifier.weight(0.72f))
+
         Switch(
             checked = isDarkMode,
             onCheckedChange = onDarkModeToggle,
