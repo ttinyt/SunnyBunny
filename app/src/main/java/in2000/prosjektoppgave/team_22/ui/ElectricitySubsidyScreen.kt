@@ -30,14 +30,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
+import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.ui.test.IkonRad
 
 @Composable
-fun ElectricitySubsidyScreen (modifier: Modifier){
+fun ElectricitySubsidyScreen (navController: NavController){
 
     //The list with questions answered - taken from Enova.no
     val questions = listOf(
@@ -58,13 +57,13 @@ fun ElectricitySubsidyScreen (modifier: Modifier){
 
     //The screen itself
     Column (
-        modifier
+        modifier = Modifier
             .fillMaxSize()
             .background(color = MaterialTheme.colorScheme.primary),
         horizontalAlignment = Alignment.CenterHorizontally
     ){
 
-        Spacer(modifier.padding(top = 100.dp))
+        Spacer(modifier = Modifier.padding(top = 100.dp))
 
         //Headline
         Text(
@@ -74,11 +73,11 @@ fun ElectricitySubsidyScreen (modifier: Modifier){
             color = MaterialTheme.colorScheme.tertiary,
         )
 
-        Spacer(modifier.padding(16.dp))
+        Spacer(modifier = Modifier.padding(16.dp))
 
         //Column with the menu
         LazyColumn(
-            modifier
+            modifier = Modifier
                 .padding(32.dp)
                 .fillMaxWidth()
         ) {
@@ -156,10 +155,12 @@ fun OpenEnovaLink(){
     )
 }
 
+/*
 @Preview
 @Composable
 fun PreviewScreen(){
     Team_22Theme {
-        ElectricitySubsidyScreen(modifier = Modifier)
+        ElectricitySubsidyScreen()
     }
 }
+ */
