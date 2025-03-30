@@ -17,6 +17,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 
+@Suppress("DEPRECATION")
 class MapViewModel: ViewModel() {
 
     // State to hold the user's location as LatLng (latitude and longitude)
