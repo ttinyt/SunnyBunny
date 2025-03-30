@@ -9,7 +9,9 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
+import com.google.maps.android.compose.CameraPositionState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -25,6 +27,8 @@ class MapViewModel: ViewModel() {
     private val _selectedLocation = mutableStateOf<LatLng?>(null)
     val selectedLocation: State<LatLng?> = _selectedLocation
 
+    private val _rememberLatLng = mutableStateOf<LatLng?>(null)
+    val rememberLatLng: State<LatLng?> = _rememberLatLng
 
     // Function to fetch the user's location and update the state
     fun fetchUserLocation(context: Context, fusedLocationClient: FusedLocationProviderClient) {
@@ -60,9 +64,18 @@ class MapViewModel: ViewModel() {
                 val address = addresses[0]
                 val latLng = LatLng(address.latitude, address.longitude)
                 _selectedLocation.value = latLng
+                _rememberLatLng.value = latLng
             } else {
                 Timber.tag("MapScreen").e("No location found for the selected place.")
             }
         }
     }
+
+    fun zoomToRememberedLocation(cameraPositionState: CameraPositionState) {
+        _rememberLatLng.value?.let { rememberedLocation ->
+
+            cameraPositionState.position = CameraPosition.fromLatLngZoom(rememberedLocation, 15f)
+        }
+    }
+
 }
