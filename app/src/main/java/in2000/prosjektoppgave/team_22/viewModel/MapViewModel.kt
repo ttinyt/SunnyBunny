@@ -71,6 +71,7 @@ class MapViewModel: ViewModel() {
             }
         }
     }
+
     fun zoomToRememberedLocation(cameraPositionState: CameraPositionState) {
         _rememberLatLng.value?.let { rememberedLocation ->
 
