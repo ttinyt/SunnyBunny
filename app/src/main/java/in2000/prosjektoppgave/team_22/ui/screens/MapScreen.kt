@@ -25,7 +25,7 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.ui.components.BottomBar
-import in2000.prosjektoppgave.team_22.ui.components.searchFunction
+import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import timber.log.Timber
 
@@ -118,7 +118,7 @@ fun MapScreen(mapViewModel: MapViewModel) {
                 .align(Alignment.TopCenter)
                 .height(58.dp), // Adjust height as needed
         ) {
-            searchFunction(
+            SearchFunction(
                 modifier = Modifier,
                 mapViewModel,
                 cameraPositionState
