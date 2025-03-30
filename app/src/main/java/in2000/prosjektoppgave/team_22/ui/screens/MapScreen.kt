@@ -3,14 +3,17 @@ package in2000.prosjektoppgave.team_22.ui.screens
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -21,7 +24,8 @@ import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
-import in2000.prosjektoppgave.team_22.ui.components.SearchBar
+import in2000.prosjektoppgave.team_22.ui.components.BottomBar
+import in2000.prosjektoppgave.team_22.ui.components.searchFunction
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import timber.log.Timber
 
@@ -37,6 +41,8 @@ fun MapScreen(mapViewModel: MapViewModel) {
 
     // Observe the selected location from the ViewModel
     val selectedLocation by mapViewModel.selectedLocation
+
+    val rememberedLatLng by mapViewModel.rememberLatLng
 
     // Handle permission requests for accessing fine location
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -55,10 +61,14 @@ fun MapScreen(mapViewModel: MapViewModel) {
     LaunchedEffect(Unit) {
         when (PackageManager.PERMISSION_GRANTED) {
             // Check if the location permission is already granted
-            ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) -> {
+            ContextCompat.checkSelfPermission(
+                context,
+                android.Manifest.permission.ACCESS_FINE_LOCATION
+            ) -> {
                 // Fetch the user's location and update the camera
                 mapViewModel.fetchUserLocation(context, fusedLocationClient)
             }
+
             else -> {
                 // Request the location permission if it has not been granted
                 permissionLauncher.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
@@ -67,22 +77,14 @@ fun MapScreen(mapViewModel: MapViewModel) {
     }
 
     // Layout that includes the search bar and the map, arranged in a vertical column
-    Column(modifier = Modifier.fillMaxSize()) {
-        Spacer(modifier = Modifier.height(18.dp)) // Add a spacer with a height of 18dp to push the search bar down
-
-        // Add the search bar component
-        SearchBar(
-            onPlaceSelected = { place ->
-                // When a place is selected from the search bar, update the selected location
-                mapViewModel.selectLocation(place, context)
-            }
-        )
+    Box(modifier = Modifier.fillMaxSize()) {
 
         // Display the Google Map
         GoogleMap(
             modifier = Modifier.fillMaxSize(),
             cameraPositionState = cameraPositionState
         ) {
+
             // If the user's location is available, place a marker on the map
             userLocation?.let {
                 Marker(
@@ -104,6 +106,33 @@ fun MapScreen(mapViewModel: MapViewModel) {
                 // Move the camera to the selected location with a zoom level of 15f
                 cameraPositionState.position = CameraPosition.fromLatLngZoom(it, 15f)
             }
+            rememberedLatLng?.let {
+                mapViewModel.zoomToRememberedLocation(cameraPositionState)
+            }
         }
+
+        Column(
+            modifier = Modifier
+                .padding(30.dp)
+                .fillMaxWidth()
+                .align(Alignment.TopCenter)
+                .height(58.dp), // Adjust height as needed
+        ) {
+            searchFunction(
+                modifier = Modifier,
+                mapViewModel,
+                cameraPositionState
+            )
+        }
+    }
+    Box(
+        modifier = Modifier.fillMaxWidth().height(48.dp),
+        contentAlignment = Alignment.BottomCenter
+    ) {
+        BottomBar(
+            onItemSelected = { selected ->
+                Timber.d("Bottom bar item selected: $selected")
+            }
+        )
     }
 }
