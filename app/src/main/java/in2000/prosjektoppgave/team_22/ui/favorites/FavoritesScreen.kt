@@ -19,10 +19,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import in2000.prosjektoppgave.team_22.data.room.SavedAddress
+import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 
 @Composable
 fun FavoritesScreen (modifier: Modifier) {
@@ -76,5 +78,14 @@ fun FavoriteCard(
     ) {
         Text(addressInfo.savedName)
         Text("${addressInfo.address}, ${addressInfo.postcode} ${addressInfo.city})")
+    }
+}
+
+
+@Preview
+@Composable
+fun FavoritesScreenPreview() {
+    Team_22Theme {
+        FavoritesScreen(modifier = Modifier)
     }
 }
