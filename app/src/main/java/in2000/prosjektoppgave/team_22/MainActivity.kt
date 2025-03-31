@@ -10,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import androidx.navigation.compose.rememberNavController
 import com.google.android.libraries.places.api.Places
 import dagger.hilt.android.AndroidEntryPoint
 import in2000.prosjektoppgave.team_22.ui.components.bottomBar
@@ -30,18 +31,17 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Team_22Theme { // VUrder å endre til Team22
+                val navController = rememberNavController()
+
                 Scaffold(modifier = Modifier.fillMaxSize(),
-                    bottomBar = { bottomBar() }
+                    bottomBar = { bottomBar(navController) }
                 ) { innerPadding ->
 
                     Surface(
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.background
                     ) {
-                        Navigation(Modifier.padding(innerPadding))
-
-//                    val mapViewModel = MapViewModel()
-//                    MapScreen(mapViewModel)
+                        Navigation(navController, Modifier.padding(innerPadding))
                     }
                 }
             }
