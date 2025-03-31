@@ -3,7 +3,6 @@ package in2000.prosjektoppgave.team_22.viewModel
 import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Geocoder
-import android.util.Log
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.content.ContextCompat
@@ -25,16 +24,9 @@ import javax.inject.Inject
 @HiltViewModel
 class MapViewModel @Inject constructor(): ViewModel(){
 
-    // State to hold the user's location as LatLng (latitude and longitude)
-    private val _userLocation = mutableStateOf<LatLng?>(null)
-    val userLocation: State<LatLng?> = _userLocation
-
     // State to hold the selected place location as LatLng
     private val _selectedLocation = mutableStateOf<LatLng?>(null)
     val selectedLocation: State<LatLng?> = _selectedLocation
-
-    private val _rememberLatLng = mutableStateOf<LatLng?>(null)
-    val rememberLatLng: State<LatLng?> = _rememberLatLng
 
     // Function to fetch the user's location and update the state
     fun fetchUserLocation(context: Context, fusedLocationClient: FusedLocationProviderClient) {
@@ -46,7 +38,7 @@ class MapViewModel @Inject constructor(): ViewModel(){
                     location?.let {
                         // Update the user's location in the state
                         val userLatLng = LatLng(it.latitude, it.longitude)
-                        _userLocation.value = userLatLng
+                        _selectedLocation.value = userLatLng
                     }
                 }
             } catch (e: SecurityException) {
@@ -70,7 +62,6 @@ class MapViewModel @Inject constructor(): ViewModel(){
                 val address = addresses[0]
                 val latLng = LatLng(address.latitude, address.longitude)
                 _selectedLocation.value = latLng
-                _rememberLatLng.value = latLng
             } else {
                 Timber.tag("MapScreen").e("No location found for the selected place.")
             }
@@ -78,21 +69,24 @@ class MapViewModel @Inject constructor(): ViewModel(){
     }
 
     fun zoomToRememberedLocation(cameraPositionState: CameraPositionState) {
-        _rememberLatLng.value?.let { rememberedLocation ->
-
+        _selectedLocation.value?.let { rememberedLocation ->
+            Timber.tag("zoomToRememberedLocation").d("Zooms in at ${cameraPositionState.position}")
             cameraPositionState.position = CameraPosition.fromLatLngZoom(rememberedLocation, 15f)
         }
     }
 
-    // Function for returning latitude and longitude as a pair of doubles.
     fun getLatLng(): Pair<Double, Double>? {
         val location = _selectedLocation.value
         return location?.let {
             val latitude = String.format(Locale.US, "%.3f", it.latitude).toDouble()
             val longitude = String.format(Locale.US, "%.3f", it.longitude).toDouble()
-            Timber.tag("latitudeLongitude")
-                .d("The latitude and longitude are: $latitude, $longitude")
+            Timber.tag("latitudeLongitude").d("The latitude and longitude are: $latitude, $longitude")
             Pair(latitude, longitude)
         }
     }
+
+    fun updateSelectedLocation(latLng: LatLng) {
+        _selectedLocation.value = latLng // Update the selected location
+    }
+
 }
