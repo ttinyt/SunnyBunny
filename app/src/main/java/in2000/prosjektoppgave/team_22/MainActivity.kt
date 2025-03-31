@@ -5,11 +5,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.google.android.libraries.places.api.Places
 import dagger.hilt.android.AndroidEntryPoint
+import in2000.prosjektoppgave.team_22.ui.components.bottomBar
 import in2000.prosjektoppgave.team_22.utils.ManifestUtils
 
 @AndroidEntryPoint
@@ -26,13 +29,19 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MaterialTheme { // VUrder å endre til Team22
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
-                ) {
-                    Navigation()
+                Scaffold(modifier = Modifier.fillMaxSize(),
+                    bottomBar = { bottomBar() }
+                ) { innerPadding ->
+
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.background
+                    ) {
+                        Navigation(Modifier.padding(innerPadding))
+
 //                    val mapViewModel = MapViewModel()
 //                    MapScreen(mapViewModel)
+                    }
                 }
             }
         }

@@ -46,8 +46,8 @@ fun SearchBar(
 
     Box(
         modifier = modifier
-            .padding(start = 28.dp, end = 28.dp)
-            .width(360.dp)
+            .padding(start = 10.dp, end = 10.dp)
+            .width(500.dp)
             .height(56.dp)
             .background(color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(28.dp)),
         contentAlignment = Alignment.Center

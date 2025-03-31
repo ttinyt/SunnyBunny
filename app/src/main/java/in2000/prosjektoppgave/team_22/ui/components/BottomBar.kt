@@ -18,10 +18,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun BottomBar(onItemSelected: (String) -> Unit) {
+fun bottomBar() {
     val favoriteIcon = Icons.Default.Favorite
     val mapIcon = Icons.Default.Map
     val settingsIcon = Icons.Default.Settings
+
+    val onItemSelected: (String) -> Unit
 
     BottomAppBar(
         containerColor = Color(0xFFFDF3D0),
@@ -33,21 +35,21 @@ fun BottomBar(onItemSelected: (String) -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(
-                    onClick = { onItemSelected("Favorites") },
+                    onClick = { TODO() },
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(favoriteIcon, contentDescription = "Favorites")
                 }
 
                 IconButton(
-                    onClick = { onItemSelected("Map") },
+                    onClick = { TODO() },
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(mapIcon, contentDescription = "Map")
                 }
 
                 IconButton(
-                    onClick = { onItemSelected("Settings") },
+                    onClick = { TODO() },
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(settingsIcon, contentDescription = "Settings")

@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.google.android.gms.location.LocationServices
@@ -24,13 +25,13 @@ import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
-import in2000.prosjektoppgave.team_22.ui.components.BottomBar
+// import in2000.prosjektoppgave.team_22.ui.components.BottomBar
 import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import timber.log.Timber
 
 @Composable
-fun MapScreen(mapViewModel: MapViewModel) {
+fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
     // Initialize the camera position state, which controls the camera's position on the map
     val cameraPositionState = rememberCameraPositionState()
     // Obtain the current context
@@ -38,6 +39,7 @@ fun MapScreen(mapViewModel: MapViewModel) {
     // Observe the user's location from the ViewModel
     val userLocation by mapViewModel.userLocation
     val fusedLocationClient = remember { LocationServices.getFusedLocationProviderClient(context) }
+    val keyboardController = LocalSoftwareKeyboardController.current
 
     // Observe the selected location from the ViewModel
     val selectedLocation by mapViewModel.selectedLocation
@@ -82,7 +84,8 @@ fun MapScreen(mapViewModel: MapViewModel) {
         // Display the Google Map
         GoogleMap(
             modifier = Modifier.fillMaxSize(),
-            cameraPositionState = cameraPositionState
+            cameraPositionState = cameraPositionState,
+            onMapClick = {keyboardController?.hide()}
         ) {
 
             // If the user's location is available, place a marker on the map
@@ -111,28 +114,12 @@ fun MapScreen(mapViewModel: MapViewModel) {
             }
         }
 
-        Column(
+        SearchFunction(
             modifier = Modifier
-                .padding(30.dp)
-                .fillMaxWidth()
-                .align(Alignment.TopCenter)
-                .height(58.dp), // Adjust height as needed
-        ) {
-            SearchFunction(
-                modifier = Modifier,
-                mapViewModel,
-                cameraPositionState
-            )
-        }
-    }
-    Box(
-        modifier = Modifier.fillMaxWidth().height(48.dp),
-        contentAlignment = Alignment.BottomCenter
-    ) {
-        BottomBar(
-            onItemSelected = { selected ->
-                Timber.d("Bottom bar item selected: $selected")
-            }
+                .padding(top = 32.dp)
+                .height(50.dp),
+            mapViewModel,
+            cameraPositionState
         )
     }
 }

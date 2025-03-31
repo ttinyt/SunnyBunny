@@ -1,6 +1,5 @@
 package in2000.prosjektoppgave.team_22.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -35,9 +34,9 @@ val robotoFontFamily = FontFamily(
 val customFontFamily = robotoFontFamily // Bruk som standard font i temaet
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Primary,
-    secondary = Secondary,
-    tertiary = Tertiary
+    primary = DarkPrimary,
+    secondary = DarkSecondary,
+    tertiary = DarkTertiary
 )
 // Egne farger fra Figma
 private val LightColorScheme = lightColorScheme(

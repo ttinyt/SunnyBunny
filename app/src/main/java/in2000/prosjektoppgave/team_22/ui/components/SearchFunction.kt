@@ -25,6 +25,7 @@ import com.google.android.libraries.places.api.Places
 import com.google.android.libraries.places.api.model.AutocompleteSessionToken
 import com.google.android.libraries.places.api.net.FindAutocompletePredictionsRequest
 import androidx.compose.material3.BottomAppBar
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import com.google.maps.android.compose.CameraPositionState
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 
@@ -39,11 +40,12 @@ fun SearchFunction(
     val autocompleteAdapter = remember { ArrayAdapter<String>(context, android.R.layout.simple_dropdown_item_1line) }
     val placesClient = remember { Places.createClient(context) }
     val autocompleteSessionToken = remember { AutocompleteSessionToken.newInstance() }
+    val keyboardController = LocalSoftwareKeyboardController.current
 
     Box(
         modifier = modifier
             .padding(horizontal = 20.dp)
-            .widthIn(min = 200.dp, max = 380.dp) // Dynamic width
+            .widthIn(min = 200.dp, max = 500.dp) // Dynamic width
             .wrapContentWidth()
             .background(color = Color(0xFFFDF3D0), shape = RoundedCornerShape(28.dp))
             .padding(horizontal = 16.dp, vertical = 12.dp)
@@ -91,6 +93,7 @@ fun SearchFunction(
                                 mapViewModel.selectLocation(searchText, context) // Move to selected location
                                 mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
                             }
+                            keyboardController?.hide()
                             true
                         } else false
                     }
@@ -113,6 +116,7 @@ fun SearchFunction(
                     mapViewModel.selectLocation(searchText, context)
                     mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
                 }
+                keyboardController?.hide()
             },
             modifier = Modifier.align(Alignment.CenterEnd)
         ) {
