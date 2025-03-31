@@ -1,5 +1,6 @@
 package in2000.prosjektoppgave.team_22.data.photovoltaic
 
+import in2000.prosjektoppgave.team_22.data.frost.ApiInitializer
 import in2000.prosjektoppgave.team_22.data.frost.ClimateRepository
 import in2000.prosjektoppgave.team_22.data.frost.WeatherDataFrost
 import kotlinx.coroutines.coroutineScope
@@ -106,6 +107,8 @@ class MonthlyIrradiationRepository{
         try {
             // Fetch weather data from Frost API
             var weatherDataFrost = WeatherDataFrost()
+            ApiInitializer
+
             val climateRepository = ClimateRepository() // Create instance
             climateRepository.getDataFromFrostDataSource(latitude, longitude)
             weatherDataFrost = climateRepository.fetchWeatherDataFromFrostRepository()
@@ -167,27 +170,27 @@ class MonthlyIrradiationRepository{
         }
     }
 
-    fun calculateTemperatureLoss(temp: Double): Double {
+    private fun calculateTemperatureLoss(temp: Double): Double {
         val temperatureCoeff = -0.004 // PV temperature coefficient (-0.4% per °C)
         return (temp - 25) * temperatureCoeff
     }
 
-    fun calculateCloudLoss(cloudFraction: Double): Double {
+    private fun calculateCloudLoss(cloudFraction: Double): Double {
         val maxLossCloud = 0.3 // max 30% loss at 100% cloud cover
         return cloudFraction * maxLossCloud
     }
 
-    fun calculateSnowLoss(snowDepth: Double): Double {
+    private fun calculateSnowLoss(snowDepth: Double): Double {
         val snowThreshold = 10.0 // snow loss if snow depth > 10 cm
         val snowFactor = 0.2 // 20% loss if snow cover
         return if (snowDepth > snowThreshold) snowFactor else 0.0
     }
 
-    fun calculateAngleLoss(angle: Double): Double {
+    private fun calculateAngleLoss(angle: Double): Double {
         return 1 - cos(Math.toRadians(angle))
     }
 
-    fun calculateTotalLoss(losses: List<Double>): Double {
+    private fun calculateTotalLoss(losses: List<Double>): Double {
         var remainingEfficiency = 1.0
         for (loss in losses) {
             remainingEfficiency *= (1 - loss)
