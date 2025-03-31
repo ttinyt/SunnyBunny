@@ -64,9 +64,21 @@ dependencies {
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.serialization.gson)
 
+    // Google Maps SDK for Android
+    implementation(libs.places)
+    implementation(libs.play.services.maps)
+
+    // Google maps Compose
+    implementation(libs.maps.compose)
+
+    //Timber for google maps
+    implementation(libs.timber)
+
     // MapBox
     implementation(libs.mapbox.sdk)
     implementation(libs.mapbox.compose)
+    implementation(libs.place.autocomplete)
+    implementation(libs.mapbox.search.android.ui)
 
     //implementation(libs.autofill) få ikke til å funke
     implementation(libs.androidx.ui.text.google.fonts)
