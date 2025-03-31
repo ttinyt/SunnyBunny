@@ -16,9 +16,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 
 @Composable
-fun bottomBar() {
+fun bottomBar(navController: NavHostController) {
     val favoriteIcon = Icons.Default.Favorite
     val mapIcon = Icons.Default.Map
     val settingsIcon = Icons.Default.Settings
@@ -35,21 +36,21 @@ fun bottomBar() {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(
-                    onClick = { TODO() },
+                    onClick = { navController.navigate("AboutUsScreen") },
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(favoriteIcon, contentDescription = "Favorites")
                 }
 
                 IconButton(
-                    onClick = { TODO() },
+                    onClick = { navController.navigate("HomeScreen") },
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(mapIcon, contentDescription = "Map")
                 }
 
                 IconButton(
-                    onClick = { TODO() },
+                    onClick = { navController.navigate("SettingsScreen") },
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(settingsIcon, contentDescription = "Settings")
