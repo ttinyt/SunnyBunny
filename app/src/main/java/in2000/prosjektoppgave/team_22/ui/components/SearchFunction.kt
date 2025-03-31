@@ -37,7 +37,8 @@ import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 fun SearchFunction(
     modifier: Modifier = Modifier,
     mapViewModel: MapViewModel,
-    cameraPositionState: CameraPositionState
+    cameraPositionState: CameraPositionState,
+    onSearchCompleted: () -> Unit = {}
 ) {
     val context = LocalContext.current
     var searchText by remember { mutableStateOf("") }
@@ -96,6 +97,7 @@ fun SearchFunction(
                             if (searchText.isNotEmpty()) {
                                 mapViewModel.selectLocation(searchText, context) // Move to selected location
                                 mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
+                                onSearchCompleted()
                             }
                             keyboardController?.hide()
                             true
