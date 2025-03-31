@@ -29,12 +29,31 @@ class FavoritesViewModel @Inject constructor (
         }
     }
 
-    private suspend fun getAllAddresses() {
+    private fun getAllAddresses() {
         //handle empty
         viewModelScope.launch {
             _allFavorites.value = repository.getAllAddresses()
         }
 
+    }
+
+    private fun addFavorite(favorite: SavedAddress) {
+        viewModelScope.launch {
+            repository.insertAddress(favorite)
+        }
+    }
+
+    private fun deleteFavorite(favorite: SavedAddress) {
+        viewModelScope.launch {
+            repository.deleteAddress(favorite)
+        }
+    }
+
+    //makes new one?
+    private fun editFavorite(favorite: SavedAddress) {
+        viewModelScope.launch {
+            repository.updateAddress(favorite)
+        }
     }
 
 
