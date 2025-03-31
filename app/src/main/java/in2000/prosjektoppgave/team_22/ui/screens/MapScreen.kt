@@ -34,16 +34,19 @@ import timber.log.Timber
 fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
     // Initialize the camera position state, which controls the camera's position on the map
     val cameraPositionState = rememberCameraPositionState()
+
     // Obtain the current context
     val context = LocalContext.current
+
     // Observe the user's location from the ViewModel
     val userLocation by mapViewModel.userLocation
     val fusedLocationClient = remember { LocationServices.getFusedLocationProviderClient(context) }
+
+    // Keyboard controller for hiding the keyboard when the map is clicked
     val keyboardController = LocalSoftwareKeyboardController.current
 
     // Observe the selected location from the ViewModel
     val selectedLocation by mapViewModel.selectedLocation
-
     val rememberedLatLng by mapViewModel.rememberLatLng
 
     // Handle permission requests for accessing fine location
