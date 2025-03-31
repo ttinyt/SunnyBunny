@@ -1,8 +1,8 @@
 package in2000.prosjektoppgave.team_22.ui.screens
 
-// import in2000.prosjektoppgave.team_22.ui.components.BottomBar
 import android.content.pm.PackageManager
 import android.graphics.Rect
+import android.location.Geocoder
 import android.view.ViewTreeObserver
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -32,48 +33,67 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
+import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
+import in2000.prosjektoppgave.team_22.ui.components.UseAddress
+import in2000.prosjektoppgave.team_22.ui.components.UserInputForCalculation
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import timber.log.Timber
-
-/*
-CHANGES MADE!
-
-Added new function that checks if the keyboard is visible (can be moved to a different folder later)
-MapScreen zoom buttons are not overlapping with the BottomBar
-Marker is placed when map is clicked
-Additional UI tweaks, (small things such as if you click on the map you wont be moved to where you clicked but stay in the same spot)
-*/
 
 @Composable
 fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
-    val cameraPositionState = rememberCameraPositionState()
     val context = LocalContext.current
+    val cameraPositionState = rememberCameraPositionState()
     val fusedLocationClient = remember { LocationServices.getFusedLocationProviderClient(context) }
     val keyboardController = LocalSoftwareKeyboardController.current
-
-    //Check if Map is clicked and if keyboard is open
-    var mapClicked = false
     val isKeyboardVisible by keyboardVisibility()
 
-    // Observe the single marker location
-    val markerLocation by mapViewModel.selectedLocation
+    // State for UI
+    var mapClicked by remember { mutableStateOf(false) }
+    var currentAddress by remember { mutableStateOf("") }
+    val geocoder = remember { Geocoder(context) }
 
+    // States for components
+    var showUseAddressComponent by remember { mutableStateOf(false) }
+    var showUserInputForCalculationComponent by remember { mutableStateOf(false)}
+    var showSavedMoneyComponent by remember { mutableStateOf(false) }
+
+    // Permission handling
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { isGranted ->
         if (isGranted) {
             mapViewModel.fetchUserLocation(context, fusedLocationClient)
         } else {
-            Timber.e("Location permission was denied by the user.")
+            Timber.e("Location permission denied")
         }
     }
 
+    // Initial location permission check
     LaunchedEffect(Unit) {
         when (PackageManager.PERMISSION_GRANTED) {
             ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) -> {
                 mapViewModel.fetchUserLocation(context, fusedLocationClient)
             }
             else -> permissionLauncher.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
+        }
+    }
+
+    // Update address when location changes and dialog is shown
+    LaunchedEffect(mapViewModel.selectedLocation.value, showUseAddressComponent) {
+        if (showUseAddressComponent) {
+            mapViewModel.selectedLocation.value?.let { location ->
+                try {
+                    val addresses = withContext(Dispatchers.IO) {
+                        geocoder.getFromLocation(location.latitude, location.longitude, 1)
+                    }
+                    currentAddress = addresses?.firstOrNull()?.getAddressLine(0) ?: "Ukjent adresse"
+                } catch (e: Exception) {
+                    Timber.e("Geocoding failed: ${e.message}")
+                    currentAddress = "Kunne ikke hente adresse"
+                }
+            }
         }
     }
 
@@ -84,31 +104,31 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
                 .padding(bottom = 50.dp),
             cameraPositionState = cameraPositionState,
             onMapClick = { latLng ->
+                // Hides showUseAddress
+                showUseAddressComponent = false
+                showUserInputForCalculationComponent = false
+                showSavedMoneyComponent = false
+
                 if (isKeyboardVisible) {
                     keyboardController?.hide()
-                }
-                else {
+                } else {
                     mapViewModel.updateSelectedLocation(latLng)
                     mapClicked = true
-                    mapViewModel.getLatLng()
                 }
-
             },
             uiSettings = MapUiSettings(
-                zoomControlsEnabled = true, // Hides zoom buttons
+                zoomControlsEnabled = true,
                 zoomGesturesEnabled = true
             )
         ) {
-            // Single marker that updates based on either user location or selected location
-            markerLocation?.let {
+            mapViewModel.selectedLocation.value?.let { location ->
                 Marker(
-                    state = MarkerState(position = it),
+                    state = MarkerState(position = location),
                     title = "Marker",
-                    snippet = "This is your current location or selected place."
+                    snippet = "Valgt lokasjon"
                 )
                 if (!mapClicked) {
-                    cameraPositionState.position = CameraPosition.fromLatLngZoom(it, 15f)
-                    mapViewModel.getLatLng()
+                    cameraPositionState.position = CameraPosition.fromLatLngZoom(location, 15f)
                 }
                 mapClicked = false
             }
@@ -118,9 +138,44 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
             modifier = Modifier
                 .padding(top = 32.dp)
                 .height(50.dp),
-            mapViewModel,
-            cameraPositionState
+            mapViewModel = mapViewModel,
+            cameraPositionState = cameraPositionState,
+            onSearchCompleted = { showUseAddressComponent = true }
         )
+
+        if (showUseAddressComponent) {
+            mapViewModel.selectedLocation.value?.let { location ->
+                UseAddress(
+                    address = currentAddress,
+                    latitude = location.latitude,
+                    longitude = location.longitude,
+                    onUseAddressClicked = {
+                        showUseAddressComponent = false
+                        showUserInputForCalculationComponent = true
+                    }
+                )
+            }
+        }
+
+        // Klart for deg her Tini! Bare å fortsette :)
+        if (showUserInputForCalculationComponent) {
+            mapViewModel.selectedLocation.value?.let { location ->
+                UserInputForCalculation(
+//                    latitude = location.latitude,
+//                    longitude = location.longitude,
+                )
+            }
+        }
+
+        if (showSavedMoneyComponent) {
+            mapViewModel.selectedLocation.value?.let { location ->
+                // Legg inn det som skal til for å kalle på den!
+//                ShowSavedMoney(
+//                    latitude = location.latitude,
+//                    longitude = location.longitude,
+//                )
+            }
+        }
     }
 }
 
