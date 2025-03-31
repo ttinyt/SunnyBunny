@@ -7,16 +7,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import com.google.android.libraries.places.api.Places
-import in2000.prosjektoppgave.team_22.ui.screens.MapScreen
+import dagger.hilt.android.AndroidEntryPoint
 import in2000.prosjektoppgave.team_22.utils.ManifestUtils
-import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 
-
-class MainActivity() : ComponentActivity() {
+@AndroidEntryPoint
+class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -28,27 +25,16 @@ class MainActivity() : ComponentActivity() {
         }
         enableEdgeToEdge()
         setContent {
-            MaterialTheme {
-                // Create a Surface container that uses the theme's background color
+            MaterialTheme { // VUrder å endre til Team22
                 Surface(
-                    modifier = Modifier.fillMaxSize(), // Make the surface fill the entire screen
-                    color = MaterialTheme.colorScheme.background // Use the background color from the theme
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
                 ) {
-                    // Pass the MapViewModel to the MapScreen composable
-                    val mapViewModel = MapViewModel()
-                    MapScreen(mapViewModel)
+                    Navigation()
+//                    val mapViewModel = MapViewModel()
+//                    MapScreen(mapViewModel)
                 }
             }
         }
     }
 }
-
-/*
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Team_22Theme {
-        SkjermMedKomponenter()
-    }
-}
-*/
