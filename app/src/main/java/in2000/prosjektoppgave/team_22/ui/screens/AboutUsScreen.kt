@@ -1,4 +1,4 @@
-package in2000.prosjektoppgave.team_22.ui
+package in2000.prosjektoppgave.team_22.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

@@ -1,4 +1,4 @@
-package in2000.prosjektoppgave.team_22.ui
+package in2000.prosjektoppgave.team_22.ui.screens
 
 import android.content.Intent
 import android.net.Uri
