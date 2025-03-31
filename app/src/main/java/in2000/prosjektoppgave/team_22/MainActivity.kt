@@ -14,6 +14,7 @@ import com.google.android.libraries.places.api.Places
 import dagger.hilt.android.AndroidEntryPoint
 import in2000.prosjektoppgave.team_22.ui.components.bottomBar
 import in2000.prosjektoppgave.team_22.utils.ManifestUtils
+import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -28,7 +29,7 @@ class MainActivity : ComponentActivity() {
         }
         enableEdgeToEdge()
         setContent {
-            MaterialTheme { // VUrder å endre til Team22
+            Team_22Theme { // VUrder å endre til Team22
                 Scaffold(modifier = Modifier.fillMaxSize(),
                     bottomBar = { bottomBar() }
                 ) { innerPadding ->

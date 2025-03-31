@@ -34,15 +34,18 @@ val robotoFontFamily = FontFamily(
 val customFontFamily = robotoFontFamily // Bruk som standard font i temaet
 
 private val DarkColorScheme = darkColorScheme(
-    primary = DarkPrimary,
-    secondary = DarkSecondary,
-    tertiary = DarkTertiary
+    primary = Grey,
+    secondary = PurpleGrey40,
+    tertiary = White,
+    onBackground = TextDark
 )
 // Egne farger fra Figma
 private val LightColorScheme = lightColorScheme(
     primary = Primary,
     secondary = Secondary,
-    tertiary = Tertiary
+    tertiary = Tertiary,
+    onBackground = TextLight
+
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),
