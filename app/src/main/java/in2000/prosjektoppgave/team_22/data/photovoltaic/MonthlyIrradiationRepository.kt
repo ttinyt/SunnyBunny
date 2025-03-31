@@ -2,7 +2,6 @@ package in2000.prosjektoppgave.team_22.data.photovoltaic
 
 import in2000.prosjektoppgave.team_22.data.frost.ApiInitializer
 import in2000.prosjektoppgave.team_22.data.frost.ClimateRepository
-import in2000.prosjektoppgave.team_22.data.frost.WeatherDataFrost
 import kotlinx.coroutines.coroutineScope
 import kotlin.math.cos
 
@@ -106,12 +105,11 @@ class MonthlyIrradiationRepository{
     ): Map<Int, Triple<Double, Double, Double?>> = coroutineScope {
         try {
             // Fetch weather data from Frost API
-            var weatherDataFrost = WeatherDataFrost()
             ApiInitializer
 
             val climateRepository = ClimateRepository() // Create instance
             climateRepository.getDataFromFrostDataSource(latitude, longitude)
-            weatherDataFrost = climateRepository.fetchWeatherDataFromFrostRepository()
+            val weatherDataFrost = climateRepository.fetchWeatherDataFromFrostRepository()
 
 
             val data = monthlyAverageIrradiation(
