@@ -12,13 +12,16 @@ import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.CameraPositionState
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import javax.inject.Inject
 
 @Suppress("DEPRECATION")
-class MapViewModel: ViewModel() {
+@HiltViewModel
+class MapViewModel @Inject constructor(): ViewModel(){
 
     // State to hold the user's location as LatLng (latitude and longitude)
     private val _userLocation = mutableStateOf<LatLng?>(null)
@@ -78,5 +81,4 @@ class MapViewModel: ViewModel() {
             cameraPositionState.position = CameraPosition.fromLatLngZoom(rememberedLocation, 15f)
         }
     }
-
 }
