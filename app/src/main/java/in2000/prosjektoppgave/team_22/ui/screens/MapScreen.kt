@@ -79,7 +79,7 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
     }
 
     // Layout that includes the search bar and the map, arranged in a vertical column
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(modifier = modifier.fillMaxSize()) {
 
         // Display the Google Map
         GoogleMap(
