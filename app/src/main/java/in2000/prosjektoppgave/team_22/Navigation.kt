@@ -27,7 +27,3 @@ fun Navigation(modifier: Modifier) {
         }
     }
 }
-
-fun popBackStackFunction() {
-
-}
