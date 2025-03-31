@@ -3,6 +3,7 @@ package in2000.prosjektoppgave.team_22.viewModel
 import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Geocoder
+import android.util.Log
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.content.ContextCompat
@@ -17,6 +18,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.util.Locale
 import javax.inject.Inject
 
 @Suppress("DEPRECATION")
@@ -79,6 +81,18 @@ class MapViewModel @Inject constructor(): ViewModel(){
         _rememberLatLng.value?.let { rememberedLocation ->
 
             cameraPositionState.position = CameraPosition.fromLatLngZoom(rememberedLocation, 15f)
+        }
+    }
+
+    // Function for returning latitude and longitude as a pair of doubles.
+    fun getLatLng(): Pair<Double, Double>? {
+        val location = _selectedLocation.value
+        return location?.let {
+            val latitude = String.format(Locale.US, "%.3f", it.latitude).toDouble()
+            val longitude = String.format(Locale.US, "%.3f", it.longitude).toDouble()
+            Timber.tag("latitudeLongitude")
+                .d("The latitude and longitude are: $latitude, $longitude")
+            Pair(latitude, longitude)
         }
     }
 }
