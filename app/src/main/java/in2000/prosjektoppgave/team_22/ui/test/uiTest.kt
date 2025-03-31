@@ -129,29 +129,6 @@ fun SearchBar() {
 }
 
 @Composable
-fun InputBeregn() {
-    Row(
-        modifier = Modifier
-            .padding(start = 28.dp, end = 28.dp)
-            .width(311.dp)
-            .height(515.dp)
-            .background(color = Color(0xE5FFFFFF), shape = RoundedCornerShape(size = 28.dp))
-    ) {
-        Text(
-            modifier = Modifier
-                .padding(top = 26.dp, start = 40.dp, end = 40.dp),
-            text = "Arnljot Johnstadsveg 40\n2312, Ottestad, Norge",
-            style = TextStyle(
-                fontSize = 16.sp,
-                fontFamily = customFontFamily,
-                fontWeight = FontWeight.Normal,
-                color = Color.Black
-            )
-        )
-    }
-}
-
-@Composable
 fun IkonRad() {
     Row(
         modifier = Modifier
