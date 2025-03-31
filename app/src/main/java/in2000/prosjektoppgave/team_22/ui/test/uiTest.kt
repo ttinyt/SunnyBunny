@@ -51,6 +51,7 @@ import com.mapbox.maps.extension.compose.MapboxMap
 import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
 import com.mapbox.maps.extension.compose.style.MapStyle
 import in2000.prosjektoppgave.team_22.R
+import in2000.prosjektoppgave.team_22.ui.components.UserInputForCalculation
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 import in2000.prosjektoppgave.team_22.ui.components.Variables
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
@@ -89,7 +90,7 @@ fun SkjermMedKomponenter(modifier: Modifier = Modifier) {
         SearchBar()
 
         Spacer(modifier = Modifier.height(84.dp))
-        InputBeregn()
+        UserInputForCalculation()
 
         Spacer(modifier = Modifier.weight(1f))
 
