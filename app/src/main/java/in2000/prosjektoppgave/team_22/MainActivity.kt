@@ -6,39 +6,44 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import in2000.prosjektoppgave.team_22.ui.test.SkjermMedKomponenter
-import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
-import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.fillMaxSize
-import com.mapbox.geojson.Point
-import com.mapbox.maps.extension.compose.MapboxMap
-import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
+import com.google.android.libraries.places.api.Places
+import dagger.hilt.android.AndroidEntryPoint
+import in2000.prosjektoppgave.team_22.ui.components.bottomBar
+import in2000.prosjektoppgave.team_22.utils.ManifestUtils
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Retrieve the API key from the manifest file
+        val apiKey = ManifestUtils.getApiKeyFromManifest(this)
+        // Initialize the Places API with the retrieved API key
+        if (!Places.isInitialized() && apiKey != null) {
+            Places.initialize(applicationContext, apiKey)
+        }
         enableEdgeToEdge()
         setContent {
-            Team_22Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    SkjermMedKomponenter(modifier = Modifier.padding(innerPadding))
+            MaterialTheme { // VUrder å endre til Team22
+                Scaffold(modifier = Modifier.fillMaxSize(),
+                    bottomBar = { bottomBar() }
+                ) { innerPadding ->
+
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.background
+                    ) {
+                        Navigation(Modifier.padding(innerPadding))
+
+//                    val mapViewModel = MapViewModel()
+//                    MapScreen(mapViewModel)
+                    }
                 }
             }
         }
     }
 }
-
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Team_22Theme {
-        SkjermMedKomponenter()
-    }
-}
-

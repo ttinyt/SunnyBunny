@@ -51,7 +51,17 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
 
+    //room
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    implementation(libs.androidx.junit.ktx)
+    implementation(libs.androidx.media3.test.utils) //kotlin extensions / coroutine support
+    testImplementation(libs.androidx.room.testing)
+    testImplementation(libs.robolectric)
+    ksp(libs.androidx.room.compiler)
+
     // Ktor
+
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.cio)
     implementation(libs.ktor.client.json)
@@ -59,9 +69,21 @@ dependencies {
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.serialization.gson)
 
+    // Google Maps SDK for Android
+    implementation(libs.places)
+    implementation(libs.play.services.maps)
+
+    // Google maps Compose
+    implementation(libs.maps.compose)
+
+    //Timber for google maps
+    implementation(libs.timber)
+
     // MapBox
     implementation(libs.mapbox.sdk)
     implementation(libs.mapbox.compose)
+    implementation(libs.place.autocomplete)
+    implementation(libs.mapbox.search.android.ui)
 
     // UI
     implementation(libs.androidx.ui)
