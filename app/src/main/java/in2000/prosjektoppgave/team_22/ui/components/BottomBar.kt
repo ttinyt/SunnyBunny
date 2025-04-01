@@ -19,9 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
+
 
 @Composable
 fun bottomBar() {
@@ -33,7 +31,6 @@ fun bottomBar() {
 
     BottomAppBar(
         containerColor = Color(0xFFFDF3D0),
-        //modifier = Modifier.height(60.dp),
 
         content = {
             Row(
@@ -43,21 +40,21 @@ fun bottomBar() {
             ) {
                 IconButton(
                     onClick = { TODO() },
-                    modifier = Modifier.fillMaxSize().weight(1f)
+                    modifier = Modifier.weight(1f)
                 ) {
                     Icon(favoriteIcon, contentDescription = "Favorites")
                 }
 
                 IconButton(
                     onClick = { TODO() },
-                    modifier = Modifier.fillMaxSize().weight(1f)
+                    modifier = Modifier.weight(1f)
                 ) {
                     Icon(mapIcon, contentDescription = "Map")
                 }
 
                 IconButton(
                     onClick = { TODO() },
-                    modifier = Modifier.fillMaxSize().weight(1f)
+                    modifier = Modifier.weight(1f)
                 ) {
                     Icon(settingsIcon, contentDescription = "Settings")
                 }
