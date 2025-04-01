@@ -1,6 +1,8 @@
 package in2000.prosjektoppgave.team_22.data.energyCalculations
 
-import kotlin.math.cos
+import android.util.Log
+import kotlin.math.abs
+
 
 object LossCalculations {
     private fun calculateTemperatureLoss(temp: Double): Double {
@@ -14,13 +16,26 @@ object LossCalculations {
     }
 
     private fun calculateSnowLoss(snowDepth: Double): Double {
-        val snowThreshold = 10.0 // snow loss if snow depth > 10 cm
-        val snowFactor = 0.2 // 20% loss if snow cover
-        return if (snowDepth > snowThreshold) snowFactor else 0.0
+        val maxAnnualLoss = 0.02 // 2% årlig tap
+        val dailyLoss = maxAnnualLoss / 365  // Fordelt daglig
+
+        return when {
+            snowDepth <= 5 -> dailyLoss * 30 * (snowDepth / 5)  // Skalerer fra 0% til 2% månedlig
+            snowDepth <= 15 -> dailyLoss * 30 * (0.5 + (snowDepth - 5) / 20) // 1% - 2%
+            else -> dailyLoss * 30  // Øvre grense på 2% månedlig
+        }
     }
 
-    private fun calculateAngleLoss(angle: Double): Double {
-        return 1 - cos(Math.toRadians(angle))
+
+    private fun calculateAzimuthLoss(azimuth: Double): Double {
+        val optimalAzimuth = 0.0 // South-facing (0°) is optimal
+        val deviation = abs(azimuth - optimalAzimuth)  // Difference from South
+
+        return when {
+            deviation <= 2 -> 0.0  // No significant loss within ±10° of South
+            deviation > 90 -> 0.35 // Around 35% loss at North-facing
+            else -> (0.0025 * deviation * deviation) // Quadratic scaling with higher losses
+        }
     }
 
     private fun calculateTotalLoss(losses: List<Double>): Double {
@@ -29,7 +44,8 @@ object LossCalculations {
             remainingEfficiency *= (1 - loss)
         }
         val totalLoss = 1 - remainingEfficiency
-        return totalLoss * 100  // Convert to percentage
+        Log.d("LossCalculations", "Total Loss: $totalLoss")
+        return totalLoss  // Convert to percentage
     }
 
     fun applyLosses(
@@ -37,7 +53,7 @@ object LossCalculations {
         tempMap: Map<Int, Double?>,
         cloudMap: Map<Int, Double?>,
         snowMap: Map<Int, Double?>,
-        angle: Double
+        azimuth: Double
     ): Map<Int, Triple<Double, Double, Double?>> {
         return irradiationData.mapValues { (month, values) ->
             val temp = tempMap[month] ?: 25.0
@@ -48,10 +64,11 @@ object LossCalculations {
                 calculateTemperatureLoss(temp),
                 calculateCloudLoss(cloudFraction),
                 calculateSnowLoss(snowDepth),
-                calculateAngleLoss(angle)
+                calculateAzimuthLoss(azimuth)
             ).filter { it != 0.0 }
-
-            val totalLossFactor = 1 - (calculateTotalLoss(losses) / 100)
+            Log.d("LossCalculations", "Losses for month $month: $losses")
+            val totalLossFactor = 1 - calculateTotalLoss(losses)
+            Log.d("LossCalculations", "Total Loss Factor for month $month: $totalLossFactor")
 
             Triple(
                 values.first * totalLossFactor,
