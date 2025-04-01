@@ -4,11 +4,13 @@ import in2000.prosjektoppgave.team_22.data.frost.ApiInitializer
 import in2000.prosjektoppgave.team_22.data.frost.ClimateRepository
 import in2000.prosjektoppgave.team_22.data.photovoltaic.MonthlyIrradiationRepository
 import in2000.prosjektoppgave.team_22.data.energyCalculations.EnergyCalculationRepository
+import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.EnergyPriceRepository
 
 class MasterRepository {
     private val climateRepository = ClimateRepository()
     private val monthlyIrradiationRepository = MonthlyIrradiationRepository()
     private val energyCalculationRepository = EnergyCalculationRepository(monthlyIrradiationRepository, climateRepository)
+    private val energyPriceRepository = EnergyPriceRepository()
 
     init {
         ApiInitializer // Ensure Frost API is initialized
@@ -17,28 +19,38 @@ class MasterRepository {
     suspend fun getYearlyEnergyProduction(
         latitude: Double,
         longitude: Double,
-        elevation: Double,
-        startyear: Int,
-        endyear: Int,
-        selectrad: Int,
+        //elevation: Double,
         angle: Double, //=slope
-        d2g: Int, //diffuse to global irr
-        peakPowerWp: Double, // Installed power in Wp
-        systemEfficiency: Double, // System efficiency (80-90% typical)
-        areal: Double // Area in m²
+        areal: Double,
+        azimuth: Double// Area in m²
     ): Double {
+
         return energyCalculationRepository.yearlyEnergyOutput(
             latitude,
             longitude,
-            elevation,
-            startyear,
-            endyear,
-            selectrad,
+            elevation = 80.0,
+            startyear = 2018,
+            endyear = 2023,
+            selectrad = 1,
             angle,
-            d2g,
-            peakPowerWp,
-            systemEfficiency,
-            areal
+            d2g = 1,
+            peakPowerWp = 400.0,
+            systemEfficiency = 0.85,
+            areal,
+            azimuth
+        )
+    }
+    suspend fun getAvgEnergyPrice(
+        priceZone: String,
+        day: String,
+        month: String,
+        year: String
+    ): Double {
+        return energyPriceRepository.energyPricesDayAvg(
+            priceZone,
+            day,
+            month,
+            year
         )
     }
 }
