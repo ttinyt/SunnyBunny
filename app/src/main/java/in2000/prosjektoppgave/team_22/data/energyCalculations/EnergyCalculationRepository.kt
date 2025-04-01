@@ -1,5 +1,6 @@
 package in2000.prosjektoppgave.team_22.data.energyCalculations
 
+import android.util.Log
 import in2000.prosjektoppgave.team_22.data.frost.ClimateRepository
 import in2000.prosjektoppgave.team_22.data.photovoltaic.MonthlyIrradiationRepository
 import kotlinx.coroutines.coroutineScope
@@ -20,15 +21,20 @@ class EnergyCalculationRepository(
         d2g: Int, // diffuse to global irr
         peakPowerWp: Double,  // Installert effekt i Wp
         systemEfficiency: Double, // Systemeffektivitet (80-90% typisk)
-        areal: Double
+        areal: Double,
+        azimuth: Double
     ): Double = coroutineScope {
         try {
-            val monthlyData = monthlyAverageIrradiationWithLosses(latitude, longitude, elevation, startyear, endyear, selectrad, angle, d2g)
+            val peakPowerkWp = peakPowerWp / 1000
+            val monthlyData = monthlyAverageIrradiationWithLosses(latitude, longitude, elevation, startyear, endyear, selectrad, angle, d2g, azimuth)
+            Log.d("EnergyCalculationRepository", "Monthly data: $monthlyData")
             var annualEnergy = 0.0
-            for ((_, values) in monthlyData) {
-                val monthlyEnergy = (peakPowerWp / 1000) * values.second * systemEfficiency * areal * 30 // Approximate days in a month
+            for ((_, values) in monthlyData) { // values.seond is the monthly irradiation value on angled plane
+                val monthlyIrradiation = values.second.coerceAtLeast(0.0)
+                val monthlyEnergy = peakPowerkWp * monthlyIrradiation * areal * systemEfficiency
                 annualEnergy += monthlyEnergy
             }
+            Log.d("EnergyCalculationRepository", "Yearly energy output: $annualEnergy")
             String.format(Locale.US, "%.3f", annualEnergy).toDouble()
         } catch (e: Exception) {
             println("Error fetching yearly energy output: ${e.message}")
@@ -45,6 +51,7 @@ class EnergyCalculationRepository(
         selectrad: Int,
         angle: Double, //=slope
         d2g: Int, // diffuse to global irr
+        azimuth: Double
     ): Map<Int, Triple<Double, Double, Double?>> = coroutineScope {
         try {
             climateRepository.getDataFromFrostDataSource(latitude, longitude)
@@ -86,7 +93,7 @@ class EnergyCalculationRepository(
                 tempMap,
                 cloudMap,
                 snowMap,
-                angle
+                azimuth
             )
         } catch (e: Exception) {
             println("Error fetching monthly irradiation data: ${e.message}")
