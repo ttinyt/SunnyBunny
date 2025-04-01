@@ -1,11 +1,13 @@
 package in2000.prosjektoppgave.team_22
 
 import com.google.gson.GsonBuilder
+import in2000.prosjektoppgave.team_22.data.energyCalculations.EnergyCalculationRepository
+import in2000.prosjektoppgave.team_22.data.frost.ApiInitializer
 import in2000.prosjektoppgave.team_22.data.frost.ClimateRepository
-import in2000.prosjektoppgave.team_22.data.frost.WeatherDataFrost
 import in2000.prosjektoppgave.team_22.data.photovoltaic.MonthlyIrradiationRepository
 import kotlinx.coroutines.runBlocking
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MonthlyIrradiationTest {
@@ -69,7 +71,9 @@ class MonthlyIrradiationTest {
 
     @Test
     fun `test monthlyAverageIrradiationWithLosses with real API responses`() = runBlocking {
-        val repository = MonthlyIrradiationRepository()
+        val climateRepository = ClimateRepository()
+        val monthlyIrradiationRepository = MonthlyIrradiationRepository()
+        val repository = EnergyCalculationRepository(monthlyIrradiationRepository, climateRepository)
 
         val result = repository.monthlyAverageIrradiationWithLosses(
             latitude = 69.666,
@@ -93,7 +97,10 @@ class MonthlyIrradiationTest {
 
     @Test
     fun `test yearlyEnergyOutput with real API responses`() = runBlocking {
-        val repository = MonthlyIrradiationRepository()
+        ApiInitializer
+        val climateRepository = ClimateRepository()
+        val monthlyIrradiationRepository = MonthlyIrradiationRepository()
+        val repository = EnergyCalculationRepository(monthlyIrradiationRepository, climateRepository)
 
         val result = repository.yearlyEnergyOutput(
             latitude = 69.666,
