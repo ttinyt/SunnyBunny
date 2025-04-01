@@ -83,7 +83,8 @@ class MonthlyIrradiationTest {
             endyear =  2023,
             selectrad = 1,
             angle = 80.0, //=slope
-            d2g = 1
+            d2g = 1,
+            azimuth = 0.0
         )
 
         assertTrue(result.isNotEmpty())
@@ -112,8 +113,9 @@ class MonthlyIrradiationTest {
             angle = 80.0, //=slope
             d2g = 1,
             peakPowerWp = 400.0,  // Installert effekt i Wp
-            systemEfficiency = 21.0, // Systemeffektivitet (80-90% typisk)
-            areal = 42.5
+            systemEfficiency = 1.0, // Systemeffektivitet (80-90% typisk)
+            areal = 42.5,
+            azimuth = 0.0
         )
 
         assertTrue(result > 0.0)
