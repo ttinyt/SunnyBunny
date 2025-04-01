@@ -3,6 +3,7 @@ package in2000.prosjektoppgave.team_22.ui.screens
 import android.content.pm.PackageManager
 import android.graphics.Rect
 import android.location.Geocoder
+import android.util.Log
 import android.view.ViewTreeObserver
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -15,6 +16,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -58,6 +60,9 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
     var showUseAddressComponent by remember { mutableStateOf(false) }
     var showUserInputForCalculationComponent by remember { mutableStateOf(false)}
     var showSavedMoneyComponent by remember { mutableStateOf(false) }
+
+    var estimatedPowerProduction by remember { mutableIntStateOf(0) }
+    var estimatedSavedMoney by remember { mutableIntStateOf(0)}
 
     // Permission handling
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -157,23 +162,53 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
             }
         }
 
-        // Klart for deg her Tini! Bare å fortsette :)
         if (showUserInputForCalculationComponent) {
             mapViewModel.selectedLocation.value?.let { location ->
                 UserInputForCalculation(
-//                    latitude = location.latitude,
-//                    longitude = location.longitude,
+                    address = currentAddress,
+                    latitude = location.latitude,
+                    longitude = location.longitude,
+                    onCalculateClicked = { area, angle, azimuth ->
+                        mapViewModel.getAvgEnergyPrice(
+                            priceZone = "NO1",
+                            day = "01",
+                            month = "04",
+                            year = "2024"
+                        ) { energyPrice ->
+                            mapViewModel.calculateYearlyEnergyProduction(
+                                latitude = location.latitude,
+                                longitude = location.longitude,
+                                angle = angle,
+                                area = area,
+                                azimuth = azimuth
+                            ) { result ->
+                                estimatedPowerProduction = result.toInt()
+                                estimatedSavedMoney = (result * energyPrice).toInt()
+                                Log.d("MapScreen","Estimated Power Production: $estimatedPowerProduction")
+                                showUserInputForCalculationComponent = false
+                                showSavedMoneyComponent = true
+                                if (isKeyboardVisible) {
+                                    keyboardController?.hide()
+                                }
+                            }
+                        }
+                    }
                 )
             }
         }
 
         if (showSavedMoneyComponent) {
             mapViewModel.selectedLocation.value?.let { location ->
-                // Legg inn det som skal til for å kalle på den!
-//                ShowSavedMoney(
-//                    latitude = location.latitude,
-//                    longitude = location.longitude,
-//                )
+                ShowSavedMoney(
+                    address = currentAddress,
+                    latitude = location.latitude,
+                    longitude = location.longitude,
+                    estimatedPowerProduction = estimatedPowerProduction,
+                    estimatedSavedMoney = estimatedSavedMoney,
+                    //onSaveFavouriteClicked = {
+                    //   showSavedMoneyComponent = false
+                    //}
+                )
             }
         }
     }
