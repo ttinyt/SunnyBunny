@@ -3,6 +3,7 @@ package in2000.prosjektoppgave.team_22.viewModel
 import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Geocoder
+import android.util.Log
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.content.ContextCompat
@@ -13,6 +14,7 @@ import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.CameraPositionState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import in2000.prosjektoppgave.team_22.data.MasterRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -23,6 +25,8 @@ import javax.inject.Inject
 @Suppress("DEPRECATION")
 @HiltViewModel
 class MapViewModel @Inject constructor(): ViewModel(){
+
+    private val masterRepository: MasterRepository = MasterRepository()
 
     // State to hold the selected place location as LatLng
     private val _selectedLocation = mutableStateOf<LatLng?>(null)
@@ -87,6 +91,45 @@ class MapViewModel @Inject constructor(): ViewModel(){
 
     fun updateSelectedLocation(latLng: LatLng) {
         _selectedLocation.value = latLng // Update the selected location
+    }
+
+    fun calculateYearlyEnergyProduction(
+        latitude: Double,
+        longitude: Double,
+        angle: Double,
+        area: Double,
+        azimuth: Double,
+        onResult: (Double) -> Unit
+    ) {
+        viewModelScope.launch {
+            val result = masterRepository.getYearlyEnergyProduction(
+                latitude = latitude,
+                longitude = longitude,
+                angle = angle,
+                areal = area,
+                azimuth = azimuth
+            )
+            Log.d("MapViewModel", "Yearly energy production: $result")
+            onResult(result)
+        }
+    }
+
+    fun getAvgEnergyPrice(
+        priceZone: String,
+        day: String,
+        month: String,
+        year: String,
+        onResult: (Double) -> Unit
+    )  {
+        viewModelScope.launch {
+            val result = masterRepository.getAvgEnergyPrice(
+                priceZone = priceZone,
+                day = day,
+                month = month,
+                year = year
+            )
+            onResult(result)
+        }
     }
 
 }
