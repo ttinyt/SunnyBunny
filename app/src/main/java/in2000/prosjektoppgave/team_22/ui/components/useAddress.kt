@@ -52,7 +52,7 @@ fun UseAddress(address: String, latitude: Double, longitude: Double, onUseAddres
                 )
             )
             Button(
-                onClick = { onUseAddressClicked() }, // Calls lambda
+                onClick = { onUseAddressClicked() }, // Calls lambda - New
                 colors = ButtonDefaults.buttonColors(containerColor = Variables.Secondary),
                 modifier = Modifier
                     .border(width = 1.dp, color = Color(0xFF000000), shape = RoundedCornerShape(size = 100.dp))
