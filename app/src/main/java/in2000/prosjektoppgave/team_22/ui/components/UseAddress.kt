@@ -22,14 +22,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import in2000.prosjektoppgave.team_22.ui.components.Variables.address
 
-@Preview
 @Composable
-fun UseAddress() {
+fun UseAddress(address: String, latitude: Double, longitude: Double, onUseAddressClicked: () -> Unit) {
     Box(
         Modifier.fillMaxSize()
             .padding(start = 35.dp, top = 150.dp, end = 35.dp, bottom = 20.dp),
@@ -38,7 +35,7 @@ fun UseAddress() {
         Column(
             Modifier
                 .fillMaxWidth(0.9f)
-                .fillMaxHeight(0.3f)
+                .fillMaxHeight(0.4f)
                 .background(color = Color(0xE5FFFFFF), shape = RoundedCornerShape(size = 28.dp))
                 .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
             verticalArrangement = Arrangement.spacedBy(45.dp),
@@ -55,7 +52,7 @@ fun UseAddress() {
                 )
             )
             Button(
-                onClick = { /*TODO - Funksjon som tar oss til neste side.*/ },
+                onClick = { onUseAddressClicked() },
                 colors = ButtonDefaults.buttonColors(containerColor = Variables.Secondary),
                 modifier = Modifier
                     .border(width = 1.dp, color = Color(0xFF000000), shape = RoundedCornerShape(size = 100.dp))

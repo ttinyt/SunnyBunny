@@ -5,6 +5,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import in2000.prosjektoppgave.team_22.data.room.AddressRepository
+import in2000.prosjektoppgave.team_22.data.MasterRepository
 import javax.inject.Singleton
 
 @Module
@@ -18,6 +19,12 @@ object AppModule {
     @Singleton
     fun provideRoomRepository() : AddressRepository {
         return AddressRepository()
+    }
+
+    @Provides
+    @Singleton
+    fun provideMasterRepository(): MasterRepository{
+        return MasterRepository()
     }
 
 //    @Provides

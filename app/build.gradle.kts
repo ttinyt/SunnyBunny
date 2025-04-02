@@ -45,6 +45,11 @@ android {
 
 
 dependencies {
+    // Essentials
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(platform(libs.androidx.compose.bom))
 
     //room
     implementation(libs.androidx.room.runtime)
@@ -55,7 +60,7 @@ dependencies {
     testImplementation(libs.robolectric)
     ksp(libs.androidx.room.compiler)
 
-    //ktor
+    // Ktor
 
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.cio)
@@ -64,25 +69,28 @@ dependencies {
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.serialization.gson)
 
+    // Google Maps SDK for Android
+    implementation(libs.places)
+    implementation(libs.play.services.maps)
+
+    // Google maps Compose
+    implementation(libs.maps.compose)
+
+    //Timber for google maps
+    implementation(libs.timber)
+
     // MapBox
     implementation(libs.mapbox.sdk)
     implementation(libs.mapbox.compose)
+    implementation(libs.place.autocomplete)
+    implementation(libs.mapbox.search.android.ui)
 
-    //implementation(libs.autofill) få ikke til å funke
-    implementation(libs.androidx.ui.text.google.fonts)
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
-    implementation(libs.androidx.activity.compose)
-    implementation(platform(libs.androidx.compose.bom))
+    // UI
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
+    implementation(libs.androidx.ui.text.google.fonts)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
     implementation(libs.androidx.material.icons.core)
@@ -92,4 +100,13 @@ dependencies {
     implementation(libs.hilt.android)
     implementation(libs.androidx.hilt.navigation.compose)
     ksp(libs.hilt.android.compiler)
+
+    // Testing - JUnit
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.ui.test.junit4)
+    implementation(libs.slf4j.api)
+    implementation(libs.slf4j.simple)
 }
