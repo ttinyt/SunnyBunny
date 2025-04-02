@@ -1,5 +1,6 @@
 package in2000.prosjektoppgave.team_22.ui.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -30,20 +31,20 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.R
-import in2000.prosjektoppgave.team_22.ui.components.Variables.address
 
-// Hardcoded variables that needs to be changed to use UIState.
-var expectedPowerProduction = "7 453"
-var expectedLowerKr = "100 000"
-var expectedUpperKr = "180 000"
 
-@Preview
+
 @Composable
-fun ShowSavedMoney() {
+fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimatedPowerProduction: Int, estimatedSavedMoney: Int) {
+    Log.d("ShowSavedMoney", "Address: $address")
+    Log.d("ShowSavedMoney", "Latitude: $latitude")
+    Log.d("ShowSavedMoney", "Longitude: $longitude")
+    Log.d("ShowSavedMoney", "Estimated Power Production: $estimatedPowerProduction")
+    Log.d("ShowSavedMoney", "Estimated Saved Money: $estimatedSavedMoney")
+
     Box(
         Modifier.fillMaxSize()
             .padding(start = 35.dp, top = 150.dp, end = 35.dp, bottom = 20.dp),
@@ -75,7 +76,7 @@ fun ShowSavedMoney() {
                 tint = Color(0xFFFFA000)
             )
             Text(
-                text = "Du kan forvente å produsere $expectedPowerProduction kWh i året ved denne adressen.",
+                text = "Du kan forvente å produsere $estimatedPowerProduction kWh i året ved denne adressen.",
                 style = TextStyle(
                     fontSize = 17.sp,
                     lineHeight = 20.sp,
@@ -91,7 +92,7 @@ fun ShowSavedMoney() {
                 tint = Color(0xFFFFA000)
             )
             Text(
-                text = "Basert på våre utregninger kan du spare mellom $expectedLowerKr kr og $expectedUpperKr kr i året ved å installere solcellepaneler ved denne adressen.",
+                text = "Basert på våre utregninger kan du spare ca. $estimatedSavedMoney kr i året ved å installere solcellepaneler ved denne adressen.",
                 style = TextStyle(
                     fontSize = 17.sp,
                     lineHeight = 20.sp,

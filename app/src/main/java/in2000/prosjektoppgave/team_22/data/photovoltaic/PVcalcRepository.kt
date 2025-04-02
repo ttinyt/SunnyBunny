@@ -5,7 +5,7 @@ import kotlinx.coroutines.coroutineScope
 class PVcalcRepository {
     private val dataSource = PVcalcDataSource()
 
-    suspend fun getOutputFromPVsystem(
+    suspend fun calculatePVsystemOutput(
         latitude: Double,
         longitude: Double,
         elevation: Double,

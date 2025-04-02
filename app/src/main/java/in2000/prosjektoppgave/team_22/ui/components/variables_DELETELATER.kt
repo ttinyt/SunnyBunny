@@ -5,6 +5,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 
 object Variables {
+    val Primary: Color = Color(0xFFFFF9E7)
     val Secondary: Color = Color(0xFFFFECB3)
     val LabelLargeSize: TextUnit = 14.sp
     val LabelLargeLineHeight: TextUnit = 20.sp

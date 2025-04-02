@@ -11,7 +11,7 @@ class TestPVcalcEnergyOutput {
     fun `test getEnergyOutput with real API response`() = runBlocking {
         val repository = PVcalcRepository()
 
-        val result = repository.getOutputFromPVsystem(
+        val result = repository.calculatePVsystemOutput(
             latitude = 66.209,
             longitude = 13.741,
             elevation = 520.0,

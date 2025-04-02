@@ -1,6 +1,5 @@
 package in2000.prosjektoppgave.team_22.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -35,15 +34,18 @@ val robotoFontFamily = FontFamily(
 val customFontFamily = robotoFontFamily // Bruk som standard font i temaet
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Primary,
-    secondary = Secondary,
-    tertiary = Tertiary
+    primary = Grey,
+    secondary = PurpleGrey40,
+    tertiary = White,
+    onBackground = TextDark
 )
 // Egne farger fra Figma
 private val LightColorScheme = lightColorScheme(
     primary = Primary,
     secondary = Secondary,
-    tertiary = Tertiary
+    tertiary = Tertiary,
+    onBackground = TextLight
+
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),
@@ -58,7 +60,8 @@ private val LightColorScheme = lightColorScheme(
 
 @Composable
 fun Team_22Theme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+//    darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean = false,
     // Dynamic color is available on Android 12+
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
