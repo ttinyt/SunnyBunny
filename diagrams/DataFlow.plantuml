@@ -45,9 +45,9 @@ package "DataSource" {
 [MasterRepository.kt] -up-> [MapViewModel.kt]
 [MasterRepository.kt] -up-> [MenuScreenViewModel.kt]
 
-' Arrows from ViewModels to screens.
-[MapViewModel.kt] -up-> [MapScreen.kt]
-[MenuScreenViewModel.kt] -up-> [MenuScreen.kt]
+' Arrows from screens to ViewModels
+[MapScreen.kt] -down-> [MapViewModel.kt]
+[MenuScreen.kt] -down-> [MenuScreenViewModel.kt]
 
 ' Arrows rom components to screens.
 [SearchFunction.kt] -down-> [MapScreen.kt]
@@ -55,7 +55,7 @@ package "DataSource" {
 [ShowSavedMoney.kt] -down-> [MapScreen.kt]
 [UserInputForCalculations.ks] -down-> [MapScreen.kt]
 
-' Arrows from screens to MenuScreen
+' Arrows from MenuScreen to screens
 [AboutUsScreen.kt] -down-> [MenuScreen.kt]
 [ElectricitySubsidyScreen.kt] -down-> [MenuScreen.kt]
 @enduml
