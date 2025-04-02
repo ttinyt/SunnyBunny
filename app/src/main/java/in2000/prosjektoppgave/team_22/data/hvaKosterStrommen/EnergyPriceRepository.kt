@@ -8,6 +8,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.Calendar
 import java.util.Date
+import java.util.Locale
 
 
 class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = EnergyPriceDataSource()) {
@@ -45,30 +46,65 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
 
     }
 
+    /*
+    fun getYearInterval(amountOfYears: Int): String {
+        val calendar = Calendar.getInstance()
+        val endYear = calendar.get(Calendar.YEAR)
+        val endMonth = calendar.get(Calendar.MONTH) + 1
+        val endDay = calendar.get(Calendar.DAY_OF_MONTH)
+
+        calendar.add(Calendar.YEAR, -amountOfYears)
+        val startYear = calendar.get(Calendar.YEAR)
+        val startMonth = calendar.get(Calendar.MONTH) + 1
+        val startDay = calendar.get(Calendar.DAY_OF_MONTH)
+
+        return String.format(
+            Locale.US, "%04d-%02d-%02dT00:00:00Z/%04d-%02d-%02dT23:59:59Z",
+            startYear, startMonth, startDay, endYear, endMonth, endDay)
+    } */
+
     //gets average daily price
-    suspend fun monthAvg(
-        priceZone: String,
-        month: String,
-        year: String): Double {
+    suspend fun monthAvg(priceZone: String, month: String, year: String): Double {
 
         val calendar = Calendar.getInstance()
-
         calendar.set(Calendar.YEAR, year.toInt())
         calendar.set(Calendar.MONTH, month.toInt() - 1)
+        calendar.set(Calendar.DAY_OF_MONTH, 1)
+
         val dayCount = calendar.getActualMaximum(Calendar.DAY_OF_MONTH)
+        var sum = 0.0;
 
-        for (day in 1..dayCount) {
-            val prices = dataSource.getPriceResponse(priceZone = priceZone, day=day.toString(), month=month, year=year)
-
+        while (calendar.get(Calendar.MONTH) == month.toInt()-1) {
+            sum += dayAvg(
+                priceZone = priceZone,
+                day=calendar.get(Calendar.DAY_OF_MONTH).toString(),
+                month=month, year=year)
+            calendar.add(Calendar.DAY_OF_MONTH, 1)
         }
 
+        return sum/dayCount
 
 
     }
 
-    suspend fun monthlyAvgPricesPerYear(priceZone: String, year: String) {
+    suspend fun monthlyAvgPricesPerYear(priceZone: String, year: String) : Double {
+        val calendar = Calendar.getInstance()
+        calendar.set(Calendar.YEAR, year.toInt())
+        calendar.set(Calendar.MONTH, 1)
+        calendar.set(Calendar.DAY_OF_MONTH, 1)
 
+        var sum = 0.0;
 
+        while (calendar.get(Calendar.YEAR) == year.toInt()) {
+            sum += monthAvg(
+                priceZone = priceZone,
+                month= calendar.get(Calendar.MONTH).toString(),
+                year=year)
+            calendar.add(Calendar.MONTH, 1)
+        }
+
+        //supposed to give average per month, but only has yearly average for now
+        return sum/12
 
     }
 
