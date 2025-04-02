@@ -79,6 +79,7 @@ class MapViewModel @Inject constructor(): ViewModel(){
         }
     }
 
+    // TODO! Må endre hvor denne funksjonen ligger. Feil dataflyt.
     fun getLatLng(): Pair<Double, Double>? {
         val location = _selectedLocation.value
         return location?.let {

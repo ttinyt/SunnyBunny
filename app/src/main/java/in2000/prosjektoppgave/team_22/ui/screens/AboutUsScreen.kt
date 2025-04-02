@@ -24,7 +24,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import in2000.prosjektoppgave.team_22.ui.test.IkonRad
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -87,9 +86,6 @@ fun AboutUsScreen(navController: NavController) {
         }
 
         Spacer(modifier = Modifier.weight(1f))
-
-        //Bottom app bar
-        IkonRad()
     }
 }
 

@@ -39,7 +39,6 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import in2000.prosjektoppgave.team_22.ui.test.IkonRad
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -116,9 +115,6 @@ fun ElectricitySubsidyScreen (navController: NavController){
         OpenEnovaLink()
 
         Spacer(modifier = Modifier.weight(1f))
-
-        //Bottom bar
-        IkonRad()
     }
 }
 

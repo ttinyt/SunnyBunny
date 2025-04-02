@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import com.google.android.libraries.places.api.Places
 import dagger.hilt.android.AndroidEntryPoint
-import in2000.prosjektoppgave.team_22.ui.components.bottomBar
+import in2000.prosjektoppgave.team_22.ui.components.BottomBar
 import in2000.prosjektoppgave.team_22.utils.ManifestUtils
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 
@@ -34,7 +34,7 @@ class MainActivity : ComponentActivity() {
                 val navController = rememberNavController()
 
                 Scaffold(modifier = Modifier.fillMaxSize(),
-                    bottomBar = { bottomBar(navController) }
+                    bottomBar = { BottomBar(navController) }
                 ) { innerPadding ->
 
                     Surface(

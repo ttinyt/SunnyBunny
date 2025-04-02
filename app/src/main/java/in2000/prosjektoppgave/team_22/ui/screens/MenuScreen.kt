@@ -31,7 +31,6 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -43,7 +42,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
-import in2000.prosjektoppgave.team_22.ui.test.IkonRad
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -98,10 +96,6 @@ fun MenuScreen (navController: NavController) {
                     onClick = { navController.navigate("AboutUsScreen")}
                 ) }
             }
-
-            Spacer(modifier = Modifier.weight(1f))
-
-            IkonRad()
         }
     }
 }

@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavHostController
 
 @Composable
-fun bottomBar(navController: NavHostController) {
+fun BottomBar(navController: NavHostController) {
     val favoriteIcon = Icons.Default.Favorite
     val mapIcon = Icons.Default.Map
     val settingsIcon = Icons.Default.Settings
