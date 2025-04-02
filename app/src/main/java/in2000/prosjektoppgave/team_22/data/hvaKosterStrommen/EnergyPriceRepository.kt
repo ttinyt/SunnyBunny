@@ -1,8 +1,14 @@
 package in2000.prosjektoppgave.team_22.data.hvaKosterStrommen
 
+import com.mapbox.maps.extension.style.expressions.dsl.generated.switchCase
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.DecimalFormat
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.util.Calendar
+import java.util.Date
+
 
 class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = EnergyPriceDataSource()) {
 
@@ -14,6 +20,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
     private val supportThresholdMVA: Double = 0.9375
     private val supportPercentage: Double = 0.90
 
+    //returns
     suspend fun energyPrices24Hours(
         priceZone: String,
         day: String,
@@ -21,6 +28,48 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         year: String):
             DailyEnergyPrices {
         return dataSource.getPriceResponse(priceZone = priceZone, day=day, month=month, year=year)
+    }
+
+    //gets average daily price
+    suspend fun dayAvg(
+        priceZone: String,
+        day: String,
+        month: String,
+        year: String): Double {
+
+        val prices = dataSource.getPriceResponse(priceZone = priceZone, day=day, month=month, year=year)
+
+        return prices.entries.fold(0.0) { sum, entry ->
+            sum + entry.nokPerKWh
+        } / prices.entries.size
+
+    }
+
+    //gets average daily price
+    suspend fun monthAvg(
+        priceZone: String,
+        month: String,
+        year: String): Double {
+
+        val calendar = Calendar.getInstance()
+
+        calendar.set(Calendar.YEAR, year.toInt())
+        calendar.set(Calendar.MONTH, month.toInt() - 1)
+        val dayCount = calendar.getActualMaximum(Calendar.DAY_OF_MONTH)
+
+        for (day in 1..dayCount) {
+            val prices = dataSource.getPriceResponse(priceZone = priceZone, day=day.toString(), month=month, year=year)
+
+        }
+
+
+
+    }
+
+    suspend fun monthlyAvgPricesPerYear(priceZone: String, year: String) {
+
+
+
     }
 
 
@@ -45,6 +94,8 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
     }
 
 
+
+
     fun addMva(priceZone: String, prices: List<EnergyPriceHour>): List<EnergyPriceHour> {
         if (priceZone != "NO4") {
             prices.map {
@@ -60,7 +111,6 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         prices: List<EnergyPriceHour>) : 
             List<EnergyPriceHour> {
 
-        
         val threshold: Double = if (priceZone == "NO4") supportThreshold else supportThresholdMVA
 
         prices.map {
@@ -78,6 +128,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         dayEnergyPrices.entries.forEach {
             avg += it.nokPerKWh
         }
+
         return avg/dayEnergyPrices.entries.size
     }
 }
