@@ -26,11 +26,8 @@ materialIconsExtended = "1.7.8"
 
 # Testing
 slf4jApi = "2.0.16"
-slf4jSimple = "1.7.36"
 
-# MapBox
-mapbox = "11.10.2"
-mapbox-search-android-ui = "2.8.0-rc.1"
+# Google Maps
 mapsCompose = "4.3.3"
 places = "3.5.0"
 playServicesMaps = "19.0.0"
