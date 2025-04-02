@@ -1,14 +1,10 @@
 package in2000.prosjektoppgave.team_22.data.hvaKosterStrommen
 
-import com.mapbox.maps.extension.style.expressions.dsl.generated.switchCase
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.DecimalFormat
-import java.time.LocalDate
-import java.time.LocalDateTime
 import java.util.Calendar
-import java.util.Date
-import java.util.Locale
+
 
 
 class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = EnergyPriceDataSource()) {
@@ -45,23 +41,6 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         } / prices.entries.size
 
     }
-
-    /*
-    fun getYearInterval(amountOfYears: Int): String {
-        val calendar = Calendar.getInstance()
-        val endYear = calendar.get(Calendar.YEAR)
-        val endMonth = calendar.get(Calendar.MONTH) + 1
-        val endDay = calendar.get(Calendar.DAY_OF_MONTH)
-
-        calendar.add(Calendar.YEAR, -amountOfYears)
-        val startYear = calendar.get(Calendar.YEAR)
-        val startMonth = calendar.get(Calendar.MONTH) + 1
-        val startDay = calendar.get(Calendar.DAY_OF_MONTH)
-
-        return String.format(
-            Locale.US, "%04d-%02d-%02dT00:00:00Z/%04d-%02d-%02dT23:59:59Z",
-            startYear, startMonth, startDay, endYear, endMonth, endDay)
-    } */
 
     //gets average daily price
     suspend fun monthAvg(priceZone: String, month: String, year: String): Double {
