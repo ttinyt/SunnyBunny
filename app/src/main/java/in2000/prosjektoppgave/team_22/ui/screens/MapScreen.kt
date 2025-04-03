@@ -87,6 +87,18 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
         showSavedMoneyComponent = false
     }
 
+    // Functions for changing map type.
+    fun setMapTypeNormal() {
+        mapType = MapType.NORMAL
+    }
+    fun setMapTypeSatellite() {
+        mapType = MapType.SATELLITE
+    }
+    fun setMapTypeHybrid() {
+        mapType = MapType.HYBRID
+    }
+
+    // Visual component.
     Box(modifier = Modifier.fillMaxSize()) {
         GoogleMap(
             modifier = Modifier
