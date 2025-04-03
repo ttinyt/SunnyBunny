@@ -24,8 +24,6 @@ object AppModule {
         return AddressRepository(appContext)
     }
 
-    // fun provideDatabase(@ApplicationContext appContext: Context) : AddressDatabase {}
-
     @Provides
     @Singleton
     fun provideMasterRepository(): MasterRepository{

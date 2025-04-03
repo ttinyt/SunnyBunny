@@ -1,7 +1,6 @@
 package in2000.prosjektoppgave.team_22.data.room
 
 import android.content.Context
-import androidx.test.core.app.ApplicationProvider.getApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
