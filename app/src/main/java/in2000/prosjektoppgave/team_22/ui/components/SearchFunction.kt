@@ -95,7 +95,7 @@ fun SearchFunction(
                     setOnEditorActionListener { _, actionId, _ ->
                         if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) {
                             if (searchText.isNotEmpty()) {
-                                mapViewModel.selectLocation(searchText, context) // Move to selected location
+                                mapViewModel.selectLocation(searchText) // Move to selected location
                                 mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
                                 onSearchCompleted()
                             }
@@ -107,7 +107,7 @@ fun SearchFunction(
                     setOnItemClickListener { _, _, position, _ ->
                         val selectedPlace = autocompleteAdapter.getItem(position) ?: return@setOnItemClickListener
                         searchText = selectedPlace
-                        mapViewModel.selectLocation(searchText, context) // Move to selected location
+                        mapViewModel.selectLocation(searchText) // Move to selected location
                         mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
                     }
                 }
@@ -119,7 +119,7 @@ fun SearchFunction(
             onClick = {
                 // Check if searchText is not empty before performing any action
                 if (searchText.isNotEmpty()) {
-                    mapViewModel.selectLocation(searchText, context)
+                    mapViewModel.selectLocation(searchText)
                     mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
                 }
                 keyboardController?.hide()
