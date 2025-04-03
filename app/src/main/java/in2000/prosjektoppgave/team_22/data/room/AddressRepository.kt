@@ -1,12 +1,16 @@
 package in2000.prosjektoppgave.team_22.data.room
 
+import android.content.Context
 import androidx.test.core.app.ApplicationProvider.getApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
-class AddressRepository {
+class AddressRepository @Inject constructor(
+    appcontext: Context
+) {
 
-    private val dao = AddressDatabase.getDataBase(getApplicationContext()).addressDao()
+    private val dao = AddressDatabase.getDataBase(appcontext).addressDao()
     private var allAddresses : List<SavedAddress> = emptyList()
 
     suspend fun getAllAddresses() : List<SavedAddress> = withContext(Dispatchers.IO) {

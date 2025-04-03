@@ -16,7 +16,7 @@ data class SavedAddress(
     val latitude : Double = 0.0,
     val address: String, //or save postnr, city, street etc. separately
     val city: String = "",
-    val postcode : Int = 0,
+    val postcode : String = "",
     val panels: List<SavedPanel> = emptyList()
 )
 
