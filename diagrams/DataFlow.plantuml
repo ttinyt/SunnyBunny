@@ -6,7 +6,7 @@ package "Components" {
   [SearchFunction.kt]
   [UseAddress.kt]
   [ShowSavedMoney.kt]
-  [UserInputForCalculations.ks]
+  [UserInputForCalculations.kt]
 }
 
 package "Screens" {
