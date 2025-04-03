@@ -14,15 +14,29 @@ import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 
 @Composable
 fun Navigation(navController: NavHostController, modifier: Modifier) {
+    /* Checks if there are any favorites saved in database.
+    If so, opens up "FavoriteScreen" when launching the app instead
+    of the mapscreen.
+     */
+    var numberOfFavoritesSaved: Int = 0 // HARDCODED VALUE UNTIL NUMBER EXISTS FROM DATABASE.
+    var homeScreenString: String // String for deciding HomeScreen
+
+    if (numberOfFavoritesSaved == 0) {
+        homeScreenString = "MapScreen"
+    } else {
+        homeScreenString = "AboutUsScreen" // PLACEHOLDER FOR FAVORITESCREEN
+    }
+
+    // Navigation routes
     NavHost(
         navController = navController,
-        startDestination = "HomeScreen"
+        startDestination = homeScreenString
     ) {
-        composable("HomeScreen") {
+        composable("MapScreen") {
             val viewModel: MapViewModel = hiltViewModel()
             MapScreen(viewModel, modifier)
         }
-        composable("SettingsScreen"){
+        composable("MenuScreen"){
             MenuScreen(navController = navController)
         }
         composable("AboutUsScreen"){
