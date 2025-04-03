@@ -33,25 +33,25 @@ fun BottomBar(navController: NavHostController) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(
-                    onClick = { navController.navigate("AboutUsScreen") },
+                IconButton( // Navigation to FavoritesScreen
+                    onClick = { navController.navigate("AboutUsScreen") }, // PLACEHOLDER
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(favoriteIcon, contentDescription = "Favorites")
                 }
 
-                IconButton(
-                    onClick = { navController.navigate("HomeScreen") },
+                IconButton( // Navigation to MapScreen
+                    onClick = { navController.navigate("MapScreen") },
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(mapIcon, contentDescription = "Map")
                 }
 
-                IconButton(
-                    onClick = { navController.navigate("SettingsScreen") },
+                IconButton( // Navigation to MenuScreen (Settings)
+                    onClick = { navController.navigate("MenuScreen") },
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(settingsIcon, contentDescription = "Settings")
+                    Icon(settingsIcon, contentDescription = "Menu")
                 }
             }
         }
