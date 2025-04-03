@@ -14,33 +14,50 @@ import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.CameraPositionState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import in2000.prosjektoppgave.team_22.data.MasterRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
-import java.util.Locale
 import javax.inject.Inject
 
-@Suppress("DEPRECATION")
 @HiltViewModel
-class MapViewModel @Inject constructor(): ViewModel(){
+class MapViewModel @Inject constructor(
+    private val fusedLocationClient: FusedLocationProviderClient,
+    @ApplicationContext private val context: Context
+) : ViewModel() {
     private val masterRepository: MasterRepository = MasterRepository()
+    private val geocoder by lazy { Geocoder(context) }
 
-    // Endret state til å holde LocationData istedenfor bare LatLng
+    // State to hold selected location data (coordinates + address)
     private val _selectedLocation = mutableStateOf<LocationData?>(null)
     val selectedLocation: State<LocationData?> = _selectedLocation
 
-    // Oppdatert funksjon for å hente brukerens lokasjon
-    fun fetchUserLocation(context: Context, fusedLocationClient: FusedLocationProviderClient) {
-        if (ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+    // State to trigger permission request from UI
+    private val _permissionRequest = mutableStateOf(false)
+    val permissionRequest: State<Boolean> = _permissionRequest
+
+    // Check and handle location permission status
+    fun checkLocationPermission() {
+        viewModelScope.launch {
+            if (hasLocationPermission()) {
+                fetchUserLocation()
+            } else {
+                _permissionRequest.value = true
+            }
+        }
+    }
+
+    // Fetch user's current location if permission granted
+    fun fetchUserLocation() {
+        if (hasLocationPermission()) {
             try {
                 fusedLocationClient.lastLocation.addOnSuccessListener { location ->
                     location?.let {
                         val userLatLng = LatLng(it.latitude, it.longitude)
-                        // Legg til reverse geocoding for å få adresse
                         viewModelScope.launch {
-                            val address = getAddressFromLatLng(context, userLatLng)
+                            val address = getAddressFromLatLng(userLatLng)
                             _selectedLocation.value = LocationData(userLatLng, address)
                         }
                     }
@@ -48,45 +65,61 @@ class MapViewModel @Inject constructor(): ViewModel(){
             } catch (e: SecurityException) {
                 Timber.e("Permission for location access was revoked: ${e.localizedMessage}")
             }
-        } else {
-            Timber.e("Location permission is not granted.")
         }
     }
 
-    // Hjelpefunksjon for reverse geocoding
-    private suspend fun getAddressFromLatLng(context: Context, latLng: LatLng): String {
+    // Helper to check location permission
+    private fun hasLocationPermission(): Boolean {
+        return ContextCompat.checkSelfPermission(
+            context,
+            android.Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+    }
+
+    // Reverse geocoding: Convert coordinates to address
+    private suspend fun getAddressFromLatLng(latLng: LatLng): String {
         return withContext(Dispatchers.IO) {
             try {
-                val geocoder = Geocoder(context)
                 geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
                     ?.firstOrNull()
                     ?.getAddressLine(0)
-                    ?: "Ingen adresse funnet"
+                    ?: "No address found"
             } catch (e: Exception) {
                 Timber.e("Error getting address from latlng: ${e.localizedMessage}")
-                "Ingen adresse funnet"
+                "No address found"
             }
         }
     }
 
-    // Oppdatert funksjon for å velge lokasjon
-    fun selectLocation(selectedPlace: String, context: Context) {
+    // Geocoding: Convert address to coordinates
+    fun selectLocation(selectedPlace: String) {
         viewModelScope.launch {
-            val geocoder = Geocoder(context)
-            val addresses = withContext(Dispatchers.IO) {
-                geocoder.getFromLocationName(selectedPlace, 1)
-            }
-            if (!addresses.isNullOrEmpty()) {
-                val address = addresses[0]
-                val latLng = LatLng(address.latitude, address.longitude)
-                val addressLine = address.getAddressLine(0)
-                _selectedLocation.value = LocationData(latLng, addressLine)
-            } else {
-                Timber.tag("MapScreen").e("No location found for the selected place.")
+            try {
+                val addresses = withContext(Dispatchers.IO) {
+                    geocoder.getFromLocationName(selectedPlace, 1)
+                }
+                addresses?.firstOrNull()?.let { address ->
+                    val latLng = LatLng(address.latitude, address.longitude)
+                    val addressLine = address.getAddressLine(0) ?: "No address found"
+                    _selectedLocation.value = LocationData(latLng, addressLine)
+                } ?: run {
+                    Timber.tag("MapScreen").e("No location found for the selected place.")
+                }
+            } catch (e: Exception) {
+                Timber.e("Geocoding error: ${e.localizedMessage}")
             }
         }
     }
 
+    // Update selected location with new coordinates
+    fun updateSelectedLocation(latLng: LatLng) {
+        viewModelScope.launch {
+            val address = getAddressFromLatLng(latLng)
+            _selectedLocation.value = LocationData(latLng, address)
+        }
+    }
+
+    // Center camera on remembered location
     fun zoomToRememberedLocation(cameraPositionState: CameraPositionState) {
         _selectedLocation.value?.let { rememberedLocation ->
             Timber.tag("zoomToRememberedLocation").d("Zooms in at ${cameraPositionState.position}")
@@ -94,13 +127,7 @@ class MapViewModel @Inject constructor(): ViewModel(){
         }
     }
 
-    fun updateSelectedLocation(latLng: LatLng, context: Context) {
-        viewModelScope.launch {
-            val address = getAddressFromLatLng(context, latLng)
-            _selectedLocation.value = LocationData(latLng, address)
-        }
-    }
-
+    // Calculate yearly energy production for solar panels
     fun calculateYearlyEnergyProduction(
         latitude: Double,
         longitude: Double,
@@ -122,13 +149,14 @@ class MapViewModel @Inject constructor(): ViewModel(){
         }
     }
 
+    // Get average energy price for given parameters
     fun getAvgEnergyPrice(
         priceZone: String,
         day: String,
         month: String,
         year: String,
         onResult: (Double) -> Unit
-    )  {
+    ) {
         viewModelScope.launch {
             val result = masterRepository.getAvgEnergyPrice(
                 priceZone = priceZone,
@@ -141,7 +169,8 @@ class MapViewModel @Inject constructor(): ViewModel(){
     }
 }
 
+// Data class holding location information
 data class LocationData(
     val latLng: LatLng,
-    val address: String = "Ingen adresse funnet"
+    val address: String = "No address found"
 )
