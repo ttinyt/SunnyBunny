@@ -25,24 +25,24 @@ import javax.inject.Inject
 @Suppress("DEPRECATION")
 @HiltViewModel
 class MapViewModel @Inject constructor(): ViewModel(){
-
     private val masterRepository: MasterRepository = MasterRepository()
 
-    // State to hold the selected place location as LatLng
-    private val _selectedLocation = mutableStateOf<LatLng?>(null)
-    val selectedLocation: State<LatLng?> = _selectedLocation
+    // Endret state til å holde LocationData istedenfor bare LatLng
+    private val _selectedLocation = mutableStateOf<LocationData?>(null)
+    val selectedLocation: State<LocationData?> = _selectedLocation
 
-    // Function to fetch the user's location and update the state
+    // Oppdatert funksjon for å hente brukerens lokasjon
     fun fetchUserLocation(context: Context, fusedLocationClient: FusedLocationProviderClient) {
-        // Check if the location permission is granted
         if (ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
             try {
-                // Fetch the last known location
                 fusedLocationClient.lastLocation.addOnSuccessListener { location ->
                     location?.let {
-                        // Update the user's location in the state
                         val userLatLng = LatLng(it.latitude, it.longitude)
-                        _selectedLocation.value = userLatLng
+                        // Legg til reverse geocoding for å få adresse
+                        viewModelScope.launch {
+                            val address = getAddressFromLatLng(context, userLatLng)
+                            _selectedLocation.value = LocationData(userLatLng, address)
+                        }
                     }
                 }
             } catch (e: SecurityException) {
@@ -53,19 +53,34 @@ class MapViewModel @Inject constructor(): ViewModel(){
         }
     }
 
-    // Function to geocode the selected place and update the selected location state
+    // Hjelpefunksjon for reverse geocoding
+    private suspend fun getAddressFromLatLng(context: Context, latLng: LatLng): String {
+        return withContext(Dispatchers.IO) {
+            try {
+                val geocoder = Geocoder(context)
+                geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
+                    ?.firstOrNull()
+                    ?.getAddressLine(0)
+                    ?: "Ingen adresse funnet"
+            } catch (e: Exception) {
+                Timber.e("Error getting address from latlng: ${e.localizedMessage}")
+                "Ingen adresse funnet"
+            }
+        }
+    }
+
+    // Oppdatert funksjon for å velge lokasjon
     fun selectLocation(selectedPlace: String, context: Context) {
         viewModelScope.launch {
             val geocoder = Geocoder(context)
             val addresses = withContext(Dispatchers.IO) {
-                // Perform geocoding on a background thread
                 geocoder.getFromLocationName(selectedPlace, 1)
             }
             if (!addresses.isNullOrEmpty()) {
-                // Update the selected location in the state
                 val address = addresses[0]
                 val latLng = LatLng(address.latitude, address.longitude)
-                _selectedLocation.value = latLng
+                val addressLine = address.getAddressLine(0)
+                _selectedLocation.value = LocationData(latLng, addressLine)
             } else {
                 Timber.tag("MapScreen").e("No location found for the selected place.")
             }
@@ -75,23 +90,15 @@ class MapViewModel @Inject constructor(): ViewModel(){
     fun zoomToRememberedLocation(cameraPositionState: CameraPositionState) {
         _selectedLocation.value?.let { rememberedLocation ->
             Timber.tag("zoomToRememberedLocation").d("Zooms in at ${cameraPositionState.position}")
-            cameraPositionState.position = CameraPosition.fromLatLngZoom(rememberedLocation, 15f)
+            cameraPositionState.position = CameraPosition.fromLatLngZoom(rememberedLocation.latLng, 15f)
         }
     }
 
-    // TODO! Må endre hvor denne funksjonen ligger. Feil dataflyt.
-    fun getLatLng(): Pair<Double, Double>? {
-        val location = _selectedLocation.value
-        return location?.let {
-            val latitude = String.format(Locale.US, "%.3f", it.latitude).toDouble()
-            val longitude = String.format(Locale.US, "%.3f", it.longitude).toDouble()
-            Timber.tag("latitudeLongitude").d("The latitude and longitude are: $latitude, $longitude")
-            Pair(latitude, longitude)
+    fun updateSelectedLocation(latLng: LatLng, context: Context) {
+        viewModelScope.launch {
+            val address = getAddressFromLatLng(context, latLng)
+            _selectedLocation.value = LocationData(latLng, address)
         }
-    }
-
-    fun updateSelectedLocation(latLng: LatLng) {
-        _selectedLocation.value = latLng // Update the selected location
     }
 
     fun calculateYearlyEnergyProduction(
@@ -132,5 +139,9 @@ class MapViewModel @Inject constructor(): ViewModel(){
             onResult(result)
         }
     }
-
 }
+
+data class LocationData(
+    val latLng: LatLng,
+    val address: String = "Ingen adresse funnet"
+)

@@ -51,16 +51,18 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
     val keyboardController = LocalSoftwareKeyboardController.current
     val isKeyboardVisible by keyboardVisibility()
 
-    // State for UI
-    var mapClicked by remember { mutableStateOf(false) }
-    var currentAddress by remember { mutableStateOf("") }
-    val geocoder = remember { Geocoder(context) }
+    // State for holding location gotten from MapViewModel.
+    val selectedLocation by mapViewModel.selectedLocation
 
-    // States for components
+    // State for checking if map is currently "clicked" or not.
+    var mapClicked by remember { mutableStateOf(false) }
+
+    // Flags used to keep track of component to be shown.
     var showUseAddressComponent by remember { mutableStateOf(false) }
     var showUserInputForCalculationComponent by remember { mutableStateOf(false)}
     var showSavedMoneyComponent by remember { mutableStateOf(false) }
 
+    // Local variables used to store temporary data to show on screen.
     var estimatedPowerProduction by remember { mutableIntStateOf(0) }
     var estimatedSavedMoney by remember { mutableIntStateOf(0)}
 
@@ -85,23 +87,6 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
         }
     }
 
-    // Update address when location changes and dialog is shown
-    LaunchedEffect(mapViewModel.selectedLocation.value, showUseAddressComponent) {
-        if (showUseAddressComponent) {
-            mapViewModel.selectedLocation.value?.let { location ->
-                try {
-                    val addresses = withContext(Dispatchers.IO) {
-                        geocoder.getFromLocation(location.latitude, location.longitude, 1)
-                    }
-                    currentAddress = addresses?.firstOrNull()?.getAddressLine(0) ?: "Ukjent adresse"
-                } catch (e: Exception) {
-                    Timber.e("Geocoding failed: ${e.message}")
-                    currentAddress = "Kunne ikke hente adresse"
-                }
-            }
-        }
-    }
-
     Box(modifier = Modifier.fillMaxSize()) {
         GoogleMap(
             modifier = Modifier
@@ -117,7 +102,7 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
                 if (isKeyboardVisible) {
                     keyboardController?.hide()
                 } else {
-                    mapViewModel.updateSelectedLocation(latLng)
+                    mapViewModel.updateSelectedLocation(latLng, context)
                     mapClicked = true
                 }
             },
@@ -128,12 +113,12 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
         ) {
             mapViewModel.selectedLocation.value?.let { location ->
                 Marker(
-                    state = MarkerState(position = location),
+                    state = MarkerState(position = location.latLng),
                     title = "Marker",
                     snippet = "Valgt lokasjon"
                 )
                 if (!mapClicked) {
-                    cameraPositionState.position = CameraPosition.fromLatLngZoom(location, 15f)
+                    cameraPositionState.position = CameraPosition.fromLatLngZoom(location.latLng, 15f)
                 }
                 mapClicked = false
             }
@@ -149,11 +134,11 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
         )
 
         if (showUseAddressComponent) {
-            mapViewModel.selectedLocation.value?.let { location ->
+            selectedLocation?.let {
                 UseAddress(
-                    address = currentAddress,
-                    latitude = location.latitude,
-                    longitude = location.longitude,
+                    address = it.address,
+                    latitude = it.latLng.latitude,
+                    longitude = it.latLng.longitude,
                     onUseAddressClicked = {
                         showUseAddressComponent = false
                         showUserInputForCalculationComponent = true
@@ -163,11 +148,11 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
         }
 
         if (showUserInputForCalculationComponent) {
-            mapViewModel.selectedLocation.value?.let { location ->
+            selectedLocation?.let {
                 UserInputForCalculation(
-                    address = currentAddress,
-                    latitude = location.latitude,
-                    longitude = location.longitude,
+                    address = it.address,
+                    latitude = it.latLng.latitude,
+                    longitude = it.latLng.longitude,
                     onCalculateClicked = { area, angle, azimuth ->
                         mapViewModel.getAvgEnergyPrice(
                             priceZone = "NO1",
@@ -176,8 +161,8 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
                             year = "2024"
                         ) { energyPrice ->
                             mapViewModel.calculateYearlyEnergyProduction(
-                                latitude = location.latitude,
-                                longitude = location.longitude,
+                                latitude = it.latLng.latitude,
+                                longitude = it.latLng.longitude,
                                 angle = angle,
                                 area = area,
                                 azimuth = azimuth
@@ -198,11 +183,11 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
         }
 
         if (showSavedMoneyComponent) {
-            mapViewModel.selectedLocation.value?.let { location ->
+            selectedLocation?.let {
                 ShowSavedMoney(
-                    address = currentAddress,
-                    latitude = location.latitude,
-                    longitude = location.longitude,
+                    address = it.address,
+                    latitude = it.latLng.latitude,
+                    longitude = it.latLng.longitude,
                     estimatedPowerProduction = estimatedPowerProduction,
                     estimatedSavedMoney = estimatedSavedMoney,
                     //onSaveFavouriteClicked = {
