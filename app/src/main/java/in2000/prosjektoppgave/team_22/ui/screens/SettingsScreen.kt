@@ -44,7 +44,7 @@ import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MenuScreen (navController: NavController) {
+fun SettingsScreen (navController: NavController) {
     //Used for switch
     var isDarkMode: Boolean by rememberSaveable { mutableStateOf(false) }
 
