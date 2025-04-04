@@ -2,24 +2,23 @@ package in2000.prosjektoppgave.team_22.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowForwardIos
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.outlined.ArrowBackIosNew
-import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
@@ -56,19 +55,22 @@ fun MenuScreen (navController: NavController) {
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.primary),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
 
             //Top bar - "Innstillinger"
             LargeTopAppBar(
                 title = {
-                    Text(
-                        text = "Innstillinger",
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.tertiary
-                    )
+                    Box (
+                        modifier = Modifier.fillMaxWidth(),
+                        contentAlignment = Alignment.Center
+                    ){
+                        Text(
+                            text = "Innstillinger",
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.tertiary
+                        )
+                    }
                 },
-
                 navigationIcon = {
                     IconButton(onClick = {/* Gå tilbake funksjon? */ }) {
                         Icon(
@@ -80,15 +82,17 @@ fun MenuScreen (navController: NavController) {
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
             )
 
+            Spacer(modifier = Modifier.height(40.dp))
+
             //Column with each setting.
-            LazyColumn() {
+            LazyColumn(
+                modifier = Modifier
+                    .width(250.dp)
+            ) {
 
-                item { SettingsCategory(title = "GENERELLE INNSTILLINGER") }
                 item { DarkModeItem(isDarkMode, onDarkModeToggle = { isDarkMode = it }) }
-
-                item { SettingsCategory(title = "INFORMASJON") }
                 item { SettingsItem(
-                    Icons.Outlined.Bolt, "Om strømstøtten",
+                    Icons.Outlined.Info, "Om strømstøtten",
                     onClick = { navController.navigate("ElectricitySubsidyScreen")}
                     ) }
                 item { SettingsItem(
@@ -100,6 +104,7 @@ fun MenuScreen (navController: NavController) {
     }
 }
 
+/*
 @Composable
 fun SettingsCategory(title: String) {
     Text(
@@ -109,12 +114,13 @@ fun SettingsCategory(title: String) {
         modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 4.dp)
     )
 }
+ */
 
 @Composable
 fun SettingsItem(
     icon: ImageVector,
     text: String,
-    iconColor: Color = MaterialTheme.colorScheme.tertiary,
+    iconColor: Color = MaterialTheme.colorScheme.onBackground,
     textColor: Color = MaterialTheme.colorScheme.onBackground,
     onClick: () -> Unit
     )
@@ -126,6 +132,7 @@ fun SettingsItem(
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+
         Icon(
             imageVector = icon,
             contentDescription = text,
@@ -133,21 +140,14 @@ fun SettingsItem(
             modifier = Modifier.size(35.dp)
         )
 
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.width(12.dp))
 
         Text(
             text = text,
             fontSize = 20.sp,
-            modifier = Modifier.weight(1f),
             color = textColor
         )
-
-        Icon(
-            imageVector = Icons.AutoMirrored.Outlined.ArrowForwardIos,
-            contentDescription = "Arrow", tint = Color.Gray,
-        )
     }
-    HorizontalDivider(thickness = 0.5.dp, color = Color.LightGray)
 }
 
 @Composable
@@ -155,7 +155,7 @@ fun DarkModeItem(
     isDarkMode: Boolean,
     onDarkModeToggle: (Boolean) -> Unit,
     textColor: Color = MaterialTheme.colorScheme.onBackground,
-    iconColor: Color = MaterialTheme.colorScheme.tertiary)
+    iconColor: Color = MaterialTheme.colorScheme.onBackground)
 
     {
 
@@ -171,13 +171,15 @@ fun DarkModeItem(
             tint = iconColor,
             modifier = Modifier.size(35.dp)
         )
-        Spacer(modifier = Modifier.weight(0.85f))
+
+        Spacer(modifier = Modifier.width(12.dp))
 
         Text(
             text = "Dark Mode",
             color = textColor,
-            fontSize = 20.sp,
-            modifier = Modifier.weight(0.72f))
+            fontSize = 20.sp)
+
+        Spacer(modifier = Modifier.width(12.dp))
 
         Switch(
             checked = isDarkMode,
@@ -191,14 +193,3 @@ fun DarkModeItem(
         )
     }
 }
-
-/*
-@Preview(showBackground = true)
-@Composable
-fun MenuScreenPreview() {
-    Team_22Theme {
-        MenuScreen()
-    }
-}
-
- */
