@@ -11,6 +11,7 @@ import in2000.prosjektoppgave.team_22.ui.screens.ElectricitySubsidyScreen
 import in2000.prosjektoppgave.team_22.ui.screens.SettingsScreen
 import in2000.prosjektoppgave.team_22.ui.screens.MapScreen
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
+import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
 
 @Composable
 fun Navigation(navController: NavHostController, modifier: Modifier) {
@@ -23,6 +24,7 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
             MapScreen(viewModel, modifier)
         }
         composable("SettingsScreen"){
+            val viewModel: SettingsScreenViewModel = hiltViewModel()
             SettingsScreen(navController = navController)
         }
         composable("AboutUsScreen"){
