@@ -16,8 +16,7 @@ import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 fun Navigation(navController: NavHostController, modifier: Modifier) {
     NavHost(
         navController = navController,
-        //startDestination = "HomeScreen"
-        startDestination = "SettingsScreen"
+        startDestination = "HomeScreen"
     ) {
         composable("HomeScreen") {
             val viewModel: MapViewModel = hiltViewModel()
