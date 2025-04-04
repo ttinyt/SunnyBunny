@@ -45,7 +45,8 @@ import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen (navController: NavController) {
-    //Used for switch
+
+    //State for UI - used for switch
     var isDarkMode: Boolean by rememberSaveable { mutableStateOf(false) }
 
     //The whole screen itself
@@ -103,18 +104,6 @@ fun SettingsScreen (navController: NavController) {
         }
     }
 }
-
-/*
-@Composable
-fun SettingsCategory(title: String) {
-    Text(
-        text = title,
-        fontSize = 14.sp,
-        color = Color.Gray,
-        modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 4.dp)
-    )
-}
- */
 
 @Composable
 fun SettingsItem(
