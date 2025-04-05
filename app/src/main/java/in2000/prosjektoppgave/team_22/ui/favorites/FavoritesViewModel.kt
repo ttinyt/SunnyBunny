@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import in2000.prosjektoppgave.team_22.data.room.FavoriteRepository
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
+import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -34,22 +35,25 @@ class FavoritesViewModel @Inject constructor (
 
     }
 
-    private fun addFavorite(favorite: SavedFavorite) {
+    fun addFavorite(favorite: SavedFavorite) {
         viewModelScope.launch {
             repository.insertAddress(favorite)
+            getAllAddresses()
         }
     }
 
-    private fun deleteFavorite(favorite: SavedFavorite) {
+    fun deleteFavorite(favorite: SavedFavorite) {
         viewModelScope.launch {
             repository.deleteAddress(favorite)
+            getAllAddresses()
         }
     }
 
     //makes new one?
-    private fun editFavorite(favorite: SavedFavorite) {
+    fun editFavorite(favorite: SavedFavorite) {
         viewModelScope.launch {
             repository.updateAddress(favorite)
+            getAllAddresses()
         }
     }
 
