@@ -2,10 +2,10 @@ package in2000.prosjektoppgave.team_22
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
-import in2000.prosjektoppgave.team_22.data.room.AddressDAO
-import in2000.prosjektoppgave.team_22.data.room.AddressDatabase
+import in2000.prosjektoppgave.team_22.data.room.FavoriteDAO
+import in2000.prosjektoppgave.team_22.data.room.AppDatabase
 import in2000.prosjektoppgave.team_22.data.room.ConvertSavedPanel
-import in2000.prosjektoppgave.team_22.data.room.SavedAddress
+import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -25,8 +25,8 @@ class TestRoomDatabase {
         SavedPanel(id = "2", area = 3.0, angle = 0.0, direction = 74.0),
     )
 
-    private val address1 : SavedAddress = SavedAddress(uid = 1, savedName = "hytte", isResidency = false, address = "skog/fjell", panels = panelliste)
-    private val address2 : SavedAddress = SavedAddress(uid = 2, savedName = "hjem", isResidency = true, address = "hjemme")
+    private val address1 : SavedFavorite = SavedFavorite(uid = 1, savedName = "hytte", isResidency = false, address = "skog/fjell", panels = panelliste)
+    private val address2 : SavedFavorite = SavedFavorite(uid = 2, savedName = "hjem", isResidency = true, address = "hjemme")
 
     //Converter tests
     @Test
@@ -64,14 +64,14 @@ class TestRoomDatabase {
     }
 
 
-    private lateinit var db: AddressDatabase
-    private lateinit var dao: AddressDAO
+    private lateinit var db: AppDatabase
+    private lateinit var dao: FavoriteDAO
 
     @Before
     fun setUp() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         //db = inMemoryDatabaseBuilder(context, AddressDatabase::class.java).build()
-        db = AddressDatabase.getDataBase(context)
+        db = AppDatabase.getDataBase(context)
         dao = db.addressDao()
     }
 
@@ -101,7 +101,7 @@ class TestRoomDatabase {
 
         //insert error (should replace)
         assertEquals(dao.getAll()[0].savedName, "hjem")
-        val address3 = SavedAddress(uid = 2, savedName = "ny", isResidency = true, address = "hjemme")
+        val address3 = SavedFavorite(uid = 2, savedName = "ny", isResidency = true, address = "hjemme")
         dao.insertAll((address3)) // uses same uid and should overwrite
         assertEquals(dao.getAll()[0].savedName, "ny")
 
