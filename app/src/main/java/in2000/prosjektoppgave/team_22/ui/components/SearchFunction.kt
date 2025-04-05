@@ -14,9 +14,9 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,10 +47,13 @@ fun SearchFunction(
     val autocompleteSessionToken = remember { AutocompleteSessionToken.newInstance() }
     val keyboardController = LocalSoftwareKeyboardController.current
 
+    // Remember a reference to the AutoCompleteTextView so we can dismiss its dropdown and update text.
+    val autoCompleteTextViewRef = remember { mutableStateOf<AutoCompleteTextView?>(null) }
+
     Box(
         modifier = modifier
             .padding(horizontal = 20.dp)
-            .widthIn(min = 200.dp, max = 500.dp) // Dynamic width
+            .widthIn(min = 200.dp, max = 500.dp)
             .wrapContentWidth()
             .background(color = Color(0xFFFDF3D0), shape = RoundedCornerShape(28.dp))
             .padding(horizontal = 16.dp, vertical = 12.dp)
@@ -58,6 +61,7 @@ fun SearchFunction(
         AndroidView(
             factory = { ctx ->
                 AutoCompleteTextView(ctx).apply {
+                    autoCompleteTextViewRef.value = this // Save reference.
                     hint = "Adresse..."
                     setTextColor(Color.Black.toArgb())
                     setHintTextColor(Color.Black.copy(alpha = 0.6f).toArgb())
@@ -65,15 +69,13 @@ fun SearchFunction(
                     setAdapter(autocompleteAdapter)
                     background = null
                     isSingleLine = true
-                    imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE // Done button action
-
-                    // Moves the dropdown lower
+                    imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
                     dropDownVerticalOffset = 20
 
                     addTextChangedListener { editable ->
                         searchText = editable?.toString() ?: ""
                         layoutParams = layoutParams.apply {
-                            width = (200 + (searchText.length * 10)).coerceAtMost(380) // Expand width dynamically
+                            width = (200 + (searchText.length * 10)).coerceAtMost(380)
                         }
                         if (searchText.isNotEmpty()) {
                             val request = FindAutocompletePredictionsRequest.builder()
@@ -94,11 +96,18 @@ fun SearchFunction(
 
                     setOnEditorActionListener { _, actionId, _ ->
                         if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) {
+                            // If there are suggestions, fill in the top answer.
+                            if (autocompleteAdapter.count > 0) {
+                                val topAnswer = autocompleteAdapter.getItem(0) ?: searchText
+                                setText(topAnswer)
+                                searchText = topAnswer
+                            }
                             if (searchText.isNotEmpty()) {
-                                mapViewModel.selectLocation(searchText, context) // Move to selected location
-                                mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
+                                mapViewModel.selectLocation(searchText, context)
+                                mapViewModel.zoomToRememberedLocation(cameraPositionState)
                                 onSearchCompleted()
                             }
+                            dismissDropDown() // Hide autocomplete dropdown.
                             keyboardController?.hide()
                             true
                         } else false
@@ -106,9 +115,12 @@ fun SearchFunction(
 
                     setOnItemClickListener { _, _, position, _ ->
                         val selectedPlace = autocompleteAdapter.getItem(position) ?: return@setOnItemClickListener
+                        setText(selectedPlace)
                         searchText = selectedPlace
-                        mapViewModel.selectLocation(searchText, context) // Move to selected location
-                        mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
+                        mapViewModel.selectLocation(searchText, context)
+                        mapViewModel.zoomToRememberedLocation(cameraPositionState)
+                        onSearchCompleted()
+                        dismissDropDown()
                     }
                 }
             },
@@ -117,10 +129,17 @@ fun SearchFunction(
 
         IconButton(
             onClick = {
-                // Check if searchText is not empty before performing any action
+                // If suggestions exist, fill in the top answer.
+                if (autocompleteAdapter.count > 0) {
+                    val topAnswer = autocompleteAdapter.getItem(0) ?: searchText
+                    autoCompleteTextViewRef.value?.setText(topAnswer)
+                    searchText = topAnswer
+                }
                 if (searchText.isNotEmpty()) {
                     mapViewModel.selectLocation(searchText, context)
-                    mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
+                    mapViewModel.zoomToRememberedLocation(cameraPositionState)
+                    onSearchCompleted()
+                    autoCompleteTextViewRef.value?.dismissDropDown()
                 }
                 keyboardController?.hide()
             },
