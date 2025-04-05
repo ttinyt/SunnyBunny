@@ -17,6 +17,8 @@ data class SavedFavorite(
     val address: String, //or save postnr, city, street etc. separately
     val city: String = "",
     val postcode : String = "",
+    var powerGenerated: Double = 0.0,
+    var moneySaved : Double = 0.0,
     val panels: List<SavedPanel> = emptyList()
 )
 
