@@ -12,10 +12,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedTextField
@@ -39,14 +40,20 @@ import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 import in2000.prosjektoppgave.team_22.ui.theme.customFontFamily
 
 @Composable
-fun UserInputForCalculation(address: String, latitude: Double, longitude: Double, onCalculateClicked: (Double, Double, Double) -> Unit) {
+fun UserInputForCalculation(
+    address: String,
+    latitude: Double,
+    longitude: Double,
+    onCalculateClicked: (Double, Double, Double) -> Unit
+) {
     var area by remember { mutableStateOf("") }
     var angle by remember { mutableStateOf("") }
     var direction by remember { mutableStateOf("") }
     val keyboardController = LocalSoftwareKeyboardController.current
 
     Box(
-        Modifier.fillMaxSize()
+        Modifier
+            .fillMaxSize()
             .padding(start = 35.dp, top = 150.dp, end = 35.dp, bottom = 20.dp),
         contentAlignment = Alignment.TopCenter
     ) {
@@ -61,7 +68,8 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
             Column(
                 modifier = Modifier
                     .padding(top = 26.dp, start = 40.dp, end = 40.dp)
-                    .fillMaxWidth(),
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -82,8 +90,8 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
                     onValueChange = { newArea -> area = newArea },
                     label = { Text("Areal takoverflate") },
                     supportingText = { Text("Hvor mange kvm er flaten panelene skal installeres på?") },
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { keyboardController?.hide()}),
+                    keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() }),
                     colors = TextFieldDefaults.colors(
                         unfocusedContainerColor = Color.Transparent,
                         focusedContainerColor = Color.Transparent,
@@ -93,7 +101,6 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
                     shape = RoundedCornerShape(size = 4.dp),
                     modifier = Modifier
                         .width(210.dp)
-                        //.height(88.dp)
                         .padding(top = 4.dp, bottom = 4.dp)
                 )
                 OutlinedTextField(
@@ -101,8 +108,8 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
                     onValueChange = { newAngle -> angle = newAngle },
                     label = { Text("Takvinkel") },
                     supportingText = { Text("Hvordan mange grader heller taket?") },
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { keyboardController?.hide()}),
+                    keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() }),
                     colors = TextFieldDefaults.colors(
                         unfocusedContainerColor = Color.Transparent,
                         focusedContainerColor = Color.Transparent,
@@ -112,7 +119,6 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
                     shape = RoundedCornerShape(size = 4.dp),
                     modifier = Modifier
                         .width(210.dp)
-                        //.height(88.dp)
                         .padding(top = 4.dp, bottom = 4.dp)
                 )
                 OutlinedTextField(
@@ -120,8 +126,8 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
                     onValueChange = { newDirection -> direction = newDirection },
                     label = { Text("Retning") },
                     supportingText = { Text("Hvilken retning peker taket? ") },
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { keyboardController?.hide()}),
+                    keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() }),
                     colors = TextFieldDefaults.colors(
                         unfocusedContainerColor = Color.Transparent,
                         focusedContainerColor = Color.Transparent,
