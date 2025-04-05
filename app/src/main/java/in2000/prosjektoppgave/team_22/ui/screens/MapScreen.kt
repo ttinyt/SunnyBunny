@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -34,9 +35,9 @@ import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
+import in2000.prosjektoppgave.team_22.ui.components.CheckMark
 import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
-import in2000.prosjektoppgave.team_22.ui.components.UseAddress
 import in2000.prosjektoppgave.team_22.ui.components.UserInputForCalculation
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import kotlinx.coroutines.Dispatchers
@@ -106,7 +107,7 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
         GoogleMap(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(bottom = 50.dp),
+                .padding(bottom = 88.dp),
             cameraPositionState = cameraPositionState,
             onMapClick = { latLng ->
                 // Hides showUseAddress
@@ -148,19 +149,20 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
             onSearchCompleted = { showUseAddressComponent = true }
         )
 
-        if (showUseAddressComponent) {
-            mapViewModel.selectedLocation.value?.let { location ->
-                UseAddress(
-                    address = currentAddress,
-                    latitude = location.latitude,
-                    longitude = location.longitude,
-                    onUseAddressClicked = {
-                        showUseAddressComponent = false
-                        showUserInputForCalculationComponent = true
-                    }
-                )
-            }
-        }
+        CheckMark(
+            address = currentAddress,
+            latitude = mapViewModel.selectedLocation.value?.latitude ?: 0.0,
+            longitude = mapViewModel.selectedLocation.value?.longitude ?: 0.0,
+            onUseAddressClicked = {
+                showUserInputForCalculationComponent = true
+            },
+            onExitClicked = {
+                showUserInputForCalculationComponent = false
+            },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(end = 16.dp, bottom = 190.dp)
+        )
 
         if (showUserInputForCalculationComponent) {
             mapViewModel.selectedLocation.value?.let { location ->
