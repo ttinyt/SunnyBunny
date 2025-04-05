@@ -8,7 +8,7 @@ import androidx.room.TypeConverters
 
 @Entity(tableName = "savedaddresses")
 @TypeConverters(ConvertSavedPanel::class)
-data class SavedAddress(
+data class SavedFavorite(
     @PrimaryKey (autoGenerate = true) val uid: Int? = null ,
     @ColumnInfo(name = "saved_name") val savedName: String,
     @ColumnInfo(name = "is_residency") val isResidency: Boolean = true,

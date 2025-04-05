@@ -5,14 +5,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
-class AddressRepository @Inject constructor(
+class FavoriteRepository @Inject constructor(
     appcontext: Context
 ) {
 
-    private val dao = AddressDatabase.getDataBase(appcontext).addressDao()
-    private var allAddresses : List<SavedAddress> = emptyList()
+    private val dao = AppDatabase.getDataBase(appcontext).addressDao()
+    private var allAddresses : List<SavedFavorite> = emptyList()
 
-    suspend fun getAllAddresses() : List<SavedAddress> = withContext(Dispatchers.IO) {
+    suspend fun getAllAddresses() : List<SavedFavorite> = withContext(Dispatchers.IO) {
         if (allAddresses.isNotEmpty()) {
             return@withContext allAddresses
         } else {
@@ -21,17 +21,17 @@ class AddressRepository @Inject constructor(
         }
     }
 
-    suspend fun insertAddress(address: SavedAddress) = withContext(Dispatchers.IO) {
+    suspend fun insertAddress(address: SavedFavorite) = withContext(Dispatchers.IO) {
         dao.insertAll(address)
         allAddresses = dao.getAll()
     }
 
-    suspend fun deleteAddress(address: SavedAddress) = withContext(Dispatchers.IO) {
+    suspend fun deleteAddress(address: SavedFavorite) = withContext(Dispatchers.IO) {
         dao.delete(address)
         allAddresses = dao.getAll()
     }
 
-    suspend fun updateAddress(address: SavedAddress) {
+    suspend fun updateAddress(address: SavedFavorite) {
         dao.updateAddress(address)
         allAddresses = dao.getAll()
     }

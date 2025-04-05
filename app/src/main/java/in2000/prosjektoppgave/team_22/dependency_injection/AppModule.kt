@@ -6,9 +6,8 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import in2000.prosjektoppgave.team_22.data.room.AddressRepository
+import in2000.prosjektoppgave.team_22.data.room.FavoriteRepository
 import in2000.prosjektoppgave.team_22.data.MasterRepository
-import in2000.prosjektoppgave.team_22.data.room.AddressDatabase
 import javax.inject.Singleton
 
 @Module
@@ -20,8 +19,8 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideRoomRepository(@ApplicationContext appContext: Context) : AddressRepository {
-        return AddressRepository(appContext)
+    fun provideRoomRepository(@ApplicationContext appContext: Context) : FavoriteRepository {
+        return FavoriteRepository(appContext)
     }
 
     @Provides

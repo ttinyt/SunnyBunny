@@ -9,21 +9,21 @@ import androidx.room.Update
 
 //data access object
 @Dao
-interface AddressDAO {
+interface FavoriteDAO {
 
     //TODO: check Insert Strategies
     @Insert(onConflict = OnConflictStrategy.REPLACE) //ignore?
-    suspend fun insertAll(vararg addresses: SavedAddress)
+    suspend fun insertAll(vararg addresses: SavedFavorite)
 
     @Delete
-    suspend fun delete(address: SavedAddress)
+    suspend fun delete(address: SavedFavorite)
 
     //can return the amount of elements changed (: Int)
     @Update(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun updateAddress(vararg addresses: SavedAddress)
+    suspend fun updateAddress(vararg addresses: SavedFavorite)
 
     //return list of saved addresses for favorite screen
     @Query("SELECT * FROM savedaddresses")
-    suspend fun getAll() : List<SavedAddress>
+    suspend fun getAll() : List<SavedFavorite>
 
 }
