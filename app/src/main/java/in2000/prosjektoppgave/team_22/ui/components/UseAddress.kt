@@ -24,14 +24,40 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 
 @Composable
-fun UseAddress(address: String, latitude: Double, longitude: Double, onUseAddressClicked: () -> Unit) {
+fun UseAddress(
+    address: String,
+    latitude: Double,
+    longitude: Double,
+    onUseAddressClicked: () -> Unit,
+    onExitClicked: () -> Unit
+) {
     Box(
-        Modifier.fillMaxSize()
+        Modifier
+            .fillMaxSize()
             .padding(start = 35.dp, top = 150.dp, end = 35.dp, bottom = 20.dp),
         contentAlignment = Alignment.TopCenter
     ) {
+        // Exit button in top right corner
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            contentAlignment = Alignment.TopEnd
+        ) {
+            IconButton(onClick = { onExitClicked() }) {
+                Icon(
+                    imageVector = Icons.Default.Close,
+                    contentDescription = "Lukk"
+                )
+            }
+        }
+
         Column(
             Modifier
                 .fillMaxWidth(0.9f)
