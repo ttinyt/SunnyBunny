@@ -142,8 +142,8 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
 
         SearchFunction(
             modifier = Modifier
-                .padding(top = 32.dp)
-                .height(50.dp),
+                .padding(top = 64.dp)
+                .height(65.dp),
             mapViewModel = mapViewModel,
             cameraPositionState = cameraPositionState,
             onSearchCompleted = { showUseAddressComponent = true }
