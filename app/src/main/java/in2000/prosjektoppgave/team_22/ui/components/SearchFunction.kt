@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -56,7 +57,7 @@ fun SearchFunction(
             .widthIn(min = 200.dp, max = 500.dp)
             .wrapContentWidth()
             .background(color = Color(0xFFFDF3D0), shape = RoundedCornerShape(28.dp))
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = 16.dp, vertical = 18.dp)
     ) {
         AndroidView(
             factory = { ctx ->
@@ -65,7 +66,10 @@ fun SearchFunction(
                     hint = "Adresse..."
                     setTextColor(Color.Black.toArgb())
                     setHintTextColor(Color.Black.copy(alpha = 0.6f).toArgb())
-                    setPadding(24, 0, 24, 0)
+                    val density = ctx.resources.displayMetrics.density
+                    val startPadding = (16 * density).toInt()
+                    val endPadding = (48 * density).toInt()
+                    setPadding(startPadding, 0, endPadding, 0)
                     setAdapter(autocompleteAdapter)
                     background = null
                     isSingleLine = true
@@ -143,7 +147,10 @@ fun SearchFunction(
                 }
                 keyboardController?.hide()
             },
-            modifier = Modifier.align(Alignment.CenterEnd)
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .padding(end = 8.dp)
+                .width(48.dp)
         ) {
             Icon(
                 imageVector = Icons.Default.Search,
