@@ -31,7 +31,7 @@ fun Favoritter(navController: NavHostController) {
         // Main content
         Text(
             text = "Favoritter",
-            fontSize = 24.sp,
+            fontSize = 25.sp,
             fontWeight = FontWeight.Bold,
             color = Color(0xFFFFA500), // Orange color
             modifier = Modifier.padding(top = 68.dp)
