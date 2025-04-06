@@ -130,6 +130,8 @@ fun ExpandableElement(question: String, answer: String){
     ) {
 
         Row (
+            modifier = Modifier
+                .clickable { isExpaned = !isExpaned }
         ){
             //The question itself
             Text(
