@@ -1,8 +1,6 @@
 package in2000.prosjektoppgave.team_22.data.hvaKosterStrommen
 
 import android.annotation.SuppressLint
-import java.math.BigDecimal
-import java.math.RoundingMode
 import java.text.DecimalFormat
 import java.util.Calendar
 
@@ -18,7 +16,6 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
     private val supportThresholdMVA: Double = 0.9375
     private val supportPercentage: Double = 0.90
 
-    //returns
     suspend fun energyPrices24Hours(priceZone: String, day: String, month: String, year: String): DailyEnergyPrices {
         return dataSource.getPriceResponse(priceZone = priceZone, day=day, month=month, year=year)
     }
@@ -39,7 +36,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
 
     }
 
-    //gets average daily price
+    //gets average monthly price
     @SuppressLint("DefaultLocale")
     suspend fun monthAvg(priceZone: String, month: String, year: String): Double {
 
@@ -75,7 +72,6 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         calendar.set(Calendar.MONTH, Calendar.JANUARY)
         calendar.set(Calendar.DAY_OF_MONTH, 1)
 
-        var sum = 0.0;
         val monthlyAverageList = mutableListOf<Double>()
 
         while (calendar.get(Calendar.YEAR) == year.toInt()) {
