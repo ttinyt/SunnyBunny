@@ -15,4 +15,8 @@ data class MonthlyAvgPerYear (
     val oct: Double = 0.0,
     val nov: Double = 0.0,
     val dec: Double = 0.0
-)
+) {
+    fun toList(): List<Double> {
+        return listOf(jan, feb, mar, apr, may, jun, jul, aug, sep, oct, nov, dec)
+    }
+}
