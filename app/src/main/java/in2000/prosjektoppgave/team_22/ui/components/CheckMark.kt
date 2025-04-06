@@ -3,7 +3,6 @@ package in2000.prosjektoppgave.team_22.ui.components
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.*
@@ -30,6 +29,10 @@ fun CheckMark(
             onUseAddressClicked = {
                 showUseAddressScreen = false
                 onUseAddressClicked()
+            },
+            onExitClicked = {
+                showUseAddressScreen = false
+                onExitClicked()  // Handle exit action properly
             }
         )
     }
@@ -37,22 +40,8 @@ fun CheckMark(
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        if (showUseAddressScreen) {
-            IconButton(
-                onClick = {
-                    showUseAddressScreen = false
-                    onExitClicked()
-                }
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Close,
-                    contentDescription = "Avbryt"
-                )
-            }
-        }
-
         IconButton(
             onClick = { showUseAddressScreen = true }
         ) {
