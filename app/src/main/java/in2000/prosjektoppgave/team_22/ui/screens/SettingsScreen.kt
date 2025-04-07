@@ -44,7 +44,7 @@ import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
 fun SettingsScreen (navController: NavController, viewModel: SettingsScreenViewModel) {
 
     //State for UI - used for switch
-    val isDarkMode by viewModel.isDarkMode.collectAsState()
+    val isDarkMode by viewModel.isDarkTheme.collectAsState()
 
     //The whole screen itself
     Team_22Theme (darkTheme = isDarkMode) {
@@ -91,6 +91,10 @@ fun SettingsScreen (navController: NavController, viewModel: SettingsScreenViewM
                 item { SettingsItem(
                     Icons.Outlined.Info, "Om oss",
                     onClick = { navController.navigate("AboutUsScreen")}
+                ) }
+                item { SettingsItem(
+                    Icons.Outlined.Info, "Om utregningen",
+                    onClick = {navController.navigate("CalculationInfoScreen")}
                 ) }
             }
         }
