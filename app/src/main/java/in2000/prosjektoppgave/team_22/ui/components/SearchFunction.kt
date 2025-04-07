@@ -13,6 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,7 +53,7 @@ fun SearchFunction(
             .padding(horizontal = 20.dp)
             .widthIn(min = 200.dp, max = 500.dp) // Dynamic width
             .wrapContentWidth()
-            .background(color = Color(0xFFFDF3D0), shape = RoundedCornerShape(28.dp))
+            .background(color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(28.dp))
             .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
         AndroidView(
