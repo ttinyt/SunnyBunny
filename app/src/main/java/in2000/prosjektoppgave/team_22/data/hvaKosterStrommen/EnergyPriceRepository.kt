@@ -57,7 +57,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             if (!day.isNaN()) {
                 sum += day
             }
-            calendar.add(Calendar.DAY_OF_MONTH, 1)
+            calendar.add(Calendar.DAY_OF_MONTH, 5)
         }
 
         return sum/dayCount
