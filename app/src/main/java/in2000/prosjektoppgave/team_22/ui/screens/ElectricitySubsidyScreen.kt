@@ -84,7 +84,7 @@ fun ElectricitySubsidyScreen (navController: NavController){
                 }
             },
             navigationIcon = {
-                IconButton( onClick = {"TODO"} ) {
+                IconButton( onClick = {navController.navigate("SettingsScreen")} ) {
                     Icon(
                         imageVector = Icons.Outlined.ArrowBackIosNew,
                         contentDescription = "Arrow Back"
@@ -130,6 +130,8 @@ fun ExpandableElement(question: String, answer: String){
     ) {
 
         Row (
+            modifier = Modifier
+                .clickable { isExpaned = !isExpaned }
         ){
             //The question itself
             Text(
