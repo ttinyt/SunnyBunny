@@ -54,6 +54,8 @@ class TestHvaKosterStrommen {
         val monthlyprices = hksRepository.monthlyAvgPricesPerYear(priceZone = pz, year="2022")
         println(monthlyprices.toString())
 
+        val monthlyprices2 = hksRepository.monthlyAvgPricesPerYear(priceZone = pz, year="2023")
+        println(monthlyprices2.toString())
 
     }
 
