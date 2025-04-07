@@ -15,7 +15,7 @@ import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
 
 @Composable
-fun Navigation(navController: NavHostController, modifier: Modifier) {
+fun Navigation(navController: NavHostController, modifier: Modifier, screenViewModel: SettingsScreenViewModel) {
     NavHost(
         navController = navController,
         startDestination = "HomeScreen"
@@ -25,8 +25,7 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
             MapScreen(viewModel, modifier)
         }
         composable("SettingsScreen"){
-            val viewModel: SettingsScreenViewModel = hiltViewModel()
-            SettingsScreen(navController = navController, viewModel)
+            SettingsScreen(navController = navController, screenViewModel)
         }
         composable("AboutUsScreen"){
             AboutUsScreen(navController)
