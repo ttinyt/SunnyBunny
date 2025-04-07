@@ -7,6 +7,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import in2000.prosjektoppgave.team_22.ui.screens.AboutUsScreen
+import in2000.prosjektoppgave.team_22.ui.screens.CalculationInfoScreen
 import in2000.prosjektoppgave.team_22.ui.screens.ElectricitySubsidyScreen
 import in2000.prosjektoppgave.team_22.ui.screens.SettingsScreen
 import in2000.prosjektoppgave.team_22.ui.screens.MapScreen
@@ -25,13 +26,16 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
         }
         composable("SettingsScreen"){
             val viewModel: SettingsScreenViewModel = hiltViewModel()
-            SettingsScreen(navController = navController)
+            SettingsScreen(navController = navController, viewModel)
         }
         composable("AboutUsScreen"){
             AboutUsScreen(navController)
         }
         composable("ElectricitySubsidyScreen"){
             ElectricitySubsidyScreen(navController)
+        }
+        composable("CalculationInfoScreen"){
+            CalculationInfoScreen(navController)
         }
     }
 }
