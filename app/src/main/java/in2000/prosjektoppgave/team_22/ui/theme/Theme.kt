@@ -37,15 +37,16 @@ private val DarkColorScheme = darkColorScheme(
     primary = Grey,
     secondary = PurpleGrey40,
     tertiary = White,
-    onBackground = TextDark
+    onBackground = TextDark,
+    surface = BottomBarDark
 )
 // Egne farger fra Figma
 private val LightColorScheme = lightColorScheme(
     primary = Primary,
     secondary = Secondary,
     tertiary = Tertiary,
-    onBackground = TextLight
-
+    onBackground = TextLight,
+    surface = BottomBarLight
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),
