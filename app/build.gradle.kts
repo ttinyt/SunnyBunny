@@ -109,4 +109,7 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     implementation(libs.slf4j.api)
     implementation(libs.slf4j.simple)
+
+    // DataStore
+    implementation(libs.androidx.datastore.preferences)
 }
