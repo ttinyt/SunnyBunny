@@ -9,13 +9,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.rememberNavController
 import com.google.android.libraries.places.api.Places
 import dagger.hilt.android.AndroidEntryPoint
 import in2000.prosjektoppgave.team_22.ui.components.BottomBar
 import in2000.prosjektoppgave.team_22.utils.ManifestUtils
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
+import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -30,7 +34,12 @@ class MainActivity : ComponentActivity() {
         }
         enableEdgeToEdge()
         setContent {
-            Team_22Theme { // VUrder å endre til Team22
+
+            //Lagt til på grunn av darkmode.
+            val viewModel: SettingsScreenViewModel = hiltViewModel()
+            val isDarkMode by viewModel.isDarkTheme.collectAsState()
+
+            Team_22Theme (darkTheme = isDarkMode){ // VUrder å endre til Team22
                 val navController = rememberNavController()
 
                 Scaffold(modifier = Modifier.fillMaxSize(),
@@ -41,7 +50,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.background
                     ) {
-                        Navigation(navController, Modifier.padding(innerPadding))
+                        Navigation(navController, Modifier.padding(innerPadding), viewModel)
                     }
                 }
             }
