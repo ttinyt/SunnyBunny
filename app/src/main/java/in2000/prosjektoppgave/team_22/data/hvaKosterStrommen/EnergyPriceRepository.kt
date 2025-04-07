@@ -45,8 +45,9 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         calendar.set(Calendar.MONTH, month.toInt() - 1)
         calendar.set(Calendar.DAY_OF_MONTH, 1)
 
-        val dayCount = calendar.getActualMaximum(Calendar.DAY_OF_MONTH)
-        assert(dayCount > 0)
+        //val dayCount = calendar.getActualMaximum(Calendar.DAY_OF_MONTH)
+        var dayCount = 0;
+
         var sum = 0.0;
 
         while (calendar.get(Calendar.MONTH) == month.toInt()-1) {
@@ -57,7 +58,8 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             if (!day.isNaN()) {
                 sum += day
             }
-            calendar.add(Calendar.DAY_OF_MONTH, 5)
+            calendar.add(Calendar.DAY_OF_MONTH, 4)
+            dayCount++;
         }
 
         return sum/dayCount
