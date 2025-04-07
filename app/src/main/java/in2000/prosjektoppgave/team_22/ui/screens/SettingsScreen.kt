@@ -16,11 +16,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
-import androidx.compose.material.icons.outlined.ArrowBackIosNew
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
@@ -28,10 +26,8 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -41,13 +37,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
+import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen (navController: NavController) {
+fun SettingsScreen (navController: NavController, viewModel: SettingsScreenViewModel) {
 
     //State for UI - used for switch
-    var isDarkMode: Boolean by rememberSaveable { mutableStateOf(false) }
+    val isDarkMode by viewModel.isDarkMode.collectAsState()
 
     //The whole screen itself
     Team_22Theme (darkTheme = isDarkMode) {
@@ -73,12 +70,7 @@ fun SettingsScreen (navController: NavController) {
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = {/* Gå tilbake funksjon? */ }) {
-                        Icon(
-                            imageVector = Icons.Outlined.ArrowBackIosNew,
-                            contentDescription = "Arrow Back"
-                        )
-                    }
+                    null
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
             )
@@ -91,7 +83,7 @@ fun SettingsScreen (navController: NavController) {
                     .width(250.dp)
             ) {
 
-                item { DarkModeItem(isDarkMode, onDarkModeToggle = { isDarkMode = it }) }
+                item { DarkModeItem(isDarkMode, onDarkModeToggle = { viewModel.toggleDarkMode() }) }
                 item { SettingsItem(
                     Icons.Outlined.Info, "Om strømstøtten",
                     onClick = { navController.navigate("ElectricitySubsidyScreen")}
