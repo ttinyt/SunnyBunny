@@ -54,7 +54,7 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
             Modifier
                 .fillMaxWidth(0.9f)
                 .fillMaxHeight(0.8f)
-                .background(color = Color(0xE5FFFFFF), shape = RoundedCornerShape(size = 28.dp))
+                .background(color = Color(0xFFFFFFFF), shape = RoundedCornerShape(size = 28.dp))
                 .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally
