@@ -1,5 +1,6 @@
 package in2000.prosjektoppgave.team_22.ui.components
 
+import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import androidx.compose.foundation.background
@@ -14,6 +15,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,14 +40,20 @@ fun SearchFunction(
     modifier: Modifier = Modifier,
     mapViewModel: MapViewModel,
     cameraPositionState: CameraPositionState,
-    onSearchCompleted: () -> Unit = {}
+    onSearchCompleted: () -> Unit = {},
 ) {
     val context = LocalContext.current
     var searchText by remember { mutableStateOf("") }
+    val selectedLocation by mapViewModel.selectedLocation
     val autocompleteAdapter = remember { ArrayAdapter<String>(context, android.R.layout.simple_dropdown_item_1line) }
     val placesClient = remember { Places.createClient(context) }
     val autocompleteSessionToken = remember { AutocompleteSessionToken.newInstance() }
     val keyboardController = LocalSoftwareKeyboardController.current
+
+    // Updates searchText whenever state changes (Such as clicking map).
+    LaunchedEffect(selectedLocation) {
+        searchText = selectedLocation?.address ?: ""
+    }
 
     Box(
         modifier = modifier
@@ -110,6 +118,12 @@ fun SearchFunction(
                         mapViewModel.selectLocation(searchText) // Move to selected location
                         mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
                     }
+                }
+            },
+            // Updates the text shown to user.
+            update = { view ->
+                if (view.text.toString() != searchText) {
+                    view.setText(searchText)
                 }
             },
             modifier = Modifier.fillMaxWidth()
