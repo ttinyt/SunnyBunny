@@ -34,8 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.R
-
-
+import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 
 @Composable
 fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimatedPowerProduction: Int, estimatedSavedMoney: Int) {
@@ -55,6 +54,7 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
                 .fillMaxWidth(0.9f)
                 .fillMaxHeight(0.8f)
                 .background(color = Color(0xFFFFFFFF), shape = RoundedCornerShape(size = 28.dp))
+                .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally

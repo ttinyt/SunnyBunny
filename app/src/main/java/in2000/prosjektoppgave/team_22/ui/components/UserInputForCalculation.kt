@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 import in2000.prosjektoppgave.team_22.ui.theme.customFontFamily
+import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 
 @Composable
 fun UserInputForCalculation(address: String, latitude: Double, longitude: Double, onCalculateClicked: (Double, Double, Double) -> Unit) {
@@ -65,6 +66,7 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
                 .fillMaxWidth(0.9f)
                 .fillMaxHeight(0.8f)
                 .background(color = Color(0xFFFFFFFF), shape = RoundedCornerShape(size = 28.dp))
+                .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),// * scaleFactor).dp),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -177,7 +179,7 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
                         .padding(bottom = 19.dp)
                         .border(
                             width = 1.dp,
-                            color = Color(0xFF000000),
+                            color = BorderColor,
                             shape = RoundedCornerShape(size = 100.dp)
                         )
                         .fillMaxWidth(0.9f)
