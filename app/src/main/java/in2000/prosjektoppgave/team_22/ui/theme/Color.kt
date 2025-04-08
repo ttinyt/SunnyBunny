@@ -12,3 +12,4 @@ val Grey = Color(0xFF2C2C2C)
 val PurpleGrey40 = Color(0xFF625b71)
 val White = Color(0xFFF5F5F5)
 val TextDark = Color.White
+val BorderColor = Color(0x901A1A1A)
