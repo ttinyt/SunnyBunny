@@ -37,21 +37,21 @@ fun BottomBar(navController: NavHostController) {
                     onClick = { navController.navigate("AboutUsScreen") },
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(favoriteIcon, contentDescription = "Favorites")
+                    Icon(favoriteIcon, contentDescription = "Favorites", tint = MaterialTheme.colorScheme.onBackground)
                 }
 
                 IconButton(
                     onClick = { navController.navigate("HomeScreen") },
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(mapIcon, contentDescription = "Map")
+                    Icon(mapIcon, contentDescription = "Map", tint = MaterialTheme.colorScheme.onBackground)
                 }
 
                 IconButton(
                     onClick = { navController.navigate("SettingsScreen") },
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(settingsIcon, contentDescription = "Settings")
+                    Icon(settingsIcon, contentDescription = "Settings", tint = MaterialTheme.colorScheme.onBackground)
                 }
             }
         }
