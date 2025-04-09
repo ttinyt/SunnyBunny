@@ -7,10 +7,13 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import in2000.prosjektoppgave.team_22.ui.screens.AboutUsScreen
+import in2000.prosjektoppgave.team_22.ui.screens.CalculationInfoScreen
 import in2000.prosjektoppgave.team_22.ui.screens.ElectricitySubsidyScreen
-import in2000.prosjektoppgave.team_22.ui.screens.MenuScreen
+import in2000.prosjektoppgave.team_22.ui.screens.Favoritter
+import in2000.prosjektoppgave.team_22.ui.screens.SettingsScreen
 import in2000.prosjektoppgave.team_22.ui.screens.MapScreen
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
+import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
 
 @Composable
 fun Navigation(navController: NavHostController, modifier: Modifier) {
@@ -24,7 +27,7 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
     if (numberOfFavoritesSaved == 0) {
         homeScreenString = "MapScreen"
     } else {
-        homeScreenString = "AboutUsScreen" // PLACEHOLDER FOR FAVORITESCREEN
+        homeScreenString = "Favoritter" // PLACEHOLDER FOR FAVORITESCREEN
     }
 
     // Navigation routes
@@ -36,14 +39,20 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
             val viewModel: MapViewModel = hiltViewModel()
             MapScreen(viewModel, modifier)
         }
-        composable("MenuScreen"){
-            MenuScreen(navController = navController)
+        composable("SettingsScreen"){
+            SettingsScreen(navController = navController, screenViewModel)
         }
         composable("AboutUsScreen"){
             AboutUsScreen(navController)
         }
         composable("ElectricitySubsidyScreen"){
             ElectricitySubsidyScreen(navController)
+        }
+        composable("CalculationInfoScreen"){
+            CalculationInfoScreen(navController)
+        }
+        composable("Favoritter"){
+            Favoritter(navController)
         }
     }
 }
