@@ -9,8 +9,8 @@ val Tertiary = Color(0xFFFFA000)
 val TextLight = Color.Black
 val BottomBarLight = Color(0xFFFDF3D0)
 
-val Grey = Color(0xFF1A1300)
+val Grey = Color(0xFF2B1F00)
 val PurpleGrey40 = Color(0xFF010104)
 val White = Color(0xFFF5F5F5)
 val TextDark = Color.White
-val BottomBarDark = Color(0xFF1A1300)
+val BottomBarDark = Color(0xFF2B1F00)
