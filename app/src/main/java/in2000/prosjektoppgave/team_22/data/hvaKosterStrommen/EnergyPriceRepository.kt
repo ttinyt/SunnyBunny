@@ -1,6 +1,11 @@
 package in2000.prosjektoppgave.team_22.data.hvaKosterStrommen
 
 import android.annotation.SuppressLint
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import java.text.DecimalFormat
 import java.util.Calendar
 
@@ -33,7 +38,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             sum + entry.nokPerKWh
         }
         return sum / prices.entries.size
-
+        //the game
     }
 
     //gets average monthly price
@@ -47,20 +52,29 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
 
         //val dayCount = calendar.getActualMaximum(Calendar.DAY_OF_MONTH)
         var dayCount = 0;
+        val results = mutableListOf<Deferred<Double>>()
 
-        var sum = 0.0;
+        //var sum = 0.0;
+        coroutineScope {
+            while (calendar.get(Calendar.MONTH) == month.toInt()-1) {
 
-        while (calendar.get(Calendar.MONTH) == month.toInt()-1) {
-            val day = dayAvg(
-                priceZone = priceZone,
-                day = String.format("%02d", calendar.get(Calendar.DAY_OF_MONTH)),
-                month = month, year=year)
-            if (!day.isNaN()) {
-                sum += day
+                val result = async(Dispatchers.IO) {
+                    dayAvg(
+                        priceZone = priceZone,
+                        day = String.format("%02d", calendar.get(Calendar.DAY_OF_MONTH)),
+                        month = month, year = year
+                    )
+                }
+                calendar.add(Calendar.DAY_OF_MONTH, 4)
+                dayCount++;
+
+                results.add(result)
             }
-            calendar.add(Calendar.DAY_OF_MONTH, 4)
-            dayCount++;
         }
+
+        val final = results.awaitAll()
+
+        val sum = final.filterNot { it.isNaN() }.sum()
 
         return sum/dayCount
 
