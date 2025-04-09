@@ -9,6 +9,7 @@ import androidx.navigation.compose.composable
 import in2000.prosjektoppgave.team_22.ui.screens.AboutUsScreen
 import in2000.prosjektoppgave.team_22.ui.screens.CalculationInfoScreen
 import in2000.prosjektoppgave.team_22.ui.screens.ElectricitySubsidyScreen
+import in2000.prosjektoppgave.team_22.ui.screens.Favoritter
 import in2000.prosjektoppgave.team_22.ui.screens.SettingsScreen
 import in2000.prosjektoppgave.team_22.ui.screens.MapScreen
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
@@ -35,6 +36,9 @@ fun Navigation(navController: NavHostController, modifier: Modifier, screenViewM
         }
         composable("CalculationInfoScreen"){
             CalculationInfoScreen(navController)
+        }
+        composable("Favoritter"){
+            Favoritter(navController)
         }
     }
 }
