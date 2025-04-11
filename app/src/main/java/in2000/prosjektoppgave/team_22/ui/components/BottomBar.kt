@@ -52,7 +52,7 @@ fun BottomBar(navController: NavHostController) {
                 }
 
                 IconButton( // Navigation to MenuScreen (Settings)
-                    onClick = { navController.navigate("MenuScreen") },
+                    onClick = { navController.navigate("SettingsScreen") },
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(settingsIcon, contentDescription = "Settings", tint = MaterialTheme.colorScheme.onBackground)
