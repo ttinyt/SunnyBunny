@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.KeyboardArrowDown
@@ -77,6 +79,7 @@ fun FavoritesScreen(
 
     ) {
 
+        Spacer(modifier = Modifier.padding(8.dp))
 
         ExposedDropdownMenuBox(
             expanded = isExpanded,
@@ -84,21 +87,22 @@ fun FavoritesScreen(
             modifier = Modifier.fillMaxWidth(0.5F)
 
         ) {
+
             BasicTextField (
-                value = chosenFavorite.value.savedName,
-                onValueChange = {},
-                readOnly = true,
-                singleLine = true,
+                state = TextFieldState(chosenFavorite.value.savedName),
                 modifier = Modifier.menuAnchor(type = MenuAnchorType.PrimaryNotEditable, enabled = true)
                     .background(Color.Transparent),
 
                 textStyle = TextStyle(
                     fontSize = 28.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Tertiary
+                    color = Tertiary,
+                    textAlign = TextAlign.Center
                 ),
+                enabled = false,
+                lineLimits = TextFieldLineLimits.SingleLine,
 
-                decorationBox = { innerTextField: () -> Unit ->
+                decorator = { innerTextField: @Composable () -> Unit ->
                     Box(
                         modifier = Modifier.fillMaxWidth(),
                         contentAlignment = Alignment.Center
@@ -116,6 +120,7 @@ fun FavoritesScreen(
                     }
                 }
             )
+
             ExposedDropdownMenu(
                 expanded = isExpanded,
                 onDismissRequest = {isExpanded = false}
@@ -161,15 +166,17 @@ fun FavoritesScreen(
         }
 
         if (allFavorites.value.isNotEmpty()) {
+
+            Spacer(modifier = Modifier.padding(8.dp))
             Text("${chosenFavorite.value.address}\n${chosenFavorite.value.postcode}, ${chosenFavorite.value.city}")
 
             Spacer(Modifier.padding(20.dp))
             Column (
-                modifier = modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Column(
-                    modifier = modifier
+                    modifier = Modifier
                         .fillMaxWidth(0.75F)
                         .background(Tertiary, shape = RoundedCornerShape(size = 20.dp))
                         .padding(24.dp),
@@ -181,10 +188,10 @@ fun FavoritesScreen(
                     Text(" kWh", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold)
                 }
 
-                //Spacer(Modifier.padding(10.dp))
+                Spacer(Modifier.padding(16.dp))
 
                 Column(
-                    modifier = modifier
+                    modifier = Modifier
                         .fillMaxWidth(0.75F)
                         .background(Tertiary, shape = RoundedCornerShape(size = 20.dp))
                         .padding(24.dp),
@@ -202,18 +209,65 @@ fun FavoritesScreen(
 
         // andre knapper
 
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            val buttonDistance = 5;
+            Button(
+                onClick = {},
+                modifier = Modifier
+                    .fillMaxWidth(0.9F)
+                    //.background(color = Tertiary, shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp))
+                    .padding(vertical = 10.dp),
+                //shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
+                ) {
+                Text(text= "Rediger", color = Color.Black, fontSize = 20.sp)
+            }
 
-        Button(
-            onClick = {},
-            modifier = Modifier
-                .fillMaxWidth(0.9F)
-                .padding(vertical = 2.dp)
-                .height(80.dp),
-            shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
+            Spacer(Modifier.padding(buttonDistance.dp))
 
+            Button(
+                onClick = {},
+                modifier = Modifier
+                    .fillMaxWidth(0.9F)
+                    //.background(color = Tertiary)
+                    .padding(vertical = 10.dp),
+                shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
             ) {
-            Text("Rediger")
+                Text(text= "Mer Informasjon", color = Color.Black, fontSize = 20.sp)
+            }
+
+            Spacer(Modifier.padding(buttonDistance.dp))
+
+            Button(
+                onClick = {},
+                modifier = Modifier
+                    .fillMaxWidth(0.9F)
+                    //.background(color = Tertiary)
+                    .padding(vertical = 10.dp),
+                shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
+            ) {
+                Text(text= "Sparing", color = Color.Black, fontSize = 20.sp)
+            }
+            Spacer(Modifier.padding(buttonDistance.dp))
+
+            Button(
+                onClick = {},
+                modifier = Modifier
+                    .fillMaxWidth(0.9F)
+                    //.background(color = Tertiary)
+                    .padding(vertical = 10.dp),
+                shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
+            ) {
+                Text(text= "Slett", color = Color.Black, fontSize = 20.sp)
+            }
+
+
+
         }
+
+
     }
 }
 
