@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import com.google.android.libraries.places.api.Places
 import dagger.hilt.android.AndroidEntryPoint
+import in2000.prosjektoppgave.team_22.ui.components.Animasjon
 import in2000.prosjektoppgave.team_22.ui.components.BottomBar
 import in2000.prosjektoppgave.team_22.utils.ManifestUtils
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
@@ -30,6 +31,18 @@ class MainActivity : ComponentActivity() {
         }
         enableEdgeToEdge()
         setContent {
+            Team_22Theme {
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    Animasjon()
+                }
+            }
+        }
+    }
+}
+        /*setContent {
             Team_22Theme { // VUrder å endre til Team22
                 val navController = rememberNavController()
 
@@ -47,4 +60,4 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
-}
+}*/
