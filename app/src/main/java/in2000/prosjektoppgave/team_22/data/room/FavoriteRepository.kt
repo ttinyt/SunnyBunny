@@ -21,6 +21,11 @@ class FavoriteRepository @Inject constructor(
         }
     }
 
+    /*
+    suspend fun getAddress(name: String) : SavedFavorite = withContext(Dispatchers.IO) {
+        return@withContext dao.get(name).first()
+    } */
+
     suspend fun insertAddress(address: SavedFavorite) = withContext(Dispatchers.IO) {
         dao.insertAll(address)
         allAddresses = dao.getAll()

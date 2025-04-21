@@ -14,7 +14,7 @@ data class SavedFavorite(
     @ColumnInfo(name = "is_residency") val isResidency: Boolean = true,
     val longitude : Double = 0.0,
     val latitude : Double = 0.0,
-    val address: String, //or save postnr, city, street etc. separately
+    val address: String = "", //or save postnr, city, street etc. separately
     val city: String = "",
     val postcode : String = "",
     var powerGenerated: Double = 0.0,
