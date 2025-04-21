@@ -34,7 +34,7 @@ fun BottomBar(navController: NavHostController) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(
-                    onClick = { navController.navigate("AboutUsScreen") },
+                    onClick = { navController.navigate("FavoritesScreen") },
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(favoriteIcon, contentDescription = "Favorites")
