@@ -25,4 +25,8 @@ interface FavoriteDAO {
     @Query("SELECT * FROM savedfavorites")
     suspend fun getAll() : List<SavedFavorite>
 
+    /*
+    @Query("SELECT * FROM savedfavorites WHERE saved_name = :name")
+    suspend fun get(name: String) : List<SavedFavorite>
+    */
 }

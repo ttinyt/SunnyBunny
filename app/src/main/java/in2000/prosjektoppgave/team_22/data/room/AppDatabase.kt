@@ -6,7 +6,7 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 
 
-@Database(entities = [SavedFavorite::class], version = 2)
+@Database(entities = [SavedFavorite::class], version = 3)
 @TypeConverters(ConvertSavedPanel::class)
 abstract class AppDatabase : RoomDatabase() {
 
