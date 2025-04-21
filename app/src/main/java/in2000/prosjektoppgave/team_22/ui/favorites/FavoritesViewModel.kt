@@ -21,9 +21,29 @@ class FavoritesViewModel @Inject constructor (
     private val _allFavorites = MutableStateFlow<List<SavedFavorite>>(emptyList())
     val allFavorites = _allFavorites.asStateFlow()
 
+    private val _chosenFavorite = MutableStateFlow(SavedFavorite(savedName = "No Favorites"))
+    val chosenFavorite = _chosenFavorite.asStateFlow()
+
+    private val panelliste : List<SavedPanel>  = listOf(
+        SavedPanel(id = "1", area = 5.0, angle = 0.0, direction = 24.0),
+        SavedPanel(id = "2", area = 3.0, angle = 0.0, direction = 74.0),
+    )
+
+    private val address1 : SavedFavorite = SavedFavorite(uid = 1, savedName = "hytte", isResidency = false, address = "skog/fjell", panels = panelliste)
+    private val address2 : SavedFavorite = SavedFavorite(uid = 2, savedName = "hjem", isResidency = true, address = "hjemme")
+
+
     init {
         viewModelScope.launch {
             getAllAddresses()
+        }
+    }
+
+    fun selectFavorite(favorite: SavedFavorite) {
+        viewModelScope.launch {
+            //_chosenFavorite.value = repository.getAddress(name)
+            _chosenFavorite.value = favorite
+
         }
     }
 
@@ -31,6 +51,8 @@ class FavoritesViewModel @Inject constructor (
         //handle empty
         viewModelScope.launch {
             _allFavorites.value = repository.getAllAddresses()
+            addFavorite(address1)
+            addFavorite(address2)
         }
 
     }
