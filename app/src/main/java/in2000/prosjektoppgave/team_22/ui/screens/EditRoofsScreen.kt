@@ -1,0 +1,183 @@
+package in2000.prosjektoppgave.team_22.ui.screens
+
+import android.annotation.SuppressLint
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.outlined.ArrowBackIosNew
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavController
+import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
+import in2000.prosjektoppgave.team_22.ui.components.DeleteDialog
+import in2000.prosjektoppgave.team_22.ui.favorites.FavoritesViewModel
+import in2000.prosjektoppgave.team_22.ui.theme.Primary
+import in2000.prosjektoppgave.team_22.ui.theme.Secondary
+import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
+
+@SuppressLint("UnrememberedGetBackStackEntry")
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun EditRoofsScreen(
+    modifier: Modifier,
+    navController: NavController
+) {
+    //maybe forandre dette? kan hende det er slow?
+    // https://stackoverflow.com/questions/72303701/shared-view-model-in-android-compose-project-while-using-hilt-for-dependency-inj
+    val parentEntry = remember { navController.getBackStackEntry("FavoritesScreen") }
+    val viewModel: FavoritesViewModel = hiltViewModel(parentEntry)
+
+
+    val chosenFavorite = viewModel.chosenFavorite.collectAsState()
+    val openDeleteDialog = remember { mutableStateOf(false) }
+    val openConfirmationDialog = remember { mutableStateOf(false) }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Primary),
+        horizontalAlignment = Alignment.CenterHorizontally
+
+    ) {
+
+        TopAppBar(
+            title = {Text("")},
+            navigationIcon = {
+                IconButton(onClick = { navController.navigate("FavoritesScreen") }) {
+                    Icon(
+                        imageVector = Icons.Outlined.ArrowBackIosNew,
+                        contentDescription = "Arrow Back"
+                    )
+                }
+            },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
+        )
+
+        Spacer(Modifier.padding(20.dp))
+        Text("Rediger Tak", color = Tertiary, fontWeight = FontWeight.Bold, fontSize = 32.sp)
+
+        Spacer(Modifier.padding(20.dp))
+
+        if (chosenFavorite.value.panels.isNotEmpty()) {
+
+            val chosenRoof = remember { mutableStateOf(chosenFavorite.value.panels[0])}
+
+            chosenFavorite.value.panels.forEach {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(0.9F)
+                        .background(Secondary, shape = RoundedCornerShape(5.dp))
+                        .padding(5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+
+                    Text(it.id,
+                        modifier = Modifier
+                        .weight(1f)
+                        .padding(start = 12.dp))
+
+                    //Buttons
+                    Row (
+                        modifier = Modifier.padding(3.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+
+                    ) {
+                        //edit button
+                        IconButton(
+                            modifier = Modifier.background(color = Color(0xFFA3CBCE), shape = RoundedCornerShape(5.dp)),
+                            onClick = {},
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Edit,
+                                contentDescription = "Deletion",
+                                tint = Color.Black
+                            )
+                        }
+
+
+                        //delete button
+                        IconButton(
+                            modifier = Modifier.background(color = Color(0xFFFF9773), shape = RoundedCornerShape(5.dp)),
+                            onClick = {
+                                chosenRoof.value = it
+                                openDeleteDialog.value = true
+                                },
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Delete,
+                                contentDescription = "Deletion",
+                                tint = Color.Black
+                            )
+                        }
+                    }
+                }
+                Spacer(Modifier.padding(10.dp))
+            }
+
+            if (openDeleteDialog.value) {
+                DeleteDialog(
+                    onDismissRequest = {openDeleteDialog.value = false},
+                    onConfirmation = {
+
+                        chosenFavorite.value.panels.remove(chosenRoof.value)
+                        viewModel.editFavorite(chosenFavorite.value)
+
+                        openDeleteDialog.value = false
+                        openConfirmationDialog.value = true
+
+                    },
+                    dialogTitle = "Slett \"${chosenRoof.value.id}\"",
+                    dialogText = "Er du sikker på at du vil slette denne takoverflaten?"
+                )
+            }
+
+            if (openConfirmationDialog.value) {
+                ConfirmationDialog(onDismissRequest = { openConfirmationDialog.value = false }, text = "Takoverflate slettet.")
+            }
+
+        } else {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(text = "Denne favoritten har ingen lagrede tak. ", color = Color.Black, fontSize = 20.sp)
+
+            }
+
+        }
+
+
+    }
+
+}
+
+
