@@ -9,14 +9,18 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -25,9 +29,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.MenuAnchorType.Companion.PrimaryNotEditable
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +50,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import androidx.hilt.navigation.compose.hiltViewModel
 import in2000.prosjektoppgave.team_22.ui.favorites.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.ui.theme.Primary
@@ -66,9 +73,16 @@ fun FavoritesScreen(
     */
 
     var isExpanded by remember { mutableStateOf(false) }
+    val openDeleteDialog = remember { mutableStateOf(false) }
+    val openConfirmationDialog = remember { mutableStateOf(false) }
+
     val chosenFavorite = roomViewModel.chosenFavorite.collectAsState()
     val allFavorites = roomViewModel.allFavorites.collectAsState()
     val rotation by animateFloatAsState(if (isExpanded) 180f else 0f)
+
+    if (allFavorites.value.isNotEmpty() && chosenFavorite.value.savedName.isBlank()) {
+        roomViewModel.selectFavorite(allFavorites.value[0])
+    }
 
     //Screen
     Column(
@@ -79,99 +93,104 @@ fun FavoritesScreen(
 
     ) {
 
-        Spacer(modifier = Modifier.padding(8.dp))
+        if (allFavorites.value.isNotEmpty()) {
 
-        ExposedDropdownMenuBox(
-            expanded = isExpanded,
-            onExpandedChange = { isExpanded = it },
-            modifier = Modifier.fillMaxWidth(0.5F)
+            Spacer(modifier = Modifier.padding(8.dp))
 
-        ) {
-
-            BasicTextField (
-                state = TextFieldState(chosenFavorite.value.savedName),
-                modifier = Modifier.menuAnchor(type = MenuAnchorType.PrimaryNotEditable, enabled = true)
-                    .background(Color.Transparent),
-
-                textStyle = TextStyle(
-                    fontSize = 28.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Tertiary,
-                    textAlign = TextAlign.Center
-                ),
-                enabled = false,
-                lineLimits = TextFieldLineLimits.SingleLine,
-
-                decorator = { innerTextField: @Composable () -> Unit ->
-                    Box(
-                        modifier = Modifier.fillMaxWidth(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        innerTextField()
-
-                        Icon(
-                            imageVector = Icons.Default.KeyboardArrowDown,
-                            contentDescription = "Dropdown",
-                            modifier = Modifier.rotate(rotation)
-                                .align(Alignment.CenterEnd)
-                                .padding(end = 12.dp),
-                            tint = Color.Black
-                        )
-                    }
-                }
-            )
-
-            ExposedDropdownMenu(
+            ExposedDropdownMenuBox(
                 expanded = isExpanded,
-                onDismissRequest = {isExpanded = false}
+                onExpandedChange = { isExpanded = it },
+                modifier = Modifier.fillMaxWidth(0.5F)
+
             ) {
 
-                if (allFavorites.value.isEmpty()) {
-                    DropdownMenuItem(
-                        text = {
-                            Box(
-                                modifier = Modifier.fillMaxWidth(),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text("No favorites found", textAlign = TextAlign.Center)
-                            }
-
-                       },
-                        onClick = {},
-                        enabled = false,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(Color.Transparent)
+                BasicTextField(
+                    state = TextFieldState(chosenFavorite.value.savedName),
+                    modifier = Modifier.menuAnchor(
+                        type = MenuAnchorType.PrimaryNotEditable,
+                        enabled = true
                     )
-                } else {
-                    allFavorites.value.forEach {
+                        .background(Color.Transparent),
+
+                    textStyle = TextStyle(
+                        fontSize = 28.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Tertiary,
+                        textAlign = TextAlign.Center
+                    ),
+                    enabled = false,
+                    lineLimits = TextFieldLineLimits.SingleLine,
+
+                    decorator = { innerTextField: @Composable () -> Unit ->
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            innerTextField()
+
+                            Icon(
+                                imageVector = Icons.Default.KeyboardArrowDown,
+                                contentDescription = "Dropdown",
+                                modifier = Modifier.rotate(rotation)
+                                    .align(Alignment.CenterEnd)
+                                    .padding(end = 12.dp),
+                                tint = Color.Black
+                            )
+                        }
+                    }
+                )
+
+                ExposedDropdownMenu(
+                    expanded = isExpanded,
+                    onDismissRequest = { isExpanded = false }
+                ) {
+
+                    if (allFavorites.value.isEmpty()) {
                         DropdownMenuItem(
                             text = {
                                 Box(
                                     modifier = Modifier.fillMaxWidth(),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text(it.savedName)
+                                    Text("No favorites found", textAlign = TextAlign.Center)
                                 }
-                            },
 
-                            onClick = {
-                                roomViewModel.selectFavorite(it)
-                                isExpanded = false
-                            }
+                            },
+                            onClick = {},
+                            enabled = false,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(Color.Transparent)
                         )
+                    } else {
+                        allFavorites.value.forEach {
+                            DropdownMenuItem(
+                                text = {
+                                    Box(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(it.savedName)
+                                    }
+                                },
+
+                                onClick = {
+                                    roomViewModel.selectFavorite(it)
+                                    isExpanded = false
+                                }
+                            )
+                        }
                     }
                 }
             }
-        }
 
-        if (allFavorites.value.isNotEmpty()) {
+
 
             Spacer(modifier = Modifier.padding(8.dp))
             Text("${chosenFavorite.value.address}\n${chosenFavorite.value.postcode}, ${chosenFavorite.value.city}")
 
             Spacer(Modifier.padding(20.dp))
-            Column (
+            Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -183,9 +202,19 @@ fun FavoritesScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
 
                     ) {
-                    Text("Forventet årlig strøm:", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(
+                        "Forventet årlig strøm:",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
                     Spacer(Modifier.padding(4.dp))
-                    Text(" kWh", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                        "${chosenFavorite.value.powerGenerated} kWh",
+                        color = Color.White,
+                        fontSize = 32.sp,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
 
                 Spacer(Modifier.padding(16.dp))
@@ -197,77 +226,178 @@ fun FavoritesScreen(
                         .padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Text("Forventet årlig sparing:",  fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(
+                        "Forventet årlig sparing:",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
                     Spacer(Modifier.padding(4.dp))
-                    Text("KR", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold)
+                    Text("${chosenFavorite.value.moneySaved} KR", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold)
                 }
             }
 
-        }
+            Spacer(Modifier.padding(20.dp))
 
-        Spacer(Modifier.padding(20.dp))
+            // andre knapper
 
-        // andre knapper
-
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            val buttonDistance = 5;
-            Button(
-                onClick = {},
-                modifier = Modifier
-                    .fillMaxWidth(0.9F)
-                    //.background(color = Tertiary, shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp))
-                    .padding(vertical = 10.dp),
-                //shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                val buttonDistance = 5;
+                Button(
+                    onClick = {},
+                    modifier = Modifier
+                        .fillMaxWidth(0.9F)
+                        //.background(color = Tertiary, shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp))
+                        .padding(vertical = 10.dp),
+                    //shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
                 ) {
-                Text(text= "Rediger", color = Color.Black, fontSize = 20.sp)
+                    Text(text = "Rediger", color = Color.Black, fontSize = 20.sp)
+                }
+
+                Spacer(Modifier.padding(buttonDistance.dp))
+
+                Button(
+                    onClick = {},
+                    modifier = Modifier
+                        .fillMaxWidth(0.9F)
+                        //.background(color = Tertiary)
+                        .padding(vertical = 10.dp),
+                    shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
+                ) {
+                    Text(text = "Mer Informasjon", color = Color.Black, fontSize = 20.sp)
+                }
+
+                Spacer(Modifier.padding(buttonDistance.dp))
+
+                Button(
+                    onClick = {},
+                    modifier = Modifier
+                        .fillMaxWidth(0.9F)
+                        //.background(color = Tertiary)
+                        .padding(vertical = 10.dp),
+                    shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
+                ) {
+                    Text(text = "Sparing", color = Color.Black, fontSize = 20.sp)
+                }
+                Spacer(Modifier.padding(buttonDistance.dp))
+
+                Button(
+                    onClick = {
+                        openDeleteDialog.value = true
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth(0.9F)
+                        //.background(color = Tertiary)
+                        .padding(vertical = 10.dp),
+                    shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
+                ) {
+                    Text(text = "Slett", color = Color.Black, fontSize = 20.sp)
+                }
+
             }
-
-            Spacer(Modifier.padding(buttonDistance.dp))
-
-            Button(
-                onClick = {},
+        } else {
+            Box(
                 modifier = Modifier
-                    .fillMaxWidth(0.9F)
-                    //.background(color = Tertiary)
-                    .padding(vertical = 10.dp),
-                shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
+                    .fillMaxSize(),
+                contentAlignment = Alignment.Center
             ) {
-                Text(text= "Mer Informasjon", color = Color.Black, fontSize = 20.sp)
+                Text(text = "Du har ingen lagrede favoritter.", color = Color.Black, fontSize = 20.sp)
+
             }
-
-            Spacer(Modifier.padding(buttonDistance.dp))
-
-            Button(
-                onClick = {},
-                modifier = Modifier
-                    .fillMaxWidth(0.9F)
-                    //.background(color = Tertiary)
-                    .padding(vertical = 10.dp),
-                shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
-            ) {
-                Text(text= "Sparing", color = Color.Black, fontSize = 20.sp)
-            }
-            Spacer(Modifier.padding(buttonDistance.dp))
-
-            Button(
-                onClick = {},
-                modifier = Modifier
-                    .fillMaxWidth(0.9F)
-                    //.background(color = Tertiary)
-                    .padding(vertical = 10.dp),
-                shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
-            ) {
-                Text(text= "Slett", color = Color.Black, fontSize = 20.sp)
-            }
-
-
 
         }
+    }
 
+    if (openDeleteDialog.value) {
+        DeleteDialog(
+            onDismissRequest = {openDeleteDialog.value = false},
+            onConfirmation = {
+                roomViewModel.deleteFavorite(chosenFavorite.value)
+                openDeleteDialog.value = false
+                val rest = allFavorites.value.filterNot{it.uid == chosenFavorite.value.uid }
+                if (rest.isNotEmpty()) {
+                    roomViewModel.selectFavorite(rest[0])
+                }
+                openConfirmationDialog.value = true
 
+            },
+            dialogTitle = "Slett ${chosenFavorite.value.savedName}",
+            dialogText = "Er du sikker på at du vil slette denne favoritten?"
+        )
+    }
+
+    if (openConfirmationDialog.value) {
+        ConfirmationDialog(onDismissRequest = { openConfirmationDialog.value = false })
+    }
+}
+
+@Composable
+fun DeleteDialog(
+    onDismissRequest: () -> Unit,
+    onConfirmation: () -> Unit,
+    dialogTitle: String,
+    dialogText: String,
+) {
+
+    AlertDialog(
+        icon = {
+            Icon(
+                imageVector = Icons.Default.Info,
+                contentDescription = "Deletion",
+                tint = Color.Black
+            )
+        },
+        title = {
+            Text(dialogTitle)
+        },
+        text = {
+            Text(dialogText)
+        },
+        onDismissRequest = {
+            onDismissRequest()
+        },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    onConfirmation()
+                }
+            ) {
+                Text("Slett", color = Color.Red)
+            }
+        },
+        dismissButton = {
+            TextButton(
+                onClick = {
+                    onDismissRequest()
+                }
+            ) {
+                Text("Avbryt", color = Color.Black)
+            }
+        }
+    )
+}
+
+@Composable
+fun ConfirmationDialog(onDismissRequest: () -> Unit) {
+    Dialog(onDismissRequest = { onDismissRequest() }) {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(200.dp)
+                .padding(16.dp),
+            shape = RoundedCornerShape(16.dp),
+        ) {
+            Text(
+                text = "Favoritt slettet.",
+                modifier = Modifier
+                    .fillMaxSize()
+                    .wrapContentSize(Alignment.Center),
+                textAlign = TextAlign.Center,
+            )
+        }
     }
 }
 
