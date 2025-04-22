@@ -187,7 +187,7 @@ fun FavoritesScreen(
 
 
             Spacer(modifier = Modifier.padding(8.dp))
-            Text("${chosenFavorite.value.address}\n${chosenFavorite.value.postcode}, ${chosenFavorite.value.city}")
+            Text("${chosenFavorite.value.address}\n${chosenFavorite.value.postcode}, ${chosenFavorite.value.city}", color = Color.Gray)
 
             Spacer(Modifier.padding(20.dp))
             Column(
@@ -205,7 +205,7 @@ fun FavoritesScreen(
                     Text(
                         "Forventet årlig strøm:",
                         fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
+                        //fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
                     Spacer(Modifier.padding(4.dp))
@@ -229,7 +229,7 @@ fun FavoritesScreen(
                     Text(
                         "Forventet årlig sparing:",
                         fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
+                        //fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
                     Spacer(Modifier.padding(4.dp))
@@ -294,7 +294,7 @@ fun FavoritesScreen(
                         .padding(vertical = 10.dp),
                     shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
                 ) {
-                    Text(text = "Slett", color = Color.Black, fontSize = 20.sp)
+                    Text(text = "Slett", color = Color.Red, fontSize = 20.sp)
                 }
 
             }
@@ -324,7 +324,7 @@ fun FavoritesScreen(
                 openConfirmationDialog.value = true
 
             },
-            dialogTitle = "Slett ${chosenFavorite.value.savedName}",
+            dialogTitle = "Slett \"${chosenFavorite.value.savedName}\"",
             dialogText = "Er du sikker på at du vil slette denne favoritten?"
         )
     }
