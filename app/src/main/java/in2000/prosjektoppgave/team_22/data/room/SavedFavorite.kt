@@ -19,7 +19,7 @@ data class SavedFavorite(
     val postcode : String = "",
     var powerGenerated: Double = 0.0,
     var moneySaved : Double = 0.0,
-    val panels: List<SavedPanel> = emptyList()
+    val panels: MutableList<SavedPanel> = mutableListOf()
 )
 
 
