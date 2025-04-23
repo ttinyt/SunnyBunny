@@ -31,7 +31,7 @@ class FavoritesViewModel @Inject constructor (
         SavedPanel(id = "2", area = 3.0, angle = 0.0, direction = 74.0),
     )
 
-    private val address1 : SavedFavorite = SavedFavorite(uid = 1, savedName = "hytte men tester langt navn", city= "Alvdal", postcode = "2560", isResidency = false, address = "Hytteveien 43", panels = panelliste, powerGenerated = 11832.9, moneySaved = 3450.9)
+    private val address1 : SavedFavorite = SavedFavorite(uid = 1, savedName = "hytte men tester langt navn", city= "Alvdal", postcode = "2560", isResidency = false, address = "Hytteveien 43", panels = mutableListOf(panelliste[0], panelliste[1]), powerGenerated = 11832.9, moneySaved = 3450.9)
     private val address2 : SavedFavorite = SavedFavorite(uid = 2, savedName = "hjem", city = "Oslo", postcode = "0152", isResidency = true, address = "Storbygata 33", powerGenerated = 14832.9, moneySaved = 4420.2)
 
 
@@ -82,5 +82,4 @@ class FavoritesViewModel @Inject constructor (
             getAllAddresses()
         }
     }
-
 }
