@@ -4,6 +4,7 @@ import android.graphics.Rect
 import android.view.ViewTreeObserver
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -12,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -19,10 +21,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import com.google.android.gms.maps.model.CameraPosition
+import com.google.android.gms.maps.model.MapStyleOptions
 import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.MapType
@@ -30,14 +34,16 @@ import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.components.UseAddress
 import in2000.prosjektoppgave.team_22.ui.components.UserInputForCalculation
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
+import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
 
 @Composable
-fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
+fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewModel, modifier: Modifier) {
     val cameraPositionState = rememberCameraPositionState()
     val keyboardController = LocalSoftwareKeyboardController.current
     val isKeyboardVisible by keyboardVisibility()
@@ -100,6 +106,18 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
 
     // Visual component.
     Box(modifier = Modifier.fillMaxSize()) {
+
+        val context = LocalContext.current
+        val isDarkMode = sharedViewModel.isDarkTheme.collectAsState()
+        val mapStyleOptions = remember {
+            if (isDarkMode.value){
+                MapStyleOptions.loadRawResourceStyle(context, R.raw.map_style)
+            }
+            else {
+                null
+            }
+        }
+
         GoogleMap(
             modifier = Modifier
                 .fillMaxSize()
@@ -123,7 +141,8 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
                 mapType = mapType,
                 isBuildingEnabled = true,
                 minZoomPreference = 10f,
-                maxZoomPreference = 20f
+                maxZoomPreference = 20f,
+                mapStyleOptions = mapStyleOptions
             ),
         ) {
             // Show marker at selected location
