@@ -1,8 +1,7 @@
 package in2000.prosjektoppgave.team_22
 
+import android.annotation.SuppressLint
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
@@ -12,12 +11,12 @@ import in2000.prosjektoppgave.team_22.ui.screens.AboutUsScreen
 import in2000.prosjektoppgave.team_22.ui.screens.CalculationInfoScreen
 import in2000.prosjektoppgave.team_22.ui.screens.ElectricitySubsidyScreen
 import in2000.prosjektoppgave.team_22.ui.screens.Favoritter
-import in2000.prosjektoppgave.team_22.ui.screens.SettingsScreen
 import in2000.prosjektoppgave.team_22.ui.screens.MapScreen
-import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
+import in2000.prosjektoppgave.team_22.ui.screens.SettingsScreen
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
 
+@SuppressLint("SuspiciousIndentation")
 @Composable
 fun Navigation(navController: NavHostController, modifier: Modifier) {
     /* Checks if there are any favorites saved in database.
@@ -35,10 +34,6 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
 
     //Shared viewmodel
     val sharedViewModel: SettingsScreenViewModel = hiltViewModel()
-    //val isDarkMode by sharedViewModel.isDarkTheme.collectAsState()
-
-    // Navigation routes
-    //Team_22Theme (darkTheme = isDarkMode) {
 
         NavHost(
             navController = navController,
