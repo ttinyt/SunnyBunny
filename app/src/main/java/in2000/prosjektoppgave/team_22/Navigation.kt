@@ -35,10 +35,10 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
 
     //Shared viewmodel
     val sharedViewModel: SettingsScreenViewModel = hiltViewModel()
-    val isDarkMode by sharedViewModel.isDarkTheme.collectAsState()
+    //val isDarkMode by sharedViewModel.isDarkTheme.collectAsState()
 
     // Navigation routes
-    Team_22Theme (darkTheme = isDarkMode) {
+    //Team_22Theme (darkTheme = isDarkMode) {
 
         NavHost(
             navController = navController,
@@ -66,4 +66,3 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
             }
         }
     }
-}
