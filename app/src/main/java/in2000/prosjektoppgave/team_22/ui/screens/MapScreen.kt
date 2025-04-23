@@ -105,7 +105,7 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
     }
 
     // Visual component.
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(modifier = modifier.fillMaxSize()) {
 
         val context = LocalContext.current
         val isDarkMode = sharedViewModel.isDarkTheme.collectAsState()
@@ -120,8 +120,8 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
 
         GoogleMap(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(bottom = 50.dp),
+                .fillMaxSize(),
+                //.padding(bottom = 50.dp),
             cameraPositionState = cameraPositionState,
             onMapClick = { latLng ->
                 hideAllOnScreenComponents() // Hide all components when map is clicked
