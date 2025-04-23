@@ -36,7 +36,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -47,7 +46,6 @@ fun SettingsScreen (navController: NavController, viewModel: SettingsScreenViewM
     val isDarkMode by viewModel.isDarkTheme.collectAsState()
 
     //The whole screen itself
-    Team_22Theme (darkTheme = isDarkMode) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -99,7 +97,6 @@ fun SettingsScreen (navController: NavController, viewModel: SettingsScreenViewM
             }
         }
     }
-}
 
 @Composable
 fun SettingsItem(

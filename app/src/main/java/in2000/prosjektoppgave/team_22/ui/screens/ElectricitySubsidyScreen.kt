@@ -115,6 +115,7 @@ fun ElectricitySubsidyScreen (navController: NavController){
         OpenEnovaLink()
 
         Spacer(modifier = Modifier.weight(1f))
+
     }
 }
 

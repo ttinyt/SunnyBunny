@@ -1,0 +1,26 @@
+@startuml frost
+
+participant MasterRepository
+participant ApiInitializer
+participant ClimateRepository
+participant ClimateDataSource
+
+MasterRepository ->> ApiInitializer: Initializes Frost API
+
+MasterRepository ->> ClimateRepository: fetchClimateDataFromFrostAPI(latitude, longitude)
+ClimateRepository ->> ClimateDataSource: fetchMetStations(latitude, longitude)
+ClimateDataSource --> ClimateRepository: List of nearby MET stations
+Note right: If no stations found, sets data to null
+
+ClimateRepository ->> ClimateDataSource: fetchMeanAirTemperatureMonthly(Station IDs, interval)
+ClimateDataSource --> ClimateRepository: MeanAirTemperature
+
+ClimateRepository ->> ClimateDataSource: fetchMeanCloudAreaFractionMonthly(Station IDs, interval)
+ClimateDataSource --> ClimateRepository: MeanCloudAreaFractionMonthly
+
+ClimateRepository ->> ClimateDataSource: fetchMeanSnowThicknessMonthly(Station IDs, interval)
+ClimateDataSource --> ClimateRepository: MeanSurfaceSnowThicknessMonthly
+
+ClimateRepository --> MasterRepository: Returns weather data object
+
+@enduml
