@@ -150,23 +150,22 @@ class MapViewModel @Inject constructor(
     }
 
     // Get average energy price for given parameters
-    fun getAvgEnergyPrice(
+    fun getYearlyAvgPrice(
         priceZone: String,
-        day: String,
-        month: String,
+        //day: String,
+        //month: String,
         year: String,
         onResult: (Double) -> Unit
     ) {
         viewModelScope.launch {
             val result = masterRepository.getAvgEnergyPrice(
                 priceZone = priceZone,
-                day = day,
-                month = month,
                 year = year
             )
             onResult(result)
         }
     }
+
 }
 
 // Data class holding location information

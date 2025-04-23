@@ -193,10 +193,10 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
                     latitude = it.latLng.latitude,
                     longitude = it.latLng.longitude,
                     onCalculateClicked = { area, angle, azimuth ->
-                        mapViewModel.getAvgEnergyPrice(
+                        mapViewModel.getYearlyAvgPrice(
                             priceZone = "NO1",
-                            day = "01",
-                            month = "04",
+                            //day = "01",
+                            //month = "04",
                             year = "2024"
                         ) { energyPrice ->
                             mapViewModel.calculateYearlyEnergyProduction(
