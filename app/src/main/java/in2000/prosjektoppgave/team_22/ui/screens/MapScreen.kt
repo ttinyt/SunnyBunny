@@ -1,3 +1,5 @@
+@file:Suppress("DEPRECATION")
+
 package in2000.prosjektoppgave.team_22.ui.screens
 
 import android.content.pm.PackageManager
@@ -30,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.model.CameraPosition
+import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.Marker
@@ -41,13 +44,20 @@ import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.components.UserInputForCalculation
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 @Composable
 fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
-    val context = LocalContext.current
-    val cameraPositionState = rememberCameraPositionState()
+
+    val mapLoadStartTime = remember { System.currentTimeMillis() }
+    val searchLoadStartTime = remember { System.currentTimeMillis() }
+
+    val context = LocalContext.current.applicationContext
+    val cameraPositionState = rememberCameraPositionState {
+        position = CameraPosition.fromLatLngZoom(LatLng(59.911491, 10.757933), 10f) // Oslo
+    }
     val fusedLocationClient = remember { LocationServices.getFusedLocationProviderClient(context) }
     val keyboardController = LocalSoftwareKeyboardController.current
     val isKeyboardVisible by keyboardVisibility()
@@ -55,7 +65,9 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
     // State for UI
     var mapClicked by remember { mutableStateOf(false) }
     var currentAddress by remember { mutableStateOf("") }
-    val geocoder = remember { Geocoder(context) }
+    val geocoder = remember(context) {
+        Geocoder(context)
+    }
 
     // States for components
     var showUseAddressComponent by remember { mutableStateOf(false) }
@@ -64,6 +76,12 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
 
     var estimatedPowerProduction by remember { mutableIntStateOf(0) }
     var estimatedSavedMoney by remember { mutableIntStateOf(0)}
+
+    val showMap = remember { mutableStateOf(false) }
+    val showSearch = remember { mutableStateOf(false) }
+    val showCheckMark = remember { mutableStateOf(false) }
+    val showUserInputForCalculation = remember { mutableStateOf(false) }
+    val showSavedMoney = remember { mutableStateOf(false) }
 
     // Permission handling
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -78,16 +96,24 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
 
     // Initial location permission check
     LaunchedEffect(Unit) {
+        showMap.value = true
+        delay(1000)  // Etter 300ms, vis søkefelt
+        showSearch.value = true
+        showCheckMark.value = true
+
+        withContext(Dispatchers.IO) {
         when (PackageManager.PERMISSION_GRANTED) {
             ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) -> {
                 mapViewModel.fetchUserLocation(context, fusedLocationClient)
             }
             else -> permissionLauncher.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
         }
+        }
     }
 
     // Update address when location changes and dialog is shown
     LaunchedEffect(mapViewModel.selectedLocation.value, showUseAddressComponent) {
+        withContext(Dispatchers.IO) {
         if (showUseAddressComponent) {
             mapViewModel.selectedLocation.value?.let { location ->
                 try {
@@ -101,9 +127,11 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
                 }
             }
         }
+        }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
+        if (showMap.value) {
         GoogleMap(
             modifier = Modifier
                 .fillMaxSize()
@@ -122,6 +150,12 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
                     mapClicked = true
                 }
             },
+
+            onMapLoaded = {
+                val mapLoadEndTime = System.currentTimeMillis()
+                Log.d("MapLoadTime", "Map loaded in ${mapLoadEndTime - mapLoadStartTime} ms")
+            },
+
             uiSettings = MapUiSettings(
                 zoomControlsEnabled = true,
                 zoomGesturesEnabled = true
@@ -139,7 +173,9 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
                 mapClicked = false
             }
         }
+        }
 
+        if (showSearch.value) {
         SearchFunction(
             modifier = Modifier
                 .padding(top = 64.dp)
@@ -148,7 +184,11 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
             cameraPositionState = cameraPositionState,
             onSearchCompleted = { showUseAddressComponent = true }
         )
+            val searchLoadEndTime = System.currentTimeMillis()
+            Log.d("SearchLoadTime", "Search loaded in ${searchLoadEndTime - searchLoadStartTime} ms")
+        }
 
+        if (showCheckMark.value) {
         CheckMark(
             address = currentAddress,
             latitude = mapViewModel.selectedLocation.value?.latitude ?: 0.0,
@@ -163,7 +203,9 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
                 .align(Alignment.BottomEnd)
                 .padding(end = 16.dp, bottom = 190.dp)
         )
+        }
 
+        if (showUserInputForCalculation.value) {
         if (showUserInputForCalculationComponent) {
             mapViewModel.selectedLocation.value?.let { location ->
                 UserInputForCalculation(
@@ -198,7 +240,9 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
                 )
             }
         }
+        }
 
+        if (showSavedMoney.value) {
         if (showSavedMoneyComponent) {
             mapViewModel.selectedLocation.value?.let { location ->
                 ShowSavedMoney(
@@ -213,6 +257,7 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
                 )
             }
         }
+    }
     }
 }
 
