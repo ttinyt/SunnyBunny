@@ -5,6 +5,7 @@ data class SavedPanel(
     val name: String = "",
     val area: Double = 0.0,
     val angle: Double = 0.0,
-    val direction: Double = 0.0 // degrees?
+    val direction: Double = 0.0, // degrees?
+    var yearlyPower: Double = 0.0,
 
 )
