@@ -6,9 +6,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.BottomAppBar
@@ -28,7 +30,7 @@ fun BottomBar(navController: NavHostController) {
 
     val favoriteIcon = remember { mutableStateOf(Icons.Outlined.FavoriteBorder) }
     val mapIcon = remember { mutableStateOf(Icons.Outlined.Map) }
-    val settingsIcon = remember { mutableStateOf(Icons.Outlined.Settings) }
+    val settingsIcon = remember { mutableStateOf(Icons.Outlined.Info) }
 
     val onItemSelected: (String) -> Unit
 
@@ -47,7 +49,7 @@ fun BottomBar(navController: NavHostController) {
                     onClick = { navController.navigate("Favoritter")
                         favoriteIcon.value = Icons.Default.Favorite
                         mapIcon.value = Icons.Outlined.Map
-                        settingsIcon.value = Icons.Outlined.Settings
+                        settingsIcon.value = Icons.Outlined.Info
                     },
                     modifier = Modifier.weight(1f)
                 ) {
@@ -58,7 +60,7 @@ fun BottomBar(navController: NavHostController) {
                     onClick = { navController.navigate("MapScreen")
                         favoriteIcon.value = Icons.Outlined.FavoriteBorder
                         mapIcon.value = Icons.Default.Map
-                        settingsIcon.value = Icons.Outlined.Settings},
+                        settingsIcon.value = Icons.Outlined.Info},
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(mapIcon.value, contentDescription = "Map", tint = MaterialTheme.colorScheme.onBackground)
@@ -68,7 +70,7 @@ fun BottomBar(navController: NavHostController) {
                     onClick = { navController.navigate("SettingsScreen")
                         favoriteIcon.value = Icons.Outlined.FavoriteBorder
                         mapIcon.value = Icons.Outlined.Map
-                        settingsIcon.value = Icons.Default.Settings},
+                        settingsIcon.value = Icons.Default.Info},
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(settingsIcon.value, contentDescription = "Settings", tint = MaterialTheme.colorScheme.onBackground)
