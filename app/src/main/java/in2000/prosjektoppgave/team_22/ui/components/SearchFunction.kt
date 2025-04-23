@@ -54,7 +54,7 @@ fun SearchFunction(
     Box(
         modifier = modifier
             .padding(horizontal = 20.dp)
-            .widthIn(min = 200.dp, max = 500.dp)
+            .widthIn(min = 200.dp, max = 1000.dp)
             .wrapContentWidth()
             .background(color = Color(0xFFFDF3D0), shape = RoundedCornerShape(28.dp))
             .padding(horizontal = 16.dp, vertical = 18.dp)
@@ -66,6 +66,8 @@ fun SearchFunction(
                     hint = "Adresse..."
                     setTextColor(Color.Black.toArgb())
                     setHintTextColor(Color.Black.copy(alpha = 0.6f).toArgb())
+
+                    //Makes the text from the Search function not go over the Search Icon
                     val density = ctx.resources.displayMetrics.density
                     val startPadding = (16 * density).toInt()
                     val endPadding = (48 * density).toInt()
