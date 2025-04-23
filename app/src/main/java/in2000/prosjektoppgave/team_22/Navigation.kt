@@ -35,29 +35,29 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
     //Shared viewmodel
     val sharedViewModel: SettingsScreenViewModel = hiltViewModel()
 
-        NavHost(
-            navController = navController,
-            startDestination = homeScreenString
-        ) {
-            composable("MapScreen") {
-                val viewModel: MapViewModel = hiltViewModel()
-                MapScreen(viewModel, sharedViewModel, modifier)
-            }
-            composable("SettingsScreen") {
-                //val settingsViewModel: SettingsScreenViewModel = hiltViewModel()
-                SettingsScreen(navController, sharedViewModel)
-            }
-            composable("AboutUsScreen") {
-                AboutUsScreen(navController)
-            }
-            composable("ElectricitySubsidyScreen") {
-                ElectricitySubsidyScreen(navController)
-            }
-            composable("CalculationInfoScreen") {
-                CalculationInfoScreen(navController)
-            }
-            composable("Favoritter") {
-                Favoritter(navController)
-            }
+    NavHost(
+        navController = navController,
+        startDestination = homeScreenString
+    ) {
+        composable("MapScreen") {
+            val viewModel: MapViewModel = hiltViewModel()
+            MapScreen(viewModel, sharedViewModel, modifier)
+        }
+        composable("SettingsScreen") {
+            //val settingsViewModel: SettingsScreenViewModel = hiltViewModel()
+            SettingsScreen(navController, sharedViewModel)
+        }
+        composable("AboutUsScreen") {
+            AboutUsScreen(navController)
+        }
+        composable("ElectricitySubsidyScreen") {
+            ElectricitySubsidyScreen(navController)
+        }
+        composable("CalculationInfoScreen") {
+            CalculationInfoScreen(navController)
+        }
+        composable("Favoritter") {
+            Favoritter(navController)
         }
     }
+}
