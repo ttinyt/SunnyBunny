@@ -17,6 +17,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import in2000.prosjektoppgave.team_22.data.MasterRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.util.Locale
@@ -34,24 +35,40 @@ class MapViewModel @Inject constructor(): ViewModel(){
 
     // Function to fetch the user's location and update the state
     fun fetchUserLocation(context: Context, fusedLocationClient: FusedLocationProviderClient) {
-        // Check if the location permission is granted
-        if (ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-            try {
-                // Fetch the last known location
-                fusedLocationClient.lastLocation.addOnSuccessListener { location ->
+        if (ContextCompat.checkSelfPermission(
+                context,
+                android.Manifest.permission.ACCESS_FINE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED
+        ) {
+            viewModelScope.launch(Dispatchers.IO) {
+                try {
+                    val location = getLastKnownLocation(fusedLocationClient)
                     location?.let {
-                        // Update the user's location in the state
                         val userLatLng = LatLng(it.latitude, it.longitude)
                         _selectedLocation.value = userLatLng
-                    }
+                    } ?: Timber.e("Location is null")
+                } catch (e: SecurityException) {
+                    Timber.e("Permission for location access was revoked: ${e.localizedMessage}")
                 }
-            } catch (e: SecurityException) {
-                Timber.e("Permission for location access was revoked: ${e.localizedMessage}")
             }
         } else {
             Timber.e("Location permission is not granted.")
         }
     }
+
+    @androidx.annotation.RequiresPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
+    suspend fun getLastKnownLocation(fusedLocationClient: FusedLocationProviderClient): android.location.Location? =
+        suspendCancellableCoroutine {
+            continuation ->
+            fusedLocationClient.lastLocation
+                .addOnSuccessListener { location ->
+                    continuation.resume(location) {}
+                }
+                .addOnFailureListener { e ->
+                    continuation.resume(null) {}
+                    Timber.e("Failed to get location: ${e.localizedMessage}")
+                }
+        }
 
     // Function to geocode the selected place and update the selected location state
     fun selectLocation(selectedPlace: String, context: Context) {
