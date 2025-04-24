@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -51,7 +52,7 @@ fun UseAddress(address: String, latitude: Double, longitude: Double, onUseAddres
                     lineHeight = 20.sp,
                     fontWeight = FontWeight(500),
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF000000),
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             )
             Button(
@@ -69,7 +70,7 @@ fun UseAddress(address: String, latitude: Double, longitude: Double, onUseAddres
                         fontSize = Variables.LabelLargeSize,
                         lineHeight = Variables.LabelLargeLineHeight,
                         fontWeight = FontWeight(500),
-                        color = Color(0xFF000000),
+                        color = MaterialTheme.colorScheme.onBackground,
                         textAlign = TextAlign.Center,
                         letterSpacing = Variables.LabelLargeTracking,
                     )
