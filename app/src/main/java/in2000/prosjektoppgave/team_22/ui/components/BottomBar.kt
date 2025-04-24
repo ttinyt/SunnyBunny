@@ -6,13 +6,20 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -20,15 +27,16 @@ import androidx.navigation.NavHostController
 
 @Composable
 fun BottomBar(navController: NavHostController) {
-    val favoriteIcon = Icons.Default.Favorite
-    val mapIcon = Icons.Default.Map
-    val settingsIcon = Icons.Default.Settings
+
+    val favoriteIcon = remember { mutableStateOf(Icons.Outlined.FavoriteBorder) }
+    val mapIcon = remember { mutableStateOf(Icons.Outlined.Map) }
+    val settingsIcon = remember { mutableStateOf(Icons.Outlined.Info) }
 
     val onItemSelected: (String) -> Unit
 
     BottomAppBar(
-        modifier = Modifier
-            .height(64.dp),
+        //fjerner for å fikse bottombar overlap <3
+        modifier = Modifier.height(72.dp),
         containerColor = MaterialTheme.colorScheme.surface,
 
         content = {
@@ -38,24 +46,34 @@ fun BottomBar(navController: NavHostController) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton( // Navigation to FavoritesScreen
-                    onClick = { navController.navigate("Favoritter") },
+                    onClick = { navController.navigate("Favoritter")
+                        favoriteIcon.value = Icons.Default.Favorite
+                        mapIcon.value = Icons.Outlined.Map
+                        settingsIcon.value = Icons.Outlined.Info
+                    },
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(favoriteIcon, contentDescription = "Favorites", tint = MaterialTheme.colorScheme.onBackground)
+                    Icon(favoriteIcon.value, contentDescription = "Favorites", tint = MaterialTheme.colorScheme.onBackground)
                 }
 
                 IconButton( // Navigation to MapScreen
-                    onClick = { navController.navigate("MapScreen") },
+                    onClick = { navController.navigate("MapScreen")
+                        favoriteIcon.value = Icons.Outlined.FavoriteBorder
+                        mapIcon.value = Icons.Default.Map
+                        settingsIcon.value = Icons.Outlined.Info},
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(mapIcon, contentDescription = "Map", tint = MaterialTheme.colorScheme.onBackground)
+                    Icon(mapIcon.value, contentDescription = "Map", tint = MaterialTheme.colorScheme.onBackground)
                 }
 
                 IconButton( // Navigation to MenuScreen (Settings)
-                    onClick = { navController.navigate("SettingsScreen") },
+                    onClick = { navController.navigate("SettingsScreen")
+                        favoriteIcon.value = Icons.Outlined.FavoriteBorder
+                        mapIcon.value = Icons.Outlined.Map
+                        settingsIcon.value = Icons.Default.Info},
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(settingsIcon, contentDescription = "Settings", tint = MaterialTheme.colorScheme.onBackground)
+                    Icon(settingsIcon.value, contentDescription = "Settings", tint = MaterialTheme.colorScheme.onBackground)
                 }
             }
         }
