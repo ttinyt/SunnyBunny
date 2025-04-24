@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -66,7 +67,7 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
                     lineHeight = 20.sp,
                     fontWeight = FontWeight(500),
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF000000),
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             )
             Icon(
@@ -82,7 +83,7 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
                     lineHeight = 20.sp,
                     fontWeight = FontWeight(500),
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF000000),
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             )
             Icon(
@@ -98,7 +99,7 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
                     lineHeight = 20.sp,
                     fontWeight = FontWeight(500),
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF000000),
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             )
             Icon(
@@ -127,7 +128,7 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
                             fontSize = Variables.LabelLargeSize,
                             lineHeight = Variables.LabelLargeLineHeight,
                             fontWeight = FontWeight(500),
-                            color = Color(0xFF000000),
+                            color = MaterialTheme.colorScheme.onBackground,
                             textAlign = TextAlign.Center,
                             letterSpacing = Variables.LabelLargeTracking,
                         )
