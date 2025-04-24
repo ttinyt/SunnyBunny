@@ -39,9 +39,18 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.airbnb.lottie.compose.LottieAnimation
+import com.airbnb.lottie.compose.LottieCompositionSpec
+import com.airbnb.lottie.compose.LottieConstants
+import com.airbnb.lottie.compose.animateLottieCompositionAsState
+import com.airbnb.lottie.compose.rememberLottieComposition
+import androidx.compose.runtime.collectAsState
+import androidx.hilt.navigation.compose.hiltViewModel
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 import in2000.prosjektoppgave.team_22.ui.theme.customFontFamily
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
+import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 
 @Composable
 fun UserInputForCalculation(address: String, latitude: Double, longitude: Double, onCalculateClicked: (Double, Double, Double) -> Unit) {
@@ -55,6 +64,14 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
     //val screenWidth = configuration.screenWidthDp.dp
     //val scaleFactor = screenWidth.value / 360f // Reference width (adjust as needed)
     val singleLine = true
+    val mapViewModel: MapViewModel = hiltViewModel()
+    val isLoading by mapViewModel.isLoading.collectAsState()
+
+    // Hvis loading, vis kun animasjon (erstatter innholdet)
+    if (isLoading) {
+        Animasjon()
+    } else {
+        // Vanlig input-innhold når ikke loading
 
     Box(
         Modifier.fillMaxSize()
@@ -70,134 +87,134 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
                 .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),// * scaleFactor).dp),
             horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                modifier = Modifier
+                    .padding(bottom = 4.dp)
+                    .fillMaxWidth(),
+                text = address,
+                style = TextStyle(
+                    fontSize = (16.sp), //* scaleFactor).sp, // Scale font size
+                    fontFamily = customFontFamily,
+                    fontWeight = FontWeight.Normal,
+                    color = Color.Black
+                )
+            )
+            OutlinedTextField(
+                value = area,
+                onValueChange = { newArea -> area = newArea },
+                label = { Text("Areal takoverflate", fontSize = 16.sp, maxLines = 1) },
+                //supportingText = { Text("Hvor mange kvm er flaten panelene skal installeres på?"},
+                singleLine = singleLine,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() }),
+                colors = TextFieldDefaults.colors(
+                    unfocusedContainerColor = Color.Transparent,
+                    focusedContainerColor = Color.Transparent,
+                    focusedIndicatorColor = Tertiary,
+                    unfocusedIndicatorColor = Tertiary
+                ),
+                visualTransformation = VisualTransformation.None,
+                shape = RoundedCornerShape(size = 4.dp),
+                modifier = Modifier
+                    .width(210.dp) // Scale width
+                    //.defaultMinSize(minHeight = 25.dp) // Scale height
+                    .height(IntrinsicSize.Min)
+            )
+            Text(
+                "Hvor mange kvm er flaten panelene skal installeres på?",
+                fontSize = 12.sp, // Controls supporting text size
+                lineHeight = 12.sp, // Keeps height fixed
+                modifier = Modifier
+                    .height(30.dp) // Forces a fixed height
+                    .padding(start = 10.dp, end = 10.dp)
+
+            )
+            OutlinedTextField(
+                value = angle,
+                onValueChange = { newAngle -> angle = newAngle },
+                label = { Text("Takvinkel", fontSize = 16.sp, maxLines = 1) },
+                //supportingText = { Text("Hvordan mange grader heller taket?", fontSize = 12.sp) },
+                singleLine = singleLine,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() }),
+                colors = TextFieldDefaults.colors(
+                    unfocusedContainerColor = Color.Transparent,
+                    focusedContainerColor = Color.Transparent,
+                    focusedIndicatorColor = Tertiary,
+                    unfocusedIndicatorColor = Tertiary
+                ),
+                shape = RoundedCornerShape(size = 4.dp),
+                modifier = Modifier
+                    .width((210).dp) // Scale width
+                    //.defaultMinSize(minHeight = 25.dp) // Scale height
+                    .height(IntrinsicSize.Min)
+            )
+            Text(
+                "Hvor mange kvm er flaten panelene skal installeres på?",
+                fontSize = 12.sp, // Controls supporting text size
+                lineHeight = 12.sp, // Keeps height fixed
+                modifier = Modifier.height(30.dp) // Forces a fixed height
+            )
+            OutlinedTextField(
+                value = direction,
+                onValueChange = { newDirection -> direction = newDirection },
+                label = { Text("Retning", fontSize = 16.sp) },
+                //supportingText = { Text("Hvilken retning peker taket? ", fontSize = 12.sp) },
+                singleLine = singleLine,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() }),
+                colors = TextFieldDefaults.colors(
+                    unfocusedContainerColor = Color.Transparent,
+                    focusedContainerColor = Color.Transparent,
+                    focusedIndicatorColor = Tertiary,
+                    unfocusedIndicatorColor = Tertiary
+                ),
+                shape = RoundedCornerShape(size = 4.dp),
+                modifier = Modifier
+                    .width((210).dp) // Scale width
+                    //.defaultMinSize(minHeight = 25.dp) // Scale height
+                    .height(IntrinsicSize.Min)
+            )
+            Text(
+                "Hvilken retning peker taket?",
+                fontSize = 12.sp, // Controls supporting text size
+                lineHeight = 12.sp, // Keeps height fixed
+                modifier = Modifier.height(30.dp) // Forces a fixed height
+            )
+
+            Spacer(modifier = Modifier.weight(1f))
+            Button(
+                onClick = {
+                    val angleValue = angle.toDoubleOrNull() ?: 0.0
+                    val areaValue = area.toDoubleOrNull() ?: 0.0
+                    val azimuthValue = direction.toDoubleOrNull() ?: 0.0
+                    onCalculateClicked(areaValue, angleValue, azimuthValue)
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = Variables.Secondary),
+                modifier = Modifier
+                    .padding(bottom = 19.dp)
+                    .border(
+                        width = 1.dp,
+                        color = BorderColor,
+                        shape = RoundedCornerShape(size = 100.dp)
+                    )
+                    .fillMaxWidth(0.9f)
+                    .height(40.dp)
             ) {
                 Text(
-                    modifier = Modifier
-                        .padding(bottom = 4.dp)
-                        .fillMaxWidth(),
-                    text = address,
+                    text = "Beregn",
                     style = TextStyle(
-                        fontSize = (16.sp), //* scaleFactor).sp, // Scale font size
-                        fontFamily = customFontFamily,
-                        fontWeight = FontWeight.Normal,
-                        color = Color.Black
+                        fontSize = 16.sp,
+                        lineHeight = Variables.LabelLargeLineHeight,
+                        fontWeight = FontWeight(500),
+                        color = Color(0xFF000000),
+                        textAlign = TextAlign.Center,
+                        letterSpacing = Variables.LabelLargeTracking,
                     )
                 )
-                OutlinedTextField(
-                    value = area,
-                    onValueChange = { newArea -> area = newArea },
-                    label = { Text("Areal takoverflate", fontSize = 16.sp, maxLines = 1) },
-                    //supportingText = { Text("Hvor mange kvm er flaten panelene skal installeres på?"},
-                    singleLine = singleLine,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { keyboardController?.hide()}),
-                    colors = TextFieldDefaults.colors(
-                        unfocusedContainerColor = Color.Transparent,
-                        focusedContainerColor = Color.Transparent,
-                        focusedIndicatorColor = Tertiary,
-                        unfocusedIndicatorColor = Tertiary
-                    ),
-                    visualTransformation = VisualTransformation.None,
-                    shape = RoundedCornerShape(size = 4.dp),
-                    modifier = Modifier
-                        .width(210.dp) // Scale width
-                        //.defaultMinSize(minHeight = 25.dp) // Scale height
-                        .height(IntrinsicSize.Min)
-                )
-                Text(
-                    "Hvor mange kvm er flaten panelene skal installeres på?",
-                    fontSize = 12.sp, // Controls supporting text size
-                    lineHeight = 12.sp, // Keeps height fixed
-                    modifier = Modifier
-                        .height(30.dp) // Forces a fixed height
-                        .padding(start = 10.dp, end = 10.dp)
-
-                )
-                OutlinedTextField(
-                    value = angle,
-                    onValueChange = { newAngle -> angle = newAngle },
-                    label = { Text("Takvinkel", fontSize = 16.sp, maxLines = 1) },
-                    //supportingText = { Text("Hvordan mange grader heller taket?", fontSize = 12.sp) },
-                    singleLine = singleLine,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { keyboardController?.hide()}),
-                    colors = TextFieldDefaults.colors(
-                        unfocusedContainerColor = Color.Transparent,
-                        focusedContainerColor = Color.Transparent,
-                        focusedIndicatorColor = Tertiary,
-                        unfocusedIndicatorColor = Tertiary
-                    ),
-                    shape = RoundedCornerShape(size = 4.dp),
-                    modifier = Modifier
-                        .width((210 ).dp) // Scale width
-                        //.defaultMinSize(minHeight = 25.dp) // Scale height
-                        .height(IntrinsicSize.Min)
-                )
-                Text(
-                    "Hvor mange kvm er flaten panelene skal installeres på?",
-                    fontSize = 12.sp, // Controls supporting text size
-                    lineHeight = 12.sp, // Keeps height fixed
-                    modifier = Modifier.height(30.dp) // Forces a fixed height
-                )
-                OutlinedTextField(
-                    value = direction,
-                    onValueChange = { newDirection -> direction = newDirection },
-                    label = { Text("Retning", fontSize = 16.sp) },
-                    //supportingText = { Text("Hvilken retning peker taket? ", fontSize = 12.sp) },
-                    singleLine = singleLine,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { keyboardController?.hide()}),
-                    colors = TextFieldDefaults.colors(
-                        unfocusedContainerColor = Color.Transparent,
-                        focusedContainerColor = Color.Transparent,
-                        focusedIndicatorColor = Tertiary,
-                        unfocusedIndicatorColor = Tertiary
-                    ),
-                    shape = RoundedCornerShape(size = 4.dp),
-                    modifier = Modifier
-                        .width((210 ).dp) // Scale width
-                        //.defaultMinSize(minHeight = 25.dp) // Scale height
-                        .height(IntrinsicSize.Min)
-                )
-                Text(
-                    "Hvilken retning peker taket?",
-                    fontSize = 12.sp, // Controls supporting text size
-                    lineHeight = 12.sp, // Keeps height fixed
-                    modifier = Modifier.height(30.dp) // Forces a fixed height
-                )
-
-                Spacer(modifier = Modifier.weight(1f))
-                Button(
-                    onClick = {
-                        val angleValue = angle.toDoubleOrNull() ?: 0.0
-                        val areaValue = area.toDoubleOrNull() ?: 0.0
-                        val azimuthValue = direction.toDoubleOrNull() ?: 0.0
-                        onCalculateClicked(areaValue, angleValue, azimuthValue)
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = Variables.Secondary),
-                    modifier = Modifier
-                        .padding(bottom = 19.dp)
-                        .border(
-                            width = 1.dp,
-                            color = BorderColor,
-                            shape = RoundedCornerShape(size = 100.dp)
-                        )
-                        .fillMaxWidth(0.9f)
-                        .height(40.dp)
-                ) {
-                    Text(
-                        text = "Beregn",
-                        style = TextStyle(
-                            fontSize = 16.sp,
-                            lineHeight = Variables.LabelLargeLineHeight,
-                            fontWeight = FontWeight(500),
-                            color = Color(0xFF000000),
-                            textAlign = TextAlign.Center,
-                            letterSpacing = Variables.LabelLargeTracking,
-                        )
-                    )
-                }
             }
-
+        }
+    }
     }
 }

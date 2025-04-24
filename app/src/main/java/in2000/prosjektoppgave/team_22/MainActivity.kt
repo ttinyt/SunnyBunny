@@ -35,10 +35,7 @@ class MainActivity : ComponentActivity() {
         }
         enableEdgeToEdge()
         setContent {
-            val sharedViewModel: SettingsScreenViewModel = hiltViewModel()
-            val isDarkMode by sharedViewModel.isDarkTheme.collectAsState()
-
-            Team_22Theme (darkTheme = isDarkMode){ // VUrder å endre til Team22
+            Team_22Theme { // VUrder å endre til Team22
                 val navController = rememberNavController()
 
                 Scaffold(modifier = Modifier.fillMaxSize(),

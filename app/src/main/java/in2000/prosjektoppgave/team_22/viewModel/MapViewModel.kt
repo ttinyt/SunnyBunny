@@ -16,6 +16,8 @@ import com.google.maps.android.compose.CameraPositionState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import in2000.prosjektoppgave.team_22.data.MasterRepository
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -29,6 +31,10 @@ class MapViewModel @Inject constructor(
 ) : ViewModel() {
     private val masterRepository: MasterRepository = MasterRepository()
     private val geocoder by lazy { Geocoder(context) }
+
+    // Loading state for animasjon
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading
 
     // State to hold selected location data (coordinates + address)
     private val _selectedLocation = mutableStateOf<LocationData?>(null)
@@ -137,6 +143,7 @@ class MapViewModel @Inject constructor(
         onResult: (Double) -> Unit
     ) {
         viewModelScope.launch {
+            _isLoading.value = true //NYTT
             val result = masterRepository.getYearlyEnergyProduction(
                 latitude = latitude,
                 longitude = longitude,
@@ -146,6 +153,7 @@ class MapViewModel @Inject constructor(
             )
             Log.d("MapViewModel", "Yearly energy production: $result")
             onResult(result)
+            _isLoading.value = false //NYTT
         }
     }
 
@@ -158,11 +166,13 @@ class MapViewModel @Inject constructor(
         onResult: (Double) -> Unit
     ) {
         viewModelScope.launch {
+            _isLoading.value = true //NYTT
             val result = masterRepository.getAvgEnergyPrice(
                 priceZone = priceZone,
                 year = year
             )
             onResult(result)
+            _isLoading.value = false //NYTT
         }
     }
 
