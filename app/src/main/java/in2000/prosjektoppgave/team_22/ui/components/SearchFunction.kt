@@ -1,6 +1,5 @@
 package in2000.prosjektoppgave.team_22.ui.components
 
-import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import androidx.compose.foundation.background
@@ -144,7 +143,7 @@ fun SearchFunction(
             Icon(
                 imageVector = Icons.Default.Search,
                 contentDescription = "Search",
-                tint = Color.Black
+                tint = MaterialTheme.colorScheme.onBackground
             )
         }
     }
