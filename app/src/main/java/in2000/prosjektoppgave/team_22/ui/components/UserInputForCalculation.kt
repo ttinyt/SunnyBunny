@@ -64,7 +64,7 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
             Modifier
                 .fillMaxWidth(0.9f)
                 .fillMaxHeight(0.8f)
-                .background(color = Color(0xFFFFFFFF), shape = RoundedCornerShape(size = 28.dp))
+                .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),// * scaleFactor).dp),
@@ -175,7 +175,7 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
                         val azimuthValue = direction.toDoubleOrNull() ?: 0.0
                         onCalculateClicked(areaValue, angleValue, azimuthValue)
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = Variables.Secondary),
+                    colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary),
                     modifier = Modifier
                         .padding(bottom = 19.dp)
                         .border(

@@ -1,6 +1,5 @@
 package in2000.prosjektoppgave.team_22.ui.components
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -51,7 +50,7 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
             Modifier
                 .fillMaxWidth(0.9f)
                 .fillMaxHeight(0.8f)
-                .background(color = Color(0xFFFFFFFF), shape = RoundedCornerShape(size = 28.dp))
+                .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
             verticalArrangement = Arrangement.spacedBy(15.dp),
@@ -142,7 +141,7 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
 
             Button(
                 onClick = { /* TODO */ },
-                colors = ButtonDefaults.buttonColors(containerColor = Variables.Secondary),
+                colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary),
                 modifier = Modifier
                     .border(width = 1.dp, color = Color(0xFF000000), shape = RoundedCornerShape(size = 100.dp))
                     .padding(0.5.dp)
