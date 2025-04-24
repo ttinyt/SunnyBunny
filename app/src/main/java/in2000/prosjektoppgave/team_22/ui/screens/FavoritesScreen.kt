@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.ui.favorites.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.ui.theme.Primary
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
@@ -60,6 +61,7 @@ import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 @Composable
 fun FavoritesScreen(
     modifier: Modifier,
+    navController: NavController,
     roomViewModel: FavoritesViewModel = hiltViewModel()
 ) {
 
@@ -399,10 +401,4 @@ fun ConfirmationDialog(onDismissRequest: () -> Unit) {
             )
         }
     }
-}
-
-@Preview
-@Composable
-fun FavoriteScreenPreview() {
-    FavoritesScreen(modifier = Modifier)
 }
