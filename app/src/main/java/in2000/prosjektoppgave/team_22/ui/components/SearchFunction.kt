@@ -22,7 +22,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -63,12 +62,15 @@ fun SearchFunction(
             .background(color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(28.dp))
             .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
+        val onBackgroundColor = MaterialTheme.colorScheme.onBackground.toArgb()
+        val hintColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f).toArgb()
+
         AndroidView(
             factory = { ctx ->
                 AutoCompleteTextView(ctx).apply {
                     hint = "Adresse..."
-                    setTextColor(Color.Black.toArgb())
-                    setHintTextColor(Color.Black.copy(alpha = 0.6f).toArgb())
+                    //setTextColor(Color.Black.toArgb())
+                    //setHintTextColor(Color.Black.copy(alpha = 0.6f).toArgb())
                     setPadding(24, 0, 24, 0)
                     setAdapter(autocompleteAdapter)
                     background = null
@@ -122,6 +124,8 @@ fun SearchFunction(
             },
             // Updates the text shown to user.
             update = { view ->
+                view.setTextColor(onBackgroundColor)
+                view.setHintTextColor(hintColor)
                 if (view.text.toString() != searchText) {
                     view.setText(searchText)
                 }
