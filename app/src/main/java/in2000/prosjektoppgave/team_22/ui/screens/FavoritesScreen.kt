@@ -40,7 +40,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.components.DeleteDialog
-import in2000.prosjektoppgave.team_22.ui.favorites.FavoritesViewModel
+import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.ui.theme.Primary
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 

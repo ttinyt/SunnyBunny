@@ -1,4 +1,4 @@
-package in2000.prosjektoppgave.team_22.ui.favorites
+package in2000.prosjektoppgave.team_22.viewModel
 
 
 import androidx.lifecycle.ViewModel
