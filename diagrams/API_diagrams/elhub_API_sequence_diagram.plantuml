@@ -1,0 +1,26 @@
+@startuml elhub
+
+' NB: Jeg vet det er masse feil her!
+' Jeg har ikke fått gått gjennom og fikset.
+
+actor MasterRepository
+
+participant EnergyMunicipalityRepository
+participant EnergyMunicipalityDataSource
+participant HouseholdEnergyRepository
+participant HouseholdEnergyDataSource
+participant MunicipalityDataSource
+
+MasterRepository ->> EnergyMunicipalityRepository: getEnergyPerMunicipality(latitude, longitude, startDate, endDate)
+EnergyMunicipalityRepository ->> EnergyMunicipalityDataSource: fetchEnergyMunicipality(latitude, longitude, startDate, endDate)
+EnergyMunicipalityDataSource ->> MunicipalityDataSource: getMunicipalityId(latitude, longitude)
+MunicipalityDataSource --> EnergyMunicipalityDataSource: Municipality ID
+EnergyMunicipalityDataSource --> EnergyMunicipalityRepository: API response
+EnergyMunicipalityRepository --> MasterRepository: Energy data per municipality
+
+MasterRepository ->> HouseholdEnergyRepository: getEnergyPerPricearea(priceArea, startDate, endDate)
+HouseholdEnergyRepository ->> HouseholdEnergyDataSource: fetchEnergyPerPricearea(priceArea, startDate, endDate)
+HouseholdEnergyDataSource --> HouseholdEnergyRepository: ApiResponse
+HouseholdEnergyRepository --> MasterRepository: Energy data per price area
+
+@enduml

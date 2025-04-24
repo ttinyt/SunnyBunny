@@ -24,6 +24,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
+
 
 @Composable
 fun UseAddress(address: String, latitude: Double, longitude: Double, onUseAddressClicked: () -> Unit) {
@@ -36,7 +38,8 @@ fun UseAddress(address: String, latitude: Double, longitude: Double, onUseAddres
             Modifier
                 .fillMaxWidth(0.9f)
                 .fillMaxHeight(0.4f)
-                .background(color = Color(0xE5FFFFFF), shape = RoundedCornerShape(size = 28.dp))
+                .background(color = Color(0xFFFFFFFF), shape = RoundedCornerShape(size = 28.dp))
+                .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp)) // Tynn svart kant
                 .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
             verticalArrangement = Arrangement.spacedBy(45.dp),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -55,7 +58,7 @@ fun UseAddress(address: String, latitude: Double, longitude: Double, onUseAddres
                 onClick = { onUseAddressClicked() },
                 colors = ButtonDefaults.buttonColors(containerColor = Variables.Secondary),
                 modifier = Modifier
-                    .border(width = 1.dp, color = Color(0xFF000000), shape = RoundedCornerShape(size = 100.dp))
+                    .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
                     .padding(0.5.dp)
                     .width(132.dp)
                     .height(40.dp)

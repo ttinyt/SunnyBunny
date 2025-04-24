@@ -1,12 +1,10 @@
 package in2000.prosjektoppgave.team_22.ui.screens
 
-import android.content.pm.PackageManager
 import android.graphics.Rect
-import android.location.Geocoder
-import android.util.Log
 import android.view.ViewTreeObserver
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -15,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -26,93 +25,106 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
-import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.model.CameraPosition
+import com.google.android.gms.maps.model.MapStyleOptions
 import com.google.maps.android.compose.GoogleMap
+import com.google.maps.android.compose.MapProperties
+import com.google.maps.android.compose.MapType
 import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.components.UseAddress
 import in2000.prosjektoppgave.team_22.ui.components.UserInputForCalculation
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import timber.log.Timber
+import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
 
 @Composable
-fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
-    val context = LocalContext.current
+fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewModel, modifier: Modifier) {
     val cameraPositionState = rememberCameraPositionState()
-    val fusedLocationClient = remember { LocationServices.getFusedLocationProviderClient(context) }
     val keyboardController = LocalSoftwareKeyboardController.current
     val isKeyboardVisible by keyboardVisibility()
+    val selectedLocation by mapViewModel.selectedLocation
+    val permissionRequest by mapViewModel.permissionRequest
 
-    // State for UI
+    // State for selecting map type. NORMAL // SATELLITE // HYBRID
+    var mapType by remember { mutableStateOf(MapType.NORMAL) }
+
+    // State for checking if map is currently clicked
     var mapClicked by remember { mutableStateOf(false) }
-    var currentAddress by remember { mutableStateOf("") }
-    val geocoder = remember { Geocoder(context) }
 
-    // States for components
+    // Flags controlling which components to show
     var showUseAddressComponent by remember { mutableStateOf(false) }
-    var showUserInputForCalculationComponent by remember { mutableStateOf(false)}
+    var showUserInputForCalculationComponent by remember { mutableStateOf(false) }
     var showSavedMoneyComponent by remember { mutableStateOf(false) }
 
+    // Temporary storage for calculation results
     var estimatedPowerProduction by remember { mutableIntStateOf(0) }
-    var estimatedSavedMoney by remember { mutableIntStateOf(0)}
+    var estimatedSavedMoney by remember { mutableIntStateOf(0) }
 
     // Permission handling
     val permissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
+        ActivityResultContracts.RequestPermission()
     ) { isGranted ->
         if (isGranted) {
-            mapViewModel.fetchUserLocation(context, fusedLocationClient)
-        } else {
-            Timber.e("Location permission denied")
+            mapViewModel.fetchUserLocation()
         }
     }
 
-    // Initial location permission check
+    // Initial permission check
     LaunchedEffect(Unit) {
-        when (PackageManager.PERMISSION_GRANTED) {
-            ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) -> {
-                mapViewModel.fetchUserLocation(context, fusedLocationClient)
-            }
-            else -> permissionLauncher.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
+        mapViewModel.checkLocationPermission()
+    }
+
+    // Trigger permission request when needed
+    LaunchedEffect(permissionRequest) {
+        if (permissionRequest) {
+            permissionLauncher.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
         }
     }
 
-    // Update address when location changes and dialog is shown
-    LaunchedEffect(mapViewModel.selectedLocation.value, showUseAddressComponent) {
-        if (showUseAddressComponent) {
-            mapViewModel.selectedLocation.value?.let { location ->
-                try {
-                    val addresses = withContext(Dispatchers.IO) {
-                        geocoder.getFromLocation(location.latitude, location.longitude, 1)
-                    }
-                    currentAddress = addresses?.firstOrNull()?.getAddressLine(0) ?: "Ukjent adresse"
-                } catch (e: Exception) {
-                    Timber.e("Geocoding failed: ${e.message}")
-                    currentAddress = "Kunne ikke hente adresse"
-                }
-            }
-        }
+    // Function for hiding all on-screen components.
+    fun hideAllOnScreenComponents() {
+        showUseAddressComponent = false
+        showUserInputForCalculationComponent = false
+        showSavedMoneyComponent = false
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    // Functions for changing map type.
+    fun setMapTypeNormal() {
+        mapType = MapType.NORMAL
+    }
+    fun setMapTypeSatellite() {
+        mapType = MapType.SATELLITE
+    }
+    fun setMapTypeHybrid() {
+        mapType = MapType.HYBRID
+    }
+
+    // Visual component.
+    Box(modifier = modifier.fillMaxSize()) {
+
+        val context = LocalContext.current
+        val isDarkMode = sharedViewModel.isDarkTheme.collectAsState()
+        val mapStyleOptions = remember {
+            if (isDarkMode.value){
+                MapStyleOptions.loadRawResourceStyle(context, R.raw.map_style)
+            }
+            else {
+                null
+            }
+        }
+
         GoogleMap(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(bottom = 50.dp),
+                .fillMaxSize(),
+                //.padding(bottom = 50.dp),
             cameraPositionState = cameraPositionState,
             onMapClick = { latLng ->
-                // Hides showUseAddress
-                showUseAddressComponent = false
-                showUserInputForCalculationComponent = false
-                showSavedMoneyComponent = false
+                hideAllOnScreenComponents() // Hide all components when map is clicked
 
                 if (isKeyboardVisible) {
                     keyboardController?.hide()
@@ -124,21 +136,31 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
             uiSettings = MapUiSettings(
                 zoomControlsEnabled = true,
                 zoomGesturesEnabled = true
-            )
+            ),
+            properties = MapProperties(
+                mapType = mapType,
+                isBuildingEnabled = true,
+                minZoomPreference = 10f,
+                maxZoomPreference = 20f,
+                mapStyleOptions = mapStyleOptions
+            ),
         ) {
-            mapViewModel.selectedLocation.value?.let { location ->
+            // Show marker at selected location
+            selectedLocation?.let { location ->
                 Marker(
-                    state = MarkerState(position = location),
+                    state = MarkerState(position = location.latLng),
                     title = "Marker",
-                    snippet = "Valgt lokasjon"
+                    snippet = "Selected location"
                 )
+                // Center camera if not from user click
                 if (!mapClicked) {
-                    cameraPositionState.position = CameraPosition.fromLatLngZoom(location, 15f)
+                    cameraPositionState.position = CameraPosition.fromLatLngZoom(location.latLng, 15f)
                 }
                 mapClicked = false
             }
         }
 
+        // Searchbar at the top of screen.
         SearchFunction(
             modifier = Modifier
                 .padding(top = 32.dp)
@@ -148,48 +170,47 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
             onSearchCompleted = { showUseAddressComponent = true }
         )
 
+        // Show address confirmation dialog.
         if (showUseAddressComponent) {
-            mapViewModel.selectedLocation.value?.let { location ->
+            selectedLocation?.let {
                 UseAddress(
-                    address = currentAddress,
-                    latitude = location.latitude,
-                    longitude = location.longitude,
+                    address = it.address,
+                    latitude = it.latLng.latitude,
+                    longitude = it.latLng.longitude,
                     onUseAddressClicked = {
-                        showUseAddressComponent = false
+                        hideAllOnScreenComponents()
                         showUserInputForCalculationComponent = true
                     }
                 )
             }
         }
 
+        // Show calculation input form.
         if (showUserInputForCalculationComponent) {
-            mapViewModel.selectedLocation.value?.let { location ->
+            selectedLocation?.let {
                 UserInputForCalculation(
-                    address = currentAddress,
-                    latitude = location.latitude,
-                    longitude = location.longitude,
+                    address = it.address,
+                    latitude = it.latLng.latitude,
+                    longitude = it.latLng.longitude,
                     onCalculateClicked = { area, angle, azimuth ->
-                        mapViewModel.getAvgEnergyPrice(
+                        mapViewModel.getYearlyAvgPrice(
                             priceZone = "NO1",
-                            day = "01",
-                            month = "04",
+                            //day = "01",
+                            //month = "04",
                             year = "2024"
                         ) { energyPrice ->
                             mapViewModel.calculateYearlyEnergyProduction(
-                                latitude = location.latitude,
-                                longitude = location.longitude,
+                                latitude = it.latLng.latitude,
+                                longitude = it.latLng.longitude,
                                 angle = angle,
                                 area = area,
                                 azimuth = azimuth
                             ) { result ->
                                 estimatedPowerProduction = result.toInt()
                                 estimatedSavedMoney = (result * energyPrice).toInt()
-                                Log.d("MapScreen","Estimated Power Production: $estimatedPowerProduction")
-                                showUserInputForCalculationComponent = false
+                                hideAllOnScreenComponents()
                                 showSavedMoneyComponent = true
-                                if (isKeyboardVisible) {
-                                    keyboardController?.hide()
-                                }
+                                keyboardController?.hide()
                             }
                         }
                     }
@@ -197,17 +218,15 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
             }
         }
 
+        // Show calculation results.
         if (showSavedMoneyComponent) {
-            mapViewModel.selectedLocation.value?.let { location ->
+            selectedLocation?.let {
                 ShowSavedMoney(
-                    address = currentAddress,
-                    latitude = location.latitude,
-                    longitude = location.longitude,
+                    address = it.address,
+                    latitude = it.latLng.latitude,
+                    longitude = it.latLng.longitude,
                     estimatedPowerProduction = estimatedPowerProduction,
-                    estimatedSavedMoney = estimatedSavedMoney,
-                    //onSaveFavouriteClicked = {
-                    //   showSavedMoneyComponent = false
-                    //}
+                    estimatedSavedMoney = estimatedSavedMoney
                 )
             }
         }

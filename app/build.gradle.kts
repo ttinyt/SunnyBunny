@@ -61,7 +61,6 @@ dependencies {
     ksp(libs.androidx.room.compiler)
 
     // Ktor
-
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.cio)
     implementation(libs.ktor.client.json)
@@ -78,12 +77,6 @@ dependencies {
 
     //Timber for google maps
     implementation(libs.timber)
-
-    // MapBox
-    implementation(libs.mapbox.sdk)
-    implementation(libs.mapbox.compose)
-    implementation(libs.place.autocomplete)
-    implementation(libs.mapbox.search.android.ui)
 
     // UI
     implementation(libs.androidx.ui)

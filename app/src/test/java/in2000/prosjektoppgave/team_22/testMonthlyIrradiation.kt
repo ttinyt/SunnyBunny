@@ -12,6 +12,8 @@ import org.junit.Test
 
 class MonthlyIrradiationTest {
 
+
+
     @Test
     fun `test getMonthlyIrradiation with real API response`() = runBlocking {
         val repository = MonthlyIrradiationRepository()
@@ -63,8 +65,15 @@ class MonthlyIrradiationTest {
 
         println(result)
 
+        var sumOfOptimallyInclinedIrradiation = result.values.sumOf { it.first }
+        var sumOfPlaneIrradiationOnAngle = result.values.sumOf { it.second }
+        var sumOfDiffuseRatioToGlobalIrradiation = result.values.sumOf { it.third ?: 0.0 }
+
         val gson = GsonBuilder().setPrettyPrinting().create()
         println(gson.toJson(result))
+        println("Sum of optimally inclined irradiation: $sumOfOptimallyInclinedIrradiation")
+        println("Sum of plane irradiation on angle: $sumOfPlaneIrradiationOnAngle")
+        println("Sum of diffuse ratio to global irradiation: $sumOfDiffuseRatioToGlobalIrradiation")
 
     }
 
@@ -122,5 +131,3 @@ class MonthlyIrradiationTest {
         println(result)
     }
 }
-
-

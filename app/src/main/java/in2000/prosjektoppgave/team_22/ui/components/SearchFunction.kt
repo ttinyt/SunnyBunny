@@ -1,5 +1,6 @@
 package in2000.prosjektoppgave.team_22.ui.components
 
+import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import androidx.compose.foundation.background
@@ -13,7 +14,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,21 +41,27 @@ fun SearchFunction(
     modifier: Modifier = Modifier,
     mapViewModel: MapViewModel,
     cameraPositionState: CameraPositionState,
-    onSearchCompleted: () -> Unit = {}
+    onSearchCompleted: () -> Unit = {},
 ) {
     val context = LocalContext.current
     var searchText by remember { mutableStateOf("") }
+    val selectedLocation by mapViewModel.selectedLocation
     val autocompleteAdapter = remember { ArrayAdapter<String>(context, android.R.layout.simple_dropdown_item_1line) }
     val placesClient = remember { Places.createClient(context) }
     val autocompleteSessionToken = remember { AutocompleteSessionToken.newInstance() }
     val keyboardController = LocalSoftwareKeyboardController.current
+
+    // Updates searchText whenever state changes (Such as clicking map).
+    LaunchedEffect(selectedLocation) {
+        searchText = selectedLocation?.address ?: ""
+    }
 
     Box(
         modifier = modifier
             .padding(horizontal = 20.dp)
             .widthIn(min = 200.dp, max = 500.dp) // Dynamic width
             .wrapContentWidth()
-            .background(color = Color(0xFFFDF3D0), shape = RoundedCornerShape(28.dp))
+            .background(color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(28.dp))
             .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
         AndroidView(
@@ -95,7 +104,7 @@ fun SearchFunction(
                     setOnEditorActionListener { _, actionId, _ ->
                         if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) {
                             if (searchText.isNotEmpty()) {
-                                mapViewModel.selectLocation(searchText, context) // Move to selected location
+                                mapViewModel.selectLocation(searchText) // Move to selected location
                                 mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
                                 onSearchCompleted()
                             }
@@ -107,9 +116,15 @@ fun SearchFunction(
                     setOnItemClickListener { _, _, position, _ ->
                         val selectedPlace = autocompleteAdapter.getItem(position) ?: return@setOnItemClickListener
                         searchText = selectedPlace
-                        mapViewModel.selectLocation(searchText, context) // Move to selected location
+                        mapViewModel.selectLocation(searchText) // Move to selected location
                         mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
                     }
+                }
+            },
+            // Updates the text shown to user.
+            update = { view ->
+                if (view.text.toString() != searchText) {
+                    view.setText(searchText)
                 }
             },
             modifier = Modifier.fillMaxWidth()
@@ -119,7 +134,7 @@ fun SearchFunction(
             onClick = {
                 // Check if searchText is not empty before performing any action
                 if (searchText.isNotEmpty()) {
-                    mapViewModel.selectLocation(searchText, context)
+                    mapViewModel.selectLocation(searchText)
                     mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
                 }
                 keyboardController?.hide()
