@@ -44,7 +44,6 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
                 MapScreen(viewModel, sharedViewModel, modifier)
             }
             composable("SettingsScreen") {
-                //val settingsViewModel: SettingsScreenViewModel = hiltViewModel()
                 SettingsScreen(navController, sharedViewModel)
             }
             composable("AboutUsScreen") {
