@@ -14,6 +14,13 @@ val Typography = Typography(
         fontSize = 16.sp,
         lineHeight = 24.sp,
         letterSpacing = 0.5.sp
+    ),
+
+    //Used for headlines in Screens
+    headlineLarge = TextStyle(
+        fontSize = 30.sp,
+        fontFamily = FontFamily.Serif,
+        fontWeight = FontWeight.Bold
     )
     /* Other default text styles to override
     titleLarge = TextStyle(
