@@ -34,11 +34,11 @@ val robotoFontFamily = FontFamily(
 val customFontFamily = robotoFontFamily // Bruk som standard font i temaet
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Brown, //Main color
-    secondary = SoftBrown, //Used for buttons
+    primary = Grey, //Main color
+    secondary = GreyForButton, //Used for buttons
     tertiary = Tertiary,
     onBackground = TextDark, //Used for text
-    surface = BottomBarDark, //Used for the BottomAppBar
+    surface = BottomBarGrey, //Used for the BottomAppBar
     background = ComponentColor //Used for the components on top of mapscreen
     )
 // Egne farger fra Figma
