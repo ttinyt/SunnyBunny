@@ -46,7 +46,7 @@ import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 
 
 @Composable
-fun SaveFavourite(address: String, onSaveFavouriteClicked: () -> Unit) {
+fun SaveFavourite(address: String, onSaveFavouriteWithPropertyTypeClicked: () -> Unit) {
     var selectedPropertyType by remember { mutableStateOf("None") }
 
     Box(
@@ -68,7 +68,7 @@ fun SaveFavourite(address: String, onSaveFavouriteClicked: () -> Unit) {
                 horizontalArrangement = Arrangement.End
             ) {
                 IconButton(
-                    onClick = {selectedPropertyType = "Bolig"},
+                    onClick = {},
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack, //back arrow
@@ -157,7 +157,7 @@ fun SaveFavourite(address: String, onSaveFavouriteClicked: () -> Unit) {
             }
             Spacer(modifier = Modifier.weight(1f))
             Button(
-                onClick = { onSaveFavouriteClicked() },
+                onClick = { onSaveFavouriteWithPropertyTypeClicked() },
                 colors = ButtonDefaults.buttonColors(containerColor = Variables.Secondary),
                 modifier = Modifier
                     .border(width = 1.dp, color = Color(0xFF000000), shape = RoundedCornerShape(size = 100.dp))
