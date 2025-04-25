@@ -34,19 +34,21 @@ val robotoFontFamily = FontFamily(
 val customFontFamily = robotoFontFamily // Bruk som standard font i temaet
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Grey,
-    secondary = PurpleGrey40,
-    tertiary = White,
-    onBackground = TextDark,
-    surface = BottomBarDark
-)
+    primary = Grey, //Main color
+    secondary = GreyForButton, //Used for buttons
+    tertiary = Tertiary,
+    onBackground = TextDark, //Used for text
+    surface = BottomBarGrey, //Used for the BottomAppBar
+    background = ComponentColor //Used for the components on top of mapscreen
+    )
 // Egne farger fra Figma
 private val LightColorScheme = lightColorScheme(
-    primary = Primary,
-    secondary = Secondary,
-    tertiary = Tertiary,
-    onBackground = TextLight,
-    surface = BottomBarLight
+    primary = Primary, //Main color
+    secondary = Secondary, //Used for buttons
+    tertiary = Tertiary, //The really orange color
+    onBackground = TextLight, //Used for text
+    surface = BottomBarLight, //Used for the BottomAppBar
+    background = TextDark  //Used for the components on top of mapscreen
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),

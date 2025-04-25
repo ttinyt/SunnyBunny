@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,6 +18,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
@@ -30,7 +30,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -65,7 +64,7 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
             Modifier
                 .fillMaxWidth(0.9f)
                 .fillMaxHeight(0.8f)
-                .background(color = Color(0xFFFFFFFF), shape = RoundedCornerShape(size = 28.dp))
+                .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),// * scaleFactor).dp),
@@ -80,13 +79,13 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
                         fontSize = (16.sp), //* scaleFactor).sp, // Scale font size
                         fontFamily = customFontFamily,
                         fontWeight = FontWeight.Normal,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                 )
                 OutlinedTextField(
                     value = area,
                     onValueChange = { newArea -> area = newArea },
-                    label = { Text("Areal takoverflate", fontSize = 16.sp, maxLines = 1) },
+                    label = { Text("Areal takoverflate", fontSize = 16.sp, maxLines = 1, color = MaterialTheme.colorScheme.onBackground) },
                     //supportingText = { Text("Hvor mange kvm er flaten panelene skal installeres på?"},
                     singleLine = singleLine,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
@@ -116,7 +115,7 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
                 OutlinedTextField(
                     value = angle,
                     onValueChange = { newAngle -> angle = newAngle },
-                    label = { Text("Takvinkel", fontSize = 16.sp, maxLines = 1) },
+                    label = { Text("Takvinkel", fontSize = 16.sp, maxLines = 1, color = MaterialTheme.colorScheme.onBackground) },
                     //supportingText = { Text("Hvordan mange grader heller taket?", fontSize = 12.sp) },
                     singleLine = singleLine,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
@@ -137,12 +136,13 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
                     "Hvor mange kvm er flaten panelene skal installeres på?",
                     fontSize = 12.sp, // Controls supporting text size
                     lineHeight = 12.sp, // Keeps height fixed
-                    modifier = Modifier.height(30.dp) // Forces a fixed height
+                    modifier = Modifier.height(30.dp), // Forces a fixed height
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 OutlinedTextField(
                     value = direction,
                     onValueChange = { newDirection -> direction = newDirection },
-                    label = { Text("Retning", fontSize = 16.sp) },
+                    label = { Text("Retning", fontSize = 16.sp, color = MaterialTheme.colorScheme.onBackground) },
                     //supportingText = { Text("Hvilken retning peker taket? ", fontSize = 12.sp) },
                     singleLine = singleLine,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
@@ -163,7 +163,8 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
                     "Hvilken retning peker taket?",
                     fontSize = 12.sp, // Controls supporting text size
                     lineHeight = 12.sp, // Keeps height fixed
-                    modifier = Modifier.height(30.dp) // Forces a fixed height
+                    modifier = Modifier.height(30.dp), // Forces a fixed height
+                    color = MaterialTheme.colorScheme.onBackground
                 )
 
                 Spacer(modifier = Modifier.weight(1f))
@@ -174,7 +175,7 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
                         val azimuthValue = direction.toDoubleOrNull() ?: 0.0
                         onCalculateClicked(areaValue, angleValue, azimuthValue)
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = Variables.Secondary),
+                    colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary),
                     modifier = Modifier
                         .padding(bottom = 19.dp)
                         .border(
@@ -191,7 +192,7 @@ fun UserInputForCalculation(address: String, latitude: Double, longitude: Double
                             fontSize = 16.sp,
                             lineHeight = Variables.LabelLargeLineHeight,
                             fontWeight = FontWeight(500),
-                            color = Color(0xFF000000),
+                            color = MaterialTheme.colorScheme.onBackground,
                             textAlign = TextAlign.Center,
                             letterSpacing = Variables.LabelLargeTracking,
                         )

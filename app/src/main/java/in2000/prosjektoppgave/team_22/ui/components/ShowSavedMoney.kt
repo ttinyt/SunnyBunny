@@ -24,6 +24,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -56,7 +57,7 @@ fun ShowSavedMoney(
             Modifier
                 .fillMaxWidth(0.9f)
                 .fillMaxHeight(0.8f)
-                .background(color = Color(0xFFFFFFFF), shape = RoundedCornerShape(size = 28.dp))
+                .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
             verticalArrangement = Arrangement.spacedBy(15.dp),
@@ -86,7 +87,7 @@ fun ShowSavedMoney(
                     lineHeight = 20.sp,
                     fontWeight = FontWeight(500),
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF000000),
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             )
             Icon(
@@ -102,7 +103,8 @@ fun ShowSavedMoney(
                     lineHeight = 20.sp,
                     fontWeight = FontWeight(500),
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF000000),
+                    color = MaterialTheme.colorScheme.onBackground,
+
                 )
             )
             Text(
@@ -112,14 +114,14 @@ fun ShowSavedMoney(
                     lineHeight = 20.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF000000),
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             )
             Icon(
                 imageVector = Icons.Outlined.WbSunny,
                 contentDescription = "Bolt Icon",
                 modifier = Modifier.size(32.dp),
-                tint = Color(0xFFFFA000)
+                tint = MaterialTheme.colorScheme.tertiary
             )
             Text(
                 text = "Forventet årlig sparing ved innstallasjon:",
@@ -128,7 +130,7 @@ fun ShowSavedMoney(
                     lineHeight = 20.sp,
                     fontWeight = FontWeight(500),
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF000000),
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             )
             Text(
@@ -138,7 +140,7 @@ fun ShowSavedMoney(
                     lineHeight = 20.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF000000),
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             )
 
@@ -146,7 +148,7 @@ fun ShowSavedMoney(
 
             Button(
                 onClick = {onSaveFavoriteClicked() },
-                colors = ButtonDefaults.buttonColors(containerColor = Variables.Secondary),
+                colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary),
                 modifier = Modifier
                     .border(width = 1.dp, color = Color(0xFF000000), shape = RoundedCornerShape(size = 100.dp))
                     .padding(0.5.dp)
@@ -163,7 +165,7 @@ fun ShowSavedMoney(
                             fontSize = Variables.LabelLargeSize,
                             lineHeight = Variables.LabelLargeLineHeight,
                             fontWeight = FontWeight(500),
-                            color = Color(0xFF000000),
+                            color = MaterialTheme.colorScheme.onBackground,
                             textAlign = TextAlign.Center,
                             letterSpacing = Variables.LabelLargeTracking,
                         )
@@ -187,14 +189,5 @@ fun ShowSavedMoney(
 //@Preview(showBackground = true, widthDp = 400, heightDp = 800)
 @Composable
 fun ShowInfoPreview() {
-    ShowSavedMoney(
-        address = "Osloveien 63",
-        latitude=57.83,
-        longitude = 38.32,
-        estimatedPowerProduction = 13930,
-        estimatedSavedMoney = 4454
-    ) {
-        //showSavedMoneyComponent = false
-        //showSaveFavouriteComponent = true
-    }
+    ShowSavedMoney(address = "Osloveien 63", latitude=57.83, longitude = 38.32, estimatedSavedMoney = 4454, estimatedPowerProduction = 13930)
 }
