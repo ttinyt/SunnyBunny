@@ -30,6 +30,7 @@ import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
+import in2000.prosjektoppgave.team_22.ui.components.AltUserInputForCalculation
 import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.components.UseAddress
@@ -156,8 +157,7 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
             selectedLocation?.let {
                 UseAddress(
                     address = it.address,
-                    latitude = it.latLng.latitude,
-                    longitude = it.latLng.longitude,
+                    onCloseComponentClick = {hideAllOnScreenComponents()},
                     onUseAddressClicked = {
                         hideAllOnScreenComponents()
                         showUserInputForCalculationComponent = true
@@ -169,10 +169,11 @@ fun MapScreen(mapViewModel: MapViewModel, modifier: Modifier) {
         // Show calculation input form.
         if (showUserInputForCalculationComponent) {
             selectedLocation?.let {
-                UserInputForCalculation(
-                    address = it.address,
-                    latitude = it.latLng.latitude,
-                    longitude = it.latLng.longitude,
+                AltUserInputForCalculation(
+                    onBackClick = { showUserInputForCalculationComponent = false
+                                    showUseAddressComponent = true
+                    },
+                    onCloseComponentClick = {hideAllOnScreenComponents()},
                     onCalculateClicked = { area, angle, azimuth ->
                         mapViewModel.getAvgEnergyPrice(
                             priceZone = "NO1",
