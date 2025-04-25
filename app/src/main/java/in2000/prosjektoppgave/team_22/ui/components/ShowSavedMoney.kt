@@ -3,6 +3,8 @@ package in2000.prosjektoppgave.team_22.ui.components
 import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,6 +26,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -53,6 +56,11 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
             Modifier
                 .fillMaxWidth(0.9f)
                 .fillMaxHeight(0.8f)
+                .clickable(
+                    onClick = {},
+                    indication = null, // Fjerner ripple-effekten
+                    interactionSource = remember { MutableInteractionSource() } // Kreves når indication settes til null
+                )
                 .background(color = Color(0xFFFFFFFF), shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
