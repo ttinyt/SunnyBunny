@@ -10,9 +10,16 @@ val TextLight = Color(0xFF000000)
 val BottomBarLight = Color(0xFFFDF3D0)
 
 //Dark colors
-val Brown = Color(0xFF2B1F00)
-val SoftBrown = Color(0xFF4D3800)
 val TextDark = Color(0xFFF5F5F5)
 val BorderColor = Color(0x901A1A1A)
-val BottomBarDark = Color(0xFF2B1F00)
-val ComponentColor = Color(0xFF1A1A1A)
+val ComponentColor = Color(0xFF333333)
+
+//Dark colors - brown theme
+val Brown = Color(0xFF2B1F00)
+val SoftBrown = Color(0xFF4D3800)
+val BottomBarBrown = Color(0xFF2B1F00)
+
+//Dark colors - grey theme
+val Grey = Color(0xFF2C2C2C)
+val GreyForButton = Color(0xFF444444)
+val BottomBarGrey = Color(0xFF333333)
