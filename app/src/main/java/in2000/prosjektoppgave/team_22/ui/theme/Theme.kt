@@ -39,7 +39,7 @@ private val DarkColorScheme = darkColorScheme(
     tertiary = Tertiary,
     onBackground = TextDark, //Used for text
     surface = BottomBarDark, //Used for the BottomAppBar
-    background = BorderColor //Used for the components on top of mapscreen
+    background = ComponentColor //Used for the components on top of mapscreen
     )
 // Egne farger fra Figma
 private val LightColorScheme = lightColorScheme(
