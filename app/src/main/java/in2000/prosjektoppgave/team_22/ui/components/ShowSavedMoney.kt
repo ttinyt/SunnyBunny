@@ -107,14 +107,14 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
                     lineHeight = 20.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF000000),
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             )
             Icon(
                 imageVector = Icons.Outlined.WbSunny,
                 contentDescription = "Bolt Icon",
                 modifier = Modifier.size(32.dp),
-                tint = Color(0xFFFFA000)
+                tint = MaterialTheme.colorScheme.tertiary
             )
             Text(
                 text = "Forventet årlig sparing ved innstallasjon:",
@@ -133,7 +133,7 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
                     lineHeight = 20.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF000000),
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             )
 
