@@ -4,7 +4,6 @@ import android.graphics.Rect
 import android.view.ViewTreeObserver
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -35,6 +34,7 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.R
+import in2000.prosjektoppgave.team_22.ui.components.SaveFavourite
 import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.components.UseAddress
@@ -60,6 +60,7 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
     var showUseAddressComponent by remember { mutableStateOf(false) }
     var showUserInputForCalculationComponent by remember { mutableStateOf(false) }
     var showSavedMoneyComponent by remember { mutableStateOf(false) }
+    var showSaveFavouriteComponent by remember { mutableStateOf(false) }
 
     // Temporary storage for calculation results
     var estimatedPowerProduction by remember { mutableIntStateOf(0) }
@@ -91,6 +92,7 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
         showUseAddressComponent = false
         showUserInputForCalculationComponent = false
         showSavedMoneyComponent = false
+        showSaveFavouriteComponent = false
     }
 
     // Functions for changing map type.
@@ -226,7 +228,20 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
                     latitude = it.latLng.latitude,
                     longitude = it.latLng.longitude,
                     estimatedPowerProduction = estimatedPowerProduction,
-                    estimatedSavedMoney = estimatedSavedMoney
+                    estimatedSavedMoney = estimatedSavedMoney,
+                    onSaveFavoriteClicked = {
+
+                        showSavedMoneyComponent = false
+                        showSaveFavouriteComponent = true
+                    },
+                )
+            }
+        }
+        if (showSaveFavouriteComponent) {
+            selectedLocation?.let {
+                SaveFavourite(
+                    address = it.address,
+                    onSaveFavouriteWithPropertyTypeClicked = {}
                 )
             }
         }
