@@ -70,7 +70,7 @@ fun AboutUsScreen(navController: NavController) {
                 .fillMaxWidth(0.8f)
                 .fillMaxHeight(0.8f)
                 .background(
-                    MaterialTheme.colorScheme.secondary,
+                    MaterialTheme.colorScheme.background,
                     shape = RoundedCornerShape(size = 16.dp)
                 )
                 .padding(20.dp)
