@@ -2,20 +2,30 @@ package in2000.prosjektoppgave.team_22.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -26,24 +36,51 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 
-
 @Composable
-fun UseAddress(address: String, latitude: Double, longitude: Double, onUseAddressClicked: () -> Unit) {
+fun UseAddress(
+    address: String,
+    onCloseComponentClick: () -> Unit,
+    onUseAddressClicked: () -> Unit
+) {
+    val secondaryColor = MaterialTheme.colorScheme.secondary
+
+    // Box for all content of component
     Box(
-        Modifier.fillMaxSize()
-            .padding(start = 35.dp, top = 150.dp, end = 35.dp, bottom = 20.dp),
+        Modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp) // Horizontal padding.
+            .padding(top = 100.dp), // Vertical padding.
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
             Modifier
-                .fillMaxWidth(0.9f)
-                .fillMaxHeight(0.4f)
-                .background(color = Color(0xFFFFFFFF), shape = RoundedCornerShape(size = 28.dp))
-                .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp)) // Tynn svart kant
-                .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
-            verticalArrangement = Arrangement.spacedBy(45.dp),
+                .widthIn(max = 400.dp)
+                .heightIn(min = 200.dp)
+                .clickable(
+                    onClick = {},
+                    indication = null,
+                    interactionSource = remember { MutableInteractionSource() }
+                )
+                .background(color = Color.White, shape = RoundedCornerShape(size = 28.dp))
+                .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
+                .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // Row for Close-icon
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End
+            ) {
+                IconButton(onClick = { onCloseComponentClick() }) {
+                    Icon(
+                        imageVector = Icons.Filled.Close,
+                        contentDescription = "Close",
+                        tint = Color.Black
+                    )
+                }
+            }
+
             Text(
                 text = address,
                 style = TextStyle(
@@ -51,27 +88,27 @@ fun UseAddress(address: String, latitude: Double, longitude: Double, onUseAddres
                     lineHeight = 20.sp,
                     fontWeight = FontWeight(500),
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF000000),
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             )
+
             Button(
                 onClick = { onUseAddressClicked() },
-                colors = ButtonDefaults.buttonColors(containerColor = Variables.Secondary),
+                colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
                 modifier = Modifier
                     .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
-                    .padding(0.5.dp)
                     .width(132.dp)
                     .height(40.dp)
             ) {
                 Text(
                     text = "Bruk adresse",
                     style = TextStyle(
-                        fontSize = Variables.LabelLargeSize,
-                        lineHeight = Variables.LabelLargeLineHeight,
+                        fontSize = 16.sp,
+                        lineHeight = 24.sp,
                         fontWeight = FontWeight(500),
-                        color = Color(0xFF000000),
+                        color = MaterialTheme.colorScheme.onBackground,
                         textAlign = TextAlign.Center,
-                        letterSpacing = Variables.LabelLargeTracking,
+                        letterSpacing = 0.15.sp
                     )
                 )
             }
