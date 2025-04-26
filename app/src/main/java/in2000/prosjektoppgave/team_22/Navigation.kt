@@ -10,9 +10,9 @@ import androidx.navigation.compose.composable
 import in2000.prosjektoppgave.team_22.ui.screens.AboutUsScreen
 import in2000.prosjektoppgave.team_22.ui.screens.CalculationInfoScreen
 import in2000.prosjektoppgave.team_22.ui.screens.ElectricitySubsidyScreen
-import in2000.prosjektoppgave.team_22.ui.screens.Favoritter
-import in2000.prosjektoppgave.team_22.ui.screens.MapScreen
+import in2000.prosjektoppgave.team_22.ui.screens.FavoritesScreen
 import in2000.prosjektoppgave.team_22.ui.screens.SettingsScreen
+import in2000.prosjektoppgave.team_22.ui.screens.MapScreen
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
 
@@ -29,7 +29,7 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
     if (numberOfFavoritesSaved == 0) {
         homeScreenString = "MapScreen"
     } else {
-        homeScreenString = "Favoritter" // PLACEHOLDER FOR FAVORITESCREEN
+        homeScreenString = "FavoritesScreen"
     }
 
     //Shared viewmodel
@@ -55,8 +55,8 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
             composable("CalculationInfoScreen") {
                 CalculationInfoScreen(navController)
             }
-            composable("Favoritter") {
-                Favoritter(navController)
+            composable("FavoritesScreen"){
+                FavoritesScreen(modifier, navController)
             }
         }
     }

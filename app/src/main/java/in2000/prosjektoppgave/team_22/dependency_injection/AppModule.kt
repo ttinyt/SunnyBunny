@@ -1,10 +1,12 @@
 package in2000.prosjektoppgave.team_22.dependency_injection
 
+import android.content.Context
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import in2000.prosjektoppgave.team_22.data.room.AddressRepository
+import in2000.prosjektoppgave.team_22.data.room.FavoriteRepository
 import in2000.prosjektoppgave.team_22.data.MasterRepository
 import javax.inject.Singleton
 
@@ -17,8 +19,8 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideRoomRepository() : AddressRepository {
-        return AddressRepository()
+    fun provideRoomRepository(@ApplicationContext appContext: Context) : FavoriteRepository {
+        return FavoriteRepository(appContext)
     }
 
     @Provides
