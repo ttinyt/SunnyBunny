@@ -39,8 +39,11 @@ import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.components.UseAddress
 import in2000.prosjektoppgave.team_22.ui.components.UserInputForCalculation
+import in2000.prosjektoppgave.team_22.ui.favorites.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
+import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
+
 
 @Composable
 fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewModel, modifier: Modifier) {
@@ -230,7 +233,6 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
                     estimatedPowerProduction = estimatedPowerProduction,
                     estimatedSavedMoney = estimatedSavedMoney,
                     onSaveFavoriteClicked = {
-
                         showSavedMoneyComponent = false
                         showSaveFavouriteComponent = true
                     },
@@ -241,7 +243,27 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
             selectedLocation?.let {
                 SaveFavourite(
                     address = it.address,
-                    onSaveFavouriteWithPropertyTypeClicked = {}
+                    onBackClick = {
+                        showSaveFavouriteComponent = false
+                        showSavedMoneyComponent = true
+                    },
+                    onCloseComponentClick = {
+                        hideAllOnScreenComponents()
+                    },
+                    onSaveFavouriteWithPropertyTypeClicked = { //isResidency ->//go to save favourite screen and save with property type
+//                        FavoritesViewModel.addFavorite(
+//                            SavedFavorite(
+//                                savedName= it.address,
+//                                address = it.address,
+//                                isResidency = isResidency,
+//                                city = TODO(),
+//                                postcode = TODO(),
+//                                powerGenerated = estimatedPowerProduction,
+//                                moneySaved = estimatedSavedMoney,
+//                            )
+//                        )
+                        hideAllOnScreenComponents()
+                    }
                 )
             }
         }
