@@ -20,6 +20,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,8 +43,6 @@ import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.components.DeleteDialog
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
-import in2000.prosjektoppgave.team_22.ui.theme.Primary
-import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 
 @SuppressLint("UnrememberedGetBackStackEntry")
 @OptIn(ExperimentalMaterial3Api::class)
@@ -76,7 +75,7 @@ fun FavoritesScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Primary),
+            .background(MaterialTheme.colorScheme.primary),
         horizontalAlignment = Alignment.CenterHorizontally
 
     ) {
@@ -103,7 +102,7 @@ fun FavoritesScreen(
                     textStyle = TextStyle(
                         fontSize = 28.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Tertiary,
+                        color = MaterialTheme.colorScheme.tertiary,
                         textAlign = TextAlign.Center
                     ),
                     enabled = false,
@@ -122,7 +121,7 @@ fun FavoritesScreen(
                                 modifier = Modifier.rotate(rotation)
                                     .align(Alignment.CenterEnd)
                                     .padding(end = 12.dp),
-                                tint = Color.Black
+                                tint = MaterialTheme.colorScheme.onBackground
                             )
                         }
                     }
@@ -185,7 +184,7 @@ fun FavoritesScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth(0.75F)
-                        .background(Tertiary, shape = RoundedCornerShape(size = 20.dp))
+                        .background(MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 20.dp))
                         .padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
 
@@ -210,7 +209,7 @@ fun FavoritesScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth(0.75F)
-                        .background(Tertiary, shape = RoundedCornerShape(size = 20.dp))
+                        .background(MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 20.dp))
                         .padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -238,11 +237,11 @@ fun FavoritesScreen(
                     onClick = {navController.navigate("EditRoofsScreen")},
                     modifier = Modifier
                         .fillMaxWidth(0.9F)
-                        //.background(color = Tertiary, shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp))
+                        //.background(color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp))
                         .padding(vertical = 10.dp),
                     //shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
                 ) {
-                    Text(text = "Rediger", color = Color.Black, fontSize = 20.sp)
+                    Text(text = "Rediger", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp)
                 }
 
                 Spacer(Modifier.padding(buttonDistance.dp))
@@ -255,7 +254,7 @@ fun FavoritesScreen(
                         .padding(vertical = 10.dp),
                     shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
                 ) {
-                    Text(text = "Mer Informasjon", color = Color.Black, fontSize = 20.sp)
+                    Text(text = "Mer Informasjon", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp)
                 }
 
                 Spacer(Modifier.padding(buttonDistance.dp))
@@ -268,7 +267,7 @@ fun FavoritesScreen(
                         .padding(vertical = 10.dp),
                     shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
                 ) {
-                    Text(text = "Sparing", color = Color.Black, fontSize = 20.sp)
+                    Text(text = "Sparing", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp)
                 }
                 Spacer(Modifier.padding(buttonDistance.dp))
 
@@ -292,7 +291,7 @@ fun FavoritesScreen(
                     .fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                Text(text = "Du har ingen lagrede favoritter.", color = Color.Black, fontSize = 20.sp)
+                Text(text = "Du har ingen lagrede favoritter.", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp)
 
             }
 

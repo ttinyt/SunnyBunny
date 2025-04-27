@@ -40,9 +40,7 @@ import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.components.DeleteDialog
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
-import in2000.prosjektoppgave.team_22.ui.theme.Primary
-import in2000.prosjektoppgave.team_22.ui.theme.Secondary
-import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
+
 
 @SuppressLint("UnrememberedGetBackStackEntry")
 @OptIn(ExperimentalMaterial3Api::class)
@@ -67,7 +65,7 @@ fun EditRoofsScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Primary),
+            .background(MaterialTheme.colorScheme.primary),
         horizontalAlignment = Alignment.CenterHorizontally
 
     ) {
@@ -86,7 +84,7 @@ fun EditRoofsScreen(
         )
 
         Spacer(Modifier.padding(20.dp))
-        Text("Rediger Tak", color = Tertiary, fontWeight = FontWeight.Bold, fontSize = 32.sp)
+        Text("Rediger Tak", color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Bold, fontSize = 32.sp)
 
         Spacer(Modifier.padding(20.dp))
 
@@ -98,8 +96,8 @@ fun EditRoofsScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth(0.9F)
-                        .border(width = 2.dp, color = Tertiary, shape = RoundedCornerShape(size = 10.dp))
-                        .background(color = Primary, shape = RoundedCornerShape(size = 10.dp))
+                        .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 10.dp))
+                        .background(color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 10.dp))
                         .padding(10.dp),
                 ) {
                     Row(
@@ -126,8 +124,8 @@ fun EditRoofsScreen(
                             //edit button
                             IconButton(
                                 modifier = Modifier
-                                    .border(width = 1.dp, color = Color.Black, shape = RoundedCornerShape(size = 5.dp))
-                                    .background(color = Secondary, shape = RoundedCornerShape(5.dp)),
+                                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 5.dp))
+                                    .background(color = MaterialTheme.colorScheme.secondary, shape = RoundedCornerShape(5.dp)),
                                 onClick = {},
                             ) {
                                 Icon(
@@ -141,7 +139,7 @@ fun EditRoofsScreen(
                             //delete button
                             IconButton(
                                 modifier = Modifier
-                                    .border(width = 1.dp, color = Color.Black, shape = RoundedCornerShape(size = 5.dp))
+                                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 5.dp))
                                     .background(color = Color(0xFFFF9773), shape = RoundedCornerShape(5.dp)),
                                 onClick = {
                                     chosenRoof.value = it
@@ -196,7 +194,7 @@ fun EditRoofsScreen(
                     .fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                Text(text = "Denne favoritten har ingen lagrede tak. ", color = Color.Black, fontSize = 20.sp)
+                Text(text = "Denne favoritten har ingen lagrede tak. ", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp)
 
             }
 
