@@ -6,18 +6,20 @@ import androidx.room.PrimaryKey
 import androidx.room.TypeConverters
 
 
-@Entity(tableName = "savedaddresses")
+@Entity(tableName = "savedfavorites")
 @TypeConverters(ConvertSavedPanel::class)
-data class SavedAddress(
+data class SavedFavorite(
     @PrimaryKey (autoGenerate = true) val uid: Int? = null ,
     @ColumnInfo(name = "saved_name") val savedName: String,
     @ColumnInfo(name = "is_residency") val isResidency: Boolean = true,
     val longitude : Double = 0.0,
     val latitude : Double = 0.0,
-    val address: String, //or save postnr, city, street etc. separately
+    val address: String = "", //or save postnr, city, street etc. separately
     val city: String = "",
-    val postcode : Int = 0,
-    val panels: List<SavedPanel> = emptyList()
+    val postcode : String = "",
+    var powerGenerated: Double = 0.0,
+    var moneySaved : Double = 0.0,
+    val panels: MutableList<SavedPanel> = mutableListOf()
 )
 
 
