@@ -2,6 +2,7 @@ package in2000.prosjektoppgave.team_22.ui.screens
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +16,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.outlined.ArrowBackIosNew
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -46,13 +49,16 @@ import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 @Composable
 fun EditRoofsScreen(
     modifier: Modifier,
-    navController: NavController
+    navController: NavController,
+    viewModel: FavoritesViewModel
 ) {
     //maybe forandre dette? kan hende det er slow?
     // https://stackoverflow.com/questions/72303701/shared-view-model-in-android-compose-project-while-using-hilt-for-dependency-inj
+
+    /*
     val parentEntry = remember { navController.getBackStackEntry("FavoritesScreen") }
     val viewModel: FavoritesViewModel = hiltViewModel(parentEntry)
-
+*/
 
     val chosenFavorite = viewModel.chosenFavorite.collectAsState()
     val openDeleteDialog = remember { mutableStateOf(false) }
@@ -89,56 +95,77 @@ fun EditRoofsScreen(
             val chosenRoof = remember { mutableStateOf(chosenFavorite.value.panels[0])}
 
             chosenFavorite.value.panels.forEach {
-                Row(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth(0.9F)
-                        .background(Secondary, shape = RoundedCornerShape(5.dp))
-                        .padding(5.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                        .border(width = 2.dp, color = Tertiary, shape = RoundedCornerShape(size = 10.dp))
+                        .background(color = Primary, shape = RoundedCornerShape(size = 10.dp))
+                        .padding(10.dp),
                 ) {
-
-                    Text(it.id,
+                    Row(
                         modifier = Modifier
-                        .weight(1f)
-                        .padding(start = 12.dp))
-
-                    //Buttons
-                    Row (
-                        modifier = Modifier.padding(3.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-
+                            .fillMaxWidth()
+                            .padding(5.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        //edit button
-                        IconButton(
-                            modifier = Modifier.background(color = Color(0xFFA3CBCE), shape = RoundedCornerShape(5.dp)),
-                            onClick = {},
+
+                        Text(it.id,
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(start = 12.dp),
+                            fontSize = 22.sp)
+
+                        //Buttons
+                        Row (
+                            modifier = Modifier.padding(3.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.Edit,
-                                contentDescription = "Deletion",
-                                tint = Color.Black
-                            )
-                        }
+                            //edit button
+                            IconButton(
+                                modifier = Modifier
+                                    .border(width = 1.dp, color = Color.Black, shape = RoundedCornerShape(size = 5.dp))
+                                    .background(color = Secondary, shape = RoundedCornerShape(5.dp)),
+                                onClick = {},
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Edit,
+                                    contentDescription = "Edit",
+                                    tint = Color.Black
+                                )
+                            }
 
 
-                        //delete button
-                        IconButton(
-                            modifier = Modifier.background(color = Color(0xFFFF9773), shape = RoundedCornerShape(5.dp)),
-                            onClick = {
-                                chosenRoof.value = it
-                                openDeleteDialog.value = true
+                            //delete button
+                            IconButton(
+                                modifier = Modifier
+                                    .border(width = 1.dp, color = Color.Black, shape = RoundedCornerShape(size = 5.dp))
+                                    .background(color = Color(0xFFFF9773), shape = RoundedCornerShape(5.dp)),
+                                onClick = {
+                                    chosenRoof.value = it
+                                    openDeleteDialog.value = true
                                 },
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Delete,
-                                contentDescription = "Deletion",
-                                tint = Color.Black
-                            )
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Delete,
+                                    contentDescription = "Deletion",
+                                    tint = Color.Black
+                                )
+                            }
                         }
                     }
+                    Spacer(Modifier.padding(5.dp))
+
+                    Text("${it.yearlyPower} kWh",
+                        modifier = Modifier
+                            .padding(start = 12.dp),
+                        fontSize = 16.sp
+                    )
+                    Spacer(Modifier.padding(5.dp))
                 }
+
                 Spacer(Modifier.padding(10.dp))
             }
 

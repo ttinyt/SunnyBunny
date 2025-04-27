@@ -1,5 +1,6 @@
 package in2000.prosjektoppgave.team_22.ui.screens
 
+import android.annotation.SuppressLint
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -44,22 +45,20 @@ import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.ui.theme.Primary
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 
+@SuppressLint("UnrememberedGetBackStackEntry")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FavoritesScreen(
     modifier: Modifier,
     navController: NavController,
-    roomViewModel: FavoritesViewModel = hiltViewModel()
-) {
-
-    /*
-    val buttons : Map<String, String> = buildMap {
-        put("Rediger", "")
-        put("Mer Informasjon", "")
-        put("Sparing", "")
-        put("Slett", "roomViewModel.delete(chosenFavorite)")
+    roomViewModel: FavoritesViewModel //= hiltViewModel(navController.getBackStackEntry("")
+    ) {
+/*
+    val navBackStackEntry = remember(navController) {
+        navController.getBackStackEntry("EditRoofScreen")
     }
-    */
+    val roomViewModel: FavoritesViewModel = hiltViewModel(navBackStackEntry)
+*/
 
     var isExpanded by remember { mutableStateOf(false) }
     val openDeleteDialog = remember { mutableStateOf(false) }
