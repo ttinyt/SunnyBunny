@@ -74,5 +74,5 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
                 EditRoofsScreen(modifier, navController, viewModel)
             }
         }
-        }
     }
+
