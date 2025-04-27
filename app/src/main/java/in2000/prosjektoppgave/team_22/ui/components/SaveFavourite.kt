@@ -5,7 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -41,16 +40,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -63,15 +61,15 @@ fun SaveFavourite(
     address: String,
     onBackClick:() -> Unit,
     onCloseComponentClick:() ->Unit,
-    onSaveFavouriteWithPropertyTypeClicked: () -> Unit) {
+    onSaveFavouriteWithPropertyTypeClicked: (Boolean, String) -> Unit) {
 
     var isResidency by remember { mutableStateOf(true) }
     var heartIcon by remember { mutableStateOf(Icons.Outlined.FavoriteBorder) }
-    var favoriteName by remember { mutableStateOf("$address") }
+    var favoriteName by remember { mutableStateOf(address) }
 
     val focusManager = LocalFocusManager.current // Needed for clearing focus
     val keyboardController = LocalSoftwareKeyboardController.current // Needed for hiding keyboard
-    val focusRequester = FocusRequester() // Needed for requesting focus
+    val nameFocusRequester = FocusRequester() // Needed for requesting focus
 
     Box(
         Modifier.fillMaxSize()
@@ -138,17 +136,12 @@ fun SaveFavourite(
                         //.width(IntrinsicSize.Min)
                         .fillMaxWidth(0.9f)
                         .height(30.dp)
-                        .focusRequester(focusRequester)
-                        .onFocusChanged { focusState ->
-                            if (focusState.isFocused) {
-                                focusRequester.requestFocus()
-                            }
-                        }
+                        .focusRequester(nameFocusRequester)
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 Button(
                     onClick = {
-                      favoriteName = ""
+                        nameFocusRequester.requestFocus()
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color.Transparent
@@ -239,15 +232,12 @@ fun SaveFavourite(
             Button(
                 onClick = {
                     heartIcon = Icons.Filled.Favorite
-                    onSaveFavouriteWithPropertyTypeClicked(
-                        //isResidency
-                    )
+                    onSaveFavouriteWithPropertyTypeClicked(isResidency, favoriteName)
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.secondary),
                 modifier = Modifier
                     .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
-                   // .width(60.dp)
                     .height(40.dp) ,
                 contentPadding = PaddingValues(2.dp)
             ) {
@@ -280,10 +270,9 @@ fun SaveFavouritePreview() {
     Team_22Theme{
         SaveFavourite(
             address = "Osloveien 63, 0404 Oslo ggggg",
-         //   isResidency = true,
             onBackClick = {},
             onCloseComponentClick ={},
-            onSaveFavouriteWithPropertyTypeClicked = {}
+            onSaveFavouriteWithPropertyTypeClicked = {_, _ ->}
         )
     }
 }

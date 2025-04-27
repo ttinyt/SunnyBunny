@@ -46,7 +46,7 @@ import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 
 
 @Composable
-fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewModel, modifier: Modifier) {
+fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewModel, favoritesViewModel: FavoritesViewModel, modifier: Modifier) {
     val cameraPositionState = rememberCameraPositionState()
     val keyboardController = LocalSoftwareKeyboardController.current
     val isKeyboardVisible by keyboardVisibility()
@@ -239,6 +239,8 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
                 )
             }
         }
+
+        // Show save favorite dialog.
         if (showSaveFavouriteComponent) {
             selectedLocation?.let {
                 SaveFavourite(
@@ -250,18 +252,18 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
                     onCloseComponentClick = {
                         hideAllOnScreenComponents()
                     },
-                    onSaveFavouriteWithPropertyTypeClicked = { //isResidency ->//go to save favourite screen and save with property type
-//                        FavoritesViewModel.addFavorite(
-//                            SavedFavorite(
-//                                savedName= it.address,
-//                                address = it.address,
-//                                isResidency = isResidency,
-//                                city = TODO(),
-//                                postcode = TODO(),
-//                                powerGenerated = estimatedPowerProduction,
-//                                moneySaved = estimatedSavedMoney,
-//                            )
-//                        )
+                    onSaveFavouriteWithPropertyTypeClicked = { isResidency, favoriteName ->//go to save favourite screen and save with property type
+                        val saveFavorite = SavedFavorite(
+                            savedName = favoriteName,
+                            address = it.address,
+                            isResidency = isResidency,
+                            city = "Oslo", //må sette inn riktig senere
+                            postcode = "0000", //postkoden og by fra addressen ..?
+                            powerGenerated = estimatedPowerProduction.toDouble(),
+                            moneySaved = estimatedSavedMoney.toDouble(),
+                            panels = listOf()
+                        )
+                        favoritesViewModel.addFavorite(saveFavorite)
                         hideAllOnScreenComponents()
                     }
                 )
