@@ -1,5 +1,6 @@
 package in2000.prosjektoppgave.team_22.data
 
+import android.util.Log
 import in2000.prosjektoppgave.team_22.data.frost.ApiInitializer
 import in2000.prosjektoppgave.team_22.data.frost.ClimateRepository
 import in2000.prosjektoppgave.team_22.data.photovoltaic.MonthlyIrradiationRepository
@@ -13,8 +14,12 @@ class MasterRepository {
     private val energyCalculationRepository = EnergyCalculationRepository(monthlyIrradiationRepository, climateRepository)
     private val energyPriceRepository = EnergyPriceRepository()
 
-    init {
-        ApiInitializer // Ensure Frost API is initialized
+    fun initializeFrostApi() {
+        try {
+            ApiInitializer
+        } catch (e: Exception) {
+            Log.w("MasterRepository", "Frost API init failed (no internet?)", e)
+        }
     }
 
     suspend fun getYearlyEnergyProduction(
