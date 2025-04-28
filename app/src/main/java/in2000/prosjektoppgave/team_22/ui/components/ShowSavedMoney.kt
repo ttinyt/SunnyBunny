@@ -58,8 +58,8 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
                 .fillMaxHeight(0.8f)
                 .clickable(
                     onClick = {},
-                    indication = null, // Fjerner ripple-effekten
-                    interactionSource = remember { MutableInteractionSource() } // Kreves når indication settes til null
+                    indication = null, // Removes ripple-effect on click.
+                    interactionSource = remember { MutableInteractionSource() }
                 )
                 .background(color = Color(0xFFFFFFFF), shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))

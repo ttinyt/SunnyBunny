@@ -92,6 +92,7 @@ fun UseAddress(
                 )
             )
 
+            // Button for confirming address.
             Button(
                 onClick = { onUseAddressClicked() },
                 colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),

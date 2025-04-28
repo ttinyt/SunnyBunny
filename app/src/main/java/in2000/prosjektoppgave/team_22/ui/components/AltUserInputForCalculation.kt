@@ -76,14 +76,14 @@ fun AltUserInputForCalculation(
     val fontsize = 14.sp
     val smallFontsize = 12.sp
 
-    // Definer alle FocusRequesters øverst
-    val focusManager = LocalFocusManager.current // Needed for clearing focus.
+    // Defines focusrequesters for fields.
+    val focusManager = LocalFocusManager.current // Needed for managing and clearing focus
     val roofNameFocusRequester = remember { FocusRequester() }
     val areaFocusRequester = remember { FocusRequester() }
     val angleFocusRequester = remember { FocusRequester() }
     val directionFocusRequester = remember { FocusRequester() }
 
-    // Oppdater directionText basert på direction
+    // Updates directionText based on direction
     val directionForText = direction ?: 0f
     when (directionForText) {
         in 0.0..44.9, in 315.0..359.9 -> directionText = "(Nord)"

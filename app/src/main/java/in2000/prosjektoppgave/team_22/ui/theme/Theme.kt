@@ -86,8 +86,8 @@ fun Team_22Theme(
         content = {
             CompositionLocalProvider(
                 LocalTextSelectionColors provides TextSelectionColors(
-                    handleColor = Color.Transparent, // Gjør tekstvalgshåndtakene usynlige
-                    backgroundColor = Color.Transparent // Gjør bakgrunnen for valgt tekst usynlig
+                    handleColor = Color.Transparent, // Makes Text Selection Handlers invisible
+                    backgroundColor = Color.Transparent //
                 )
             ) {
                 content()
