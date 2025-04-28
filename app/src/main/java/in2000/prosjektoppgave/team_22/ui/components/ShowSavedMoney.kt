@@ -58,7 +58,7 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
                     indication = null, // Removes ripple-effect on click.
                     interactionSource = remember { MutableInteractionSource() }
                 )
-                .background(color = MaterialTheme.colorScheme.background), shape = RoundedCornerShape(size = 28.dp))
+                .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
             verticalArrangement = Arrangement.spacedBy(15.dp),
@@ -79,8 +79,6 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
                 }
 
             }
-
-
             Text(
                 text = address,
                 style = TextStyle(
