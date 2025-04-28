@@ -114,7 +114,7 @@ fun UserInputForCalculation(
                     indication = null,
                     interactionSource = remember { MutableInteractionSource() }
                 )
-                .background(color = Color.White, shape = RoundedCornerShape(size = 28.dp))
+                .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
             verticalArrangement = Arrangement.SpaceEvenly,
@@ -126,7 +126,7 @@ fun UserInputForCalculation(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "BackArrow",
-                        tint = Color.Black
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
                 Spacer(Modifier.weight(1f))
@@ -134,7 +134,7 @@ fun UserInputForCalculation(
                     Icon(
                         imageVector = Icons.Filled.Close,
                         contentDescription = "Close",
-                        tint = Color.Black
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             }
@@ -168,7 +168,7 @@ fun UserInputForCalculation(
                     Icon(
                         imageVector = Icons.Outlined.Edit,
                         contentDescription = "Edit",
-                        tint = Color.Black
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             }
@@ -432,7 +432,7 @@ fun UserInputForCalculation(
                     Icon(
                         imageVector = Icons.Outlined.SettingsSuggest,
                         contentDescription = "Close",
-                        tint = Color.Black
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             }

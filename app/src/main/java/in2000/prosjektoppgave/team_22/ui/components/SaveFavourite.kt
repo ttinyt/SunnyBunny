@@ -79,7 +79,7 @@ fun SaveFavourite(
         Column(
             Modifier
                 .fillMaxWidth(0.9f)
-                .fillMaxHeight(0.5f)
+                .fillMaxHeight(0.7f)
                 .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
                 .padding(start = 19.dp, end = 19.dp, bottom = 19.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),

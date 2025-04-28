@@ -11,7 +11,7 @@ import androidx.navigation.compose.composable
 import in2000.prosjektoppgave.team_22.ui.screens.*
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
-import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
+import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 
 @SuppressLint("SuspiciousIndentation")
 @Composable
@@ -30,7 +30,7 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
     }
 
     //Shared viewmodel
-    val sharedViewModel: SettingsScreenViewModel = hiltViewModel()
+    val sharedViewModel: MenuScreenViewModel = hiltViewModel()
     val favoritesViewModel: FavoritesViewModel = hiltViewModel()
 
         NavHost(

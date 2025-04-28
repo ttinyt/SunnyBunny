@@ -61,7 +61,7 @@ fun UseAddress(
                     indication = null,
                     interactionSource = remember { MutableInteractionSource() }
                 )
-                .background(color = Color.White, shape = RoundedCornerShape(size = 28.dp))
+                .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -76,7 +76,7 @@ fun UseAddress(
                     Icon(
                         imageVector = Icons.Filled.Close,
                         contentDescription = "Close",
-                        tint = Color.Black
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             }

@@ -42,12 +42,13 @@ import in2000.prosjektoppgave.team_22.ui.components.UseAddress
 import in2000.prosjektoppgave.team_22.ui.components.UserInputForCalculation
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
-import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
+import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
+import in2000.prosjektoppgave.team_22.ui.components.CheckMark
 
 
 @Composable
-fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewModel, favoritesViewModel: FavoritesViewModel, modifier: Modifier) {
+fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: MenuScreenViewModel, favoritesViewModel: FavoritesViewModel, modifier: Modifier) {
     val cameraPositionState = rememberCameraPositionState()
     val keyboardController = LocalSoftwareKeyboardController.current
     val isKeyboardVisible by keyboardVisibility()
@@ -284,6 +285,12 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
                 )
             }
         }
+
+//        // Component for Confirming address in SearchFunction
+//        CheckMark(
+//            onCheckMarkClick = { showUseAddressComponent = true },
+//            modifier = Modifier
+//        )
     }
 }
 
