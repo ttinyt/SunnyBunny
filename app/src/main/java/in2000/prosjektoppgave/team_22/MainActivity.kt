@@ -9,18 +9,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.rememberNavController
 import com.google.android.libraries.places.api.Places
 import dagger.hilt.android.AndroidEntryPoint
-import in2000.prosjektoppgave.team_22.ui.components.Animasjon
 import in2000.prosjektoppgave.team_22.ui.components.BottomBar
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 import in2000.prosjektoppgave.team_22.utils.ManifestUtils
-import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {

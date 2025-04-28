@@ -15,7 +15,7 @@ import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 
 
 @Composable
-fun Animasjon() {
+fun Animation() {
     val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.animasjon))
     val progress by animateLottieCompositionAsState(
         composition = composition,
