@@ -40,6 +40,24 @@ class MapViewModel @Inject constructor(
     private val _permissionRequest = mutableStateOf(false)
     val permissionRequest: State<Boolean> = _permissionRequest
 
+    // State for checking Internet
+    private val _initialized = mutableStateOf(false)
+    val initialized: State<Boolean> = _initialized
+
+    // Initializes the FrostApi if there is internet
+    fun initializeIfNeeded() {
+        if (_initialized.value) return
+
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                masterRepository.initializeFrostApi()
+            } catch (t: Throwable) {
+               // already caught in MasterRepository
+            }
+            _initialized.value = true
+        }
+    }
+
     // Check and handle location permission status
     fun checkLocationPermission() {
         viewModelScope.launch(Dispatchers.IO) {
@@ -139,6 +157,11 @@ class MapViewModel @Inject constructor(
         onResult: (Double) -> Unit
     ) {
         viewModelScope.launch(Dispatchers.IO) {
+            if (!initialized.value) {
+                initializeIfNeeded()
+                // optionally wait until _initialized flips true, or just proceed
+            }
+
             val result = masterRepository.getYearlyEnergyProduction(
                 latitude = latitude,
                 longitude = longitude,
@@ -159,7 +182,11 @@ class MapViewModel @Inject constructor(
         year: String,
         onResult: (Double) -> Unit
     ) {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
+            if (!initialized.value) {
+                initializeIfNeeded()
+                // optionally wait until _initialized flips true, or just proceed
+            }
             val result = masterRepository.getAvgEnergyPrice(
                 priceZone = priceZone,
                 year = year
