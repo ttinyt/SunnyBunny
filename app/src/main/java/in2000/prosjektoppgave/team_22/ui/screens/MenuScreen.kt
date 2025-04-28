@@ -34,12 +34,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MenuScreen (navController: NavController, viewModel: MenuScreenViewModel) {
+fun MenuScreen (navController: NavController) {
+    val viewModel: MenuScreenViewModel = hiltViewModel()
 
     //State for UI - used for switch
     val isDarkMode by viewModel.isDarkTheme.collectAsState()

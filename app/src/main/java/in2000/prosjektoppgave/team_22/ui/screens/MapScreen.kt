@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.MapStyleOptions
 import com.google.maps.android.compose.GoogleMap
@@ -48,7 +49,12 @@ import in2000.prosjektoppgave.team_22.ui.components.CheckMark
 
 
 @Composable
-fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: MenuScreenViewModel, favoritesViewModel: FavoritesViewModel, modifier: Modifier) {
+fun MapScreen(modifier: Modifier) {
+    // ViewModels
+    val mapViewModel: MapViewModel = hiltViewModel()
+    val favoritesViewModel: FavoritesViewModel = hiltViewModel()
+    val sharedViewModel: MenuScreenViewModel = hiltViewModel()
+
     val cameraPositionState = rememberCameraPositionState()
     val keyboardController = LocalSoftwareKeyboardController.current
     val isKeyboardVisible by keyboardVisibility()
@@ -173,9 +179,7 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: MenuScreenViewModel, 
 
         // Searchbar at the top of screen.
         SearchFunction(
-            modifier = Modifier
-                .padding(top = 32.dp)
-                .height(50.dp),
+            modifier = Modifier.padding(top = 12.dp), // Distance from top of screen to start of searchbar
             mapViewModel = mapViewModel,
             cameraPositionState = cameraPositionState,
             onSearchCompleted = { showUseAddressComponent = true }

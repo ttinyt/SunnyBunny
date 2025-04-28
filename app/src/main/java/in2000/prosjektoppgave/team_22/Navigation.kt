@@ -29,20 +29,15 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
         homeScreenString = "FavoritesScreen"
     }
 
-    //Shared viewmodel
-    val sharedViewModel: MenuScreenViewModel = hiltViewModel()
-    val favoritesViewModel: FavoritesViewModel = hiltViewModel()
-
         NavHost(
             navController = navController,
             startDestination = homeScreenString
         ) {
             composable("MapScreen") {
-                val viewModel: MapViewModel = hiltViewModel()
-                MapScreen(viewModel, sharedViewModel, favoritesViewModel, modifier)
+                MapScreen(modifier)
             }
             composable("MenuScreen") {
-                MenuScreen(navController, sharedViewModel)
+                MenuScreen(navController)
             }
             composable("AboutUsScreen") {
                 AboutUsScreen(navController)
