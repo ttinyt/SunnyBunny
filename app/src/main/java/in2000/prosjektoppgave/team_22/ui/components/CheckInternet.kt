@@ -36,7 +36,6 @@ fun checkInternet(context: Context): State<Boolean> {
             delay(3000) // check every 3 seconds
         }
     }
-
     return isConnected
 }
 
