@@ -12,7 +12,7 @@ import javax.inject.Singleton
 private val Context.dataStore by preferencesDataStore(name = "user_prefs")
 
 @Singleton
-class SettingsScreenRepository @Inject constructor(
+class MenuScreenRepository @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
     private val DARK_THEME_KEY = booleanPreferencesKey("dark_theme")

@@ -35,11 +35,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
+import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MenuScreen (navController: NavController, viewModel: SettingsScreenViewModel) {
+fun MenuScreen (navController: NavController, viewModel: MenuScreenViewModel) {
 
     //State for UI - used for switch
     val isDarkMode by viewModel.isDarkTheme.collectAsState()
