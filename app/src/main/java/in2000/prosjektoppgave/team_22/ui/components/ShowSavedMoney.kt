@@ -189,5 +189,12 @@ fun ShowSavedMoney(
 //@Preview(showBackground = true, widthDp = 400, heightDp = 800)
 @Composable
 fun ShowInfoPreview() {
-    ShowSavedMoney(address = "Osloveien 63", latitude=57.83, longitude = 38.32, estimatedSavedMoney = 4454, estimatedPowerProduction = 13930)
+    ShowSavedMoney(
+        address = "Osloveien 63",
+        latitude=57.83,
+        longitude = 38.32,
+        estimatedSavedMoney = 4454,
+        estimatedPowerProduction = 13930,
+        onSaveFavoriteClicked={}
+    )
 }
