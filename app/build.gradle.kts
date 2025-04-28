@@ -89,6 +89,9 @@ dependencies {
     implementation(libs.androidx.material.icons.core)
     implementation(libs.androidx.material.icons.extended)
 
+    // Lottie-animasjon
+    implementation("com.airbnb.android:lottie-compose:6.1.0")
+
     // Hilt & Dagger
     implementation(libs.hilt.android)
     implementation(libs.androidx.hilt.navigation.compose)
