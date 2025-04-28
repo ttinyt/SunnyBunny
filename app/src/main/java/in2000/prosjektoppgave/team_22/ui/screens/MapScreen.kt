@@ -35,15 +35,19 @@ import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.components.Animation
+import in2000.prosjektoppgave.team_22.ui.components.SaveFavourite
 import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.components.UseAddress
 import in2000.prosjektoppgave.team_22.ui.components.UserInputForCalculation
+import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
+import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
+
 
 @Composable
-fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewModel, modifier: Modifier) {
+fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewModel, favoritesViewModel: FavoritesViewModel, modifier: Modifier) {
     val cameraPositionState = rememberCameraPositionState()
     val keyboardController = LocalSoftwareKeyboardController.current
     val isKeyboardVisible by keyboardVisibility()
@@ -53,11 +57,11 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
     // State for selecting map type. NORMAL // SATELLITE // HYBRID
     var mapType by remember { mutableStateOf(MapType.NORMAL) }
 
-
     // Flags controlling which components to show
     var showUseAddressComponent by remember { mutableStateOf(false) }
     var showUserInputForCalculationComponent by remember { mutableStateOf(false) }
     var showSavedMoneyComponent by remember { mutableStateOf(false) }
+    var showSaveFavouriteComponent by remember { mutableStateOf(false) }
 
     // Temporary storage for calculation results
     var estimatedPowerProduction by remember { mutableIntStateOf(0) }
@@ -96,6 +100,7 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
         showUseAddressComponent = false
         showUserInputForCalculationComponent = false
         showSavedMoneyComponent = false
+        showSaveFavouriteComponent = false
     }
 
     // Functions for changing map type.
@@ -126,7 +131,7 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
         GoogleMap(
             modifier = Modifier
                 .fillMaxSize(),
-//                .padding(bottom = 50.dp),
+                //.padding(bottom = 50.dp),
             cameraPositionState = cameraPositionState,
             onMapClick = { latLng ->
                 hideAllOnScreenComponents() // Hide all components when map is clicked
@@ -237,9 +242,43 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
                         latitude = it.latLng.latitude,
                         longitude = it.latLng.longitude,
                         estimatedPowerProduction = estimatedPowerProduction,
-                        estimatedSavedMoney = estimatedSavedMoney
+                        estimatedSavedMoney = estimatedSavedMoney,
+                        onSaveFavoriteClicked = {
+                            showSavedMoneyComponent = false
+                            showSaveFavouriteComponent = true
+                        },
                     )
                 }
+            }
+        }
+
+        // Show save favorite dialog.
+        if (showSaveFavouriteComponent) {
+            selectedLocation?.let {
+                SaveFavourite(
+                    address = it.address,
+                    onBackClick = {
+                        showSaveFavouriteComponent = false
+                        showSavedMoneyComponent = true
+                    },
+                    onCloseComponentClick = {
+                        hideAllOnScreenComponents()
+                    },
+                    onSaveFavouriteWithPropertyTypeClicked = { isResidency, favoriteName ->//go to save favourite screen and save with property type
+                        val saveFavorite = SavedFavorite(
+                            savedName = favoriteName,
+                            address = it.address,
+                            isResidency = isResidency,
+                            city = "Oslo", //må sette inn riktig senere
+                            postcode = "0000", //postkoden og by fra addressen ..?
+                            powerGenerated = estimatedPowerProduction.toDouble(),
+                            moneySaved = estimatedSavedMoney.toDouble(),
+                            panels = listOf()
+                        )
+                        favoritesViewModel.addFavorite(saveFavorite)
+                        hideAllOnScreenComponents()
+                    }
+                )
             }
         }
     }

@@ -14,6 +14,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenuItem
@@ -23,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -43,6 +45,8 @@ import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.components.DeleteDialog
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
+import in2000.prosjektoppgave.team_22.ui.theme.Primary
+import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 
 @SuppressLint("UnrememberedGetBackStackEntry")
 @OptIn(ExperimentalMaterial3Api::class)
@@ -50,14 +54,17 @@ import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 fun FavoritesScreen(
     modifier: Modifier,
     navController: NavController,
-    roomViewModel: FavoritesViewModel //= hiltViewModel(navController.getBackStackEntry("")
-    ) {
-/*
-    val navBackStackEntry = remember(navController) {
-        navController.getBackStackEntry("EditRoofScreen")
+    roomViewModel: FavoritesViewModel = hiltViewModel()
+) {
+
+    /*
+    val buttons : Map<String, String> = buildMap {
+        put("Rediger", "")
+        put("Mer Informasjon", "")
+        put("Sparing", "")
+        put("Slett", "roomViewModel.delete(chosenFavorite)")
     }
-    val roomViewModel: FavoritesViewModel = hiltViewModel(navBackStackEntry)
-*/
+    */
 
     var isExpanded by remember { mutableStateOf(false) }
     val openDeleteDialog = remember { mutableStateOf(false) }
@@ -321,5 +328,75 @@ fun FavoritesScreen(
     }
 }
 
+@Composable
+fun DeleteDialog(
+    onDismissRequest: () -> Unit,
+    onConfirmation: () -> Unit,
+    dialogTitle: String,
+    dialogText: String,
+) {
 
+    AlertDialog(
+        icon = {
+            Icon(
+                imageVector = Icons.Default.Info,
+                contentDescription = "Deletion",
+                tint = Color.Black
+            )
+        },
+        title = {
+            Text(dialogTitle)
+        },
+        text = {
+            Text(dialogText)
+        },
+        onDismissRequest = {
+            onDismissRequest()
+        },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    onConfirmation()
+                }
+            ) {
+                Text("Slett", color = Color.Red)
+            }
+        },
+        dismissButton = {
+            TextButton(
+                onClick = {
+                    onDismissRequest()
+                }
+            ) {
+                Text("Avbryt", color = Color.Black)
+            }
+        }
+    )
+}
 
+@Composable
+fun ConfirmationDialog(onDismissRequest: () -> Unit) {
+    Dialog(onDismissRequest = { onDismissRequest() }) {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(200.dp)
+                .padding(16.dp),
+            shape = RoundedCornerShape(16.dp),
+        ) {
+            Text(
+                text = "Favoritt slettet.",
+                modifier = Modifier
+                    .fillMaxSize()
+                    .wrapContentSize(Alignment.Center),
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+fun FavoriteScreenPreview() {
+    FavoritesScreen(modifier = Modifier)
+}

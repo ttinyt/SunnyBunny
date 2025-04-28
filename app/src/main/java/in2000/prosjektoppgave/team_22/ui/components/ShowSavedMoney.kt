@@ -42,7 +42,14 @@ import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 
 @Composable
-fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimatedPowerProduction: Int, estimatedSavedMoney: Int) {
+fun ShowSavedMoney(
+    address: String,
+    latitude: Double,
+    longitude: Double,
+    estimatedPowerProduction: Int,
+    estimatedSavedMoney: Int,
+    onSaveFavoriteClicked: () -> Unit
+) {
 
     Box(
         Modifier.fillMaxSize()
@@ -146,7 +153,7 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
             Spacer(Modifier.weight(1F))
 
             Button(
-                onClick = { /* TODO */ },
+                onClick = {onSaveFavoriteClicked() },
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary),
                 modifier = Modifier
                     .border(width = 1.dp, color = Color(0xFF000000), shape = RoundedCornerShape(size = 100.dp))
@@ -182,5 +189,12 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
 //@Preview(showBackground = true, widthDp = 400, heightDp = 800)
 @Composable
 fun ShowInfoPreview() {
-    ShowSavedMoney(address = "Osloveien 63", latitude=57.83, longitude = 38.32, estimatedSavedMoney = 4454, estimatedPowerProduction = 13930)
+    ShowSavedMoney(
+        address = "Osloveien 63",
+        latitude=57.83,
+        longitude = 38.32,
+        estimatedSavedMoney = 4454,
+        estimatedPowerProduction = 13930,
+        onSaveFavoriteClicked={}
+    )
 }
