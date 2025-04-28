@@ -39,7 +39,7 @@ import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.components.UseAddress
 import in2000.prosjektoppgave.team_22.ui.components.UserInputForCalculation
-import in2000.prosjektoppgave.team_22.ui.favorites.FavoritesViewModel
+import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite

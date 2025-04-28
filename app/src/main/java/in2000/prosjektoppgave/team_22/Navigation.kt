@@ -15,6 +15,7 @@ import in2000.prosjektoppgave.team_22.ui.screens.SettingsScreen
 import in2000.prosjektoppgave.team_22.ui.screens.MapScreen
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
+import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 
 @SuppressLint("SuspiciousIndentation")
 @Composable
@@ -32,8 +33,10 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
         homeScreenString = "FavoritesScreen"
     }
 
+
     //Shared viewmodel
     val sharedViewModel: SettingsScreenViewModel = hiltViewModel()
+    val favoritesViewModel: FavoritesViewModel = hiltViewModel()
 
         NavHost(
             navController = navController,
@@ -41,7 +44,7 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
         ) {
             composable("MapScreen") {
                 val viewModel: MapViewModel = hiltViewModel()
-                MapScreen(viewModel, sharedViewModel, modifier)
+                MapScreen(viewModel, sharedViewModel, favoritesViewModel, modifier)
             }
             composable("SettingsScreen") {
                 SettingsScreen(navController, sharedViewModel)
