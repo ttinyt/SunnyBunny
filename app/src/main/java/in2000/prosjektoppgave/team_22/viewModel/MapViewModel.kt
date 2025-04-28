@@ -40,7 +40,7 @@ class MapViewModel @Inject constructor(
 
     // Check and handle location permission status
     fun checkLocationPermission() {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             if (hasLocationPermission()) {
                 fetchUserLocation()
             } else {
@@ -56,7 +56,7 @@ class MapViewModel @Inject constructor(
                 fusedLocationClient.lastLocation.addOnSuccessListener { location ->
                     location?.let {
                         val userLatLng = LatLng(it.latitude, it.longitude)
-                        viewModelScope.launch {
+                        viewModelScope.launch(Dispatchers.IO) {
                             val address = getAddressFromLatLng(userLatLng)
                             _selectedLocation.value = LocationData(userLatLng, address)
                         }
@@ -113,7 +113,7 @@ class MapViewModel @Inject constructor(
 
     // Update selected location with new coordinates
     fun updateSelectedLocation(latLng: LatLng) {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             val address = getAddressFromLatLng(latLng)
             _selectedLocation.value = LocationData(latLng, address)
         }
@@ -136,7 +136,7 @@ class MapViewModel @Inject constructor(
         azimuth: Double,
         onResult: (Double) -> Unit
     ) {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             val result = masterRepository.getYearlyEnergyProduction(
                 latitude = latitude,
                 longitude = longitude,
