@@ -12,38 +12,16 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun CheckMark(
-    address: String,
-    latitude: Double,
-    longitude: Double,
-    onUseAddressClicked: () -> Unit,
-    onExitClicked: () -> Unit,
+    onCheckMarkClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var showUseAddressScreen by remember { mutableStateOf(false) }
-
-    if (showUseAddressScreen) {
-        UseAddress(
-            address = address,
-            latitude = latitude,
-            longitude = longitude,
-            onUseAddressClicked = {
-                showUseAddressScreen = false
-                onUseAddressClicked()
-            },
-            onExitClicked = {
-                showUseAddressScreen = false
-                onExitClicked()  // Handle exit action properly
-            }
-        )
-    }
-
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         IconButton(
-            onClick = { showUseAddressScreen = true }
+            onClick = { onCheckMarkClick() }
         ) {
             Icon(
                 imageVector = Icons.Default.Check,
