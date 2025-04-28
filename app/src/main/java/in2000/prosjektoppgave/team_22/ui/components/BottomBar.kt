@@ -5,25 +5,22 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Map
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 
@@ -77,7 +74,7 @@ fun BottomBar(navController: NavHostController) {
                         settingsIcon.value = Icons.Default.Info},
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(settingsIcon.value, contentDescription = "Menu", tint = MaterialTheme.colorScheme.onBackground)
+                    Icon(settingsIcon.value, contentDescription = "MenuScreen", tint = MaterialTheme.colorScheme.onBackground)
                 }
             }
         }

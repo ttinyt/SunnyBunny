@@ -39,7 +39,7 @@ import in2000.prosjektoppgave.team_22.viewModel.SettingsScreenViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen (navController: NavController, viewModel: SettingsScreenViewModel) {
+fun MenuScreen (navController: NavController, viewModel: SettingsScreenViewModel) {
 
     //State for UI - used for switch
     val isDarkMode by viewModel.isDarkTheme.collectAsState()
