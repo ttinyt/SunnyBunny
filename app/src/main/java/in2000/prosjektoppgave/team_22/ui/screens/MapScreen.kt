@@ -239,10 +239,13 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
                 selectedLocation?.let {
                     ShowSavedMoney(
                         address = it.address,
-                        latitude = it.latLng.latitude,
-                        longitude = it.latLng.longitude,
                         estimatedPowerProduction = estimatedPowerProduction,
                         estimatedSavedMoney = estimatedSavedMoney,
+                        onBackClick = {
+                            showSavedMoneyComponent = false
+                            showUserInputForCalculationComponent = true
+                        },
+                        onCloseComponentClick = { hideAllOnScreenComponents()},
                         onSaveFavoriteClicked = {
                             showSavedMoneyComponent = false
                             showSaveFavouriteComponent = true
@@ -273,7 +276,7 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
                             postcode = "0000", //postkoden og by fra addressen ..?
                             powerGenerated = estimatedPowerProduction.toDouble(),
                             moneySaved = estimatedSavedMoney.toDouble(),
-                            panels = listOf()
+//                            panels = mutabel // Must change later
                         )
                         favoritesViewModel.addFavorite(saveFavorite)
                         hideAllOnScreenComponents()
