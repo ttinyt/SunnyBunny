@@ -4,7 +4,6 @@ import android.graphics.Rect
 import android.view.ViewTreeObserver
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -35,7 +34,6 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.R
-import in2000.prosjektoppgave.team_22.ui.components.AltUserInputForCalculation
 import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.components.UseAddress
@@ -121,8 +119,8 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
 
         GoogleMap(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(bottom = 50.dp),
+                .fillMaxSize(),
+//                .padding(bottom = 50.dp),
             cameraPositionState = cameraPositionState,
             onMapClick = { latLng ->
                 hideAllOnScreenComponents() // Hide all components when map is clicked
@@ -188,7 +186,7 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
         // Show calculation input form.
         if (showUserInputForCalculationComponent) {
             selectedLocation?.let {
-                AltUserInputForCalculation(
+                UserInputForCalculation(
                     onBackClick = { showUserInputForCalculationComponent = false
                                     showUseAddressComponent = true
                     },
