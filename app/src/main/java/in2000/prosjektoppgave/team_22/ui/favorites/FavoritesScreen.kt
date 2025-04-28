@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,13 +24,14 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import in2000.prosjektoppgave.team_22.data.room.SavedAddress
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
+import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 
 @Composable
 fun FavoritesScreen (modifier: Modifier) {
 
     val favoriteViewModel : FavoritesViewModel = hiltViewModel()
 
-     val allFavorites by favoriteViewModel.allFavorites.collectAsState()
+    val allFavorites by favoriteViewModel.allFavorites.collectAsState()
 
     Column(
         modifier
