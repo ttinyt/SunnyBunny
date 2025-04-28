@@ -191,9 +191,6 @@ fun ShowSavedMoney(
                     )
                 }
             }
-
-//            Spacer(Modifier.weight(1F))
-
         }
     }
 }
