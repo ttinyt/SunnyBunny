@@ -8,14 +8,14 @@ import com.google.gson.reflect.TypeToken
 class ConvertSavedPanel {
 
     @TypeConverter
-    fun fromSavedPanelList(value: List<SavedPanel>?): String? {
+    fun fromSavedPanelList(value: MutableList<SavedPanel>?): String? {
         return Gson().toJson(value)
     }
 
     // Reads list to data class objects from JSON
     @TypeConverter
-    fun toSavedPanelList(value: String?): List<SavedPanel>? {
-        val listType = object : TypeToken<List<SavedPanel>>() {}.type
+    fun toSavedPanelList(value: String?): MutableList<SavedPanel>? {
+        val listType = object : TypeToken<MutableList<SavedPanel>>() {}.type
         return Gson().fromJson(value, listType)
     }
 }

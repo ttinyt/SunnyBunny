@@ -9,13 +9,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import com.google.android.libraries.places.api.Places
 import dagger.hilt.android.AndroidEntryPoint
 import in2000.prosjektoppgave.team_22.ui.components.BottomBar
-import in2000.prosjektoppgave.team_22.utils.ManifestUtils
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
+import in2000.prosjektoppgave.team_22.utils.ManifestUtils
+import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -30,7 +34,9 @@ class MainActivity : ComponentActivity() {
         }
         enableEdgeToEdge()
         setContent {
-            Team_22Theme { // VUrder å endre til Team22
+            val sharedViewModel: MenuScreenViewModel = hiltViewModel()
+            val isDarkMode by sharedViewModel.isDarkTheme.collectAsState()
+            Team_22Theme (darkTheme = isDarkMode) { // VUrder å endre til Team22
                 val navController = rememberNavController()
 
                 Scaffold(modifier = Modifier.fillMaxSize(),

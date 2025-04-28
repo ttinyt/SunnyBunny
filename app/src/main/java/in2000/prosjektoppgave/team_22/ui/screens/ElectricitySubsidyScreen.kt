@@ -34,7 +34,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -78,13 +77,13 @@ fun ElectricitySubsidyScreen (navController: NavController){
                 {
                     Text(
                         text = "Om strømstøtten",
-                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.headlineLarge,
                         color = MaterialTheme.colorScheme.tertiary
                     )
                 }
             },
             navigationIcon = {
-                IconButton( onClick = {"TODO"} ) {
+                IconButton( onClick = {navController.navigate("SettingsScreen")} ) {
                     Icon(
                         imageVector = Icons.Outlined.ArrowBackIosNew,
                         contentDescription = "Arrow Back"
@@ -115,6 +114,7 @@ fun ElectricitySubsidyScreen (navController: NavController){
         OpenEnovaLink()
 
         Spacer(modifier = Modifier.weight(1f))
+
     }
 }
 
@@ -130,6 +130,8 @@ fun ExpandableElement(question: String, answer: String){
     ) {
 
         Row (
+            modifier = Modifier
+                .clickable { isExpaned = !isExpaned }
         ){
             //The question itself
             Text(

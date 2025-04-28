@@ -61,7 +61,6 @@ dependencies {
     ksp(libs.androidx.room.compiler)
 
     // Ktor
-
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.cio)
     implementation(libs.ktor.client.json)
@@ -79,12 +78,6 @@ dependencies {
     //Timber for google maps
     implementation(libs.timber)
 
-    // MapBox
-    implementation(libs.mapbox.sdk)
-    implementation(libs.mapbox.compose)
-    implementation(libs.place.autocomplete)
-    implementation(libs.mapbox.search.android.ui)
-
     // UI
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
@@ -95,6 +88,9 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
     implementation(libs.androidx.material.icons.core)
     implementation(libs.androidx.material.icons.extended)
+
+    // Lottie-animasjon
+    implementation("com.airbnb.android:lottie-compose:6.1.0")
 
     // Hilt & Dagger
     implementation(libs.hilt.android)
@@ -109,4 +105,7 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     implementation(libs.slf4j.api)
     implementation(libs.slf4j.simple)
+
+    // DataStore
+    implementation(libs.androidx.datastore.preferences)
 }

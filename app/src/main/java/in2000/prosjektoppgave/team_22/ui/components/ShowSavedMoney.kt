@@ -1,12 +1,14 @@
 package in2000.prosjektoppgave.team_22.ui.components
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,34 +18,39 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import in2000.prosjektoppgave.team_22.R
-
-
+import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 
 @Composable
-fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimatedPowerProduction: Int, estimatedSavedMoney: Int) {
-    Log.d("ShowSavedMoney", "Address: $address")
-    Log.d("ShowSavedMoney", "Latitude: $latitude")
-    Log.d("ShowSavedMoney", "Longitude: $longitude")
-    Log.d("ShowSavedMoney", "Estimated Power Production: $estimatedPowerProduction")
-    Log.d("ShowSavedMoney", "Estimated Saved Money: $estimatedSavedMoney")
+fun ShowSavedMoney(
+    address: String,
+    estimatedPowerProduction: Int,
+    estimatedSavedMoney: Int,
+    onBackClick: () -> Unit,
+    onCloseComponentClick: () -> Unit,
+    onSaveFavoriteClicked: () -> Unit
+) {
 
     Box(
         Modifier.fillMaxSize()
@@ -53,12 +60,45 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
         Column(
             Modifier
                 .fillMaxWidth(0.9f)
-                .fillMaxHeight(0.8f)
-                .background(color = Color(0xE5FFFFFF), shape = RoundedCornerShape(size = 28.dp))
-                .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+                .fillMaxHeight(0.9f)
+                .clickable(
+                    onClick = {},
+                    indication = null, // Removes ripple-effect on click.
+                    interactionSource = remember { MutableInteractionSource() }
+                )
+                .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
+                .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
+                .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
+            verticalArrangement = Arrangement.SpaceEvenly,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+
+                ) {
+                IconButton(
+                    onClick = {onBackClick()},
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack, //back arrow
+                        contentDescription = "Back",
+                        modifier = Modifier.size(30.dp),
+                        tint = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+                Spacer(modifier = Modifier.weight(1f))
+                IconButton(
+                    onClick = {onCloseComponentClick()},
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = "Close",
+                        modifier = Modifier.size(30.dp),
+                        tint = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+
+            }
             Text(
                 text = address,
                 style = TextStyle(
@@ -66,7 +106,7 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
                     lineHeight = 20.sp,
                     fontWeight = FontWeight(500),
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF000000),
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             )
             Icon(
@@ -76,41 +116,58 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
                 tint = Color(0xFFFFA000)
             )
             Text(
-                text = "Du kan forvente å produsere $estimatedPowerProduction kWh i året ved denne adressen.",
+                text = "Forventet årlig produksjon:",
                 style = TextStyle(
                     fontSize = 17.sp,
                     lineHeight = 20.sp,
                     fontWeight = FontWeight(500),
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF000000),
+                    color = MaterialTheme.colorScheme.onBackground,
+
+                )
+            )
+            Text(
+                text = "$estimatedPowerProduction kWh",
+                style = TextStyle(
+                    fontSize = 17.sp,
+                    lineHeight = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             )
             Icon(
                 imageVector = Icons.Outlined.WbSunny,
                 contentDescription = "Bolt Icon",
                 modifier = Modifier.size(32.dp),
-                tint = Color(0xFFFFA000)
+                tint = MaterialTheme.colorScheme.tertiary
             )
             Text(
-                text = "Basert på våre utregninger kan du spare ca. $estimatedSavedMoney kr i året ved å installere solcellepaneler ved denne adressen.",
+                text = "Forventet årlig sparing ved innstallasjon:",
                 style = TextStyle(
                     fontSize = 17.sp,
                     lineHeight = 20.sp,
                     fontWeight = FontWeight(500),
                     textAlign = TextAlign.Center,
-                    color = Color(0xFF000000),
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             )
-            Icon(
-                painter = painterResource(id = R.drawable.info_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
-                contentDescription = "Info Icon",
-                modifier = Modifier.size(32.dp),
-                tint = Color.Black
+            Text(
+                text = "$estimatedSavedMoney KR",
+                style = TextStyle(
+                    fontSize = 17.sp,
+                    lineHeight = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onBackground,
+                )
             )
 
+//            Spacer(Modifier.weight(1F))
+
             Button(
-                onClick = { /* TODO */ },
-                colors = ButtonDefaults.buttonColors(containerColor = Variables.Secondary),
+                onClick = {onSaveFavoriteClicked() },
+                colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary),
                 modifier = Modifier
                     .border(width = 1.dp, color = Color(0xFF000000), shape = RoundedCornerShape(size = 100.dp))
                     .padding(0.5.dp)
@@ -123,14 +180,8 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
                 ) {
                     Text(
                         text = "Lagre favoritt  ",
-                        style = TextStyle(
-                            fontSize = Variables.LabelLargeSize,
-                            lineHeight = Variables.LabelLargeLineHeight,
-                            fontWeight = FontWeight(500),
-                            color = Color(0xFF000000),
-                            textAlign = TextAlign.Center,
-                            letterSpacing = Variables.LabelLargeTracking,
-                        )
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                     Icon(
                         imageVector = Icons.Outlined.FavoriteBorder,
@@ -140,7 +191,20 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
                     )
                 }
             }
-
         }
     }
 }
+
+//@Preview
+////@Preview(showBackground = true, widthDp = 400, heightDp = 800)
+//@Composable
+//fun ShowInfoPreview() {
+//    ShowSavedMoney(
+//        address = "Osloveien 63",
+//        estimatedSavedMoney = 4454,
+//        estimatedPowerProduction = 13930,
+//        {},
+//        {},
+//        onSaveFavoriteClicked={}
+//    )
+//}

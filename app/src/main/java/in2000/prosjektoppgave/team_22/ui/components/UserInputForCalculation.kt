@@ -1,26 +1,40 @@
 package in2000.prosjektoppgave.team_22.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.SettingsSuggest
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,146 +42,442 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
-import in2000.prosjektoppgave.team_22.ui.theme.customFontFamily
+import timber.log.Timber
 
 @Composable
-fun UserInputForCalculation(address: String, latitude: Double, longitude: Double, onCalculateClicked: (Double, Double, Double) -> Unit) {
-    var area by remember { mutableStateOf("") }
-    var angle by remember { mutableStateOf("") }
-    var direction by remember { mutableStateOf("") }
+fun UserInputForCalculation(
+    onBackClick: () -> Unit,
+    onCloseComponentClick: () -> Unit,
+    updateBooleanValues: () -> Unit,
+    onCalculateClicked: (Double, Double, Double) -> Unit
+) {
     val keyboardController = LocalSoftwareKeyboardController.current
+    var roofName by remember { mutableStateOf("Tak 1") }
+    var area by remember { mutableStateOf("Takareal") }
+    var angle by remember { mutableStateOf<Float?>(45f) }
+    var direction by remember { mutableStateOf<Float?>(180f) }
+    var directionText by remember { mutableStateOf("(Syd)") }
+    val fontsize = 14.sp
+    val smallFontsize = 12.sp
 
+    // Defines focusrequesters for fields.
+    val focusManager = LocalFocusManager.current // Needed for managing and clearing focus
+    val roofNameFocusRequester = remember { FocusRequester() }
+    val areaFocusRequester = remember { FocusRequester() }
+    val angleFocusRequester = remember { FocusRequester() }
+    val directionFocusRequester = remember { FocusRequester() }
+
+    // Updates directionText based on direction
+    val directionForText = direction ?: 0f
+    when (directionForText) {
+        in 0.0..44.9, in 315.0..359.9 -> directionText = "(Nord)"
+        in 45.0..134.9 -> directionText = "(Øst)"
+        in 135.0..224.9 -> directionText = "(Syd)"
+        in 225.0..314.9 -> directionText = "(Vest)"
+    }
+
+    val tertiaryColor = MaterialTheme.colorScheme.tertiary
+    val secondaryColor = MaterialTheme.colorScheme.secondary
+
+    // Box for all content of component
     Box(
-        Modifier.fillMaxSize()
-            .padding(start = 35.dp, top = 150.dp, end = 35.dp, bottom = 20.dp),
+        Modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp) // Horizontal padding.
+            .padding(top = 100.dp, bottom = 10.dp), // Vertical padding.
         contentAlignment = Alignment.TopCenter
     ) {
-        Row(
-            modifier = Modifier
-                .padding(start = 28.dp, end = 28.dp)
-                .width(311.dp)
-                .height(515.dp)
-                .background(color = Color(0xE5FFFFFF), shape = RoundedCornerShape(size = 28.dp))
+        Column(
+            Modifier
+                .heightIn(min = 350.dp, max = 600.dp)
+                .widthIn(max = 400.dp)
+                .fillMaxHeight(0.9f)
+                .clickable(
+                    onClick = {},
+                    indication = null,
+                    interactionSource = remember { MutableInteractionSource() }
+                )
+                .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
+                .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
+                .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
+            verticalArrangement = Arrangement.SpaceEvenly,
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-
-            Column(
-                modifier = Modifier
-                    .padding(top = 26.dp, start = 40.dp, end = 40.dp)
-                    .fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    modifier = Modifier
-                        .padding(bottom = 4.dp)
-                        .fillMaxWidth(),
-                    text = address,
-                    style = TextStyle(
-                        fontSize = 16.sp,
-                        fontFamily = customFontFamily,
-                        fontWeight = FontWeight.Normal,
-                        color = Color.Black
+            // Row for back-icon and close-icon
+            Row {
+                IconButton(onClick = { onBackClick() }) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "BackArrow",
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
-                )
-                OutlinedTextField(
-                    value = area,
-                    onValueChange = { newArea -> area = newArea },
-                    label = { Text("Areal takoverflate") },
-                    supportingText = { Text("Hvor mange kvm er flaten panelene skal installeres på?") },
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { keyboardController?.hide()}),
-                    colors = TextFieldDefaults.colors(
-                        unfocusedContainerColor = Color.Transparent,
-                        focusedContainerColor = Color.Transparent,
-                        focusedIndicatorColor = Tertiary,
-                        unfocusedIndicatorColor = Tertiary
-                    ),
-                    shape = RoundedCornerShape(size = 4.dp),
-                    modifier = Modifier
-                        .width(210.dp)
-                        //.height(88.dp)
-                        .padding(top = 4.dp, bottom = 4.dp)
-                )
-                OutlinedTextField(
-                    value = angle,
-                    onValueChange = { newAngle -> angle = newAngle },
-                    label = { Text("Takvinkel") },
-                    supportingText = { Text("Hvordan mange grader heller taket?") },
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { keyboardController?.hide()}),
-                    colors = TextFieldDefaults.colors(
-                        unfocusedContainerColor = Color.Transparent,
-                        focusedContainerColor = Color.Transparent,
-                        focusedIndicatorColor = Tertiary,
-                        unfocusedIndicatorColor = Tertiary
-                    ),
-                    shape = RoundedCornerShape(size = 4.dp),
-                    modifier = Modifier
-                        .width(210.dp)
-                        //.height(88.dp)
-                        .padding(top = 4.dp, bottom = 4.dp)
-                )
-                OutlinedTextField(
-                    value = direction,
-                    onValueChange = { newDirection -> direction = newDirection },
-                    label = { Text("Retning") },
-                    supportingText = { Text("Hvilken retning peker taket? ") },
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { keyboardController?.hide()}),
-                    colors = TextFieldDefaults.colors(
-                        unfocusedContainerColor = Color.Transparent,
-                        focusedContainerColor = Color.Transparent,
-                        focusedIndicatorColor = Tertiary,
-                        unfocusedIndicatorColor = Tertiary
-                    ),
-                    shape = RoundedCornerShape(size = 4.dp),
-                    modifier = Modifier
-                        .width(210.dp)
-                        .height(88.dp)
-                        .padding(bottom = 4.dp)
-                )
+                }
+                Spacer(Modifier.weight(1f))
+                IconButton(onClick = { onCloseComponentClick() }) {
+                    Icon(
+                        imageVector = Icons.Filled.Close,
+                        contentDescription = "Close",
+                        tint = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+            }
 
-                Spacer(modifier = Modifier.weight(1f))
+            // Row for editing roof name
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier.height(15.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    BasicTextField(
+                        value = roofName,
+                        onValueChange = { roofName = it },
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = {
+                            focusManager.clearFocus()
+                            keyboardController?.hide()
+                        }),
+                        textStyle = TextStyle(
+                            fontSize = fontsize,
+                            textAlign = TextAlign.Center,
+                            color = MaterialTheme.colorScheme.onBackground
+                        ),
+                        modifier = Modifier.focusRequester(roofNameFocusRequester)
+                    )
+                }
+                IconButton(onClick = {
+                    roofName = ""
+                    roofNameFocusRequester.requestFocus()
+                }) {
+                    Icon(
+                        imageVector = Icons.Outlined.Edit,
+                        contentDescription = "Edit",
+                        tint = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+            }
+
+            // Row for area of roof
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(50.dp)
+                        .border(BorderStroke(1.dp, Tertiary), shape = RoundedCornerShape(4.dp))
+                        .clickable {
+                            area = ""
+                            areaFocusRequester.requestFocus()
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    BasicTextField(
+                        value = if (area != "") "$area m²" else "",
+                        onValueChange = { newArea ->
+                            val cleanedArea = newArea.replace("m²", "")
+                            area = cleanedArea
+                        },
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Number,
+                            imeAction = ImeAction.Done
+                        ),
+                        keyboardActions = KeyboardActions(onDone = {
+                            focusManager.clearFocus()
+                            keyboardController?.hide()
+                        }),
+                        textStyle = TextStyle(
+                            fontSize = fontsize,
+                            textAlign = TextAlign.Center,
+                            color = MaterialTheme.colorScheme.onBackground
+                        ),
+                        modifier = Modifier
+                            .focusRequester(areaFocusRequester)
+                            .onFocusChanged { newArea ->
+                                if (newArea.isFocused && area != "") {
+                                    area = ""
+                                }
+                            }
+                    )
+                }
+
+                Spacer(Modifier.weight(0.2f))
+
+                // Button for drawing polygon on map
                 Button(
                     onClick = {
-                        val angleValue = angle.toDoubleOrNull() ?: 0.0
-                        val areaValue = area.toDoubleOrNull() ?: 0.0
-                        val azimuthValue = direction.toDoubleOrNull() ?: 0.0
-                        onCalculateClicked(areaValue, angleValue, azimuthValue)
+                        area = ""
+                        Timber.tag("MapAction")
+                            .d("Function to draw polygon on map not implemented yet")
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = Variables.Secondary),
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
                     modifier = Modifier
-                        .padding(19.dp)
-                        .border(
-                            width = 1.dp,
-                            color = Color(0xFF000000),
-                            shape = RoundedCornerShape(size = 100.dp)
-                        )
-                        .padding(0.5.dp)
-                        .width(93.dp)
-                        .height(40.dp)
+                        .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 4.dp))
+                        .height(50.dp)
+                        .background(color = secondaryColor, shape = RoundedCornerShape(size = 4.dp))
+                        .weight(1f)
                 ) {
                     Text(
-                        text = "Beregn",
+                        text = "Tegn inn \npå kart",
                         style = TextStyle(
-                            fontSize = Variables.LabelLargeSize,
-                            lineHeight = Variables.LabelLargeLineHeight,
+                            fontSize = fontsize,
                             fontWeight = FontWeight(500),
-                            color = Color(0xFF000000),
-                            textAlign = TextAlign.Center,
-                            letterSpacing = Variables.LabelLargeTracking,
+                            color = MaterialTheme.colorScheme.onBackground
                         )
                     )
                 }
             }
+
+            Text(
+                "Takvinkel",
+                fontSize = fontsize,
+                lineHeight = 12.sp,
+                color = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.padding(top = 20.dp, bottom = 8.dp)
+            )
+
+            // Slider for roof angle
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                Slider(
+                    value = angle ?: 0f,
+                    modifier = Modifier.weight(1f),
+                    onValueChange = {
+                        focusManager.clearFocus() // Removes focus from other components, if any.
+                        angle = it },
+                    valueRange = 0f..90f,
+                    colors = SliderDefaults.colors(
+                        thumbColor = Color.Black,
+                        activeTrackColor = tertiaryColor,
+                        inactiveTrackColor = secondaryColor
+                    )
+                )
+                Box(
+                    modifier = Modifier
+                        .width(40.dp)
+                        .height(30.dp)
+                        .border(BorderStroke(1.dp, Tertiary), shape = RoundedCornerShape(4.dp))
+                        .clickable {
+                            angle = null
+                            angleFocusRequester.requestFocus()
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    BasicTextField(
+                        value = angle?.let { "%.0f".format(it) + "°" } ?: "",
+                        onValueChange = { newAngle ->
+                            val cleanedAngle = newAngle.replace("°", "")
+                            angle = if (cleanedAngle.isEmpty()) null else cleanedAngle.toFloatOrNull()
+                        },
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Number,
+                            imeAction = ImeAction.Done
+                        ),
+                        keyboardActions = KeyboardActions(onDone = {
+                            focusManager.clearFocus()
+                            keyboardController?.hide()
+                        }),
+                        textStyle = TextStyle(
+                            fontSize = smallFontsize,
+                            textAlign = TextAlign.Center,
+                            color = MaterialTheme.colorScheme.onBackground
+                        ),
+                        modifier = Modifier
+                            .focusRequester(angleFocusRequester)
+                            .onFocusChanged { focusState ->
+                                if (focusState.isFocused && angle != null) {
+                                    angle = null
+                                }
+                            }
+                    )
+                }
+            }
+
+            Text(
+                "Himmelretning",
+                fontSize = fontsize,
+                color = MaterialTheme.colorScheme.onBackground,
+                lineHeight = 12.sp,
+                modifier = Modifier.padding(top = 20.dp, bottom = 8.dp)
+            )
+
+            // Slider for sky direction
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                Slider(
+                    value = direction ?: 0f,
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = { focusManager.clearFocus() }
+                        ),
+                    onValueChange = {
+                        focusManager.clearFocus() // Removes focus from other components, if any.
+                        direction = it },
+                    valueRange = 0f..360f,
+                    colors = SliderDefaults.colors(
+                        thumbColor = Color.Black,
+                        activeTrackColor = tertiaryColor,
+                        inactiveTrackColor = secondaryColor
+                    )
+                )
+                Column(
+                    modifier = Modifier.height(60.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .width(40.dp)
+                            .border(BorderStroke(1.dp, Tertiary), shape = RoundedCornerShape(4.dp))
+                            .clickable {
+                                direction = null
+                                directionFocusRequester.requestFocus()
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        BasicTextField(
+                            value = direction?.let { "%.0f".format(it) + "°" } ?: "",
+                            onValueChange = { newDirection ->
+                                val cleanedDirection = newDirection.replace("°", "")
+                                direction = if (cleanedDirection.isEmpty()) null else cleanedDirection.toFloatOrNull()
+                            },
+                            keyboardOptions = KeyboardOptions(
+                                keyboardType = KeyboardType.Number,
+                                imeAction = ImeAction.Done
+                            ),
+                            keyboardActions = KeyboardActions(onDone = {
+                                focusManager.clearFocus()
+                                keyboardController?.hide()
+                            }),
+                            textStyle = TextStyle(
+                                fontSize = smallFontsize,
+                                textAlign = TextAlign.Center,
+                                color = MaterialTheme.colorScheme.onBackground
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .focusRequester(directionFocusRequester)
+                                .onFocusChanged { focusState ->
+                                    if (focusState.isFocused && direction != null) {
+                                        direction = null
+                                    }
+                                }
+                        )
+                    }
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .width(40.dp)
+                            .fillMaxHeight(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = directionText,
+                            fontSize = smallFontsize,
+                            lineHeight = 12.sp,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+            }
+
+            // Row for "Optimalize values" text and icon
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Optimaliser",
+                    style = TextStyle(
+                        fontSize = fontsize,
+                        lineHeight = 24.sp,
+                        fontWeight = FontWeight(500),
+                        color = MaterialTheme.colorScheme.onBackground,
+                        letterSpacing = 0.5.sp,
+                        textDecoration = TextDecoration.Underline
+                    ),
+                    modifier = Modifier
+                        .clickable(onClick = {
+                            // TODO() Call function for placing optimal values
+                        })
+                        .padding(vertical = 8.dp)
+                )
+                IconButton(onClick = { /* TODO() Call same function as above */ }) {
+                    Icon(
+                        imageVector = Icons.Outlined.SettingsSuggest,
+                        contentDescription = "Close",
+                        tint = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+            }
+
+            // Button for calculating results
+            Button(
+                onClick = {
+                    updateBooleanValues()
+                    val areaValue = area.toDoubleOrNull() ?: 0.0
+                    val angleValue = angle?.toDouble() ?: 0.0
+                    val azimuthValue = direction?.toDouble() ?: 0.0
+                    onCalculateClicked(areaValue, angleValue, azimuthValue)
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
+                modifier = Modifier
+                    .border(
+                        width = 1.dp,
+                        color = BorderColor,
+                        shape = RoundedCornerShape(size = 100.dp)
+                    )
+                    .height(40.dp)
+            ) {
+                Text(
+                    text = "Beregn",
+                    style = TextStyle(
+                        fontSize = 16.sp,
+                        lineHeight = 24.sp,
+                        fontWeight = FontWeight(500),
+                        color = MaterialTheme.colorScheme.onBackground,
+                        textAlign = TextAlign.Center,
+                        letterSpacing = 0.15.sp
+                    )
+                )
+            }
         }
     }
+}
+
+@Preview
+@Composable
+fun UserInputForCalculationPreview() {
+    UserInputForCalculation(
+        onBackClick = {},
+        onCloseComponentClick = {},
+        updateBooleanValues = {},
+        onCalculateClicked = { _, _, _ -> }
+    )
 }

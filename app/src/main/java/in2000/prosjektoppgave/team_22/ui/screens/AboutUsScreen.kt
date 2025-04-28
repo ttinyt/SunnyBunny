@@ -21,7 +21,6 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 
@@ -47,13 +46,13 @@ fun AboutUsScreen(navController: NavController) {
                 {
                     Text(
                         text = "Om oss",
-                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.headlineLarge,
                         color = MaterialTheme.colorScheme.tertiary
                     )
                 }
             },
             navigationIcon = {
-                IconButton(onClick = { "TODO" }) {
+                IconButton(onClick = { navController.navigate("SettingsScreen") }) {
                     Icon(
                         imageVector = Icons.Outlined.ArrowBackIosNew,
                         contentDescription = "Arrow Back"
@@ -71,7 +70,7 @@ fun AboutUsScreen(navController: NavController) {
                 .fillMaxWidth(0.8f)
                 .fillMaxHeight(0.8f)
                 .background(
-                    MaterialTheme.colorScheme.secondary,
+                    MaterialTheme.colorScheme.background,
                     shape = RoundedCornerShape(size = 16.dp)
                 )
                 .padding(20.dp)
