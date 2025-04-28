@@ -160,14 +160,8 @@ fun ShowSavedMoney(address: String, latitude: Double, longitude: Double, estimat
                 ) {
                     Text(
                         text = "Lagre favoritt  ",
-                        style = TextStyle(
-                            fontSize = Variables.LabelLargeSize,
-                            lineHeight = Variables.LabelLargeLineHeight,
-                            fontWeight = FontWeight(500),
-                            color = MaterialTheme.colorScheme.onBackground,
-                            textAlign = TextAlign.Center,
-                            letterSpacing = Variables.LabelLargeTracking,
-                        )
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                     Icon(
                         imageVector = Icons.Outlined.FavoriteBorder,
