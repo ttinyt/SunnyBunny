@@ -65,6 +65,7 @@ import timber.log.Timber
 fun UserInputForCalculation(
     onBackClick: () -> Unit,
     onCloseComponentClick: () -> Unit,
+    updateBooleanValues: () -> Unit,
     onCalculateClicked: (Double, Double, Double) -> Unit
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -439,6 +440,7 @@ fun UserInputForCalculation(
             // Button for calculating results
             Button(
                 onClick = {
+                    updateBooleanValues()
                     val areaValue = area.toDoubleOrNull() ?: 0.0
                     val angleValue = angle?.toDouble() ?: 0.0
                     val azimuthValue = direction?.toDouble() ?: 0.0
@@ -475,6 +477,7 @@ fun UserInputForCalculationPreview() {
     UserInputForCalculation(
         onBackClick = {},
         onCloseComponentClick = {},
+        updateBooleanValues = {},
         onCalculateClicked = { _, _, _ -> }
     )
 }

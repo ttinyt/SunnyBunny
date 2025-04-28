@@ -34,6 +34,7 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.R
+import in2000.prosjektoppgave.team_22.ui.components.Animation
 import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.components.UseAddress
@@ -52,8 +53,6 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
     // State for selecting map type. NORMAL // SATELLITE // HYBRID
     var mapType by remember { mutableStateOf(MapType.NORMAL) }
 
-    // State for checking if map is currently clicked
-    var mapClicked by remember { mutableStateOf(false) }
 
     // Flags controlling which components to show
     var showUseAddressComponent by remember { mutableStateOf(false) }
@@ -63,6 +62,13 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
     // Temporary storage for calculation results
     var estimatedPowerProduction by remember { mutableIntStateOf(0) }
     var estimatedSavedMoney by remember { mutableIntStateOf(0) }
+
+    // State for checking if map is currently clicked
+    var mapClicked by remember {
+        estimatedPowerProduction = 0
+        estimatedSavedMoney = 0
+        mutableStateOf(false)
+    }
 
     // Permission handling
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -191,6 +197,9 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
                                     showUseAddressComponent = true
                     },
                     onCloseComponentClick = {hideAllOnScreenComponents()},
+                    updateBooleanValues = {
+                        showUserInputForCalculationComponent = false
+                        showSavedMoneyComponent = true},
                     onCalculateClicked = { area, angle, azimuth ->
                         mapViewModel.getYearlyAvgPrice(
                             priceZone = "NO1",
@@ -219,14 +228,18 @@ fun MapScreen(mapViewModel: MapViewModel, sharedViewModel: SettingsScreenViewMod
 
         // Show calculation results.
         if (showSavedMoneyComponent) {
-            selectedLocation?.let {
-                ShowSavedMoney(
-                    address = it.address,
-                    latitude = it.latLng.latitude,
-                    longitude = it.latLng.longitude,
-                    estimatedPowerProduction = estimatedPowerProduction,
-                    estimatedSavedMoney = estimatedSavedMoney
-                )
+            if (estimatedSavedMoney == 0) {
+                Animation()
+            } else {
+                selectedLocation?.let {
+                    ShowSavedMoney(
+                        address = it.address,
+                        latitude = it.latLng.latitude,
+                        longitude = it.latLng.longitude,
+                        estimatedPowerProduction = estimatedPowerProduction,
+                        estimatedSavedMoney = estimatedSavedMoney
+                    )
+                }
             }
         }
     }
