@@ -19,6 +19,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -195,6 +196,14 @@ fun MapScreen(modifier: Modifier) {
                     mapClicked = false
                 }
             }
+
+            // Places the CheckMark above zoom controls
+            CheckMark(
+                onCheckMarkClick = { showUseAddressComponent = true },
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 8.dp, bottom = 95.dp)
+            )
 
             // Searchbar at the top of screen.
             SearchFunction(
