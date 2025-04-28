@@ -14,6 +14,10 @@ class MasterRepository {
     private val energyCalculationRepository = EnergyCalculationRepository(monthlyIrradiationRepository, climateRepository)
     private val energyPriceRepository = EnergyPriceRepository()
 
+    /* Changed Init block to a function because if the user had no internet from the beginning the app would crash because the it would try and
+       fetch the FrostAPI. And Since it does that with no internet the app crashes. Thus I have made it into a function and initialized it
+       in MapViewModel
+    */
     fun initializeFrostApi() {
         try {
             ApiInitializer
