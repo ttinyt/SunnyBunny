@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,6 +20,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,7 +41,7 @@ fun SearchFunction(
     modifier: Modifier = Modifier,
     mapViewModel: MapViewModel,
     cameraPositionState: CameraPositionState,
-    onSearchCompleted: () -> Unit = {},
+    onSearchCompleted: () -> Unit = {}
 ) {
     val context = LocalContext.current
     var searchText by remember { mutableStateOf("") }
@@ -54,13 +56,16 @@ fun SearchFunction(
         searchText = selectedLocation?.address ?: ""
     }
 
+    // Remember a reference to the AutoCompleteTextView so we can dismiss its dropdown and update text.
+    val autoCompleteTextViewRef = remember { mutableStateOf<AutoCompleteTextView?>(null) }
+
     Box(
         modifier = modifier
             .padding(horizontal = 20.dp)
-            .widthIn(min = 200.dp, max = 500.dp) // Dynamic width
+            .widthIn(min = 200.dp, max = 1000.dp)
             .wrapContentWidth()
             .background(color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(28.dp))
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = 16.dp, vertical = 18.dp)
     ) {
         val onBackgroundColor = MaterialTheme.colorScheme.onBackground.toArgb()
         val hintColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f).toArgb()
@@ -68,10 +73,16 @@ fun SearchFunction(
         AndroidView(
             factory = { ctx ->
                 AutoCompleteTextView(ctx).apply {
+                    autoCompleteTextViewRef.value = this // Save reference.
                     hint = "Adresse..."
-                    //setTextColor(Color.Black.toArgb())
-                    //setHintTextColor(Color.Black.copy(alpha = 0.6f).toArgb())
-                    setPadding(24, 0, 24, 0)
+                    setTextColor(Color.Black.toArgb())
+                    setHintTextColor(Color.Black.copy(alpha = 0.6f).toArgb())
+
+                    //Makes the text from the Search function not go over the Search Icon
+                    val density = ctx.resources.displayMetrics.density
+                    val startPadding = (16 * density).toInt()
+                    val endPadding = (48 * density).toInt()
+                    setPadding(startPadding, 0, endPadding, 0)
                     setAdapter(autocompleteAdapter)
                     background = null
                     isSingleLine = true
@@ -104,11 +115,18 @@ fun SearchFunction(
 
                     setOnEditorActionListener { _, actionId, _ ->
                         if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) {
+                            // If there are suggestions, fill in the top answer.
+                            if (autocompleteAdapter.count > 0) {
+                                val topAnswer = autocompleteAdapter.getItem(0) ?: searchText
+                                setText(topAnswer)
+                                searchText = topAnswer
+                            }
                             if (searchText.isNotEmpty()) {
                                 mapViewModel.selectLocation(searchText) // Move to selected location
                                 mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
                                 onSearchCompleted()
                             }
+                            dismissDropDown() // Hide autocomplete dropdown.
                             keyboardController?.hide()
                             true
                         } else false
@@ -116,18 +134,13 @@ fun SearchFunction(
 
                     setOnItemClickListener { _, _, position, _ ->
                         val selectedPlace = autocompleteAdapter.getItem(position) ?: return@setOnItemClickListener
+                        setText(selectedPlace)
                         searchText = selectedPlace
-                        mapViewModel.selectLocation(searchText) // Move to selected location
+                        mapViewModel.selectLocation(searchText, context) // Move to selected location
                         mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
+                        onSearchCompleted()
+                        dismissDropDown()
                     }
-                }
-            },
-            // Updates the text shown to user.
-            update = { view ->
-                view.setTextColor(onBackgroundColor)
-                view.setHintTextColor(hintColor)
-                if (view.text.toString() != searchText) {
-                    view.setText(searchText)
                 }
             },
             modifier = Modifier.fillMaxWidth()
@@ -135,14 +148,24 @@ fun SearchFunction(
 
         IconButton(
             onClick = {
-                // Check if searchText is not empty before performing any action
+                // If suggestions exist, fill in the top answer.
+                if (autocompleteAdapter.count > 0) {
+                    val topAnswer = autocompleteAdapter.getItem(0) ?: searchText
+                    autoCompleteTextViewRef.value?.setText(topAnswer)
+                    searchText = topAnswer
+                }
                 if (searchText.isNotEmpty()) {
-                    mapViewModel.selectLocation(searchText)
+                    mapViewModel.selectLocation(searchText, context)
                     mapViewModel.zoomToRememberedLocation(cameraPositionState) // Zoom into remembered location
+                    onSearchCompleted()
+                    autoCompleteTextViewRef.value?.dismissDropDown()
                 }
                 keyboardController?.hide()
             },
-            modifier = Modifier.align(Alignment.CenterEnd)
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .padding(end = 8.dp)
+                .width(48.dp)
         ) {
             Icon(
                 imageVector = Icons.Default.Search,
