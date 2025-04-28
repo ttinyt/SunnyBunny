@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.FavoriteBorder
@@ -44,10 +45,10 @@ import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 @Composable
 fun ShowSavedMoney(
     address: String,
-    latitude: Double,
-    longitude: Double,
     estimatedPowerProduction: Int,
     estimatedSavedMoney: Int,
+    onBackClick: () -> Unit,
+    onCloseComponentClick: () -> Unit,
     onSaveFavoriteClicked: () -> Unit
 ) {
 
@@ -59,7 +60,7 @@ fun ShowSavedMoney(
         Column(
             Modifier
                 .fillMaxWidth(0.9f)
-                .fillMaxHeight(0.8f)
+                .fillMaxHeight(0.9f)
                 .clickable(
                     onClick = {},
                     indication = null, // Removes ripple-effect on click.
@@ -67,21 +68,33 @@ fun ShowSavedMoney(
                 )
                 .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
-                .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
-            verticalArrangement = Arrangement.spacedBy(15.dp),
+                .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
+            verticalArrangement = Arrangement.SpaceEvenly,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End
-            ) {
+
+                ) {
                 IconButton(
-                    onClick = {},
+                    onClick = {onBackClick()},
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack, //back arrow
+                        contentDescription = "Back",
+                        modifier = Modifier.size(30.dp),
+                        tint = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+                Spacer(modifier = Modifier.weight(1f))
+                IconButton(
+                    onClick = {onCloseComponentClick()},
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = "Close",
-                        tint = Color.Black
+                        modifier = Modifier.size(30.dp),
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
 
@@ -150,7 +163,7 @@ fun ShowSavedMoney(
                 )
             )
 
-            Spacer(Modifier.weight(1F))
+//            Spacer(Modifier.weight(1F))
 
             Button(
                 onClick = {onSaveFavoriteClicked() },
@@ -179,22 +192,22 @@ fun ShowSavedMoney(
                 }
             }
 
-            Spacer(Modifier.weight(1F))
+//            Spacer(Modifier.weight(1F))
 
         }
     }
 }
 
-@Preview
-//@Preview(showBackground = true, widthDp = 400, heightDp = 800)
-@Composable
-fun ShowInfoPreview() {
-    ShowSavedMoney(
-        address = "Osloveien 63",
-        latitude=57.83,
-        longitude = 38.32,
-        estimatedSavedMoney = 4454,
-        estimatedPowerProduction = 13930,
-        onSaveFavoriteClicked={}
-    )
-}
+//@Preview
+////@Preview(showBackground = true, widthDp = 400, heightDp = 800)
+//@Composable
+//fun ShowInfoPreview() {
+//    ShowSavedMoney(
+//        address = "Osloveien 63",
+//        estimatedSavedMoney = 4454,
+//        estimatedPowerProduction = 13930,
+//        {},
+//        {},
+//        onSaveFavoriteClicked={}
+//    )
+//}
