@@ -45,8 +45,6 @@ import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
-import in2000.prosjektoppgave.team_22.ui.components.CheckMark
-
 
 @Composable
 fun MapScreen(modifier: Modifier) {
@@ -126,7 +124,7 @@ fun MapScreen(modifier: Modifier) {
 
         val context = LocalContext.current
         val isDarkMode = sharedViewModel.isDarkTheme.collectAsState()
-        val mapStyleOptions = remember {
+        val mapStyleOptions = remember(isDarkMode.value) {
             if (isDarkMode.value){
                 MapStyleOptions.loadRawResourceStyle(context, R.raw.map_style)
             }
