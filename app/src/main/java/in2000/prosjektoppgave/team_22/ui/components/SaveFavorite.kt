@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -32,6 +33,8 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -67,9 +70,17 @@ fun SaveFavourite(
     var heartIcon by remember { mutableStateOf(Icons.Outlined.FavoriteBorder) }
     var favoriteName by remember { mutableStateOf(address) }
 
+    // Radio buttons
+    //val radioOptions = listOf("Bolig", "Fritidsbolig")
+    //var selectedOption by remember { mutableStateOf(radioOptions[0]) }
+
+
+    // FocusRequester is used to request focus on the BasicTextField for the name
     val focusManager = LocalFocusManager.current // Needed for clearing focus
     val keyboardController = LocalSoftwareKeyboardController.current // Needed for hiding keyboard
     val nameFocusRequester = FocusRequester() // Needed for requesting focus
+
+
 
     Box(
         Modifier.fillMaxSize()
@@ -81,7 +92,9 @@ fun SaveFavourite(
                 .fillMaxWidth(0.9f)
                 .fillMaxHeight(0.7f)
                 .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
-                .padding(start = 19.dp, end = 19.dp, bottom = 19.dp),
+                .padding(start = 19.dp, end = 19.dp, bottom = 19.dp)
+                .selectableGroup()
+            ,
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -161,7 +174,7 @@ fun SaveFavourite(
             }
 
             Text(
-                text = "Hvilken type bolig er det?",
+                text = "Type bolig",
                 style = TextStyle(
                     fontSize = 16.sp,
                     lineHeight = 20.sp,
@@ -170,18 +183,12 @@ fun SaveFavourite(
                     color = MaterialTheme.colorScheme.onBackground,
                 )
             )
-            Button(
-                onClick = { isResidency = true}, //change color and save value
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if(isResidency)
-                        MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary),
-                modifier = Modifier
-                    //.border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
-                    .padding(0.5.dp)
-                    .width(132.dp)
-                    .height(35.dp),
-                contentPadding = PaddingValues(2.dp)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically
             ) {
+
                 Icon(
                     imageVector = Icons.Outlined.House, //house
                     contentDescription = "House Icon",
@@ -198,36 +205,57 @@ fun SaveFavourite(
                         color = MaterialTheme.colorScheme.onBackground,
                     )
                 )
-            }
-            Button(
-                onClick = { isResidency = false }, //change color and save value
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if(!isResidency)
-                        MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary),
-                modifier = Modifier
-                    //.border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
-                    .padding(0.5.dp)
-                    .width(132.dp)
-                    .height(35.dp),
-                contentPadding = PaddingValues(2.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Forest,//secondaryhouse
-                    contentDescription = "Trees Icon",
-                    modifier = Modifier.size(20.dp).padding(end = 2.dp),
-                    tint = MaterialTheme.colorScheme.onBackground
-                )
-                Text(
-                    text = "Fritidsbolig",
-                    style = TextStyle(
-                        fontSize = 15.sp,
-                        lineHeight = 22.sp,
-                        fontWeight = FontWeight(400),
-                        textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.onBackground,
-                    )
+                RadioButton(
+                    selected = isResidency,
+                    onClick = { isResidency = true }, //change color and save value
+                    colors = RadioButtonDefaults.colors(
+                        selectedColor = MaterialTheme.colorScheme.tertiary,
+                        unselectedColor = MaterialTheme.colorScheme.onBackground
+                    ),
+                    modifier = Modifier
+                        //.border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
+                        .padding(0.5.dp)
+                        .width(132.dp)
+                        .height(35.dp),
                 )
             }
+
+             Row(
+                 modifier = Modifier.fillMaxWidth(),
+                 horizontalArrangement = Arrangement.SpaceEvenly,
+                 verticalAlignment = Alignment.CenterVertically
+             ) {
+                 Icon(
+                     imageVector = Icons.Outlined.Forest,//secondaryhouse
+                     contentDescription = "Trees Icon",
+                     modifier = Modifier.size(20.dp).padding(end = 2.dp),
+                     tint = MaterialTheme.colorScheme.onBackground
+                 )
+                 Text(
+                     text = "Fritidsbolig",
+                     style = TextStyle(
+                         fontSize = 15.sp,
+                         lineHeight = 22.sp,
+                         fontWeight = FontWeight(400),
+                         textAlign = TextAlign.Center,
+                         color = MaterialTheme.colorScheme.onBackground,
+                     )
+                 )
+                 RadioButton(
+                     selected = !isResidency,
+                     onClick = { isResidency = false }, //change color and save value
+                     colors = RadioButtonDefaults.colors(
+                         selectedColor = MaterialTheme.colorScheme.tertiary,
+                         unselectedColor = MaterialTheme.colorScheme.onBackground
+                     ),
+                     modifier = Modifier
+                         //.border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
+                         .padding(0.5.dp)
+                         .width(132.dp)
+                         .height(35.dp),
+                 )
+             }
+
             Spacer(modifier = Modifier.weight(1f))
             Button(
                 onClick = {
@@ -252,17 +280,16 @@ fun SaveFavourite(
                     )
                 )
                 Icon(
-                    imageVector = Icons.Outlined.FavoriteBorder, //heart
+                    imageVector = heartIcon, //heart
                     contentDescription = "Favorite Icon",
                     modifier = Modifier.size(18.dp),
                     tint = MaterialTheme.colorScheme.onBackground
                 )
             }
-            Spacer(modifier = Modifier.weight(1f))
-
         }
     }
 }
+
 
 @Preview(showBackground = true)
 @Composable
