@@ -20,7 +20,7 @@ class TestRoomDatabase {
 
     private val converter = ConvertSavedPanel()
 
-    private val panelliste : List<SavedPanel>  = listOf(
+    private val panelliste : MutableList<SavedPanel>  = mutableListOf(
         SavedPanel(id = "1", area = 5.0, angle = 0.0, direction = 24.0),
         SavedPanel(id = "2", area = 3.0, angle = 0.0, direction = 74.0),
     )
@@ -31,7 +31,7 @@ class TestRoomDatabase {
     //Converter tests
     @Test
     fun `test converter toString`() = runBlocking {
-        val list = listOf(SavedPanel(id="1", area=3.0, angle= 35.0, direction = 90.0))
+        val list = mutableListOf(SavedPanel(id="1", area=3.0, angle= 35.0, direction = 90.0))
         val expectedString = "[{\"id\":\"1\",\"area\":3.0,\"angle\":35.0,\"direction\":90.0}]"
         val stringResult = converter.fromSavedPanelList(list)
         println(stringResult)
@@ -47,7 +47,7 @@ class TestRoomDatabase {
     fun `test converter toPanel`() = runBlocking {
         val string = "[{\"id\":\"1\",\"area\":3.0,\"angle\":35.0,\"direction\":90.0}]"
 
-        val panelResult : List<SavedPanel>? = converter.toSavedPanelList(string)
+        val panelResult : MutableList<SavedPanel>? = converter.toSavedPanelList(string)
 
         if (panelResult != null) {
             assertEquals(panelResult.size, 1 )
