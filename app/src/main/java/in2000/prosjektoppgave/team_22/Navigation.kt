@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -29,6 +30,15 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
         homeScreenString = "FavoritesScreen"
     }
 
+    //Shared viewmodel
+    val sharedViewModel: MenuScreenViewModel = hiltViewModel()
+    val favoritesViewModel: FavoritesViewModel = hiltViewModel()
+
+    //to remember state in favoritescreen after navigating
+    val viewModelStoreOwner = checkNotNull(LocalViewModelStoreOwner.current) {
+        "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
+    }
+
         NavHost(
             navController = navController,
             startDestination = homeScreenString
@@ -48,16 +58,13 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
             composable("CalculationInfoScreen") {
                 CalculationInfoScreen(navController)
             }
-            composable("FavoritesScreen") { backstackentry ->
-                val viewModel: FavoritesViewModel = hiltViewModel(backstackentry)
+            composable("FavoritesScreen") {
+                val viewModel: FavoritesViewModel = hiltViewModel(viewModelStoreOwner)
                 FavoritesScreen(modifier, navController, viewModel)
             }
 
-            composable("EditRoofsScreen") { backstackentry ->
-                val parentEntry = remember(backstackentry) {
-                    navController.getBackStackEntry("FavoritesScreen")
-                }
-                val viewModel: FavoritesViewModel = hiltViewModel(parentEntry)
+            composable("EditRoofsScreen") {
+                val viewModel: FavoritesViewModel = hiltViewModel(viewModelStoreOwner)
                 EditRoofsScreen(modifier, navController, viewModel)
             }
         }

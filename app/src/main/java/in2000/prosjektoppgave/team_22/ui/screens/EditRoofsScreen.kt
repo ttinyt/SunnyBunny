@@ -1,6 +1,7 @@
 package in2000.prosjektoppgave.team_22.ui.screens
 
 import android.annotation.SuppressLint
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -11,10 +12,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.outlined.AddCircle
 import androidx.compose.material.icons.outlined.ArrowBackIosNew
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
@@ -33,174 +34,215 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.components.DeleteDialog
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 
 
-@SuppressLint("UnrememberedGetBackStackEntry")
-@OptIn(ExperimentalMaterial3Api::class)
+@SuppressLint("UnrememberedGetBackStackEntry", "MutableCollectionMutableState")
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun EditRoofsScreen(
     modifier: Modifier,
     navController: NavController,
     viewModel: FavoritesViewModel
 ) {
-    //maybe forandre dette? kan hende det er slow?
-    // https://stackoverflow.com/questions/72303701/shared-view-model-in-android-compose-project-while-using-hilt-for-dependency-inj
-
-    /*
-    val parentEntry = remember { navController.getBackStackEntry("FavoritesScreen") }
-    val viewModel: FavoritesViewModel = hiltViewModel(parentEntry)
-*/
 
     val chosenFavorite = viewModel.chosenFavorite.collectAsState()
     val openDeleteDialog = remember { mutableStateOf(false) }
     val openConfirmationDialog = remember { mutableStateOf(false) }
 
-    Column(
+    //FORANDRE HER?
+    val chosenRoof = viewModel.chosenRoof.collectAsState()
+
+    LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.primary),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
+        //verticalArrangement = Arrangement.SpaceBetween
 
     ) {
 
-        TopAppBar(
-            title = {Text("")},
-            navigationIcon = {
-                IconButton(onClick = { navController.navigate("FavoritesScreen") }) {
-                    Icon(
-                        imageVector = Icons.Outlined.ArrowBackIosNew,
-                        contentDescription = "Arrow Back"
-                    )
-                }
-            },
-            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
-        )
+        stickyHeader {
+            TopAppBar(
+                title = {Text("")},
+                navigationIcon = {
+                    IconButton(onClick = { navController.navigate("FavoritesScreen") }) {
+                        Icon(
+                            imageVector = Icons.Outlined.ArrowBackIosNew,
+                            contentDescription = "Arrow Back"
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
+            )
+        }
 
-        Spacer(Modifier.padding(20.dp))
-        Text("Rediger Tak", color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Bold, fontSize = 32.sp)
 
-        Spacer(Modifier.padding(20.dp))
+        //Spacer(Modifier.padding(20.dp))
+        item {
+            Text("Rediger Tak", color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Bold, fontSize = 32.sp)
+        }
+
+        item {
+            Spacer(Modifier.padding(12.dp))
+        }
+
+        //Spacer(Modifier.padding(20.dp))
 
         if (chosenFavorite.value.panels.isNotEmpty()) {
 
-            val chosenRoof = remember { mutableStateOf(chosenFavorite.value.panels[0])}
-
-            chosenFavorite.value.panels.forEach {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth(0.9F)
-                        .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 16.dp))
-                        .background(color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 16.dp))
-                        .padding(16.dp),
-                ) {
-                    Row(
+            item {
+                chosenFavorite.value.panels.forEach {
+                    Column(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(5.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
+                            .fillMaxWidth(0.9F)
+                            .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 10.dp))
+                            .background(color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 10.dp))
+                            .padding(10.dp),
                     ) {
-
-                        Text(it.id,
+                        Row(
                             modifier = Modifier
-                                .weight(1f)
-                                .padding(start = 12.dp),
-                            fontSize = 22.sp)
-
-                        //Buttons
-                        Row (
-                            modifier = Modifier.padding(3.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-
+                                .fillMaxWidth()
+                                .padding(5.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            //edit button
-                            IconButton(
+
+                            Text(it.id,
                                 modifier = Modifier
-                                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 5.dp))
-                                    .background(color = MaterialTheme.colorScheme.secondary, shape = RoundedCornerShape(5.dp)),
-                                onClick = {},
+                                    .weight(1f)
+                                    .padding(start = 12.dp),
+                                fontSize = 22.sp)
+
+                            //Buttons
+                            Row (
+                                modifier = Modifier.padding(3.dp),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+
                             ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Edit,
-                                    contentDescription = "Edit",
-                                    tint = Color.Black
-                                )
-                            }
+                                //edit button
+                                IconButton(
+                                    modifier = Modifier
+                                        .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 5.dp))
+                                        .background(color = MaterialTheme.colorScheme.secondary, shape = RoundedCornerShape(5.dp)),
+                                    onClick = {},
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Edit,
+                                        contentDescription = "Edit",
+                                        tint = Color.Black
+                                    )
+                                }
 
 
-                            //delete button
-                            IconButton(
-                                modifier = Modifier
-                                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 5.dp))
-                                    .background(color = Color(0xFFFF9773), shape = RoundedCornerShape(5.dp)),
-                                onClick = {
-                                    chosenRoof.value = it
-                                    openDeleteDialog.value = true
-                                },
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Delete,
-                                    contentDescription = "Deletion",
-                                    tint = Color.Black
-                                )
+                                //delete button
+                                IconButton(
+                                    modifier = Modifier
+                                        .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 5.dp))
+                                        .background(color = Color(0xFFFF9773), shape = RoundedCornerShape(5.dp)),
+                                    onClick = {
+                                        viewModel.selectRoof(it)
+                                        openDeleteDialog.value = true
+                                    },
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Delete,
+                                        contentDescription = "Deletion",
+                                        tint = Color.Black
+                                    )
+                                }
                             }
                         }
+                        Spacer(Modifier.padding(5.dp))
+
+                        Text("${it.yearlyPower} kWh",
+                            modifier = Modifier
+                                .padding(start = 12.dp),
+                            fontSize = 16.sp
+                        )
+                        Spacer(Modifier.padding(5.dp))
                     }
                     Spacer(Modifier.padding(5.dp))
-
-                    Text("${it.yearlyPower} kWh",
-                        modifier = Modifier
-                            .padding(start = 12.dp),
-                        fontSize = 16.sp
-                    )
-                    Spacer(Modifier.padding(5.dp))
                 }
-
-                Spacer(Modifier.padding(10.dp))
             }
 
-            if (openDeleteDialog.value) {
-                DeleteDialog(
-                    onDismissRequest = {openDeleteDialog.value = false},
-                    onConfirmation = {
 
-                        chosenFavorite.value.panels.remove(chosenRoof.value)
-                        viewModel.editFavorite(chosenFavorite.value)
 
-                        openDeleteDialog.value = false
-                        openConfirmationDialog.value = true
 
-                    },
-                    dialogTitle = "Slett \"${chosenRoof.value.id}\"",
-                    dialogText = "Er du sikker på at du vil slette denne takoverflaten?"
-                )
-            }
 
-            if (openConfirmationDialog.value) {
-                ConfirmationDialog(onDismissRequest = { openConfirmationDialog.value = false }, text = "Takoverflate slettet.")
-            }
 
         } else {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(text = "Denne favoritten har ingen lagrede tak. ", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp)
+            item {
+                Spacer(Modifier.padding(24.dp))
+            }
 
+            item {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(text = "Denne favoritten har ingen lagrede tak. ",
+                        color = MaterialTheme.colorScheme.onBackground,
+                        fontSize = 20.sp,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
 
         }
 
+        item {
+            Spacer(Modifier.padding(12.dp))
+        }
 
+        //Spacer(Modifier.padding(2.dp))
+        item {
+            IconButton(
+                modifier = Modifier
+                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 5.dp))
+                    .background(color = MaterialTheme.colorScheme.secondary, shape = RoundedCornerShape(5.dp)),
+                onClick = {},
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.AddCircle,
+                    contentDescription = "Edit",
+                    tint = Color.Black
+                )
+            }
+        }
+
+        item {
+            Spacer(Modifier.padding(20.dp))
+        }
+    }
+
+    if (openDeleteDialog.value) {
+        DeleteDialog(
+            onDismissRequest = {openDeleteDialog.value = false},
+            onConfirmation = {
+
+                chosenFavorite.value.panels.remove(chosenRoof.value)
+                viewModel.editFavorite(chosenFavorite.value)
+
+                openDeleteDialog.value = false
+                openConfirmationDialog.value = true
+
+            },
+            dialogTitle = "Slett \"${chosenRoof.value.id}\"",
+            dialogText = "Er du sikker på at du vil slette denne takoverflaten?"
+        )
+    }
+
+    if (openConfirmationDialog.value) {
+        ConfirmationDialog(onDismissRequest = { openConfirmationDialog.value = false }, text = "Takoverflate slettet.")
     }
 
 }
