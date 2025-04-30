@@ -42,12 +42,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -56,8 +54,6 @@ import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.components.DeleteDialog
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
-import in2000.prosjektoppgave.team_22.ui.theme.Primary
-import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 
 @SuppressLint("UnrememberedGetBackStackEntry")
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
@@ -67,15 +63,6 @@ fun FavoritesScreen(
     navController: NavController,
     roomViewModel: FavoritesViewModel = hiltViewModel()
 ) {
-
-    /*
-    val buttons : Map<String, String> = buildMap {
-        put("Rediger", "")
-        put("Mer Informasjon", "")
-        put("Sparing", "")
-        put("Slett", "roomViewModel.delete(chosenFavorite)")
-    }
-    */
 
     var isExpanded by remember { mutableStateOf(false) }
     val openDeleteDialog = remember { mutableStateOf(false) }
@@ -90,16 +77,14 @@ fun FavoritesScreen(
     }
 
     //Screen
-    LazyColumn(
-        modifier = modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.primary),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceBetween
-
-    ) {
-
-        if (allFavorites.value.isNotEmpty()) {
+    if (allFavorites.value.isNotEmpty()) {
+        LazyColumn(
+            modifier = modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.primary),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
 
 
             stickyHeader {
@@ -116,8 +101,8 @@ fun FavoritesScreen(
                         modifier = Modifier.fillMaxWidth(0.5F)
 
                     ) {
-                        Row (
-
+                        Row(
+                            modifier = Modifier.fillMaxWidth()
                         ) {
                             BasicTextField(
                                 state = TextFieldState(chosenFavorite.value.savedName),
@@ -160,7 +145,7 @@ fun FavoritesScreen(
                                 contentDescription = "Dropdown",
                                 modifier = Modifier.rotate(rotation)
                                     //.align(Alignment.CenterEnd)
-                                    .padding(start = 30.dp),
+                                    .padding(start = 8.dp),
                                 tint = MaterialTheme.colorScheme.onBackground
                             )
                         }
@@ -168,7 +153,9 @@ fun FavoritesScreen(
 
                         ExposedDropdownMenu(
                             expanded = isExpanded,
-                            onDismissRequest = { isExpanded = false }
+                            onDismissRequest = { isExpanded = false },
+                            modifier = Modifier.background(color = MaterialTheme.colorScheme.secondary)
+
                         ) {
 
                             if (allFavorites.value.isEmpty()) {
@@ -203,7 +190,8 @@ fun FavoritesScreen(
                                         onClick = {
                                             roomViewModel.selectFavorite(it)
                                             isExpanded = false
-                                        }
+                                        },
+                                        modifier = Modifier.background(MaterialTheme.colorScheme.secondary)
                                     )
                                 }
                             }
@@ -215,7 +203,10 @@ fun FavoritesScreen(
             }
 
             item {
-                Text("${chosenFavorite.value.address}\n${chosenFavorite.value.postcode}, ${chosenFavorite.value.city}", color = Color.Gray)
+                Text(
+                    "${chosenFavorite.value.address}\n${chosenFavorite.value.postcode}, ${chosenFavorite.value.city}",
+                    color = Color.Gray
+                )
             }
 
             item {
@@ -226,7 +217,10 @@ fun FavoritesScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth(0.75F)
-                            .background(MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 20.dp))
+                            .background(
+                                MaterialTheme.colorScheme.tertiary,
+                                shape = RoundedCornerShape(size = 20.dp)
+                            )
                             .padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
 
@@ -254,7 +248,10 @@ fun FavoritesScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth(0.75F)
-                            .background(MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 20.dp))
+                            .background(
+                                MaterialTheme.colorScheme.tertiary,
+                                shape = RoundedCornerShape(size = 20.dp)
+                            )
                             .padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
@@ -267,11 +264,13 @@ fun FavoritesScreen(
                             lineHeight = 24.sp,
                         )
                         Spacer(Modifier.padding(4.dp))
-                        Text("${chosenFavorite.value.moneySaved} KR",
+                        Text(
+                            "${chosenFavorite.value.moneySaved} KR",
                             color = Color.White,
                             fontSize = 32.sp,
                             fontWeight = FontWeight.Bold,
-                            textAlign = TextAlign.Center)
+                            textAlign = TextAlign.Center
+                        )
                     }
                 }
 
@@ -285,16 +284,20 @@ fun FavoritesScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.SpaceBetween
                 ) {
-                    val buttonDistance = 5
+
                     Button(
-                        onClick = {navController.navigate("EditRoofsScreen")},
+                        onClick = { navController.navigate("EditRoofsScreen") },
                         modifier = Modifier
                             .fillMaxWidth(0.9F)
                             //.background(color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp))
                             .padding(vertical = 10.dp),
                         //shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
                     ) {
-                        Text(text = "Rediger", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp)
+                        Text(
+                            text = "Rediger",
+                            color = MaterialTheme.colorScheme.onBackground,
+                            fontSize = 20.sp
+                        )
                     }
 
                     //Spacer(Modifier.padding(buttonDistance.dp))
@@ -307,10 +310,14 @@ fun FavoritesScreen(
                             .padding(vertical = 10.dp),
                         shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
                     ) {
-                        Text(text = "Mer Informasjon", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp)
+                        Text(
+                            text = "Mer Informasjon",
+                            color = MaterialTheme.colorScheme.onBackground,
+                            fontSize = 20.sp
+                        )
                     }
 
-                   // Spacer(Modifier.padding(buttonDistance.dp))
+                    // Spacer(Modifier.padding(buttonDistance.dp))
 
                     Button(
                         onClick = {},
@@ -320,7 +327,11 @@ fun FavoritesScreen(
                             .padding(vertical = 10.dp),
                         shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
                     ) {
-                        Text(text = "Sparing", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp)
+                        Text(
+                            text = "Sparing",
+                            color = MaterialTheme.colorScheme.onBackground,
+                            fontSize = 20.sp
+                        )
                     }
                     //Spacer(Modifier.padding(buttonDistance.dp))
 
@@ -339,26 +350,35 @@ fun FavoritesScreen(
 
                 }
             }
-
-
-        } else {
             item {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "Du har ingen lagrede favoritter.",
-                        color = MaterialTheme.colorScheme.onBackground,
-                        fontSize = 20.sp)
-
-                }
+                Spacer(Modifier.padding(12.dp))
             }
 
+        }
 
+    } else {
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.primary),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+
+            Box(
+                modifier = Modifier
+                    .fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "Du har ingen lagrede favoritter.",
+                    color = MaterialTheme.colorScheme.onBackground,
+                    fontSize = 20.sp)
+
+            }
         }
     }
+
 
     if (openDeleteDialog.value) {
         DeleteDialog(
