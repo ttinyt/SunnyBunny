@@ -1,0 +1,7 @@
+package in2000.prosjektoppgave.team_22.data
+
+data class OnBoardPage(
+    val image: Int,
+    val header: String,
+    val text: String
+)
