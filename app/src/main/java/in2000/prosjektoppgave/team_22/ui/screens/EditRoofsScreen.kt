@@ -96,9 +96,9 @@ fun EditRoofsScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth(0.9F)
-                        .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 10.dp))
-                        .background(color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 10.dp))
-                        .padding(10.dp),
+                        .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 16.dp))
+                        .background(color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 16.dp))
+                        .padding(16.dp),
                 ) {
                     Row(
                         modifier = Modifier

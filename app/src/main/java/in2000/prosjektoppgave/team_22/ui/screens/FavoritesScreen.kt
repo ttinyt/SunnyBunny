@@ -3,6 +3,7 @@ package in2000.prosjektoppgave.team_22.ui.screens
 import android.annotation.SuppressLint
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -197,7 +198,8 @@ fun FavoritesScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth(0.75F)
-                        .background(MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 20.dp))
+                        .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 16.dp))
+                        .background(MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 16.dp))
                         .padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
 
@@ -206,12 +208,12 @@ fun FavoritesScreen(
                         "Forventet årlig strøm:",
                         fontSize = 20.sp,
                         //fontWeight = FontWeight.Bold,
-                        color = Color.White
+                        color = Color.Black
                     )
                     Spacer(Modifier.padding(4.dp))
                     Text(
                         "${chosenFavorite.value.powerGenerated} kWh",
-                        color = Color.White,
+                        color = Color.Black,
                         fontSize = 32.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -222,7 +224,8 @@ fun FavoritesScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth(0.75F)
-                        .background(MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 20.dp))
+                        .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 16.dp))
+                        .background(MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 16.dp))
                         .padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -230,10 +233,10 @@ fun FavoritesScreen(
                         "Forventet årlig sparing:",
                         fontSize = 20.sp,
                         //fontWeight = FontWeight.Bold,
-                        color = Color.White
+                        color = Color.Black
                     )
                     Spacer(Modifier.padding(4.dp))
-                    Text("${chosenFavorite.value.moneySaved} KR", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold)
+                    Text("${chosenFavorite.value.moneySaved} KR", color = Color.Black, fontSize = 32.sp, fontWeight = FontWeight.Bold)
                 }
             }
 
