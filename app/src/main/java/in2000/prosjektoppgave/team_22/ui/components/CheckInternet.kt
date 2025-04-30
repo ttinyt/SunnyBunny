@@ -33,14 +33,15 @@ fun checkInternet(context: Context): State<Boolean> {
                         hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
             } ?: false
 
-            delay(3000) // check every 3 seconds
+            delay(2000) // check every 2 seconds
         }
     }
     return isConnected
 }
 
+//Changed noInternetBanner to have a Capital N
 @Composable
-fun noInternetBanner() {
+fun NoInternetBanner() {
     Box(
         Modifier
             .fillMaxWidth()
