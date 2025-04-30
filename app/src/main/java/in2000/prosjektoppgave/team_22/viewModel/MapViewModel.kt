@@ -16,6 +16,7 @@ import com.google.maps.android.compose.CameraPositionState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import in2000.prosjektoppgave.team_22.data.MasterRepository
+import in2000.prosjektoppgave.team_22.ui.components.getElevation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.Dispatchers
@@ -44,6 +45,15 @@ class MapViewModel @Inject constructor(
     private val _initialized = mutableStateOf(false)
     val initialized: State<Boolean> = _initialized
 
+    // State to remember the LatLng
+    private val _userLatLng = mutableStateOf(LatLng(0.0,0.0))
+    val userLatLng: State<LatLng> = _userLatLng
+
+    // State to remember the elevation
+    private val _elevation = mutableStateOf<Double?>(null)
+    val elevation: State<Double?> = _elevation
+
+
     // Initializes the FrostApi if there is internet
     fun initializeIfNeeded() {
         if (_initialized.value) return
@@ -69,16 +79,28 @@ class MapViewModel @Inject constructor(
         }
     }
 
+    // Fetch the evaluation of the selected place
+    suspend fun fetchElevation(apiKey: String): Double? {
+        val location = selectedLocation.value?.latLng ?: return null
+
+        val lat = location.latitude
+        val lng = location.longitude
+
+        return getElevation(lat, lng, apiKey)
+    }
+
+
+
     // Fetch user's current location if permission granted
     fun fetchUserLocation() {
         if (hasLocationPermission()) {
             try {
                 fusedLocationClient.lastLocation.addOnSuccessListener { location ->
                     location?.let {
-                        val userLatLng = LatLng(it.latitude, it.longitude)
+                        _userLatLng.value = LatLng(it.latitude, it.longitude)
                         viewModelScope.launch(Dispatchers.IO) {
-                            val address = getAddressFromLatLng(userLatLng)
-                            _selectedLocation.value = LocationData(userLatLng, address)
+                            val address = getAddressFromLatLng(_userLatLng.value)
+                            _selectedLocation.value = LocationData(_userLatLng.value, address)
                         }
                     }
                 }
