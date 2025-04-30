@@ -62,7 +62,7 @@ import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 
 
 @Composable
-fun SaveFavourite(
+fun SaveFavorite(
     address: String,
     onBackClick:() -> Unit,
     onCloseComponentClick:() ->Unit,
@@ -286,7 +286,7 @@ fun RadioButtonRow(
 @Composable
 fun SaveFavouritePreview() {
     Team_22Theme{
-        SaveFavourite(
+        SaveFavorite(
             address = "Osloveien 63, 0404 Oslo ggggg",
             onBackClick = {},
             onCloseComponentClick ={},
