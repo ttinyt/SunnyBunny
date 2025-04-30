@@ -1,12 +1,12 @@
 package in2000.prosjektoppgave.team_22.ui.screens
 
 import android.graphics.Rect
+import android.util.Log
 import android.view.ViewTreeObserver
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -48,12 +49,16 @@ import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.ui.components.CheckMark
 import in2000.prosjektoppgave.team_22.ui.components.checkInternet
-import in2000.prosjektoppgave.team_22.ui.components.noInternetBanner
+import in2000.prosjektoppgave.team_22.ui.components.NoInternetBanner
+import in2000.prosjektoppgave.team_22.utils.ManifestUtils.getApiKeyFromManifest
+import kotlinx.coroutines.launch
 
 
 @Composable
 fun MapScreen(modifier: Modifier) {
     val context = LocalContext.current
+    val googleKey = getApiKeyFromManifest(context).toString()
+    val scope = rememberCoroutineScope()
 
     // ViewModels
     val mapViewModel: MapViewModel = hiltViewModel()
@@ -136,11 +141,17 @@ fun MapScreen(modifier: Modifier) {
         mapType = MapType.HYBRID
     }
 
+    LaunchedEffect(Unit) {
+        val elevation = mapViewModel.fetchElevation(googleKey)
+        Log.d("MapScreenEvaluation", "Elevation at search result is $elevation meters")
+    }
+
+
     // Visual component.
     Box(modifier = modifier.fillMaxSize()) {
 
         val isDarkMode = sharedViewModel.isDarkTheme.collectAsState()
-        val mapStyleOptions = remember {
+        val mapStyleOptions = remember(isDarkMode.value) {
             if (isDarkMode.value){
                 MapStyleOptions.loadRawResourceStyle(context, R.raw.map_style)
             }
@@ -150,7 +161,7 @@ fun MapScreen(modifier: Modifier) {
         }
 
         if (!isInternetAvailable) {
-            noInternetBanner()
+            NoInternetBanner()
         }
 
         if (isInternetAvailable) {
@@ -167,6 +178,11 @@ fun MapScreen(modifier: Modifier) {
                     } else {
                         mapViewModel.updateSelectedLocation(latLng)
                         mapClicked = true
+
+                        scope.launch {
+                            val elevation = mapViewModel.fetchElevation(googleKey)
+                            Log.d("MapScreenElevation", "Elevation at clicked location is $elevation meters")
+                        }
                     }
                 },
                 uiSettings = MapUiSettings(
@@ -210,10 +226,12 @@ fun MapScreen(modifier: Modifier) {
                 modifier = Modifier.padding(top = 12.dp), // Distance from top of screen to start of searchbar
                 mapViewModel = mapViewModel,
                 cameraPositionState = cameraPositionState,
-                onSearchCompleted = { showUseAddressComponent = true }
+                onSearchCompleted = {
+                    showUseAddressComponent = true
+                    }
             )
 
-            // Show address confirmation dialog.
+        // Show address confirmation dialog.
             if (showUseAddressComponent) {
                 selectedLocation?.let {
                     UseAddress(
