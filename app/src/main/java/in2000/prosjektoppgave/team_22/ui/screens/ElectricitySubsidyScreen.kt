@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.ArrowBackIosNew
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
@@ -85,8 +86,9 @@ fun ElectricitySubsidyScreen (navController: NavController){
             navigationIcon = {
                 IconButton( onClick = {navController.navigate("MenuScreen")} ) {
                     Icon(
-                        imageVector = Icons.Outlined.ArrowBackIosNew,
-                        contentDescription = "Arrow Back"
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Back Arrow",
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             },
@@ -99,7 +101,7 @@ fun ElectricitySubsidyScreen (navController: NavController){
         //Column with the menu
         LazyColumn(
             modifier = Modifier
-                .padding(32.dp)
+                .padding(24.dp)
                 .fillMaxWidth()
         ) {
 

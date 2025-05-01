@@ -11,8 +11,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.outlined.ArrowBackIosNew
@@ -39,6 +41,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults.containerColor
+import androidx.compose.material3.LargeTopAppBar
 import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.components.DeleteDialog
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
@@ -65,30 +68,40 @@ fun EditRoofsScreen(
     val openConfirmationDialog = remember { mutableStateOf(false) }
 
     Column(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.primary),
         horizontalAlignment = Alignment.CenterHorizontally
-
     ) {
 
-        TopAppBar(
-            title = {Text("")},
+        //The headline
+        LargeTopAppBar(
+            title = {
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                )
+                {
+                    Text(
+                        text = "Mine tak",
+                        style = MaterialTheme.typography.headlineLarge,
+                        color = MaterialTheme.colorScheme.tertiary
+                    )
+                }
+            },
             navigationIcon = {
-                IconButton(onClick = { navController.navigate("FavoritesScreen") }) {
+                IconButton(onClick = { navController.navigate("MenuScreen") }) {
                     Icon(
-                        imageVector = Icons.Outlined.ArrowBackIosNew,
-                        contentDescription = "Arrow Back"
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Back Arrow",
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
         )
 
-        Spacer(Modifier.padding(20.dp))
-        Text("Rediger Tak", color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Bold, fontSize = 32.sp)
-
-        Spacer(Modifier.padding(20.dp))
+        Spacer(Modifier.padding(16.dp))
 
         if (chosenFavorite.value.panels.isNotEmpty()) {
 
@@ -97,7 +110,7 @@ fun EditRoofsScreen(
             chosenFavorite.value.panels.forEach {
                 Column(
                     modifier = Modifier
-                        .fillMaxWidth(0.9F)
+                        .fillMaxWidth(0.80F)
                         .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 16.dp))
                         .background(color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 16.dp))
                         .padding(16.dp),
@@ -133,7 +146,8 @@ fun EditRoofsScreen(
                                 Icon(
                                     imageVector = Icons.Outlined.Edit,
                                     contentDescription = "Edit",
-                                    tint = Color.Black
+                                    tint = Color.Black,
+                                    modifier = Modifier.size(32.dp)
                                 )
                             }
 
@@ -151,7 +165,8 @@ fun EditRoofsScreen(
                                 Icon(
                                     imageVector = Icons.Outlined.Delete,
                                     contentDescription = "Deletion",
-                                    tint = Color.Black
+                                    tint = Color.Black,
+                                    modifier = Modifier.size(32.dp)
                                 )
                             }
                         }

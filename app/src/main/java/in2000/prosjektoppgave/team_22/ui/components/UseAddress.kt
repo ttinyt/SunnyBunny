@@ -104,8 +104,7 @@ fun UseAddress(
                 Text(
                     text = "Bruk adresse",
                     style = TextStyle(
-                        fontSize = 16.sp,
-                        lineHeight = 24.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight(500),
                         color = MaterialTheme.colorScheme.onBackground,
                         textAlign = TextAlign.Center,

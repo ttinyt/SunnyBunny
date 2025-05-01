@@ -79,7 +79,8 @@ fun MenuScreen (navController: NavController) {
             //Column with each setting.
             LazyColumn(
                 modifier = Modifier
-                    .width(250.dp)
+                    .padding(24.dp)
+                    .fillMaxWidth()
             ) {
 
                 item { SettingsItem(
@@ -120,14 +121,14 @@ fun SettingsItem(
             imageVector = icon,
             contentDescription = text,
             tint = iconColor,
-            modifier = Modifier.size(35.dp)
+            modifier = Modifier.size(32.dp)
         )
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(52.dp))
 
         Text(
             text = text,
-            fontSize = 20.sp,
+            fontSize = 24.sp,
             color = textColor
         )
     }
@@ -155,14 +156,14 @@ fun DarkModeItem(
             modifier = Modifier.size(35.dp)
         )
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(52.dp))
 
         Text(
-            text = "Dark Mode",
+            text = "Dark mode",
             color = textColor,
-            fontSize = 20.sp)
+            fontSize = 24.sp)
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(52.dp))
 
         Switch(
             checked = isDarkMode,

@@ -460,7 +460,7 @@ fun UserInputForCalculation(
                 Text(
                     text = "Beregn",
                     style = TextStyle(
-                        fontSize = 16.sp,
+                        fontSize = 14.sp,
                         lineHeight = 24.sp,
                         fontWeight = FontWeight(500),
                         color = MaterialTheme.colorScheme.onBackground,

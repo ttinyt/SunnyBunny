@@ -36,6 +36,7 @@ fun ConfirmationDialog(
         ) {
             Text(
                 text = text,
+                color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier
                     .fillMaxSize()
                     .wrapContentSize(Alignment.Center),
