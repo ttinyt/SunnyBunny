@@ -13,7 +13,10 @@ import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 
 @SuppressLint("SuspiciousIndentation")
 @Composable
-fun Navigation(navController: NavHostController, modifier: Modifier) {
+fun Navigation(
+    navController: NavHostController,
+    modifier: Modifier,
+    startDestination: String) {
     /* Checks if there are any favorites saved in database.
     If so, opens up "FavoriteScreen" when launching the app instead
     of the mapscreen.
@@ -29,8 +32,12 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
 
         NavHost(
             navController = navController,
-            startDestination = homeScreenString
+            startDestination = startDestination
         ) {
+
+            composable("OnBoardingScreen"){
+                OnBoardingScreen(navController)
+            }
             composable("MapScreen") {
                 MapScreen(modifier)
             }
