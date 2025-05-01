@@ -155,7 +155,7 @@ fun MapScreen(modifier: Modifier) {
             properties = MapProperties(
                 mapType = mapType,
                 isBuildingEnabled = true,
-                minZoomPreference = 10f,
+                minZoomPreference = 2f,
                 maxZoomPreference = 20f,
                 mapStyleOptions = mapStyleOptions
             ),

@@ -62,7 +62,7 @@ fun MenuScreen (navController: NavController) {
                         contentAlignment = Alignment.Center
                     ){
                         Text(
-                            text = "Innstillinger",
+                            text = "Informasjon",
                             style = MaterialTheme.typography.headlineLarge,
                             color = MaterialTheme.colorScheme.tertiary
                         )
@@ -82,9 +82,8 @@ fun MenuScreen (navController: NavController) {
                     .width(250.dp)
             ) {
 
-                item { DarkModeItem(isDarkMode, onDarkModeToggle = { viewModel.toggleDarkMode() }) }
                 item { SettingsItem(
-                    Icons.Outlined.Info, "Om strømstøtten",
+                    Icons.Outlined.Info, "Om strømstøtte",
                     onClick = { navController.navigate("ElectricitySubsidyScreen")}
                     ) }
                 item { SettingsItem(
@@ -95,6 +94,7 @@ fun MenuScreen (navController: NavController) {
                     Icons.Outlined.Info, "Om utregningen",
                     onClick = {navController.navigate("CalculationInfoScreen")}
                 ) }
+                item { DarkModeItem(isDarkMode, onDarkModeToggle = { viewModel.toggleDarkMode() }) }
             }
         }
     }

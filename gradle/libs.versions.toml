@@ -13,6 +13,7 @@ ktorVersion = "3.1.1"
 googleFontVersion = "1.7.8"
 
 # Room-database
+lottieCompose = "6.1.0"
 robolectric = "4.8.2"
 roomRuntime = "2.6.1"
 junitKtx = "1.2.1"
@@ -54,6 +55,9 @@ androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-man
 androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
 androidx-ui-text-google-fonts = { group = "androidx.compose.ui", name = "ui-text-google-fonts", version.ref = "googleFontVersion" }
+
+#Lottie
+lottie-compose = { module = "com.airbnb.android:lottie-compose", version.ref = "lottieCompose" }
 
 # Google Maps
 maps-compose = { module = "com.google.maps.android:maps-compose", version.ref = "mapsCompose" }

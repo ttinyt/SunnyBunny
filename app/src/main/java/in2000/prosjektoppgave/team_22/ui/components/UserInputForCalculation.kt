@@ -179,6 +179,7 @@ fun UserInputForCalculation(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp)
+                    .padding(52.dp, 0.dp)
             ) {
                 Box(
                     modifier = Modifier
@@ -189,7 +190,7 @@ fun UserInputForCalculation(
                             area = ""
                             areaFocusRequester.requestFocus()
                         },
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     BasicTextField(
                         value = if (area != "") "$area m²" else "",
@@ -220,10 +221,10 @@ fun UserInputForCalculation(
                     )
                 }
 
-                Spacer(Modifier.weight(0.2f))
+                //Spacer(Modifier.weight(0.2f))
 
                 // Button for drawing polygon on map
-                Button(
+                /*Button(
                     onClick = {
                         area = ""
                         Timber.tag("MapAction")
@@ -245,6 +246,7 @@ fun UserInputForCalculation(
                         )
                     )
                 }
+                */
             }
 
             Text(

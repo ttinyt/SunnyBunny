@@ -37,6 +37,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AlertDialogDefaults.containerColor
 import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.components.DeleteDialog
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
@@ -180,7 +182,7 @@ fun EditRoofsScreen(
 
                     },
                     dialogTitle = "Slett \"${chosenRoof.value.id}\"",
-                    dialogText = "Er du sikker på at du vil slette denne takoverflaten?"
+                    dialogText = "Er du sikker på at du vil slette denne takoverflaten?",
                 )
             }
 

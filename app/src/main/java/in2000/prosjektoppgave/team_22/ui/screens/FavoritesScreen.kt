@@ -101,7 +101,9 @@ fun FavoritesScreen(
             ExposedDropdownMenuBox(
                 expanded = isExpanded,
                 onExpandedChange = { isExpanded = it },
-                modifier = Modifier.fillMaxWidth(0.5F)
+                modifier = Modifier
+                .fillMaxWidth(0.5F)
+                .background(MaterialTheme.colorScheme.primary)
 
             ) {
 
@@ -123,6 +125,7 @@ fun FavoritesScreen(
                     lineLimits = TextFieldLineLimits.SingleLine,
 
                     decorator = { innerTextField: @Composable () -> Unit ->
+
                         Box(
                             modifier = Modifier.fillMaxWidth(),
                             contentAlignment = Alignment.Center
@@ -143,7 +146,10 @@ fun FavoritesScreen(
 
                 ExposedDropdownMenu(
                     expanded = isExpanded,
-                    onDismissRequest = { isExpanded = false }
+                    onDismissRequest = { isExpanded = false },
+                    modifier = Modifier
+                        .fillMaxWidth(0.5F)
+                        .background(MaterialTheme.colorScheme.primary)
                 ) {
 
                     if (allFavorites.value.isEmpty()) {
@@ -208,12 +214,12 @@ fun FavoritesScreen(
                         "Forventet årlig strøm:",
                         fontSize = 20.sp,
                         //fontWeight = FontWeight.Bold,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                     Spacer(Modifier.padding(4.dp))
                     Text(
                         "${chosenFavorite.value.powerGenerated} kWh",
-                        color = Color.Black,
+                        color = MaterialTheme.colorScheme.onBackground,
                         fontSize = 32.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -233,10 +239,10 @@ fun FavoritesScreen(
                         "Forventet årlig sparing:",
                         fontSize = 20.sp,
                         //fontWeight = FontWeight.Bold,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                     Spacer(Modifier.padding(4.dp))
-                    Text("${chosenFavorite.value.moneySaved} KR", color = Color.Black, fontSize = 32.sp, fontWeight = FontWeight.Bold)
+                    Text("${chosenFavorite.value.moneySaved} KR", color = MaterialTheme.colorScheme.onBackground, fontSize = 32.sp, fontWeight = FontWeight.Bold)
                 }
             }
 
