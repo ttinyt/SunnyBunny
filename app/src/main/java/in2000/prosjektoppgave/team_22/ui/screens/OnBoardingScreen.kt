@@ -86,15 +86,14 @@ fun OnBoardingScreen (navController: NavController){
             //If the user wants to skip the onboarding the user is taken
             //directly to mapscreen.
             Text(
-                text = "Skip",
-                color = MaterialTheme.colorScheme.tertiary,
+                text = "Hopp over",
+                color = MaterialTheme.colorScheme.secondary,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .clickable { navController.navigate("MapScreen"){
                         popUpTo("OnBoardingScreen"){inclusive = true}
                     } }
-
             )
 
             Row(
@@ -122,8 +121,8 @@ fun OnBoardingScreen (navController: NavController){
 
             val coroutineScope = rememberCoroutineScope()
             Text(
-                text = "Next",
-                color = MaterialTheme.colorScheme.tertiary,
+                text = if (pagerState.currentPage == pagerState.pageCount -1) "Ferdig" else "Neste",
+                color = MaterialTheme.colorScheme.secondary,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.clickable {
