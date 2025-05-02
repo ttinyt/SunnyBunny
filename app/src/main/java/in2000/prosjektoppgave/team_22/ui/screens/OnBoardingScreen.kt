@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,7 +26,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
@@ -43,18 +46,19 @@ fun OnBoardingScreen (navController: NavController){
     val onBoardingPages = listOf(
         OnBoardingPage(
             animation = R.raw.onboarding1,
-            header = "Velg din adresse",
-            text = "Jeg er skjerm 1"
+            header = "Velg adresse",
+            text = "Velg adressen du ønsker å " +
+                    "installere solcellepanel på"
         ),
         OnBoardingPage(
             animation = R.raw.onboarding2,
-            header = "Tast inn de rikitge parametrene!",
-            text = "Jeg er skjerm 2"
+            header = "Tast inn informasjon",
+            text = "For å beregne hvor mye strøm du produserer og penger du tjener trenger vi areal, vinkel og helning"
         ),
         OnBoardingPage(
             animation = R.raw.onboarding3,
-            header = "Tada! Dette er så mye du kan spare!",
-            text = "Jeg er skjerm 3"
+            header = "Så mye sparer du",
+            text = "Dermed beregner vi hvor mye strøm du kan produsere og hvor mye penger du sparer ved å installere solcellepanel"
         )
     )
 
@@ -64,8 +68,28 @@ fun OnBoardingScreen (navController: NavController){
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(10.dp)
             .background(MaterialTheme.colorScheme.primary)) {
+
+        //The skip-icon
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(30.dp),
+            horizontalArrangement = Arrangement.End
+        ){
+            //If the user wants to skip the onboarding the user is taken
+            //directly to mapscreen.
+            Text(
+                text = "Hopp over",
+                color = MaterialTheme.colorScheme.secondary,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .clickable { navController.navigate("MapScreen"){
+                        popUpTo("OnBoardingScreen"){inclusive = true}
+                    } }
+            )
+        }
 
         HorizontalPager(
             state = pagerState,
@@ -79,22 +103,9 @@ fun OnBoardingScreen (navController: NavController){
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(30.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ){
-
-            //If the user wants to skip the onboarding the user is taken
-            //directly to mapscreen.
-            Text(
-                text = "Hopp over",
-                color = MaterialTheme.colorScheme.secondary,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier
-                    .clickable { navController.navigate("MapScreen"){
-                        popUpTo("OnBoardingScreen"){inclusive = true}
-                    } }
-            )
 
             Row(
             ){
@@ -148,15 +159,12 @@ fun OnBoardingItem(page: OnBoardingPage){
 
     Column(
         modifier = Modifier
-            .fillMaxSize(),
+            .fillMaxSize()
+            .padding(16.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
 
     ){
-        Text(
-            text = page.header,
-            style = MaterialTheme.typography.bodyLarge
-        )
 
         val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(page.animation))
         val progress by animateLottieCompositionAsState(
@@ -168,12 +176,23 @@ fun OnBoardingItem(page: OnBoardingPage){
         LottieAnimation(
             composition = composition,
             progress = { progress },
-            modifier = Modifier.size(200.dp)
+            modifier = Modifier.size(300.dp)
         )
+
+        Text(
+            text = page.header,
+            style = MaterialTheme.typography.bodyLarge.copy(
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Bold
+            )
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
 
         Text(
             text = page.text,
             style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Center
         )
     }
 }
