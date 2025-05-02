@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.components.DeleteDialog
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
@@ -231,6 +232,8 @@ fun EditRoofsScreen(
 
                 chosenFavorite.value.panels.remove(chosenRoof.value)
                 viewModel.editFavorite(chosenFavorite.value)
+                //for recomposing (fix?)
+                viewModel.selectRoof(SavedPanel())
 
                 openDeleteDialog.value = false
                 openConfirmationDialog.value = true
