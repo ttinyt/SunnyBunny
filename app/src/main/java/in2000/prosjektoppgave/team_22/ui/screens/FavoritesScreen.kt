@@ -294,7 +294,8 @@ fun FavoritesScreen(
                         Text(
                             text = "Rediger",
                             color = MaterialTheme.colorScheme.onBackground,
-                            fontSize = 20.sp
+                            fontSize = 20.sp,
+                            textAlign = TextAlign.Center
                         )
                     }
 
@@ -311,7 +312,8 @@ fun FavoritesScreen(
                         Text(
                             text = "Mer Informasjon",
                             color = MaterialTheme.colorScheme.onBackground,
-                            fontSize = 20.sp
+                            fontSize = 20.sp,
+                            textAlign = TextAlign.Center
                         )
                     }
 
@@ -326,7 +328,8 @@ fun FavoritesScreen(
                         Text(
                             text = "Sparing",
                             color = MaterialTheme.colorScheme.onBackground,
-                            fontSize = 20.sp
+                            fontSize = 20.sp,
+                            textAlign = TextAlign.Center
                         )
                     }
 
@@ -340,7 +343,7 @@ fun FavoritesScreen(
                             .padding(vertical = 10.dp),
                         shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
                     ) {
-                        Text(text = "Slett", color = Color.Red, fontSize = 20.sp)
+                        Text(text = "Slett", color = Color.Red, fontSize = 20.sp, textAlign = TextAlign.Center)
                     }
 
                 }
