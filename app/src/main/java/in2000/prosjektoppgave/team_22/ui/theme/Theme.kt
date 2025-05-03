@@ -43,7 +43,8 @@ private val DarkColorScheme = darkColorScheme(
     tertiary = Tertiary,
     onBackground = TextDark, //Used for text
     surface = BottomBarGrey, //Used for the BottomAppBar
-    background = ComponentColor //Used for the components on top of mapscreen
+    background = ComponentColor, //Used for the components on top of mapscreen
+    onPrimaryContainer = InfoTextDark
     )
 // Egne farger fra Figma
 private val LightColorScheme = lightColorScheme(
@@ -52,7 +53,8 @@ private val LightColorScheme = lightColorScheme(
     tertiary = Tertiary, //The really orange color
     onBackground = TextLight, //Used for text
     surface = BottomBarLight, //Used for the BottomAppBar
-    background = TextDark  //Used for the components on top of mapscreen
+    background = TextDark,  //Used for the components on top of mapscreen
+    onPrimaryContainer = InfoText
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),

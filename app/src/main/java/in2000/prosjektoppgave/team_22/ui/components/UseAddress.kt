@@ -98,7 +98,7 @@ fun UseAddress(
                 colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
                 modifier = Modifier
                     .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
-                    .width(132.dp)
+                    .width(138.dp)
                     .height(40.dp)
             ) {
                 Text(
