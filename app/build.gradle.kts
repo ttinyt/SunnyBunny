@@ -19,7 +19,8 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        //testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "in2000.prosjektoppgave.team_22.HiltTestRunner"
     }
 
     buildTypes {
@@ -55,7 +56,8 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     implementation(libs.androidx.junit.ktx)
-    implementation(libs.androidx.media3.test.utils) //kotlin extensions / coroutine support
+    implementation(libs.androidx.media3.test.utils)
+    implementation(libs.androidx.navigation.testing) //kotlin extensions / coroutine support
     testImplementation(libs.androidx.room.testing)
     testImplementation(libs.robolectric)
     ksp(libs.androidx.room.compiler)
@@ -105,6 +107,8 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     implementation(libs.slf4j.api)
     implementation(libs.slf4j.simple)
+    androidTestImplementation(libs.hilt.test)
+
 
     // DataStore
     implementation(libs.androidx.datastore.preferences)
