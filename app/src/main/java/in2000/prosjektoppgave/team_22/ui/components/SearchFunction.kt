@@ -191,7 +191,7 @@ fun SearchFunction(
                     )
                 }
 
-                // Tekstfeltet
+                // Text field itself
                 BasicTextField(
                     value = searchText,
                     onValueChange = { searchText = it },
@@ -238,6 +238,7 @@ fun SearchFunction(
                                 onSearchCompleted()
                                 keyboardController?.hide()
                                 focusManager.clearFocus()
+                                suggestions.clear()
                             }
                         }
                     )
@@ -253,6 +254,7 @@ fun SearchFunction(
                             onSearchCompleted()
                             keyboardController?.hide()
                             focusManager.clearFocus()
+                            suggestions.clear()
                         }
                     },
                     modifier = Modifier.align(Alignment.CenterEnd)
