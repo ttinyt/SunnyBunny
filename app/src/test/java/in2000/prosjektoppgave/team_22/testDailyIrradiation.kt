@@ -1,6 +1,5 @@
 package in2000.prosjektoppgave.team_22
 
-import in2000.prosjektoppgave.team_22.data.photovoltaic.HistoricSunrayRepository
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test

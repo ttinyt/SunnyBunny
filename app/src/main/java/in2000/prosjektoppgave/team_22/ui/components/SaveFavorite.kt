@@ -2,6 +2,8 @@ package in2000.prosjektoppgave.team_22.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -32,6 +35,8 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,12 +47,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -57,7 +66,7 @@ import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 
 
 @Composable
-fun SaveFavourite(
+fun SaveFavorite(
     address: String,
     onBackClick:() -> Unit,
     onCloseComponentClick:() ->Unit,
@@ -65,29 +74,46 @@ fun SaveFavourite(
 
     var isResidency by remember { mutableStateOf(true) }
     var heartIcon by remember { mutableStateOf(Icons.Outlined.FavoriteBorder) }
-    var favoriteName by remember { mutableStateOf(address) }
+    var favoriteName by remember {
+        mutableStateOf( TextFieldValue( text = address ) )
+    }
 
+
+    // FocusRequester is used to request focus on the BasicTextField for the name
     val focusManager = LocalFocusManager.current // Needed for clearing focus
     val keyboardController = LocalSoftwareKeyboardController.current // Needed for hiding keyboard
     val nameFocusRequester = FocusRequester() // Needed for requesting focus
 
+
     Box(
-        Modifier.fillMaxSize()
+        Modifier
+            .fillMaxSize()
             .padding(start = 35.dp, top = 150.dp, end = 35.dp, bottom = 20.dp),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
             Modifier
+                .widthIn(max = 700.dp)
                 .fillMaxWidth(0.9f)
-                .fillMaxHeight(0.7f)
-                .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
+                .fillMaxHeight(0.6f)
+                .clickable(
+                    onClick = {},
+                    indication = null, // Removes ripple-effect on click.
+                    interactionSource = remember { MutableInteractionSource() }
+                )
+                .background(
+                    color = MaterialTheme.colorScheme.background,
+                    shape = RoundedCornerShape(size = 28.dp)
+                )
+                .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 19.dp, end = 19.dp, bottom = 19.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.SpaceEvenly,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(
                     onClick = {onBackClick()},
@@ -110,35 +136,52 @@ fun SaveFavourite(
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
-
             }
+            Spacer(modifier = Modifier.height(10.dp))
+
             Row (
-                modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp),
-                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 10.dp)
+                ,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ){
                 BasicTextField(
                     value = favoriteName,
-                    onValueChange = { favoriteName = it },
+                    onValueChange = { newValue ->
+                        favoriteName = newValue
+                    },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = {
                         focusManager.clearFocus()
                         keyboardController?.hide()
                     }),
                     textStyle = TextStyle(
-                        fontSize = 15.sp,
-                        lineHeight = 22.sp,
-                        textAlign = TextAlign.Center,
+                        fontSize = 16.sp,
+                        lineHeight = 16.sp,
+                        textAlign = TextAlign.Center ,
+                        fontWeight = FontWeight(400),
                         color = MaterialTheme.colorScheme.onBackground
                     ),
                     singleLine = true,
                     modifier = Modifier
                         .padding(8.dp)
-                        //.width(IntrinsicSize.Min)
+                        .widthIn(0.dp, 320.dp)
                         .fillMaxWidth(0.9f)
-                        .height(30.dp)
+                        .align(Alignment.CenterVertically)
                         .focusRequester(nameFocusRequester)
+                        .onFocusChanged{ focusState ->
+                            favoriteName = favoriteName.copy(
+                                selection = if (focusState.isFocused) {
+                                    TextRange(favoriteName.text.length) // Move cursor to the end
+                                } else {
+                                    TextRange(0) // Reset selection when unfocused
+                                }
+                            )
+                        }
                 )
-                Spacer(modifier = Modifier.weight(1f))
+
                 Button(
                     onClick = {
                         nameFocusRequester.requestFocus()
@@ -147,99 +190,74 @@ fun SaveFavourite(
                         containerColor = Color.Transparent
                     ),
                     modifier = Modifier
-                        .padding(start = 2.dp)
                         .height(30.dp),
-                    contentPadding = PaddingValues(2.dp),
+                    contentPadding = PaddingValues(0.5.dp),
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Edit,
                         contentDescription = "Edit Icon",
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier.size(30.dp),
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             }
 
             Text(
-                text = "Hvilken type bolig er det?",
+                text = "Type bolig",
                 style = TextStyle(
                     fontSize = 16.sp,
                     lineHeight = 20.sp,
-                    fontWeight = FontWeight(400),
+                    fontWeight = FontWeight(500),
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
             )
-            Button(
-                onClick = { isResidency = true}, //change color and save value
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if(isResidency)
-                        MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary),
-                modifier = Modifier
-                    //.border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
-                    .padding(0.5.dp)
-                    .width(132.dp)
-                    .height(35.dp),
-                contentPadding = PaddingValues(2.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.House, //house
-                    contentDescription = "House Icon",
-                    modifier = Modifier.size(20.dp).padding(end = 2.dp),
-                    tint = MaterialTheme.colorScheme.onBackground
-                )
-                Text(
-                    text = "Bolig",
-                    style = TextStyle(
-                        fontSize = 15.sp,
-                        lineHeight = 22.sp,
-                        fontWeight = FontWeight(400),
-                        textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.onBackground,
+
+            Box(modifier = Modifier.fillMaxWidth(0.7f), contentAlignment = Alignment.Center) {
+                Column(
+                    horizontalAlignment = Alignment.Start,
+                    modifier = Modifier.padding(top = 10.dp, bottom = 10.dp)
+                ) {
+                    RadioButtonRow(
+                        icon = Icons.Outlined.House,
+                        contentDescription = "House",
+                        label = "Bolig",
+                        isSelected = isResidency,
+                        onClick = { isResidency = true }
                     )
-                )
-            }
-            Button(
-                onClick = { isResidency = false }, //change color and save value
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if(!isResidency)
-                        MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary),
-                modifier = Modifier
-                    //.border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
-                    .padding(0.5.dp)
-                    .width(132.dp)
-                    .height(35.dp),
-                contentPadding = PaddingValues(2.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Forest,//secondaryhouse
-                    contentDescription = "Trees Icon",
-                    modifier = Modifier.size(20.dp).padding(end = 2.dp),
-                    tint = MaterialTheme.colorScheme.onBackground
-                )
-                Text(
-                    text = "Fritidsbolig",
-                    style = TextStyle(
-                        fontSize = 15.sp,
-                        lineHeight = 22.sp,
-                        fontWeight = FontWeight(400),
-                        textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.onBackground,
+
+                    RadioButtonRow(
+                        icon = Icons.Outlined.Forest,
+                        contentDescription = "Trees",
+                        label = "Fritidsbolig",
+                        isSelected = !isResidency,
+                        onClick = { isResidency = false }
                     )
-                )
+                }
             }
-            Spacer(modifier = Modifier.weight(1f))
+
+
+            Spacer(Modifier.width(32.dp))
+
+
             Button(
                 onClick = {
                     heartIcon = Icons.Filled.Favorite
-                    onSaveFavouriteWithPropertyTypeClicked(isResidency, favoriteName)
+                    onSaveFavouriteWithPropertyTypeClicked(isResidency, favoriteName.toString())
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.secondary),
                 modifier = Modifier
-                    .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
-                    .height(40.dp) ,
-                contentPadding = PaddingValues(2.dp)
+                    .border(
+                        width = 1.dp,
+                        color = BorderColor,
+                        shape = RoundedCornerShape(size = 100.dp)
+                    )
+                    .height(40.dp)
+                    .widthIn(0.dp, 320.dp)
+                    .fillMaxWidth(0.7f)
+                ,
+                contentPadding = PaddingValues(4.dp)
             ) {
                 Text(
                     text = "Lagre favoritt",
@@ -251,24 +269,73 @@ fun SaveFavourite(
                         color = MaterialTheme.colorScheme.onBackground,
                     )
                 )
+                Spacer(modifier = Modifier.width(5.dp))
                 Icon(
-                    imageVector = Icons.Outlined.FavoriteBorder, //heart
+                    imageVector = heartIcon, //heart
                     contentDescription = "Favorite Icon",
-                    modifier = Modifier.size(18.dp),
+                    modifier = Modifier.size(20.dp),
                     tint = MaterialTheme.colorScheme.onBackground
                 )
             }
-            Spacer(modifier = Modifier.weight(1f))
-
         }
     }
 }
 
-@Preview(showBackground = true)
+@Composable
+fun RadioButtonRow(
+    icon: ImageVector,
+    contentDescription: String? = null,
+    label: String,
+    isSelected: Boolean,
+    onClick: () -> Unit
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            modifier = Modifier
+                .size(33.dp)
+                .padding(end = 8.dp),
+
+            tint = MaterialTheme.colorScheme.onBackground
+        )
+        //Spacer(Modifier.width(32.dp))
+        Text(
+            text = label,
+            style = TextStyle(
+                fontSize = 15.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight(400),
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+        )
+        Spacer(Modifier.width(3.dp))
+
+        RadioButton(
+            selected = isSelected,
+            onClick = onClick,
+            colors = RadioButtonDefaults.colors(
+                selectedColor = MaterialTheme.colorScheme.tertiary,
+                unselectedColor = MaterialTheme.colorScheme.onBackground
+            )
+        )
+
+    }
+}
+
+
+
+@Preview(showBackground = true,
+    device = "spec:width=1440px,height=2560px,dpi=565", name = "HTC10"
+)
 @Composable
 fun SaveFavouritePreview() {
     Team_22Theme{
-        SaveFavourite(
+        SaveFavorite(
             address = "Osloveien 63, 0404 Oslo ggggg",
             onBackClick = {},
             onCloseComponentClick ={},

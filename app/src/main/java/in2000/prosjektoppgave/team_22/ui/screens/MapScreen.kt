@@ -36,8 +36,8 @@ import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.ui.components.Animation
+import in2000.prosjektoppgave.team_22.ui.components.SaveFavorite
 import in2000.prosjektoppgave.team_22.ui.components.DrawPolygon
-import in2000.prosjektoppgave.team_22.ui.components.SaveFavourite
 import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.components.UseAddress
@@ -289,7 +289,7 @@ fun MapScreen(modifier: Modifier) {
         // Show save favorite dialog.
         if (showSaveFavouriteComponent) {
             selectedLocation?.let {
-                SaveFavourite(
+                SaveFavorite(
                     address = it.address,
                     onBackClick = {
                         hideAllOnScreenComponents()
