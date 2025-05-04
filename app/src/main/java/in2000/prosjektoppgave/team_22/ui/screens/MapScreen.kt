@@ -34,8 +34,10 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.R
+import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.ui.components.Animation
 import in2000.prosjektoppgave.team_22.ui.components.SaveFavorite
+import in2000.prosjektoppgave.team_22.ui.components.DrawPolygon
 import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.components.UseAddress
@@ -43,7 +45,6 @@ import in2000.prosjektoppgave.team_22.ui.components.UserInputForCalculation
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
-import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 
 @Composable
 fun MapScreen(modifier: Modifier) {
@@ -66,10 +67,12 @@ fun MapScreen(modifier: Modifier) {
     var showUserInputForCalculationComponent by remember { mutableStateOf(false) }
     var showSavedMoneyComponent by remember { mutableStateOf(false) }
     var showSaveFavouriteComponent by remember { mutableStateOf(false) }
+    var showDrawPolygonComponent by remember { mutableStateOf(false) }
 
     // Temporary storage for calculation results
     var estimatedPowerProduction by remember { mutableIntStateOf(0) }
     var estimatedSavedMoney by remember { mutableIntStateOf(0) }
+    var calculatedArea by remember { mutableStateOf<Double?>(null) }
 
     // State for checking if map is currently clicked
     var mapClicked by remember {
@@ -105,6 +108,7 @@ fun MapScreen(modifier: Modifier) {
         showUserInputForCalculationComponent = false
         showSavedMoneyComponent = false
         showSaveFavouriteComponent = false
+        showDrawPolygonComponent = false
     }
 
     // Functions for changing map type.
@@ -135,7 +139,6 @@ fun MapScreen(modifier: Modifier) {
         GoogleMap(
             modifier = Modifier
                 .fillMaxSize(),
-                //.padding(bottom = 50.dp),
             cameraPositionState = cameraPositionState,
             onMapClick = { latLng ->
                 hideAllOnScreenComponents() // Hide all components when map is clicked
@@ -176,10 +179,12 @@ fun MapScreen(modifier: Modifier) {
 
         // Searchbar at the top of screen.
         SearchFunction(
-            modifier = Modifier.padding(top = 12.dp), // Distance from top of screen to start of searchbar
+            modifier = Modifier.padding(top = 12.dp),
             mapViewModel = mapViewModel,
             cameraPositionState = cameraPositionState,
-            onSearchCompleted = { showUseAddressComponent = true }
+            onSearchCompleted = {
+                hideAllOnScreenComponents()
+                showUseAddressComponent = true }
         )
 
         // Show address confirmation dialog.
@@ -200,18 +205,23 @@ fun MapScreen(modifier: Modifier) {
         if (showUserInputForCalculationComponent) {
             selectedLocation?.let {
                 UserInputForCalculation(
-                    onBackClick = { showUserInputForCalculationComponent = false
-                                    showUseAddressComponent = true
+                    initialArea = calculatedArea?.let { String.format("%.0f", it) } ?: "",
+                    onBackClick = {
+                        hideAllOnScreenComponents()
+                        showUseAddressComponent = true
                     },
                     onCloseComponentClick = {hideAllOnScreenComponents()},
+                    onDrawOnMapClicked = {
+                        hideAllOnScreenComponents()
+                        showDrawPolygonComponent = true
+                    },
                     updateBooleanValues = {
-                        showUserInputForCalculationComponent = false
-                        showSavedMoneyComponent = true},
+                        hideAllOnScreenComponents()
+                        showSavedMoneyComponent = true
+                    },
                     onCalculateClicked = { area, angle, azimuth ->
                         mapViewModel.getYearlyAvgPrice(
                             priceZone = "NO1",
-                            //day = "01",
-                            //month = "04",
                             year = "2024"
                         ) { energyPrice ->
                             mapViewModel.calculateYearlyEnergyProduction(
@@ -233,6 +243,25 @@ fun MapScreen(modifier: Modifier) {
             }
         }
 
+        // Show polygon drawing component
+        if (showDrawPolygonComponent) {
+            selectedLocation?.let {
+                DrawPolygon(
+                    initialPosition = it.latLng,
+                    onBackClick = {
+                        hideAllOnScreenComponents()
+                        showUserInputForCalculationComponent = true
+                    },
+                    onCloseComponentClick = { hideAllOnScreenComponents() },
+                    onAreaSelected = { area ->
+                        calculatedArea = area
+                        hideAllOnScreenComponents()
+                        showUserInputForCalculationComponent = true
+                    }
+                )
+            }
+        }
+
         // Show calculation results.
         if (showSavedMoneyComponent) {
             if (estimatedSavedMoney == 0) {
@@ -244,12 +273,12 @@ fun MapScreen(modifier: Modifier) {
                         estimatedPowerProduction = estimatedPowerProduction,
                         estimatedSavedMoney = estimatedSavedMoney,
                         onBackClick = {
-                            showSavedMoneyComponent = false
+                            hideAllOnScreenComponents()
                             showUserInputForCalculationComponent = true
                         },
                         onCloseComponentClick = { hideAllOnScreenComponents()},
                         onSaveFavoriteClicked = {
-                            showSavedMoneyComponent = false
+                            hideAllOnScreenComponents()
                             showSaveFavouriteComponent = true
                         },
                     )
@@ -263,22 +292,21 @@ fun MapScreen(modifier: Modifier) {
                 SaveFavorite(
                     address = it.address,
                     onBackClick = {
-                        showSaveFavouriteComponent = false
+                        hideAllOnScreenComponents()
                         showSavedMoneyComponent = true
                     },
                     onCloseComponentClick = {
                         hideAllOnScreenComponents()
                     },
-                    onSaveFavouriteWithPropertyTypeClicked = { isResidency, favoriteName ->//go to save favourite screen and save with property type
+                    onSaveFavouriteWithPropertyTypeClicked = { isResidency, favoriteName ->
                         val saveFavorite = SavedFavorite(
                             savedName = favoriteName,
                             address = it.address,
                             isResidency = isResidency,
-                            city = "Oslo", //må sette inn riktig senere
-                            postcode = "0000", //postkoden og by fra addressen ..?
+                            city = "Oslo",
+                            postcode = "0000",
                             powerGenerated = estimatedPowerProduction.toDouble(),
                             moneySaved = estimatedSavedMoney.toDouble(),
-//                            panels = mutabel // Must change later
                         )
                         favoritesViewModel.addFavorite(saveFavorite)
                         hideAllOnScreenComponents()
@@ -286,12 +314,6 @@ fun MapScreen(modifier: Modifier) {
                 )
             }
         }
-
-//        // Component for Confirming address in SearchFunction
-//        CheckMark(
-//            onCheckMarkClick = { showUseAddressComponent = true },
-//            modifier = Modifier
-//        )
     }
 }
 

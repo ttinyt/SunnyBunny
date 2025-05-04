@@ -21,6 +21,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 
@@ -35,9 +38,18 @@ fun BottomBar(navController: NavHostController) {
     val secondaryColor = MaterialTheme.colorScheme.primary
 
     BottomAppBar(
-        containerColor = MaterialTheme.colorScheme.surface,
-        modifier = Modifier.height(56.dp),
-
+        containerColor = MaterialTheme.colorScheme.primary,
+        modifier = Modifier
+            .height(56.dp)
+            .graphicsLayer {
+                shadowElevation = 40f // Tilsvarer blur i Figma
+                clip = false
+            }
+            .shadow(
+                elevation = 30.dp,
+                ambientColor = Color(0xFF000000),
+                spotColor = Color(0xFF000000)
+            ),
         content = {
             Row(
                 modifier = Modifier

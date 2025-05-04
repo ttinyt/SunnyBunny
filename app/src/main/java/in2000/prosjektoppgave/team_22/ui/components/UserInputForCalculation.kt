@@ -59,18 +59,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
-import timber.log.Timber
 
 @Composable
 fun UserInputForCalculation(
+    initialArea: String = "",
     onBackClick: () -> Unit,
     onCloseComponentClick: () -> Unit,
+    onDrawOnMapClicked: () -> Unit,
     updateBooleanValues: () -> Unit,
     onCalculateClicked: (Double, Double, Double) -> Unit
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
-    var roofName by remember { mutableStateOf("Tak 1") }
-    var area by remember { mutableStateOf("Takareal") }
+    var roofName by remember { mutableStateOf("Navn på tak") }
+    var area by remember { mutableStateOf(initialArea.ifEmpty { "Areal" }) }
     var angle by remember { mutableStateOf<Float?>(45f) }
     var direction by remember { mutableStateOf<Float?>(180f) }
     var directionText by remember { mutableStateOf("(Syd)") }
@@ -78,7 +79,7 @@ fun UserInputForCalculation(
     val smallFontsize = 12.sp
 
     // Defines focusrequesters for fields.
-    val focusManager = LocalFocusManager.current // Needed for managing and clearing focus
+    val focusManager = LocalFocusManager.current
     val roofNameFocusRequester = remember { FocusRequester() }
     val areaFocusRequester = remember { FocusRequester() }
     val angleFocusRequester = remember { FocusRequester() }
@@ -100,8 +101,8 @@ fun UserInputForCalculation(
     Box(
         Modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp) // Horizontal padding.
-            .padding(top = 100.dp, bottom = 10.dp), // Vertical padding.
+            .padding(horizontal = 16.dp)
+            .padding(top = 100.dp, bottom = 10.dp),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
@@ -158,7 +159,13 @@ fun UserInputForCalculation(
                             textAlign = TextAlign.Center,
                             color = MaterialTheme.colorScheme.onBackground
                         ),
-                        modifier = Modifier.focusRequester(roofNameFocusRequester)
+                        modifier = Modifier
+                            .focusRequester(roofNameFocusRequester)
+                            .onFocusChanged { newName ->
+                                if (newName.isFocused && roofName != "") {
+                                    roofName = ""
+                                }
+                            }
                     )
                 }
                 IconButton(onClick = {
@@ -225,9 +232,9 @@ fun UserInputForCalculation(
                 // Button for drawing polygon on map
                 Button(
                     onClick = {
-                        area = ""
-                        Timber.tag("MapAction")
-                            .d("Function to draw polygon on map not implemented yet")
+                        keyboardController?.hide()
+                        focusManager.clearFocus()
+                        onDrawOnMapClicked()
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
                     modifier = Modifier
@@ -264,8 +271,9 @@ fun UserInputForCalculation(
                     value = angle ?: 0f,
                     modifier = Modifier.weight(1f),
                     onValueChange = {
-                        focusManager.clearFocus() // Removes focus from other components, if any.
-                        angle = it },
+                        focusManager.clearFocus()
+                        angle = it
+                    },
                     valueRange = 0f..90f,
                     colors = SliderDefaults.colors(
                         thumbColor = Color.Black,
@@ -337,8 +345,9 @@ fun UserInputForCalculation(
                             onClick = { focusManager.clearFocus() }
                         ),
                     onValueChange = {
-                        focusManager.clearFocus() // Removes focus from other components, if any.
-                        direction = it },
+                        focusManager.clearFocus()
+                        direction = it
+                    },
                     valueRange = 0f..360f,
                     colors = SliderDefaults.colors(
                         thumbColor = Color.Black,
@@ -475,8 +484,10 @@ fun UserInputForCalculation(
 @Composable
 fun UserInputForCalculationPreview() {
     UserInputForCalculation(
+        initialArea = "",
         onBackClick = {},
         onCloseComponentClick = {},
+        onDrawOnMapClicked = {},
         updateBooleanValues = {},
         onCalculateClicked = { _, _, _ -> }
     )

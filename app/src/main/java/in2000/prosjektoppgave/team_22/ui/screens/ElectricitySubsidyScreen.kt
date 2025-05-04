@@ -83,7 +83,7 @@ fun ElectricitySubsidyScreen (navController: NavController){
                 }
             },
             navigationIcon = {
-                IconButton( onClick = {navController.navigate("SettingsScreen")} ) {
+                IconButton( onClick = {navController.navigate("MenuScreen")} ) {
                     Icon(
                         imageVector = Icons.Outlined.ArrowBackIosNew,
                         contentDescription = "Arrow Back"

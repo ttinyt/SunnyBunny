@@ -24,11 +24,13 @@ class FavoritesViewModel @Inject constructor (
     private val _chosenFavorite = MutableStateFlow(SavedFavorite(savedName = ""))
     val chosenFavorite = _chosenFavorite.asStateFlow()
 
+    private val _chosenRoof = MutableStateFlow(SavedPanel())
+    val chosenRoof = _chosenRoof.asStateFlow()
 
 //Testing purposes
     private val panelliste : List<SavedPanel>  = listOf(
-        SavedPanel(id = "1", area = 5.0, angle = 0.0, direction = 24.0),
-        SavedPanel(id = "2", area = 3.0, angle = 0.0, direction = 74.0),
+        SavedPanel(id = "1", area = 5.0, angle = 0.0, direction = 24.0, yearlyPower = 2393.0),
+        SavedPanel(id = "2", area = 3.0, angle = 0.0, direction = 74.0, yearlyPower = 432.0),
     )
 
     private val address1 : SavedFavorite = SavedFavorite(uid = 1, savedName = "hytte men tester langt navn", city= "Alvdal", postcode = "2560", isResidency = false, address = "Hytteveien 43", panels = mutableListOf(panelliste[0], panelliste[1]), powerGenerated = 11832.9, moneySaved = 3450.9)
@@ -42,6 +44,12 @@ class FavoritesViewModel @Inject constructor (
             addFavorite(address1)
             addFavorite(address2)
             getAllAddresses()
+        }
+    }
+
+    fun selectRoof(panel: SavedPanel) {
+        viewModelScope.launch {
+            _chosenRoof.value = panel
         }
     }
 
