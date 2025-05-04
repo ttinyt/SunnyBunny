@@ -34,7 +34,9 @@ fun Navigation(
             navController = navController,
             startDestination = startDestination
         ) {
-
+            composable("Splash"){
+                SplashScreen(navController)
+            }
             composable("OnBoardingScreen"){
                 OnBoardingScreen(navController)
             }
