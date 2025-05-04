@@ -100,6 +100,7 @@ fun DrawPolygon(
         // Instructions card at the top
         Card(
             modifier = Modifier
+                .widthIn(min = 100.dp, max = 400.dp)
                 .fillMaxWidth(0.9f) // Sets width of card
                 .padding(start = 16.dp, end = 16.dp, top = 70.dp)
                 .border(BorderStroke(1.dp, BorderColor), shape = RoundedCornerShape(12.dp))
@@ -111,8 +112,7 @@ fun DrawPolygon(
         ) {
             Row(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
+                    .padding(top = 5.dp, bottom = 5.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -123,6 +123,7 @@ fun DrawPolygon(
                     modifier = Modifier.weight(1f)
                 )
                 Icon(
+                    modifier = Modifier.padding(end = 15.dp),
                     imageVector = Icons.Outlined.TouchApp,
                     contentDescription = "TouchApp",
                     tint = MaterialTheme.colorScheme.onBackground
@@ -204,7 +205,7 @@ fun DrawPolygon(
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.error
                         ),
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.wrapContentSize()
                     ) {
                         Icon(
                             imageVector = Icons.Default.Delete,
@@ -226,7 +227,7 @@ fun DrawPolygon(
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.error
                         ),
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.wrapContentSize()
                     ) {
                         Icon(
                             imageVector = Icons.Default.Delete,
