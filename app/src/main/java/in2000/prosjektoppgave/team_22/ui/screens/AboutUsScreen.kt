@@ -3,8 +3,6 @@ package in2000.prosjektoppgave.team_22.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -52,7 +50,7 @@ fun AboutUsScreen(navController: NavController) {
                 }
             },
             navigationIcon = {
-                IconButton(onClick = { navController.navigate("SettingsScreen") }) {
+                IconButton(onClick = { navController.navigate("MenuScreen") }) {
                     Icon(
                         imageVector = Icons.Outlined.ArrowBackIosNew,
                         contentDescription = "Arrow Back"
@@ -62,39 +60,25 @@ fun AboutUsScreen(navController: NavController) {
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
         )
 
-        Spacer(modifier = Modifier.padding(20.dp))
-
         //The Info itself
         Column(
             modifier = Modifier
-                .fillMaxWidth(0.8f)
-                .fillMaxHeight(0.8f)
+                .fillMaxWidth(0.9f)
                 .background(
-                    MaterialTheme.colorScheme.background,
+                    MaterialTheme.colorScheme.primary,
                     shape = RoundedCornerShape(size = 16.dp)
                 )
                 .padding(20.dp)
         ) {
             Text(
-                text = "Vi er en gruppe studenter ved Insitutt for informatikk ved universitetet i oslo." +
+                text = "Vi er en gruppe studenter ved Institutt for informatikk ved Universitetet i Oslo. " +
                         "Denne appen er laget i forbindelse med kurset IN2000 - Software Engineering. Denne appen" +
                         " lar brukeren regne ut hvor mye energi og penger man sparer ved å " +
                         "installere solcellepaneler på hjem eller fritidsbolig. Appen " +
-                        "er laget i samråd med erfarne brukere av solcellepaneler. "
+                        "er laget i samråd med erfarne brukere av solcellepaneler. ",
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.padding(16.dp)
             )
         }
-
-        Spacer(modifier = Modifier.weight(1f))
     }
 }
-
-
-/*
-@Preview(showBackground = true)
-@Composable
-fun PreviewAboutUsScreen(){
-    Team_22Theme {
-        AboutUsScreen()
-    }
-}
- */
