@@ -267,7 +267,7 @@ fun DrawPolygon(
 }
 
 // Calculate the area of a polygon in square meters
-// Formula found online. Don't ask me how it works.
+// Formula found online. Don't ask me how it works ¯\_(ツ)_/¯.
 fun calculatePolygonArea(points: List<LatLng>): Double {
     if (points.size < 3) return 0.0
 
