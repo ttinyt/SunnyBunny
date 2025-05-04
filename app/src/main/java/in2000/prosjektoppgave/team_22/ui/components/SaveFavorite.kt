@@ -180,26 +180,35 @@ fun SaveFavorite(
                 style = TextStyle(
                     fontSize = 16.sp,
                     lineHeight = 20.sp,
-                    fontWeight = FontWeight(400),
+                    fontWeight = FontWeight(500),
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
             )
-            Spacer(Modifier.width(32.dp))
 
-            RadioButtonRow(
-                icon = Icons.Outlined.House,
-                label = "Bolig",
-                isSelected = isResidency,
-                onClick = { isResidency = true }
-            )
+            Box(modifier = Modifier.fillMaxWidth(0.7f), contentAlignment = Alignment.Center) {
+                Column(
+                    horizontalAlignment = Alignment.Start,
+                    modifier = Modifier.padding(top = 10.dp, bottom = 10.dp)
+                ) {
+                    RadioButtonRow(
+                        icon = Icons.Outlined.House,
+                        contentDescription = "House",
+                        label = "Bolig",
+                        isSelected = isResidency,
+                        onClick = { isResidency = true }
+                    )
 
-            RadioButtonRow(
-                icon = Icons.Outlined.Forest,
-                label = "Fritidsbolig",
-                isSelected = !isResidency,
-                onClick = { isResidency = false }
-            )
+                    RadioButtonRow(
+                        icon = Icons.Outlined.Forest,
+                        contentDescription = "Trees",
+                        label = "Fritidsbolig",
+                        isSelected = !isResidency,
+                        onClick = { isResidency = false }
+                    )
+                }
+            }
+
 
             Spacer(Modifier.width(32.dp))
 
@@ -214,9 +223,10 @@ fun SaveFavorite(
                 modifier = Modifier
                     .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
                     .height(40.dp)
-                    .padding(start = 2.dp, end = 2.dp)
+                    .fillMaxWidth(0.7f)
+                    //.padding(start = 2.dp, end = 2.dp)
                 ,
-                contentPadding = PaddingValues(3.dp)
+                contentPadding = PaddingValues(4.dp)
             ) {
                 Text(
                     text = "Lagre favoritt",
@@ -228,10 +238,11 @@ fun SaveFavorite(
                         color = MaterialTheme.colorScheme.onBackground,
                     )
                 )
+                Spacer(modifier = Modifier.width(4.dp))
                 Icon(
                     imageVector = heartIcon, //heart
                     contentDescription = "Favorite Icon",
-                    modifier = Modifier.size(18.dp),
+                    modifier = Modifier.size(20.dp),
                     tint = MaterialTheme.colorScheme.onBackground
                 )
             }
@@ -242,19 +253,19 @@ fun SaveFavorite(
 @Composable
 fun RadioButtonRow(
     icon: ImageVector,
+    contentDescription: String? = null,
     label: String,
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
         modifier = Modifier.fillMaxWidth()
     ) {
         Icon(
             imageVector = icon,
-            contentDescription = null,
-            modifier = Modifier.size(30.dp).padding(end = 8.dp),
+            contentDescription = contentDescription,
+            modifier = Modifier.size(33.dp).padding(end = 8.dp),
 
             tint = MaterialTheme.colorScheme.onBackground
         )
@@ -282,7 +293,9 @@ fun RadioButtonRow(
 
 
 
-@Preview(showBackground = true)
+@Preview(showBackground = true,
+    device = "spec:width=1440px,height=2560px,dpi=565", name = "HTC10"
+)
 @Composable
 fun SaveFavouritePreview() {
     Team_22Theme{
