@@ -29,6 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
@@ -36,11 +37,13 @@ import com.airbnb.lottie.compose.animateLottieCompositionAsState
 import com.airbnb.lottie.compose.rememberLottieComposition
 import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.data.OnBoardingPage
+import in2000.prosjektoppgave.team_22.viewModel.OnboardingViewModel
 import kotlinx.coroutines.launch
 
 @Composable
 fun OnBoardingScreen (navController: NavController){
 
+    val onboardingViewModel: OnboardingViewModel = hiltViewModel()
     //List with all the onBoardingPage objects used in the HorizontalPager
     //in the screen
     val onBoardingPages = listOf(
@@ -85,8 +88,12 @@ fun OnBoardingScreen (navController: NavController){
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
-                    .clickable { navController.navigate("MapScreen"){
-                        popUpTo("OnBoardingScreen"){inclusive = true}
+                    .clickable {
+                        //Sets the onboarding as completed. DataStore makes sure the
+                        //onboarding screen doesnt show up again when restarting the app.
+                        onboardingViewModel.setOnboardingCompleted()
+                        navController.navigate("MapScreen"){
+                            popUpTo("OnBoardingScreen"){inclusive = true}
                     } }
             )
         }
@@ -138,8 +145,12 @@ fun OnBoardingScreen (navController: NavController){
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.clickable {
                     if (pagerState.currentPage == pagerState.pageCount -1){
+
+                        //Set onboarding as completed - DataStore makes sure this is always stored
+                        //when the app is restarted etc.
+                        onboardingViewModel.setOnboardingCompleted()
                         navController.navigate("MapScreen"){
-                            popUpTo("OnVoardingScreen") {inclusive = true}
+                            popUpTo("OnBoardingScreen") {inclusive = true}
                         }
                     } else {
                         coroutineScope.launch {
