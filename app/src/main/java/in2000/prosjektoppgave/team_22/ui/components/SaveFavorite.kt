@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -46,13 +47,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -70,7 +74,9 @@ fun SaveFavorite(
 
     var isResidency by remember { mutableStateOf(true) }
     var heartIcon by remember { mutableStateOf(Icons.Outlined.FavoriteBorder) }
-    var favoriteName by remember { mutableStateOf(address) }
+    var favoriteName by remember {
+        mutableStateOf( TextFieldValue( text = address ) )
+    }
 
 
     // FocusRequester is used to request focus on the BasicTextField for the name
@@ -80,12 +86,14 @@ fun SaveFavorite(
 
 
     Box(
-        Modifier.fillMaxSize()
+        Modifier
+            .fillMaxSize()
             .padding(start = 35.dp, top = 150.dp, end = 35.dp, bottom = 20.dp),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
             Modifier
+                .widthIn(max = 700.dp)
                 .fillMaxWidth(0.9f)
                 .fillMaxHeight(0.6f)
                 .clickable(
@@ -93,7 +101,10 @@ fun SaveFavorite(
                     indication = null, // Removes ripple-effect on click.
                     interactionSource = remember { MutableInteractionSource() }
                 )
-                .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
+                .background(
+                    color = MaterialTheme.colorScheme.background,
+                    shape = RoundedCornerShape(size = 28.dp)
+                )
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 19.dp, end = 19.dp, bottom = 19.dp),
             verticalArrangement = Arrangement.SpaceEvenly,
@@ -125,35 +136,52 @@ fun SaveFavorite(
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
-
             }
+            Spacer(modifier = Modifier.height(10.dp))
+
             Row (
-                modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp),
-                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 10.dp)
+                ,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ){
                 BasicTextField(
                     value = favoriteName,
-                    onValueChange = { favoriteName = it },
+                    onValueChange = { newValue ->
+                        favoriteName = newValue
+                    },
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = {
                         focusManager.clearFocus()
                         keyboardController?.hide()
                     }),
                     textStyle = TextStyle(
-                        fontSize = 15.sp,
-                        lineHeight = 22.sp,
-                        textAlign = TextAlign.Center,
+                        fontSize = 16.sp,
+                        lineHeight = 16.sp,
+                        textAlign = TextAlign.Center ,
+                        fontWeight = FontWeight(400),
                         color = MaterialTheme.colorScheme.onBackground
                     ),
                     singleLine = true,
                     modifier = Modifier
                         .padding(8.dp)
-                        //.width(IntrinsicSize.Min)
+                        .widthIn(0.dp, 320.dp)
                         .fillMaxWidth(0.9f)
-                        .height(30.dp)
+                        .align(Alignment.CenterVertically)
                         .focusRequester(nameFocusRequester)
+                        .onFocusChanged{ focusState ->
+                            favoriteName = favoriteName.copy(
+                                selection = if (focusState.isFocused) {
+                                    TextRange(favoriteName.text.length) // Move cursor to the end
+                                } else {
+                                    TextRange(0) // Reset selection when unfocused
+                                }
+                            )
+                        }
                 )
-                Spacer(modifier = Modifier.weight(1f))
+
                 Button(
                     onClick = {
                         nameFocusRequester.requestFocus()
@@ -162,14 +190,13 @@ fun SaveFavorite(
                         containerColor = Color.Transparent
                     ),
                     modifier = Modifier
-                        .padding(start = 2.dp)
                         .height(30.dp),
-                    contentPadding = PaddingValues(2.dp),
+                    contentPadding = PaddingValues(0.5.dp),
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Edit,
                         contentDescription = "Edit Icon",
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier.size(30.dp),
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
@@ -216,15 +243,19 @@ fun SaveFavorite(
             Button(
                 onClick = {
                     heartIcon = Icons.Filled.Favorite
-                    onSaveFavouriteWithPropertyTypeClicked(isResidency, favoriteName)
+                    onSaveFavouriteWithPropertyTypeClicked(isResidency, favoriteName.toString())
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.secondary),
                 modifier = Modifier
-                    .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
+                    .border(
+                        width = 1.dp,
+                        color = BorderColor,
+                        shape = RoundedCornerShape(size = 100.dp)
+                    )
                     .height(40.dp)
+                    .widthIn(0.dp, 320.dp)
                     .fillMaxWidth(0.7f)
-                    //.padding(start = 2.dp, end = 2.dp)
                 ,
                 contentPadding = PaddingValues(4.dp)
             ) {
@@ -238,7 +269,7 @@ fun SaveFavorite(
                         color = MaterialTheme.colorScheme.onBackground,
                     )
                 )
-                Spacer(modifier = Modifier.width(4.dp))
+                Spacer(modifier = Modifier.width(5.dp))
                 Icon(
                     imageVector = heartIcon, //heart
                     contentDescription = "Favorite Icon",
@@ -265,11 +296,13 @@ fun RadioButtonRow(
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,
-            modifier = Modifier.size(33.dp).padding(end = 8.dp),
+            modifier = Modifier
+                .size(33.dp)
+                .padding(end = 8.dp),
 
             tint = MaterialTheme.colorScheme.onBackground
         )
-        Spacer(Modifier.width(32.dp))
+        //Spacer(Modifier.width(32.dp))
         Text(
             text = label,
             style = TextStyle(
@@ -280,6 +313,8 @@ fun RadioButtonRow(
                 color = MaterialTheme.colorScheme.onBackground
             )
         )
+        Spacer(Modifier.width(3.dp))
+
         RadioButton(
             selected = isSelected,
             onClick = onClick,
@@ -288,6 +323,7 @@ fun RadioButtonRow(
                 unselectedColor = MaterialTheme.colorScheme.onBackground
             )
         )
+
     }
 }
 
