@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -87,9 +88,10 @@ fun FavoritesScreen(
 
     //Screen
     Column(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.primary),
+            .background(MaterialTheme.colorScheme.primary)
+            .padding(top = 130.dp),
         horizontalAlignment = Alignment.CenterHorizontally
 
     ) {
@@ -137,6 +139,7 @@ fun FavoritesScreen(
                                 contentDescription = "Dropdown",
                                 modifier = Modifier.rotate(rotation)
                                     .align(Alignment.CenterEnd)
+                                    .size(32.dp)
                                     .padding(end = 12.dp),
                                 tint = MaterialTheme.colorScheme.onBackground
                             )
@@ -269,7 +272,7 @@ fun FavoritesScreen(
 
                 Spacer(Modifier.padding(buttonDistance.dp))
 
-                Button(
+                /*Button(
                     onClick = {},
                     modifier = Modifier
                         .fillMaxWidth(0.9F)
@@ -278,7 +281,7 @@ fun FavoritesScreen(
                     shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
                 ) {
                     Text(text = "Mer Informasjon", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp)
-                }
+                }*/
 
                 Spacer(Modifier.padding(buttonDistance.dp))
 

@@ -45,6 +45,9 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
             composable("ElectricitySubsidyScreen") {
                 ElectricitySubsidyScreen(navController)
             }
+            composable("SolarPanelInfoScreen") {
+                SolarPanelInfoScreen(navController)
+            }
             composable("CalculationInfoScreen") {
                 CalculationInfoScreen(navController)
             }

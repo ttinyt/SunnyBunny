@@ -55,7 +55,7 @@ fun ShowSavedMoney(
 
     Box(
         Modifier.fillMaxSize()
-            .padding(start = 16.dp, top = 150.dp, end = 16.dp, bottom = 20.dp),
+            .padding(start = 16.dp, top = 140.dp, end = 16.dp, bottom = 20.dp),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(

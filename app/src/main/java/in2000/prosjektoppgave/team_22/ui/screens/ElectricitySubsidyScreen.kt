@@ -152,7 +152,7 @@ fun ExpandableElement(question: String, answer: String){
 
         //Line under the question
         HorizontalDivider(
-            modifier = Modifier.padding(top = 16.dp, bottom = 8.dp), thickness = 0.5.dp, color = Color.Black)
+            modifier = Modifier.padding(top = 16.dp, bottom = 8.dp), thickness = 0.5.dp, color = MaterialTheme.colorScheme.onBackground)
 
         //If expanded show answer under the row
         if (isExpaned) {

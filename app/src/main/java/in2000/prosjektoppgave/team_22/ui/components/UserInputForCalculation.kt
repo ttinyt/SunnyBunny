@@ -102,7 +102,7 @@ fun UserInputForCalculation(
         Modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp) // Horizontal padding.
-            .padding(top = 100.dp, bottom = 10.dp), // Vertical padding.
+            .padding(top = 140.dp, bottom = 10.dp), // Vertical padding.
         contentAlignment = Alignment.TopCenter
     ) {
         Column(

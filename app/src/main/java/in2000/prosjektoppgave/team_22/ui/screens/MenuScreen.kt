@@ -88,6 +88,10 @@ fun MenuScreen (navController: NavController) {
                     onClick = { navController.navigate("ElectricitySubsidyScreen")}
                     ) }
                 item { SettingsItem(
+                    Icons.Outlined.Info, "Om solceller",
+                    onClick = { navController.navigate("SolarPanelInfoScreen")}
+                ) }
+                item { SettingsItem(
                     Icons.Outlined.Info, "Om oss",
                     onClick = { navController.navigate("AboutUsScreen")}
                 ) }
