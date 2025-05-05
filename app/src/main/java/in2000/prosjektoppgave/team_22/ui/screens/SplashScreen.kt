@@ -16,6 +16,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.navigation.NavHostController
 import in2000.prosjektoppgave.team_22.data.dataStore
+import kotlinx.coroutines.Delay
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 
@@ -26,7 +27,7 @@ fun SplashScreen(navController: NavHostController) {
 
     LaunchedEffect (Unit){
 
-        //Delay? men vises lenge uansett??
+        delay(2000)
 
         val prefs = context.dataStore.data.first()
         val onboardingSeen = prefs[booleanPreferencesKey("onboarding_completed")] ?: false
@@ -50,6 +51,5 @@ fun SplashScreen(navController: NavHostController) {
             style = MaterialTheme.typography.headlineLarge,
             color = MaterialTheme.colorScheme.tertiary
         )
-
     }
 }
