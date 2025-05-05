@@ -159,7 +159,7 @@ fun UserInputForCalculation(
     ) {
         Column(
             Modifier
-                .heightIn(min = 350.dp, max = 600.dp)
+                .heightIn(min = 450.dp, max = 650.dp)
                 .widthIn(max = 400.dp)
                 .fillMaxHeight(0.9f)
                 .clickable(
