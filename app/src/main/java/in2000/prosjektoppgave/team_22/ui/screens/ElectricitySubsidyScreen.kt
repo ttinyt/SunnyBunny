@@ -35,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -156,6 +157,8 @@ fun ExpandableElement(question: String, answer: String){
         //If expanded show answer under the row
         if (isExpaned) {
             Text(
+                fontSize = 16.sp,
+                fontFamily = FontFamily.Default,
                 text = answer,
                 lineHeight = 32.sp,
                 color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -171,7 +174,7 @@ fun OpenEnovaLink(){
 
     Text(
         text = "Les mer på Enova",
-        color = Color.Blue,
+        color = MaterialTheme.colorScheme.inverseSurface,
         textDecoration = TextDecoration.Underline,
         modifier = Modifier.clickable {
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))

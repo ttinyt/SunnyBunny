@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -126,6 +127,7 @@ fun UserInputForCalculation(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "BackArrow",
+                        modifier = Modifier.size(32.dp),
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
@@ -134,13 +136,15 @@ fun UserInputForCalculation(
                     Icon(
                         imageVector = Icons.Filled.Close,
                         contentDescription = "Close",
+                        modifier = Modifier.size(32.dp),
+
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             }
 
             // Row for editing roof name
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            /*Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier.height(15.dp),
                     contentAlignment = Alignment.Center
@@ -171,7 +175,7 @@ fun UserInputForCalculation(
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
-            }
+            }*/
 
             // Row for area of roof
             Row(
@@ -452,10 +456,12 @@ fun UserInputForCalculation(
                 modifier = Modifier
                     .border(
                         width = 1.dp,
-                        color = BorderColor,
+                        color = MaterialTheme.colorScheme.onBackground,
                         shape = RoundedCornerShape(size = 100.dp)
                     )
                     .height(40.dp)
+                    .width(182.dp)
+
             ) {
                 Text(
                     text = "Beregn",

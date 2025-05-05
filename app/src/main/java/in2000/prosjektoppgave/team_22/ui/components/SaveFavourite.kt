@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -73,15 +74,16 @@ fun SaveFavourite(
 
     Box(
         Modifier.fillMaxSize()
-            .padding(start = 35.dp, top = 150.dp, end = 35.dp, bottom = 20.dp),
+            .padding(start = 16.dp, top = 150.dp, end = 16.dp, bottom = 20.dp),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
             Modifier
-                .fillMaxWidth(0.9f)
-                .fillMaxHeight(0.7f)
+                .widthIn(max = 400.dp)
+                .fillMaxHeight(0.6f)
                 .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
-                .padding(start = 19.dp, end = 19.dp, bottom = 19.dp),
+                .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(28.dp))
+                .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -95,7 +97,7 @@ fun SaveFavourite(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack, //back arrow
                         contentDescription = "Back",
-                        modifier = Modifier.size(30.dp),
+                        modifier = Modifier.size(32.dp),
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
@@ -106,7 +108,7 @@ fun SaveFavourite(
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = "Close",
-                        modifier = Modifier.size(30.dp),
+                        modifier = Modifier.size(32.dp),
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
@@ -177,7 +179,7 @@ fun SaveFavourite(
                         MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary),
                 modifier = Modifier
                     //.border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
-                    .padding(0.5.dp)
+                    .padding(16.dp)
                     .width(132.dp)
                     .height(35.dp),
                 contentPadding = PaddingValues(2.dp)
@@ -237,8 +239,9 @@ fun SaveFavourite(
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.secondary),
                 modifier = Modifier
-                    .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
-                    .height(40.dp) ,
+                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 100.dp))
+                    .height(40.dp)
+                    .width(182.dp),
                 contentPadding = PaddingValues(2.dp)
             ) {
                 Text(
@@ -258,7 +261,7 @@ fun SaveFavourite(
                     tint = MaterialTheme.colorScheme.onBackground
                 )
             }
-            Spacer(modifier = Modifier.weight(1f))
+            //Spacer(modifier = Modifier.weight(1f))
 
         }
     }

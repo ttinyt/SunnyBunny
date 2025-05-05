@@ -25,7 +25,7 @@ fun Animation() {
     )
     Box(
         Modifier.fillMaxSize()
-            .padding(start = 35.dp, top = 150.dp, end = 35.dp, bottom = 20.dp),
+            .padding(start = 16.dp, top = 150.dp, end = 16.dp, bottom = 20.dp),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(

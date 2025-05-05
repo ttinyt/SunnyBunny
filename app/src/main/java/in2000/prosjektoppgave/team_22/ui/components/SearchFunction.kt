@@ -299,7 +299,7 @@ fun SearchFunction(
                                     suggestions.clear()
                                 }
                                 .padding(horizontal = 16.dp, vertical = 16.dp),
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = MaterialTheme.colorScheme.onBackground
                         )
                     }
                 }

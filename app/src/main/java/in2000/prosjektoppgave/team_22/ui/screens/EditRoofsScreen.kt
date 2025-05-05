@@ -16,10 +16,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.outlined.ArrowBackIosNew
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.DeleteForever
+import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.RestoreFromTrash
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -139,24 +143,23 @@ fun EditRoofsScreen(
                             //edit button
                             IconButton(
                                 modifier = Modifier
-                                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 5.dp))
-                                    .background(color = MaterialTheme.colorScheme.secondary, shape = RoundedCornerShape(5.dp)),
+                                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 4.dp))
+                                    .background(color = MaterialTheme.colorScheme.secondary, shape = RoundedCornerShape(4.dp)),
                                 onClick = {},
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.Edit,
                                     contentDescription = "Edit",
-                                    tint = Color.Black,
+                                    tint = MaterialTheme.colorScheme.onBackground,
                                     modifier = Modifier.size(32.dp)
                                 )
                             }
 
-
                             //delete button
                             IconButton(
                                 modifier = Modifier
-                                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 5.dp))
-                                    .background(color = Color(0xFFFF9773), shape = RoundedCornerShape(5.dp)),
+                                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 4.dp))
+                                    .background(color = Color(0xFFFF897F), shape = RoundedCornerShape(4.dp)),
                                 onClick = {
                                     chosenRoof.value = it
                                     openDeleteDialog.value = true
@@ -209,7 +212,7 @@ fun EditRoofsScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.TopCenter
             ) {
                 Text(text = "Denne favoritten har ingen lagrede tak. ", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp)
 

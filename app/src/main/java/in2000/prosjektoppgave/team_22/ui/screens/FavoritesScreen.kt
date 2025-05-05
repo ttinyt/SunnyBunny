@@ -177,7 +177,8 @@ fun FavoritesScreen(
                                         modifier = Modifier.fillMaxWidth(),
                                         contentAlignment = Alignment.Center
                                     ) {
-                                        Text(it.savedName)
+                                        Text(it.savedName,
+                                            color = MaterialTheme.colorScheme.onBackground)
                                     }
                                 },
 

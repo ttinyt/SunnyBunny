@@ -153,7 +153,7 @@ fun DarkModeItem(
             imageVector = if (isDarkMode) Icons.Default.DarkMode else Icons.Default.LightMode,
             contentDescription = "Dark Mode Icon",
             tint = iconColor,
-            modifier = Modifier.size(35.dp)
+            modifier = Modifier.size(32.dp)
         )
 
         Spacer(modifier = Modifier.width(52.dp))
