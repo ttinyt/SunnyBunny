@@ -1,6 +1,7 @@
 package in2000.prosjektoppgave.team_22.ui.screens
 
 import android.graphics.Rect
+import android.util.Log
 import android.view.ViewTreeObserver
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -16,8 +17,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -45,9 +48,20 @@ import in2000.prosjektoppgave.team_22.ui.components.UserInputForCalculation
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
+import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
+import in2000.prosjektoppgave.team_22.ui.components.CheckMark
+import in2000.prosjektoppgave.team_22.ui.components.checkInternet
+import in2000.prosjektoppgave.team_22.ui.components.NoInternetBanner
+import in2000.prosjektoppgave.team_22.utils.ManifestUtils.getApiKeyFromManifest
+import kotlinx.coroutines.launch
+
 
 @Composable
 fun MapScreen(modifier: Modifier) {
+    val context = LocalContext.current
+    val googleKey = getApiKeyFromManifest(context).toString()
+    val scope = rememberCoroutineScope()
+
     // ViewModels
     val mapViewModel: MapViewModel = hiltViewModel()
     val favoritesViewModel: FavoritesViewModel = hiltViewModel()
@@ -90,6 +104,16 @@ fun MapScreen(modifier: Modifier) {
         }
     }
 
+    // State for checking internet
+    val isInternetAvailable by checkInternet(context)
+
+    // Checks if there is internet, if so initializes the API
+    LaunchedEffect(isInternetAvailable) {
+        if (isInternetAvailable) {
+            mapViewModel.initializeIfNeeded()
+        }
+    }
+
     // Initial permission check
     LaunchedEffect(Unit) {
         mapViewModel.checkLocationPermission()
@@ -122,10 +146,15 @@ fun MapScreen(modifier: Modifier) {
         mapType = MapType.HYBRID
     }
 
+    LaunchedEffect(Unit) {
+        val elevation = mapViewModel.fetchElevation(googleKey)
+        Log.d("MapScreenEvaluation", "Elevation at search result is $elevation meters")
+    }
+
+
     // Visual component.
     Box(modifier = modifier.fillMaxSize()) {
 
-        val context = LocalContext.current
         val isDarkMode = sharedViewModel.isDarkTheme.collectAsState()
         val mapStyleOptions = remember(isDarkMode.value) {
             if (isDarkMode.value){
@@ -136,46 +165,66 @@ fun MapScreen(modifier: Modifier) {
             }
         }
 
-        GoogleMap(
-            modifier = Modifier
-                .fillMaxSize(),
-            cameraPositionState = cameraPositionState,
-            onMapClick = { latLng ->
-                hideAllOnScreenComponents() // Hide all components when map is clicked
-
-                if (isKeyboardVisible) {
-                    keyboardController?.hide()
-                } else {
-                    mapViewModel.updateSelectedLocation(latLng)
-                    mapClicked = true
-                }
-            },
-            uiSettings = MapUiSettings(
-                zoomControlsEnabled = true,
-                zoomGesturesEnabled = true
-            ),
-            properties = MapProperties(
-                mapType = mapType,
-                isBuildingEnabled = true,
-                minZoomPreference = 10f,
-                maxZoomPreference = 20f,
-                mapStyleOptions = mapStyleOptions
-            ),
-        ) {
-            // Show marker at selected location
-            selectedLocation?.let { location ->
-                Marker(
-                    state = MarkerState(position = location.latLng),
-                    title = "Marker",
-                    snippet = "Selected location"
-                )
-                // Center camera if not from user click
-                if (!mapClicked) {
-                    cameraPositionState.position = CameraPosition.fromLatLngZoom(location.latLng, 15f)
-                }
-                mapClicked = false
-            }
+        if (!isInternetAvailable) {
+            NoInternetBanner()
         }
+
+        if (isInternetAvailable) {
+            GoogleMap(
+                modifier = Modifier
+                    .fillMaxSize(),
+                //.padding(bottom = 50.dp),
+                cameraPositionState = cameraPositionState,
+                onMapClick = { latLng ->
+                    hideAllOnScreenComponents() // Hide all components when map is clicked
+
+                    if (isKeyboardVisible) {
+                        keyboardController?.hide()
+                    } else {
+                        mapViewModel.updateSelectedLocation(latLng)
+                        mapClicked = true
+
+                        scope.launch {
+                            val elevation = mapViewModel.fetchElevation(googleKey)
+                            Log.d("MapScreenElevation", "Elevation at clicked location is $elevation meters")
+                        }
+                    }
+                },
+                uiSettings = MapUiSettings(
+                    zoomControlsEnabled = true,
+                    zoomGesturesEnabled = true
+                ),
+                properties = MapProperties(
+                    mapType = mapType,
+                    isBuildingEnabled = true,
+                    minZoomPreference = 5f,
+                    maxZoomPreference = 20f,
+                    mapStyleOptions = mapStyleOptions
+                ),
+            ) {
+                // Show marker at selected location
+                selectedLocation?.let { location ->
+                    Marker(
+                        state = MarkerState(position = location.latLng),
+                        title = "Marker",
+                        snippet = "Selected location"
+                    )
+                    // Center camera if not from user click
+                    if (!mapClicked) {
+                        cameraPositionState.position =
+                            CameraPosition.fromLatLngZoom(location.latLng, 15f)
+                    }
+                    mapClicked = false
+                }
+            }
+
+        // Places the CheckMark above zoom controls
+        CheckMark(
+            onCheckMarkClick = { showUseAddressComponent = true },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(end = 8.dp, bottom = 95.dp)
+        )
 
         // Searchbar at the top of screen.
         SearchFunction(

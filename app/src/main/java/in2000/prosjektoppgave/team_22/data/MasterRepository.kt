@@ -1,5 +1,6 @@
 package in2000.prosjektoppgave.team_22.data
 
+import android.util.Log
 import in2000.prosjektoppgave.team_22.data.frost.ApiInitializer
 import in2000.prosjektoppgave.team_22.data.frost.ClimateRepository
 import in2000.prosjektoppgave.team_22.data.photovoltaic.MonthlyIrradiationRepository
@@ -13,8 +14,16 @@ class MasterRepository {
     private val energyCalculationRepository = EnergyCalculationRepository(monthlyIrradiationRepository, climateRepository)
     private val energyPriceRepository = EnergyPriceRepository()
 
-    init {
-        ApiInitializer // Ensure Frost API is initialized
+    /* Changed Init block to a function because if the user had no internet from the beginning the app would crash because the it would try and
+       fetch the FrostAPI. And Since it does that with no internet the app crashes. Thus I have made it into a function and initialized it
+       in MapViewModel
+    */
+    fun initializeFrostApi() {
+        try {
+            ApiInitializer
+        } catch (e: Exception) {
+            Log.w("MasterRepository", "Frost API init failed (no internet?)", e)
+        }
     }
 
     suspend fun getYearlyEnergyProduction(
