@@ -11,6 +11,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import in2000.prosjektoppgave.team_22.ui.screens.*
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
+import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 
 @SuppressLint("SuspiciousIndentation")
 @Composable
