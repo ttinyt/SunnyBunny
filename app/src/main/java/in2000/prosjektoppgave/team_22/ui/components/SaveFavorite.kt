@@ -243,7 +243,7 @@ fun SaveFavorite(
             Button(
                 onClick = {
                     heartIcon = Icons.Filled.Favorite
-                    onSaveFavouriteWithPropertyTypeClicked(isResidency, favoriteName.toString())
+                    onSaveFavouriteWithPropertyTypeClicked(isResidency, favoriteName.text)
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.secondary),
