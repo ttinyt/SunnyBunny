@@ -11,12 +11,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import in2000.prosjektoppgave.team_22.ui.screens.*
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
-import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
-import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 
 @SuppressLint("SuspiciousIndentation")
 @Composable
-fun Navigation(navController: NavHostController, modifier: Modifier) {
+fun Navigation(
+    navController: NavHostController,
+    modifier: Modifier,
+    startDestination: String) {
     /* Checks if there are any favorites saved in database.
     If so, opens up "FavoriteScreen" when launching the app instead
     of the mapscreen.
@@ -41,8 +42,14 @@ fun Navigation(navController: NavHostController, modifier: Modifier) {
 
         NavHost(
             navController = navController,
-            startDestination = homeScreenString
+            startDestination = startDestination
         ) {
+            composable("Splash"){
+                SplashScreen(navController)
+            }
+            composable("OnBoardingScreen"){
+                OnBoardingScreen(navController)
+            }
             composable("MapScreen") {
                 MapScreen(modifier)
             }
