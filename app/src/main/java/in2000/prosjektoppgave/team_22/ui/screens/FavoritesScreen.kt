@@ -2,10 +2,13 @@ package in2000.prosjektoppgave.team_22.ui.screens
 
 import android.annotation.SuppressLint
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -20,6 +24,7 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -27,6 +32,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.Text
@@ -44,7 +50,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -53,26 +58,15 @@ import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.components.DeleteDialog
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
-import in2000.prosjektoppgave.team_22.ui.theme.Primary
-import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 
 @SuppressLint("UnrememberedGetBackStackEntry")
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun FavoritesScreen(
     modifier: Modifier,
     navController: NavController,
     roomViewModel: FavoritesViewModel = hiltViewModel()
 ) {
-
-    /*
-    val buttons : Map<String, String> = buildMap {
-        put("Rediger", "")
-        put("Mer Informasjon", "")
-        put("Sparing", "")
-        put("Slett", "roomViewModel.delete(chosenFavorite)")
-    }
-    */
 
     var isExpanded by remember { mutableStateOf(false) }
     val openDeleteDialog = remember { mutableStateOf(false) }
@@ -87,190 +81,228 @@ fun FavoritesScreen(
     }
 
     //Screen
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.primary)
-            .padding(top = 130.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-
-    ) {
-
-        if (allFavorites.value.isNotEmpty()) {
-
-            Spacer(modifier = Modifier.padding(8.dp))
-
-            ExposedDropdownMenuBox(
-                expanded = isExpanded,
-                onExpandedChange = { isExpanded = it },
-                modifier = Modifier
-                .fillMaxWidth(0.5F)
-                .background(MaterialTheme.colorScheme.primary)
-
-            ) {
-
-                BasicTextField(
-                    state = TextFieldState(chosenFavorite.value.savedName),
-                    modifier = Modifier.menuAnchor(
-                        type = MenuAnchorType.PrimaryNotEditable,
-                        enabled = true
-                    )
-                        .background(Color.Transparent),
-
-                    textStyle = TextStyle(
-                        fontSize = 28.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.tertiary,
-                        textAlign = TextAlign.Center
-                    ),
-                    enabled = false,
-                    lineLimits = TextFieldLineLimits.SingleLine,
-
-                    decorator = { innerTextField: @Composable () -> Unit ->
-
-                        Box(
-                            modifier = Modifier.fillMaxWidth(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            innerTextField()
-
-                            Icon(
-                                imageVector = Icons.Default.KeyboardArrowDown,
-                                contentDescription = "Dropdown",
-                                modifier = Modifier.rotate(rotation)
-                                    .align(Alignment.CenterEnd)
-                                    .size(32.dp)
-                                    .padding(end = 12.dp),
-                                tint = MaterialTheme.colorScheme.onBackground
-                            )
-                        }
-                    }
-                )
-
-                ExposedDropdownMenu(
-                    expanded = isExpanded,
-                    onDismissRequest = { isExpanded = false },
-                    modifier = Modifier
-                        .fillMaxWidth(0.5F)
-                        .background(MaterialTheme.colorScheme.primary)
-                ) {
-
-                    if (allFavorites.value.isEmpty()) {
-                        DropdownMenuItem(
-                            text = {
-                                Box(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text("No favorites found", textAlign = TextAlign.Center)
-                                }
-
-                            },
-                            onClick = {},
-                            enabled = false,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(Color.Transparent)
-                        )
-                    } else {
-                        allFavorites.value.forEach {
-                            DropdownMenuItem(
-                                text = {
-                                    Box(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Text(it.savedName,
-                                            color = MaterialTheme.colorScheme.onBackground)
-                                    }
-                                },
-
-                                onClick = {
-                                    roomViewModel.selectFavorite(it)
-                                    isExpanded = false
-                                }
-                            )
-                        }
-                    }
-                }
-            }
+    if (allFavorites.value.isNotEmpty()) {
+        LazyColumn(
+            modifier = modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.primary),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
 
 
-
-            Spacer(modifier = Modifier.padding(8.dp))
-            Text("${chosenFavorite.value.address}\n${chosenFavorite.value.postcode}, ${chosenFavorite.value.city}", color = Color.Gray)
-
-            Spacer(Modifier.padding(20.dp))
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
+            stickyHeader {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth(0.75F)
-                        .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 16.dp))
-                        .background(MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 16.dp))
-                        .padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.fillMaxWidth()
+                        .background(color = MaterialTheme.colorScheme.primary)
+                        .padding(10.dp),
+
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    ExposedDropdownMenuBox(
+                        expanded = isExpanded,
+                        onExpandedChange = { isExpanded = it },
+                        modifier = Modifier.fillMaxWidth(0.6F)
 
                     ) {
-                    Text(
-                        "Forventet årlig strøm:",
-                        fontSize = 20.sp,
-                        //fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Spacer(Modifier.padding(4.dp))
-                    Text(
-                        "${chosenFavorite.value.powerGenerated} kWh",
-                        color = MaterialTheme.colorScheme.onBackground,
-                        fontSize = 32.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+                        Row(
+                            //modifier = Modifier.fillMaxWidth(0.5F),
+                            //contentAlignment = Alignment.CenterEnd
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            BasicTextField(
+                                state = TextFieldState(chosenFavorite.value.savedName),
+                                modifier = Modifier
+                                    //.weight(1f)
+                                    .fillMaxWidth(0.9f)
+                                    .padding(end = 2.dp)
+                                    .menuAnchor(
+                                    type = MenuAnchorType.PrimaryNotEditable,
+                                    enabled = true
+                                )
+                                    .background(Color.Transparent),
+                                    //.align(Alignment.Center),
+
+                                textStyle = TextStyle(
+                                    fontSize = 28.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.tertiary,
+                                    textAlign = TextAlign.Center
+                                ),
+                                enabled = false,
+                                lineLimits = TextFieldLineLimits.SingleLine,
+
+                            )
+
+                            //Spacer(modifier = Modifier.padding(horizontal = 50.dp))
+
+                            IconButton(
+                                onClick = {
+                                    isExpanded = !isExpanded
+                                },
+                                //modifier = Modifier
+                                    //.align(Alignment.CenterEnd)
+                                    //.padding(horizontal = 36.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Edit,
+                                    contentDescription = "Edit Icon",
+                                    tint = MaterialTheme.colorScheme.onBackground
+                                )
+                            }
+
+                        }
+
+
+                        ExposedDropdownMenu(
+                            expanded = isExpanded,
+                            onDismissRequest = { isExpanded = false },
+                            modifier = Modifier.background(color = MaterialTheme.colorScheme.secondary)
+
+                        ) {
+
+                            if (allFavorites.value.isEmpty()) {
+                                DropdownMenuItem(
+                                    text = {
+                                        Box(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text("No favorites found", textAlign = TextAlign.Center)
+                                        }
+
+                                    },
+                                    onClick = {},
+                                    enabled = false,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .background(Color.Transparent)
+                                )
+                            } else {
+                                allFavorites.value.forEach {
+                                    DropdownMenuItem(
+                                        text = {
+                                            Box(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Text(it.savedName, textAlign = TextAlign.Center)
+                                            }
+                                        },
+
+                                        onClick = {
+                                            roomViewModel.selectFavorite(it)
+                                            isExpanded = false
+                                        },
+                                        modifier = Modifier.background(MaterialTheme.colorScheme.secondary)
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
 
-                Spacer(Modifier.padding(16.dp))
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth(0.75F)
-                        .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 16.dp))
-                        .background(MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 16.dp))
-                        .padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        "Forventet årlig sparing:",
-                        fontSize = 20.sp,
-                        //fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Spacer(Modifier.padding(4.dp))
-                    Text("${chosenFavorite.value.moneySaved} KR", color = MaterialTheme.colorScheme.onBackground, fontSize = 32.sp, fontWeight = FontWeight.Bold)
-                }
             }
 
-            Spacer(Modifier.padding(20.dp))
+            item {
+                Text(
+                    "${chosenFavorite.value.address}\n${chosenFavorite.value.postcode}, ${chosenFavorite.value.city}",
+                    color = Color.Gray
+                )
+            }
 
-            // andre knapper
 
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                val buttonDistance = 5
-                Button(
-                    onClick = {navController.navigate("EditRoofsScreen")},
-                    modifier = Modifier
-                        .fillMaxWidth(0.9F)
-                        //.background(color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp))
-                        .padding(vertical = 10.dp),
-                    //shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
+            item {
+                Spacer(Modifier.padding(20.dp))
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(text = "Rediger", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp)
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth(0.75F)
+                            .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 16.dp))
+                            .background(MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 16.dp))
+                            .padding(24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+
+                        ) {
+                        Text(
+                            "Forventet årlig strøm:",
+                            fontSize = 20.sp,
+                            //fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(Modifier.padding(4.dp))
+                        Text(
+                            "${chosenFavorite.value.powerGenerated} kWh",
+                            color = MaterialTheme.colorScheme.onBackground,
+                            fontSize = 32.sp,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center,
+                            lineHeight = 30.sp,
+                        )
+                    }
+
+                    Spacer(Modifier.padding(16.dp))
+
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth(0.75F)
+                            .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 16.dp))
+                            .background(MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 16.dp))
+                            .padding(24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(
+                            "Forventet årlig sparing:",
+                            fontSize = 20.sp,
+                            //fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            textAlign = TextAlign.Center,
+                            lineHeight = 24.sp,
+                        )
+                        Spacer(Modifier.padding(4.dp))
+                        Text(
+                            "${chosenFavorite.value.moneySaved} KR",
+                            color = MaterialTheme.colorScheme.onBackground,
+                            fontSize = 32.sp,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center
+                        )
+                    }
                 }
 
-                Spacer(Modifier.padding(buttonDistance.dp))
+            }
+
+            item {
+                // andre knapper
+
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.SpaceBetween
+                ) {
+
+                    Button(
+                        onClick = { navController.navigate("EditRoofsScreen") },
+                        modifier = Modifier
+                            .fillMaxWidth(0.9F)
+                            //.background(color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp))
+                            .padding(vertical = 10.dp),
+                        //shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
+                    ) {
+                        Text(
+                            text = "Rediger",
+                            color = MaterialTheme.colorScheme.onBackground,
+                            fontSize = 20.sp,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+
+                    //Spacer(Modifier.padding(buttonDistance.dp))
 
                 /*Button(
                     onClick = {},
@@ -284,45 +316,83 @@ fun FavoritesScreen(
                 }*/
 
                 Spacer(Modifier.padding(buttonDistance.dp))
+                    Button(
+                        onClick = {},
+                        modifier = Modifier
+                            .fillMaxWidth(0.9F)
+                            //.background(color = Tertiary)
+                            .padding(vertical = 10.dp),
+                        shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
+                    ) {
+                        Text(
+                            text = "Mer Informasjon",
+                            color = MaterialTheme.colorScheme.onBackground,
+                            fontSize = 20.sp,
+                            textAlign = TextAlign.Center
+                        )
+                    }
 
-                Button(
-                    onClick = {},
-                    modifier = Modifier
-                        .fillMaxWidth(0.9F)
-                        //.background(color = Tertiary)
-                        .padding(vertical = 10.dp),
-                    shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
-                ) {
-                    Text(text = "Sparing", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp)
+                    Button(
+                        onClick = {},
+                        modifier = Modifier
+                            .fillMaxWidth(0.9F)
+                            //.background(color = Tertiary)
+                            .padding(vertical = 10.dp),
+                        shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
+                    ) {
+                        Text(
+                            text = "Sparing",
+                            color = MaterialTheme.colorScheme.onBackground,
+                            fontSize = 20.sp,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+
+                    Button(
+                        onClick = {
+                            openDeleteDialog.value = true
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth(0.9F)
+                            //.background(color = Tertiary)
+                            .padding(vertical = 10.dp),
+                        shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
+                    ) {
+                        Text(text = "Slett", color = Color.Red, fontSize = 20.sp, textAlign = TextAlign.Center)
+                    }
+
                 }
-                Spacer(Modifier.padding(buttonDistance.dp))
-
-                Button(
-                    onClick = {
-                        openDeleteDialog.value = true
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth(0.9F)
-                        //.background(color = Tertiary)
-                        .padding(vertical = 10.dp),
-                    shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
-                ) {
-                    Text(text = "Slett", color = Color.Red, fontSize = 20.sp)
-                }
-
             }
-        } else {
+            item {
+                Spacer(Modifier.padding(12.dp))
+            }
+
+        }
+
+    } else {
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.primary),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+
             Box(
                 modifier = Modifier
                     .fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                Text(text = "Du har ingen lagrede favoritter.", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp)
+                Text(
+                    text = "Du har ingen lagrede favoritter.",
+                    color = MaterialTheme.colorScheme.onBackground,
+                    fontSize = 20.sp,
+                    textAlign = TextAlign.Center)
 
             }
-
         }
     }
+
 
     if (openDeleteDialog.value) {
         DeleteDialog(

@@ -108,4 +108,7 @@ dependencies {
 
     // DataStore
     implementation(libs.androidx.datastore.preferences)
+
+    // Pager used for OnBoarding Screen
+    implementation(libs.foundation.pager)
 }
