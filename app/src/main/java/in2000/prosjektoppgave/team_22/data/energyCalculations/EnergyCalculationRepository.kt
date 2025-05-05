@@ -27,7 +27,7 @@ class EnergyCalculationRepository(
             val peakPowerkWp = peakPowerWp / 1000
             val monthlyData = monthlyAverageIrradiationWithLosses(latitude, longitude, elevation, startyear, endyear, selectrad, angle, d2g, azimuth)
             var annualEnergy = 0.0
-            for ((_, values) in monthlyData) { // values.seond is the monthly irradiation value on angled plane
+            for ((_, values) in monthlyData) { // values.second is the monthly irradiation value on angled plane
                 val monthlyIrradiation = values.second.coerceAtLeast(0.0)
                 val monthlyEnergy = peakPowerkWp * monthlyIrradiation * areal * systemEfficiency
                 annualEnergy += monthlyEnergy
