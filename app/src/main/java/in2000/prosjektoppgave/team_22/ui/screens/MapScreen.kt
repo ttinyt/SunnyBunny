@@ -123,7 +123,7 @@ fun MapScreen(modifier: Modifier) {
     }
 
     // Visual component.
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(modifier = modifier.fillMaxSize()) {
 
         val context = LocalContext.current
         val isDarkMode = sharedViewModel.isDarkTheme.collectAsState()
@@ -179,7 +179,7 @@ fun MapScreen(modifier: Modifier) {
 
         // Searchbar at the top of screen.
         SearchFunction(
-            modifier = Modifier.padding(top = 64.dp), // Distance from top of screen to start of searchbar
+            modifier = Modifier.padding(top = 12.dp), // Distance from top of screen to start of searchbar
             mapViewModel = mapViewModel,
             cameraPositionState = cameraPositionState,
             onSearchCompleted = {
