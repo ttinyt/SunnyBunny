@@ -50,8 +50,7 @@ fun OnBoardingScreen (navController: NavController){
         OnBoardingPage(
             animation = R.raw.onboarding1,
             header = "Velg adresse",
-            text = "Velg adressen du ønsker å " +
-                    "installere solcellepanel på"
+            text = "Velg adressen du ønsker å installere solcellepanel på"
         ),
         OnBoardingPage(
             animation = R.raw.onboarding2,
