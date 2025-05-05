@@ -67,7 +67,7 @@ fun UserInputForCalculation(
     onCloseComponentClick: () -> Unit,
     onDrawOnMapClicked: () -> Unit,
     updateBooleanValues: () -> Unit,
-    onCalculateClicked: (Double, Double, Double) -> Unit
+    onCalculateClicked: (Double, Double, Double, String) -> Unit
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     var roofName by remember { mutableStateOf("Navn på tak") }
@@ -453,7 +453,7 @@ fun UserInputForCalculation(
                     val areaValue = area.toDoubleOrNull() ?: 0.0
                     val angleValue = angle?.toDouble() ?: 0.0
                     val azimuthValue = direction?.toDouble() ?: 0.0
-                    onCalculateClicked(areaValue, angleValue, azimuthValue)
+                    onCalculateClicked(areaValue, angleValue, azimuthValue, roofName)
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
                 modifier = Modifier
@@ -489,6 +489,6 @@ fun UserInputForCalculationPreview() {
         onCloseComponentClick = {},
         onDrawOnMapClicked = {},
         updateBooleanValues = {},
-        onCalculateClicked = { _, _, _ -> }
+        onCalculateClicked = { _, _, _, _ -> }
     )
 }

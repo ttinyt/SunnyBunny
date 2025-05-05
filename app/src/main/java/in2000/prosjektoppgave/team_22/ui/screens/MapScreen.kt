@@ -35,6 +35,7 @@ import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
+import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.components.Animation
 import in2000.prosjektoppgave.team_22.ui.components.SaveFavorite
 import in2000.prosjektoppgave.team_22.ui.components.DrawPolygon
@@ -80,6 +81,9 @@ fun MapScreen(modifier: Modifier) {
         estimatedSavedMoney = 0
         mutableStateOf(false)
     }
+
+    //for adding panels
+    val savedPanelList by favoritesViewModel.savedPanelList.collectAsState()
 
     // Permission handling
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -219,11 +223,11 @@ fun MapScreen(modifier: Modifier) {
                         hideAllOnScreenComponents()
                         showSavedMoneyComponent = true
                     },
-                    onCalculateClicked = { area, angle, azimuth ->
-                        mapViewModel.getYearlyAvgPrice(
+                    onCalculateClicked = { area, angle, azimuth, roofName: String ->
+                        /* mapViewModel.getYearlyAvgPrice(
                             priceZone = "NO1",
                             year = "2024"
-                        ) { energyPrice ->
+                        ) { energyPrice -> */
                             mapViewModel.calculateYearlyEnergyProduction(
                                 latitude = it.latLng.latitude,
                                 longitude = it.latLng.longitude,
@@ -232,12 +236,26 @@ fun MapScreen(modifier: Modifier) {
                                 azimuth = azimuth
                             ) { result ->
                                 estimatedPowerProduction = result.toInt()
-                                estimatedSavedMoney = (result * energyPrice).toInt()
+                                estimatedSavedMoney = (result * 1.5).toInt() // EGENTLIG energyprice istedenfor 1.5, vil ikke bli banned
                                 hideAllOnScreenComponents()
                                 showSavedMoneyComponent = true
                                 keyboardController?.hide()
                             }
-                        }
+
+                        favoritesViewModel.addPanelToFavorite(
+                            SavedPanel(
+                                id = (savedPanelList.size).toString(),
+                                name = roofName,
+                                area = area,
+                                angle = angle,
+                                direction = azimuth,
+                                yearlyPower = 1.5//energyPrice
+                            )
+                        )
+
+                        //}
+
+
                     }
                 )
             }
@@ -307,8 +325,11 @@ fun MapScreen(modifier: Modifier) {
                             postcode = "0000",
                             powerGenerated = estimatedPowerProduction.toDouble(),
                             moneySaved = estimatedSavedMoney.toDouble(),
+                            panels = savedPanelList
                         )
                         favoritesViewModel.addFavorite(saveFavorite)
+                        //?
+                        favoritesViewModel.resetPanelList()
                         hideAllOnScreenComponents()
                     }
                 )
