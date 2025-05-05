@@ -214,7 +214,7 @@ fun EditRoofsScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
 
-                            Text(it.id,
+                            Text(it.name,
                                 modifier = Modifier
                                     .weight(1f)
                                     .padding(start = 12.dp),
@@ -339,7 +339,7 @@ fun EditRoofsScreen(
                 openConfirmationDialog.value = true
 
             },
-            dialogTitle = "Slett \"${chosenRoof.value.id}\"",
+            dialogTitle = "Slett \"${chosenRoof.value.name}\"",
             dialogText = "Er du sikker på at du vil slette denne takoverflaten?"
         )
     }

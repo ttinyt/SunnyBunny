@@ -67,6 +67,8 @@ fun FavoritesScreen(
     roomViewModel: FavoritesViewModel = hiltViewModel()
 ) {
 
+    roomViewModel.getAllAddresses()
+
     var isExpanded by remember { mutableStateOf(false) }
     val openDeleteDialog = remember { mutableStateOf(false) }
     val openConfirmationDialog = remember { mutableStateOf(false) }
@@ -114,7 +116,7 @@ fun FavoritesScreen(
                                 state = TextFieldState(chosenFavorite.value.savedName),
                                 modifier = Modifier
                                     //.weight(1f)
-                                    .fillMaxWidth(0.9f)
+                                    .fillMaxWidth(0.8f)
                                     .padding(end = 2.dp)
                                     .menuAnchor(
                                     type = MenuAnchorType.PrimaryNotEditable,
@@ -139,15 +141,15 @@ fun FavoritesScreen(
                             IconButton(
                                 onClick = {
                                     isExpanded = !isExpanded
+
                                 },
-                                //modifier = Modifier
-                                    //.align(Alignment.CenterEnd)
-                                    //.padding(horizontal = 36.dp)
+
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Edit,
+                                    imageVector = Icons.Default.KeyboardArrowDown,
                                     contentDescription = "Edit Icon",
-                                    tint = MaterialTheme.colorScheme.onBackground
+                                    tint = MaterialTheme.colorScheme.onBackground,
+                                    //modifier = modifier.rotate(rotation)
                                 )
                             }
 
