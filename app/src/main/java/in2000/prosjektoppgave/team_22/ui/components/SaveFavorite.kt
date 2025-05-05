@@ -250,7 +250,7 @@ fun SaveFavorite(
                 modifier = Modifier
                     .border(
                         width = 1.dp,
-                        color = BorderColor,
+                        color = MaterialTheme.colorScheme.onBackground,
                         shape = RoundedCornerShape(size = 100.dp)
                     )
                     .height(40.dp)

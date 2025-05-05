@@ -187,7 +187,7 @@ fun FavoritesScreen(
                                                 modifier = Modifier.fillMaxWidth(),
                                                 contentAlignment = Alignment.Center
                                             ) {
-                                                Text(it.savedName, textAlign = TextAlign.Center)
+                                                Text(it.savedName, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onBackground)
                                             }
                                         },
 
@@ -302,20 +302,6 @@ fun FavoritesScreen(
                         )
                     }
 
-                    //Spacer(Modifier.padding(buttonDistance.dp))
-
-                /*Button(
-                    onClick = {},
-                    modifier = Modifier
-                        .fillMaxWidth(0.9F)
-                        //.background(color = Tertiary)
-                        .padding(vertical = 10.dp),
-                    shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
-                ) {
-                    Text(text = "Mer Informasjon", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp)
-                }*/
-
-                Spacer(Modifier.padding(buttonDistance.dp))
                     Button(
                         onClick = {},
                         modifier = Modifier

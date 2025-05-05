@@ -282,7 +282,7 @@ fun UserInputForCalculation(
                     },
                     valueRange = 0f..90f,
                     colors = SliderDefaults.colors(
-                        thumbColor = Color.Black,
+                        thumbColor = MaterialTheme.colorScheme.onBackground,
                         activeTrackColor = tertiaryColor,
                         inactiveTrackColor = secondaryColor
                     )
@@ -356,7 +356,7 @@ fun UserInputForCalculation(
                     },
                     valueRange = 0f..360f,
                     colors = SliderDefaults.colors(
-                        thumbColor = Color.Black,
+                        thumbColor = MaterialTheme.colorScheme.onBackground,
                         activeTrackColor = tertiaryColor,
                         inactiveTrackColor = secondaryColor
                     )

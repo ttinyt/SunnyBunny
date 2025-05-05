@@ -170,7 +170,7 @@ fun ShowSavedMoney(
                 onClick = {onSaveFavoriteClicked() },
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary),
                 modifier = Modifier
-                    .border(width = 1.dp, color = Color(0xFF000000), shape = RoundedCornerShape(size = 100.dp))
+                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 100.dp))
                     .padding(0.5.dp)
                     .width(182.dp)
                     .height(40.dp)
@@ -188,7 +188,7 @@ fun ShowSavedMoney(
                         imageVector = Icons.Outlined.FavoriteBorder,
                         contentDescription = "Favorite Icon",
                         modifier = Modifier.size(18.dp),
-                        tint = Color.Black
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             }
