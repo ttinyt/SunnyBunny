@@ -61,7 +61,6 @@ import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 import kotlinx.coroutines.delay
-import timber.log.Timber
 
 @Composable
 fun UserInputForCalculation(
@@ -516,7 +515,7 @@ fun UserInputForCalculation(
                                 // areaValue has not been changed. Shows warning to user.
                                 showErrorDialog = true
                             } else {
-                                // areaValue has been changed. Can proceed!
+                                // areaValue   has been changed. Can proceed!
                                 updateBooleanValues()
                                 val angleValue = angle?.toDouble() ?: 0.0
                                 val azimuthValue = direction?.toDouble() ?: 0.0

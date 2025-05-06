@@ -257,7 +257,7 @@ fun MapScreen(modifier: Modifier) {
                     )
                 }
             }
-
+        }
         // Show calculation input form.
         if (showUserInputForCalculationComponent) {
             selectedLocation?.let {
@@ -314,48 +314,48 @@ fun MapScreen(modifier: Modifier) {
             }
         }
 
-            // Show polygon drawing component
-            if (showDrawPolygonComponent) {
+        // Show polygon drawing component
+        if (showDrawPolygonComponent) {
+            selectedLocation?.let {
+                DrawPolygon(
+                    initialPosition = it.latLng,
+                    onBackClick = {
+                        hideAllOnScreenComponents()
+                        showUserInputForCalculationComponent = true
+                    },
+                    onCloseComponentClick = { hideAllOnScreenComponents() },
+                    onAreaSelected = { area ->
+                        calculatedArea = area
+                        hideAllOnScreenComponents()
+                        showUserInputForCalculationComponent = true
+                    }
+                )
+            }
+        }
+
+        // Show calculation results.
+        if (showSavedMoneyComponent) {
+            if (estimatedSavedMoney == 0) {
+                Animation()
+            } else {
                 selectedLocation?.let {
-                    DrawPolygon(
-                        initialPosition = it.latLng,
+                    ShowSavedMoney(
+                        address = it.address,
+                        estimatedPowerProduction = estimatedPowerProduction,
+                        estimatedSavedMoney = estimatedSavedMoney,
                         onBackClick = {
                             hideAllOnScreenComponents()
                             showUserInputForCalculationComponent = true
                         },
                         onCloseComponentClick = { hideAllOnScreenComponents() },
-                        onAreaSelected = { area ->
-                            calculatedArea = area
+                        onSaveFavoriteClicked = {
                             hideAllOnScreenComponents()
-                            showUserInputForCalculationComponent = true
-                        }
+                            showSaveFavouriteComponent = true
+                        },
                     )
                 }
             }
-
-            // Show calculation results.
-            if (showSavedMoneyComponent) {
-                if (estimatedSavedMoney == 0) {
-                    Animation()
-                } else {
-                    selectedLocation?.let {
-                        ShowSavedMoney(
-                            address = it.address,
-                            estimatedPowerProduction = estimatedPowerProduction,
-                            estimatedSavedMoney = estimatedSavedMoney,
-                            onBackClick = {
-                                hideAllOnScreenComponents()
-                                showUserInputForCalculationComponent = true
-                            },
-                            onCloseComponentClick = { hideAllOnScreenComponents() },
-                            onSaveFavoriteClicked = {
-                                hideAllOnScreenComponents()
-                                showSaveFavouriteComponent = true
-                            },
-                        )
-                    }
-                }
-            }
+        }
 
         // Show save favorite dialog.
         if (showSaveFavouriteComponent) {
