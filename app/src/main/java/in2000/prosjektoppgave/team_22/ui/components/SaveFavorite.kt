@@ -293,6 +293,14 @@ fun RadioButtonRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth()
     ) {
+        RadioButton(
+            selected = isSelected,
+            onClick = onClick,
+            colors = RadioButtonDefaults.colors(
+                selectedColor = MaterialTheme.colorScheme.tertiary,
+                unselectedColor = MaterialTheme.colorScheme.onBackground
+            )
+        )
         Icon(
             imageVector = icon,
             contentDescription = contentDescription,
@@ -302,7 +310,6 @@ fun RadioButtonRow(
 
             tint = MaterialTheme.colorScheme.onBackground
         )
-        //Spacer(Modifier.width(32.dp))
         Text(
             text = label,
             style = TextStyle(
@@ -313,17 +320,6 @@ fun RadioButtonRow(
                 color = MaterialTheme.colorScheme.onBackground
             )
         )
-        Spacer(Modifier.width(3.dp))
-
-        RadioButton(
-            selected = isSelected,
-            onClick = onClick,
-            colors = RadioButtonDefaults.colors(
-                selectedColor = MaterialTheme.colorScheme.tertiary,
-                unselectedColor = MaterialTheme.colorScheme.onBackground
-            )
-        )
-
     }
 }
 
