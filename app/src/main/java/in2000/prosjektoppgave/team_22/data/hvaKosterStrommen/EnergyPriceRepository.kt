@@ -1,7 +1,6 @@
 package in2000.prosjektoppgave.team_22.data.hvaKosterStrommen
 
 import android.annotation.SuppressLint
-import android.util.Log
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -9,7 +8,6 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import java.text.DecimalFormat
 import java.util.Calendar
-
 
 
 class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = EnergyPriceDataSource()) {
@@ -38,7 +36,6 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         val sum = prices.entries.fold(0.0) { sum, entry ->
             sum + entry.nokPerKWh
         }
-        Log.d("PowerZone", "Finished doing davAvg")
         return sum / prices.entries.size
         //the game
     }
@@ -77,7 +74,6 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         val final = results.awaitAll()
 
         val sum = final.filterNot { it.isNaN() }.sum()
-        Log.d("PowerZone", "Finished doing monthAvg")
 
         return sum/dayCount
 
@@ -101,8 +97,6 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             calendar.add(Calendar.MONTH, 1)
         }
 
-        Log.d("PowerZone", "Finished doing monthlyAverageList")
-
         return MonthlyAvgPerYear(
             jan = monthlyAverageList[0],
             feb = monthlyAverageList[1],
@@ -125,7 +119,6 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         val sum = yearValues.toList().fold(0.0) { sum, item ->
             sum + item
         }
-        Log.d("PowerZone", "Finished doing yearAvg")
         return sum/12
     }
 

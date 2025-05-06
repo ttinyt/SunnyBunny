@@ -177,7 +177,6 @@ class MapViewModel @Inject constructor(
         onResult: (Double) -> Unit
     ) {
         viewModelScope.launch(Dispatchers.IO) {
-            Log.d("PowerZone", "Launched calculateYearlyEnergyProduction()")
             if (!initialized.value) {
                 initializeIfNeeded()
                 // optionally wait until _initialized flips true, or just proceed
@@ -190,7 +189,6 @@ class MapViewModel @Inject constructor(
                 areal = area,
                 azimuth = azimuth
             )
-            Log.d("MapViewModel", "Yearly energy production: $result")
             onResult(result)
         }
     }
