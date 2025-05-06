@@ -8,10 +8,10 @@ class PowerZoneLocator {
     // Defines all possible powerzones. (N01, N02, N03, N04)
     // If a point is not in an of these, it is in zone 05 (Or not in Norway).
     private val zones = listOf(
-        PowerZone("N01", convertCoordinatesToPoints(ZoneN01Polygon)),
-        PowerZone("N02", convertCoordinatesToPoints(ZoneN02Polygon)),
-        PowerZone("N03", convertCoordinatesToPoints(ZoneN03Polygon)),
-        PowerZone("N04", convertCoordinatesToPoints(ZoneN04Polygon))
+        PowerZone("NO1", convertCoordinatesToPoints(ZoneN01Polygon)),
+        PowerZone("NO2", convertCoordinatesToPoints(ZoneN02Polygon)),
+        PowerZone("NO3", convertCoordinatesToPoints(ZoneN03Polygon)),
+        PowerZone("NO4", convertCoordinatesToPoints(ZoneN04Polygon))
     )
 
     // Finds PowerZone of a given location.
@@ -28,7 +28,7 @@ class PowerZoneLocator {
 
         // If point is not in any zone, return default zone N05
         Log.d("PowerZoneLocator", "PowerZoneLocator.kt: Point is in zone N05")
-        return "N05"
+        return "NO5"
     }
 
     /* Checks if a point is within a polygon using Ray-casting algorithm. Note that
