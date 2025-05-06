@@ -274,7 +274,11 @@ fun MapScreen(modifier: Modifier) {
                         },
                         onCalculateClicked = { area, angle, azimuth ->
                             mapViewModel.getYearlyAvgPrice(
-                                priceZone = "NO1",
+//                                priceZone = "NO1",
+                                priceZone = mapViewModel.getPowerZone(
+                                    latitude = it.latLng.latitude,
+                                    longitude = it.latLng.longitude
+                                ),
                                 year = "2024"
                             ) { energyPrice ->
                                 mapViewModel.calculateYearlyEnergyProduction(

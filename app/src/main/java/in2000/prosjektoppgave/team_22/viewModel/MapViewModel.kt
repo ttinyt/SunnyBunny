@@ -202,6 +202,7 @@ class MapViewModel @Inject constructor(
         year: String,
         onResult: (Double) -> Unit
     ) {
+        Log.d("PowerZone", "PowerZone is $priceZone")
         viewModelScope.launch(Dispatchers.IO) {
             if (!initialized.value) {
                 initializeIfNeeded()
@@ -215,6 +216,19 @@ class MapViewModel @Inject constructor(
         }
     }
 
+//    // Function that returns latitude
+//    fun getLatitude(): Double {
+//        return _userLatLng.value.latitude
+//    }
+//    // Function that returns latitude
+//    fun getLongitude(): Double {
+//        return _userLatLng.value.longitude
+//    }
+
+    // Function that returns powerzone of a given location as a String. Ex "N01".
+    fun getPowerZone(latitude: Double, longitude: Double): String {
+        return masterRepository.getPowerZone(latitude, longitude)
+    }
 }
 
 // Data class holding location information

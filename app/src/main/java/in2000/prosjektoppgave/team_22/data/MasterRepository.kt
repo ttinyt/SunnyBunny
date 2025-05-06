@@ -13,6 +13,7 @@ class MasterRepository {
     private val monthlyIrradiationRepository = MonthlyIrradiationRepository()
     private val energyCalculationRepository = EnergyCalculationRepository(monthlyIrradiationRepository, climateRepository)
     private val energyPriceRepository = EnergyPriceRepository()
+    private val powerZoneLocator = PowerZoneLocator()
 
     /* Changed Init block to a function because if the user had no internet from the beginning the app would crash because the it would try and
        fetch the FrostAPI. And Since it does that with no internet the app crashes. Thus I have made it into a function and initialized it
@@ -24,6 +25,11 @@ class MasterRepository {
         } catch (e: Exception) {
             Log.w("MasterRepository", "Frost API init failed (no internet?)", e)
         }
+    }
+
+    // Function that returns powerzone of a given location as a String. Ex "N01".
+    fun getPowerZone(latitude: Double, longitude: Double): String {
+        return powerZoneLocator.findZone(latitude, longitude)
     }
 
     suspend fun getYearlyEnergyProduction(
