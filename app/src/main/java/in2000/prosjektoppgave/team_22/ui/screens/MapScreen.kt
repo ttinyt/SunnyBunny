@@ -39,20 +39,19 @@ import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.ui.components.Animation
-import in2000.prosjektoppgave.team_22.ui.components.SaveFavorite
+import in2000.prosjektoppgave.team_22.ui.components.CheckMark
 import in2000.prosjektoppgave.team_22.ui.components.DrawPolygon
+import in2000.prosjektoppgave.team_22.ui.components.NoInternetBanner
+import in2000.prosjektoppgave.team_22.ui.components.SaveFavorite
 import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.components.UseAddress
 import in2000.prosjektoppgave.team_22.ui.components.UserInputForCalculation
+import in2000.prosjektoppgave.team_22.ui.components.checkInternet
+import in2000.prosjektoppgave.team_22.utils.ManifestUtils.getApiKeyFromManifest
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
-import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
-import in2000.prosjektoppgave.team_22.ui.components.CheckMark
-import in2000.prosjektoppgave.team_22.ui.components.checkInternet
-import in2000.prosjektoppgave.team_22.ui.components.NoInternetBanner
-import in2000.prosjektoppgave.team_22.utils.ManifestUtils.getApiKeyFromManifest
 import kotlinx.coroutines.launch
 
 
@@ -139,9 +138,11 @@ fun MapScreen(modifier: Modifier) {
     fun setMapTypeNormal() {
         mapType = MapType.NORMAL
     }
+
     fun setMapTypeSatellite() {
         mapType = MapType.SATELLITE
     }
+
     fun setMapTypeHybrid() {
         mapType = MapType.HYBRID
     }
@@ -157,10 +158,9 @@ fun MapScreen(modifier: Modifier) {
 
         val isDarkMode = sharedViewModel.isDarkTheme.collectAsState()
         val mapStyleOptions = remember(isDarkMode.value) {
-            if (isDarkMode.value){
+            if (isDarkMode.value) {
                 MapStyleOptions.loadRawResourceStyle(context, R.raw.map_style)
-            }
-            else {
+            } else {
                 null
             }
         }
@@ -186,7 +186,10 @@ fun MapScreen(modifier: Modifier) {
 
                         scope.launch {
                             val elevation = mapViewModel.fetchElevation(googleKey)
-                            Log.d("MapScreenElevation", "Elevation at clicked location is $elevation meters")
+                            Log.d(
+                                "MapScreenElevation",
+                                "Elevation at clicked location is $elevation meters"
+                            )
                         }
                     }
                 },
@@ -218,149 +221,151 @@ fun MapScreen(modifier: Modifier) {
                 }
             }
 
-        // Places the CheckMark above zoom controls
-        CheckMark(
-            onCheckMarkClick = { showUseAddressComponent = true },
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = 8.dp, bottom = 95.dp)
-        )
+            // Places the CheckMark above zoom controls
+            CheckMark(
+                onCheckMarkClick = { showUseAddressComponent = true },
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 8.dp, bottom = 95.dp)
+            )
 
-        // Searchbar at the top of screen.
-        SearchFunction(
-            modifier = Modifier.padding(top = 12.dp), // Distance from top of screen to start of searchbar
-            mapViewModel = mapViewModel,
-            cameraPositionState = cameraPositionState,
-            onSearchCompleted = {
-                hideAllOnScreenComponents()
-                showUseAddressComponent = true }
-        )
+            // Searchbar at the top of screen.
+            SearchFunction(
+                modifier = Modifier.padding(top = 12.dp), // Distance from top of screen to start of searchbar
+                mapViewModel = mapViewModel,
+                cameraPositionState = cameraPositionState,
+                onSearchCompleted = {
+                    hideAllOnScreenComponents()
+                    showUseAddressComponent = true
+                }
+            )
 
-        // Show address confirmation dialog.
-        if (showUseAddressComponent) {
-            selectedLocation?.let {
-                UseAddress(
-                    address = it.address,
-                    onCloseComponentClick = {hideAllOnScreenComponents()},
-                    onUseAddressClicked = {
-                        hideAllOnScreenComponents()
-                        showUserInputForCalculationComponent = true
-                    }
-                )
+            // Show address confirmation dialog.
+            if (showUseAddressComponent) {
+                selectedLocation?.let {
+                    UseAddress(
+                        address = it.address,
+                        onCloseComponentClick = { hideAllOnScreenComponents() },
+                        onUseAddressClicked = {
+                            hideAllOnScreenComponents()
+                            showUserInputForCalculationComponent = true
+                        }
+                    )
+                }
             }
-        }
 
-        // Show calculation input form.
-        if (showUserInputForCalculationComponent) {
-            selectedLocation?.let {
-                UserInputForCalculation(
-                    initialArea = calculatedArea?.let { String.format("%.0f", it) } ?: "",
-                    onBackClick = {
-                        hideAllOnScreenComponents()
-                        showUseAddressComponent = true
-                    },
-                    onCloseComponentClick = {hideAllOnScreenComponents()},
-                    onDrawOnMapClicked = {
-                        hideAllOnScreenComponents()
-                        showDrawPolygonComponent = true
-                    },
-                    updateBooleanValues = {
-                        hideAllOnScreenComponents()
-                        showSavedMoneyComponent = true
-                    },
-                    onCalculateClicked = { area, angle, azimuth ->
-                        mapViewModel.getYearlyAvgPrice(
-                            priceZone = "NO1",
-                            year = "2024"
-                        ) { energyPrice ->
-                            mapViewModel.calculateYearlyEnergyProduction(
-                                latitude = it.latLng.latitude,
-                                longitude = it.latLng.longitude,
-                                angle = angle,
-                                area = area,
-                                azimuth = azimuth
-                            ) { result ->
-                                estimatedPowerProduction = result.toInt()
-                                estimatedSavedMoney = (result * energyPrice).toInt()
-                                hideAllOnScreenComponents()
-                                showSavedMoneyComponent = true
-                                keyboardController?.hide()
+            // Show calculation input form.
+            if (showUserInputForCalculationComponent) {
+                selectedLocation?.let {
+                    UserInputForCalculation(
+                        initialArea = calculatedArea?.let { String.format("%.0f", it) } ?: "",
+                        onBackClick = {
+                            hideAllOnScreenComponents()
+                            showUseAddressComponent = true
+                        },
+                        onCloseComponentClick = { hideAllOnScreenComponents() },
+                        onDrawOnMapClicked = {
+                            hideAllOnScreenComponents()
+                            showDrawPolygonComponent = true
+                        },
+                        updateBooleanValues = {
+                            hideAllOnScreenComponents()
+                            showSavedMoneyComponent = true
+                        },
+                        onCalculateClicked = { area, angle, azimuth ->
+                            mapViewModel.getYearlyAvgPrice(
+                                priceZone = "NO1",
+                                year = "2024"
+                            ) { energyPrice ->
+                                mapViewModel.calculateYearlyEnergyProduction(
+                                    latitude = it.latLng.latitude,
+                                    longitude = it.latLng.longitude,
+                                    angle = angle,
+                                    area = area,
+                                    azimuth = azimuth
+                                ) { result ->
+                                    estimatedPowerProduction = result.toInt()
+                                    estimatedSavedMoney = (result * energyPrice).toInt()
+                                    hideAllOnScreenComponents()
+                                    showSavedMoneyComponent = true
+                                    keyboardController?.hide()
+                                }
                             }
                         }
-                    }
-                )
+                    )
+                }
             }
-        }
 
-        // Show polygon drawing component
-        if (showDrawPolygonComponent) {
-            selectedLocation?.let {
-                DrawPolygon(
-                    initialPosition = it.latLng,
-                    onBackClick = {
-                        hideAllOnScreenComponents()
-                        showUserInputForCalculationComponent = true
-                    },
-                    onCloseComponentClick = { hideAllOnScreenComponents() },
-                    onAreaSelected = { area ->
-                        calculatedArea = area
-                        hideAllOnScreenComponents()
-                        showUserInputForCalculationComponent = true
-                    }
-                )
-            }
-        }
-
-        // Show calculation results.
-        if (showSavedMoneyComponent) {
-            if (estimatedSavedMoney == 0) {
-                Animation()
-            } else {
+            // Show polygon drawing component
+            if (showDrawPolygonComponent) {
                 selectedLocation?.let {
-                    ShowSavedMoney(
-                        address = it.address,
-                        estimatedPowerProduction = estimatedPowerProduction,
-                        estimatedSavedMoney = estimatedSavedMoney,
+                    DrawPolygon(
+                        initialPosition = it.latLng,
                         onBackClick = {
                             hideAllOnScreenComponents()
                             showUserInputForCalculationComponent = true
                         },
-                        onCloseComponentClick = { hideAllOnScreenComponents()},
-                        onSaveFavoriteClicked = {
+                        onCloseComponentClick = { hideAllOnScreenComponents() },
+                        onAreaSelected = { area ->
+                            calculatedArea = area
                             hideAllOnScreenComponents()
-                            showSaveFavouriteComponent = true
-                        },
+                            showUserInputForCalculationComponent = true
+                        }
                     )
                 }
             }
-        }
 
-        // Show save favorite dialog.
-        if (showSaveFavouriteComponent) {
-            selectedLocation?.let {
-                SaveFavorite(
-                    address = it.address,
-                    onBackClick = {
-                        hideAllOnScreenComponents()
-                        showSavedMoneyComponent = true
-                    },
-                    onCloseComponentClick = {
-                        hideAllOnScreenComponents()
-                    },
-                    onSaveFavouriteWithPropertyTypeClicked = { isResidency, favoriteName ->
-                        val saveFavorite = SavedFavorite(
-                            savedName = favoriteName,
+            // Show calculation results.
+            if (showSavedMoneyComponent) {
+                if (estimatedSavedMoney == 0) {
+                    Animation()
+                } else {
+                    selectedLocation?.let {
+                        ShowSavedMoney(
                             address = it.address,
-                            isResidency = isResidency,
-                            city = "Oslo",
-                            postcode = "0000",
-                            powerGenerated = estimatedPowerProduction.toDouble(),
-                            moneySaved = estimatedSavedMoney.toDouble(),
+                            estimatedPowerProduction = estimatedPowerProduction,
+                            estimatedSavedMoney = estimatedSavedMoney,
+                            onBackClick = {
+                                hideAllOnScreenComponents()
+                                showUserInputForCalculationComponent = true
+                            },
+                            onCloseComponentClick = { hideAllOnScreenComponents() },
+                            onSaveFavoriteClicked = {
+                                hideAllOnScreenComponents()
+                                showSaveFavouriteComponent = true
+                            },
                         )
-                        favoritesViewModel.addFavorite(saveFavorite)
-                        hideAllOnScreenComponents()
                     }
-                )
+                }
+            }
+
+            // Show save favorite dialog.
+            if (showSaveFavouriteComponent) {
+                selectedLocation?.let {
+                    SaveFavorite(
+                        address = it.address,
+                        onBackClick = {
+                            hideAllOnScreenComponents()
+                            showSavedMoneyComponent = true
+                        },
+                        onCloseComponentClick = {
+                            hideAllOnScreenComponents()
+                        },
+                        onSaveFavouriteWithPropertyTypeClicked = { isResidency, favoriteName ->
+                            val saveFavorite = SavedFavorite(
+                                savedName = favoriteName,
+                                address = it.address,
+                                isResidency = isResidency,
+                                city = "Oslo",
+                                postcode = "0000",
+                                powerGenerated = estimatedPowerProduction.toDouble(),
+                                moneySaved = estimatedSavedMoney.toDouble(),
+                            )
+                            favoritesViewModel.addFavorite(saveFavorite)
+                            hideAllOnScreenComponents()
+                        }
+                    )
+                }
             }
         }
     }
