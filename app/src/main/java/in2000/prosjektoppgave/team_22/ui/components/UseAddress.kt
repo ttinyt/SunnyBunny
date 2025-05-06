@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -49,7 +50,7 @@ fun UseAddress(
         Modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp) // Horizontal padding.
-            .padding(top = 100.dp), // Vertical padding.
+            .padding(top = 140.dp), // Vertical padding.
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
@@ -63,7 +64,7 @@ fun UseAddress(
                 )
                 .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
-                .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
+                .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -84,7 +85,7 @@ fun UseAddress(
             Text(
                 text = address,
                 style = TextStyle(
-                    fontSize = 17.sp,
+                    fontSize = 16.sp,
                     lineHeight = 20.sp,
                     fontWeight = FontWeight(500),
                     textAlign = TextAlign.Center,
@@ -92,20 +93,21 @@ fun UseAddress(
                 )
             )
 
+            Spacer(modifier = Modifier.height(16.dp))
+
             // Button for confirming address.
             Button(
                 onClick = { onUseAddressClicked() },
                 colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
                 modifier = Modifier
-                    .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 100.dp))
-                    .width(132.dp)
+                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 100.dp))
+                    .width(182.dp)
                     .height(40.dp)
             ) {
                 Text(
                     text = "Bruk adresse",
                     style = TextStyle(
-                        fontSize = 16.sp,
-                        lineHeight = 24.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight(500),
                         color = MaterialTheme.colorScheme.onBackground,
                         textAlign = TextAlign.Center,

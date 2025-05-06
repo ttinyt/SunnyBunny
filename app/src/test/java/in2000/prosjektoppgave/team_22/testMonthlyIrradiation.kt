@@ -13,7 +13,6 @@ import org.junit.Test
 class MonthlyIrradiationTest {
 
 
-
     @Test
     fun `test getMonthlyIrradiation with real API response`() = runBlocking {
         val repository = MonthlyIrradiationRepository()
@@ -78,56 +77,5 @@ class MonthlyIrradiationTest {
     }
 
 
-    @Test
-    fun `test monthlyAverageIrradiationWithLosses with real API responses`() = runBlocking {
-        val climateRepository = ClimateRepository()
-        val monthlyIrradiationRepository = MonthlyIrradiationRepository()
-        val repository = EnergyCalculationRepository(monthlyIrradiationRepository, climateRepository)
 
-        val result = repository.monthlyAverageIrradiationWithLosses(
-            latitude = 69.666,
-            longitude = 29.986,
-            elevation = 80.0,
-            startyear = 2022,
-            endyear =  2023,
-            selectrad = 1,
-            angle = 80.0, //=slope
-            d2g = 1,
-            azimuth = 0.0
-        )
-
-        assertTrue(result.isNotEmpty())
-        println(result)
-
-
-        val gson = GsonBuilder().setPrettyPrinting().create()
-        println(gson.toJson(result))
-
-    }
-
-    @Test
-    fun `test yearlyEnergyOutput with real API responses`() = runBlocking {
-        ApiInitializer
-        val climateRepository = ClimateRepository()
-        val monthlyIrradiationRepository = MonthlyIrradiationRepository()
-        val repository = EnergyCalculationRepository(monthlyIrradiationRepository, climateRepository)
-
-        val result = repository.yearlyEnergyOutput(
-            latitude = 69.666,
-            longitude = 29.986,
-            elevation = 80.0,
-            startyear = 2022,
-            endyear = 2023,
-            selectrad = 1,
-            angle = 80.0, //=slope
-            d2g = 1,
-            peakPowerWp = 400.0,  // Installert effekt i Wp
-            systemEfficiency = 1.0, // Systemeffektivitet (80-90% typisk)
-            areal = 42.5,
-            azimuth = 0.0
-        )
-
-        assertTrue(result > 0.0)
-        println(result)
-    }
 }

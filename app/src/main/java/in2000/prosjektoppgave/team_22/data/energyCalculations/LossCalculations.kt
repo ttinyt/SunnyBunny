@@ -85,9 +85,9 @@ object LossCalculations {
             val totalLossFactor = 1 - calculateTotalLoss(losses)
 
             Triple(
-                adjustedIrradiance * totalLossFactor,
-                values.second * totalLossFactor,
-                values.third?.let { it * totalLossFactor }
+                adjustedIrradiance * totalLossFactor, // irradiance
+                values.second * totalLossFactor, // Irradiance on angle
+                values.third?.let { it * totalLossFactor } // Diffuse ratio
             )
         }
     }

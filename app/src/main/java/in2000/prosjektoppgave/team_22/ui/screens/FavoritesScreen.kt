@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -23,6 +24,7 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -30,6 +32,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.Text
@@ -99,19 +102,27 @@ fun FavoritesScreen(
                     ExposedDropdownMenuBox(
                         expanded = isExpanded,
                         onExpandedChange = { isExpanded = it },
-                        modifier = Modifier.fillMaxWidth(0.5F)
+                        modifier = Modifier.fillMaxWidth(0.6F)
 
                     ) {
                         Row(
-                            modifier = Modifier.fillMaxWidth()
+                            //modifier = Modifier.fillMaxWidth(0.5F),
+                            //contentAlignment = Alignment.CenterEnd
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
                         ) {
                             BasicTextField(
                                 state = TextFieldState(chosenFavorite.value.savedName),
-                                modifier = Modifier.menuAnchor(
+                                modifier = Modifier
+                                    //.weight(1f)
+                                    .fillMaxWidth(0.9f)
+                                    .padding(end = 2.dp)
+                                    .menuAnchor(
                                     type = MenuAnchorType.PrimaryNotEditable,
                                     enabled = true
                                 )
                                     .background(Color.Transparent),
+                                    //.align(Alignment.Center),
 
                                 textStyle = TextStyle(
                                     fontSize = 28.sp,
@@ -122,33 +133,25 @@ fun FavoritesScreen(
                                 enabled = false,
                                 lineLimits = TextFieldLineLimits.SingleLine,
 
-                                decorator = { innerTextField: @Composable () -> Unit ->
-                                    Box(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        innerTextField()
-
-                                        Icon(
-                                            imageVector = Icons.Default.KeyboardArrowDown,
-                                            contentDescription = "Dropdown",
-                                            modifier = Modifier.rotate(rotation)
-                                                .align(Alignment.CenterEnd)
-                                                .padding(start = 30.dp),
-                                            tint = MaterialTheme.colorScheme.onBackground
-                                        )
-                                    }
-                                }
                             )
 
-                            Icon(
-                                imageVector = Icons.Default.KeyboardArrowDown,
-                                contentDescription = "Dropdown",
-                                modifier = Modifier.rotate(rotation)
+                            //Spacer(modifier = Modifier.padding(horizontal = 50.dp))
+
+                            IconButton(
+                                onClick = {
+                                    isExpanded = !isExpanded
+                                },
+                                //modifier = Modifier
                                     //.align(Alignment.CenterEnd)
-                                    .padding(start = 8.dp),
-                                tint = MaterialTheme.colorScheme.onBackground
-                            )
+                                    //.padding(horizontal = 36.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Edit,
+                                    contentDescription = "Edit Icon",
+                                    tint = MaterialTheme.colorScheme.onBackground
+                                )
+                            }
+
                         }
 
 
@@ -184,7 +187,7 @@ fun FavoritesScreen(
                                                 modifier = Modifier.fillMaxWidth(),
                                                 contentAlignment = Alignment.Center
                                             ) {
-                                                Text(it.savedName, textAlign = TextAlign.Center)
+                                                Text(it.savedName, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onBackground)
                                             }
                                         },
 
@@ -229,13 +232,13 @@ fun FavoritesScreen(
                             "Forventet årlig strøm:",
                             fontSize = 20.sp,
                             //fontWeight = FontWeight.Bold,
-                            color = Color.Black,
+                            color = MaterialTheme.colorScheme.onBackground,
                             textAlign = TextAlign.Center
                         )
                         Spacer(Modifier.padding(4.dp))
                         Text(
                             "${chosenFavorite.value.powerGenerated} kWh",
-                            color = Color.Black,
+                            color = MaterialTheme.colorScheme.onBackground,
                             fontSize = 32.sp,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center,
@@ -257,14 +260,14 @@ fun FavoritesScreen(
                             "Forventet årlig sparing:",
                             fontSize = 20.sp,
                             //fontWeight = FontWeight.Bold,
-                            color = Color.Black,
+                            color = MaterialTheme.colorScheme.onBackground,
                             textAlign = TextAlign.Center,
                             lineHeight = 24.sp,
                         )
                         Spacer(Modifier.padding(4.dp))
                         Text(
                             "${chosenFavorite.value.moneySaved} KR",
-                            color = Color.Black,
+                            color = MaterialTheme.colorScheme.onBackground,
                             fontSize = 32.sp,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center
@@ -298,8 +301,6 @@ fun FavoritesScreen(
                             textAlign = TextAlign.Center
                         )
                     }
-
-                    //Spacer(Modifier.padding(buttonDistance.dp))
 
                     Button(
                         onClick = {},
@@ -371,7 +372,8 @@ fun FavoritesScreen(
                 Text(
                     text = "Du har ingen lagrede favoritter.",
                     color = MaterialTheme.colorScheme.onBackground,
-                    fontSize = 20.sp)
+                    fontSize = 20.sp,
+                    textAlign = TextAlign.Center)
 
             }
         }

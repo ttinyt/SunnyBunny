@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
@@ -66,7 +67,11 @@ fun BottomBar(navController: NavHostController) {
                     },
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(favoriteIcon.value, contentDescription = "Favorites", tint = MaterialTheme.colorScheme.onBackground)
+                    Icon(favoriteIcon.value,
+                        contentDescription = "Favorites",
+                        tint = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.size(32.dp)
+                        )
                 }
 
                 IconButton( // Navigation to MapScreen
@@ -76,7 +81,11 @@ fun BottomBar(navController: NavHostController) {
                         settingsIcon.value = Icons.Outlined.Info},
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(mapIcon.value, contentDescription = "Map", tint = MaterialTheme.colorScheme.onBackground)
+                    Icon(mapIcon.value,
+                        contentDescription = "Map",
+                        tint = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.size(32.dp)
+                        )
                 }
 
                 IconButton( // Navigation to MenuScreen
@@ -86,7 +95,11 @@ fun BottomBar(navController: NavHostController) {
                         settingsIcon.value = Icons.Default.Info},
                     modifier = Modifier.weight(1f)
                 ) {
-                    Icon(settingsIcon.value, contentDescription = "MenuScreen", tint = MaterialTheme.colorScheme.onBackground)
+                    Icon(settingsIcon.value,
+                        contentDescription = "MenuScreen",
+                        tint = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.size(32.dp)
+                    )
                 }
             }
         }
