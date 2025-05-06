@@ -315,7 +315,7 @@ fun EditRoofsScreen(
                 Icon(
                     imageVector = Icons.Outlined.AddCircle,
                     contentDescription = "Edit",
-                    tint = Color.Black
+                    tint = MaterialTheme.colorScheme.onBackground
                 )
             }
         }
