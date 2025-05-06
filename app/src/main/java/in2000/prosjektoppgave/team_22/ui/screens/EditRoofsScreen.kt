@@ -23,6 +23,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.AddCircle
 import androidx.compose.material.icons.outlined.ArrowBackIosNew
@@ -108,7 +109,7 @@ fun EditRoofsScreen(
                 navigationIcon = {
                     IconButton(onClick = { navController.navigate("FavoritesScreen") }) {
                         Icon(
-                            imageVector = Icons.Outlined.ArrowBackIosNew,
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Arrow Back"
                         )
                     }
@@ -226,21 +227,21 @@ fun EditRoofsScreen(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 verticalAlignment = Alignment.CenterVertically
 
+                        ) {
+                            //edit button
+                            IconButton(
+                                modifier = Modifier
+                                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 4.dp))
+                                    .background(color = MaterialTheme.colorScheme.secondary, shape = RoundedCornerShape(4.dp)),
+                                onClick = {},
                             ) {
-                                //edit button
-                                IconButton(
-                                    modifier = Modifier
-                                        .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 5.dp))
-                                        .background(color = MaterialTheme.colorScheme.secondary, shape = RoundedCornerShape(5.dp)),
-                                    onClick = {},
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.Edit,
-                                        contentDescription = "Edit",
-                                        tint = Color.Black
-                                    )
-                                }
-
+                                Icon(
+                                    imageVector = Icons.Outlined.Edit,
+                                    contentDescription = "Edit",
+                                    tint = MaterialTheme.colorScheme.onBackground,
+                                    modifier = Modifier.size(32.dp)
+                                )
+                            }
 
                                 //delete button
                                 IconButton(

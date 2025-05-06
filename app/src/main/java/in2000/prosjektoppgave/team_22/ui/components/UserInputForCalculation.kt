@@ -26,7 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.SettingsSuggest
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -35,7 +35,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -53,12 +55,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
+import kotlinx.coroutines.delay
+import timber.log.Timber
 
 @Composable
 fun UserInputForCalculation(
@@ -75,6 +78,11 @@ fun UserInputForCalculation(
     var angle by remember { mutableStateOf<Float?>(45f) }
     var direction by remember { mutableStateOf<Float?>(180f) }
     var directionText by remember { mutableStateOf("(Syd)") }
+
+    // Variables used for error message when user attempts to continue without setting areaValue.
+    var showErrorDialog by remember { mutableStateOf(false) }
+
+    // Font sizes used in this component
     val fontsize = 14.sp
     val smallFontsize = 12.sp
 
@@ -97,6 +105,50 @@ fun UserInputForCalculation(
     val tertiaryColor = MaterialTheme.colorScheme.tertiary
     val secondaryColor = MaterialTheme.colorScheme.secondary
 
+    // Show error dialog when user attempts to continue without setting areaValue
+    if (showErrorDialog) {
+        AlertDialog(
+            onDismissRequest = { showErrorDialog = false },
+            // Text shown to user as alert.
+            title = { Text("Du må skrive inn areal på tak før du kan gå videre") },
+            confirmButton = {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.Bottom,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    // Button that can be clicked to exit alert.
+                    TextButton(
+                        onClick = { showErrorDialog = false },
+                        modifier = Modifier
+                            .background(secondaryColor, shape = RoundedCornerShape(100.dp))
+                            .border(
+                                width = 1.dp,
+                                color = MaterialTheme.colorScheme.onBackground,
+                                shape = RoundedCornerShape(100.dp)
+                            ),
+                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onBackground)
+                    ) {
+                        Text(
+                            "OK",
+                            style = TextStyle(
+                                fontSize = fontsize,
+                                fontWeight = FontWeight(500),
+                                color = MaterialTheme.colorScheme.onBackground
+                            )
+                        )
+                    }
+                }
+            }
+        )
+
+        // Makes alert disappear if button hasn't been clicked after 10s.
+        LaunchedEffect(showErrorDialog) {
+            delay(10000)
+            showErrorDialog = false
+        }
+    }
+
     // Box for all content of component
     Box(
         Modifier
@@ -107,7 +159,7 @@ fun UserInputForCalculation(
     ) {
         Column(
             Modifier
-                .heightIn(min = 350.dp, max = 600.dp)
+                .heightIn(min = 450.dp, max = 650.dp)
                 .widthIn(max = 400.dp)
                 .fillMaxHeight(0.9f)
                 .clickable(
@@ -296,7 +348,8 @@ fun UserInputForCalculation(
                         value = angle?.let { "%.0f".format(it) + "°" } ?: "",
                         onValueChange = { newAngle ->
                             val cleanedAngle = newAngle.replace("°", "")
-                            angle = if (cleanedAngle.isEmpty()) null else cleanedAngle.toFloatOrNull()
+                            // Ensures angle can at max be 90 degrees.
+                            angle = cleanedAngle.toFloatOrNull()?.coerceAtMost(90f)
                         },
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Number,
@@ -373,7 +426,8 @@ fun UserInputForCalculation(
                             value = direction?.let { "%.0f".format(it) + "°" } ?: "",
                             onValueChange = { newDirection ->
                                 val cleanedDirection = newDirection.replace("°", "")
-                                direction = if (cleanedDirection.isEmpty()) null else cleanedDirection.toFloatOrNull()
+                                // Ensures direction can never be more than 360 degrees.
+                                direction = cleanedDirection.toFloatOrNull()?.coerceAtMost(360f)
                             },
                             keyboardOptions = KeyboardOptions(
                                 keyboardType = KeyboardType.Number,
@@ -419,62 +473,78 @@ fun UserInputForCalculation(
 
             // Row for "Optimalize values" text and icon
             Row(
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(15.dp)
             ) {
-                Text(
-                    text = "Optimaliser",
-                    style = TextStyle(
-                        fontSize = fontsize,
-                        lineHeight = 24.sp,
-                        fontWeight = FontWeight(500),
-                        color = MaterialTheme.colorScheme.onBackground,
-                        letterSpacing = 0.5.sp,
-                        textDecoration = TextDecoration.Underline
-                    ),
+                // Button for adding panel
+                Button(
+                    onClick = {
+                        // Adds panel to list of panels.
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
                     modifier = Modifier
-                        .clickable(onClick = {
-                            // TODO() Call function for placing optimal values
-                        })
-                        .padding(vertical = 8.dp)
-                )
-                IconButton(onClick = { /* TODO() Call same function as above */ }) {
-                    Icon(
-                        imageVector = Icons.Outlined.SettingsSuggest,
-                        contentDescription = "Close",
-                        tint = MaterialTheme.colorScheme.onBackground
+                        .border(
+                            width = 1.dp,
+                            color = BorderColor,
+                            shape = RoundedCornerShape(size = 100.dp)
+                        )
+                        .height(40.dp)
+                ) {
+                    Text(
+                        text = "Legg til tak",
+                        style = TextStyle(
+                            fontSize = 16.sp,
+                            lineHeight = 24.sp,
+                            fontWeight = FontWeight(500),
+                            color = MaterialTheme.colorScheme.onBackground,
+                            textAlign = TextAlign.Center,
+                            letterSpacing = 0.15.sp
+                        )
                     )
                 }
-            }
 
-            // Button for calculating results
-            Button(
-                onClick = {
-                    updateBooleanValues()
-                    val areaValue = area.toDoubleOrNull() ?: 0.0
-                    val angleValue = angle?.toDouble() ?: 0.0
-                    val azimuthValue = direction?.toDouble() ?: 0.0
-                    onCalculateClicked(areaValue, angleValue, azimuthValue, roofName)
-                },
-                colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
-                modifier = Modifier
-                    .border(
-                        width = 1.dp,
-                        color = BorderColor,
-                        shape = RoundedCornerShape(size = 100.dp)
-                    )
-                    .height(40.dp)
-            ) {
-                Text(
-                    text = "Beregn",
-                    style = TextStyle(
-                        fontSize = 16.sp,
-                        lineHeight = 24.sp,
-                        fontWeight = FontWeight(500),
-                        color = MaterialTheme.colorScheme.onBackground,
-                        textAlign = TextAlign.Center,
-                        letterSpacing = 0.15.sp
-                    )
-                )
+                var antallTak = 1 // HAS TO BE CHANGED WITH ACTUAL ROOF NUMER LOGIC
+
+                if (antallTak > 0) {
+                    // Button for calculating results
+                    Button(
+                        onClick = {
+                            val areaValue = area.toDoubleOrNull() ?: 0.0
+
+                            // Checks if areaValue has been changed.
+                            if (areaValue == 0.0) {
+                                // areaValue has not been changed. Shows warning to user.
+                                showErrorDialog = true
+                            } else {
+                                // areaValue has been changed. Can proceed!
+                                updateBooleanValues()
+                                val angleValue = angle?.toDouble() ?: 0.0
+                                val azimuthValue = direction?.toDouble() ?: 0.0
+                                onCalculateClicked(areaValue, angleValue, azimuthValue, roofName)
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
+                        modifier = Modifier
+                            .border(
+                                width = 1.dp,
+                                color = BorderColor,
+                                shape = RoundedCornerShape(size = 100.dp)
+                            )
+                            .height(40.dp)
+                    ) {
+                        Text(
+                            text = "Beregn",
+                            style = TextStyle(
+                                fontSize = 16.sp,
+                                lineHeight = 24.sp,
+                                fontWeight = FontWeight(500),
+                                color = MaterialTheme.colorScheme.onBackground,
+                                textAlign = TextAlign.Center,
+                                letterSpacing = 0.15.sp
+                            )
+                        )
+                    }
+                }
             }
         }
     }

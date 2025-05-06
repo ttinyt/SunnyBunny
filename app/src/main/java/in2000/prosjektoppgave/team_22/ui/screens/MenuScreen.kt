@@ -62,7 +62,7 @@ fun MenuScreen (navController: NavController) {
                         contentAlignment = Alignment.Center
                     ){
                         Text(
-                            text = "Innstillinger",
+                            text = "Informasjon",
                             style = MaterialTheme.typography.headlineLarge,
                             color = MaterialTheme.colorScheme.tertiary
                         )
@@ -79,14 +79,18 @@ fun MenuScreen (navController: NavController) {
             //Column with each setting.
             LazyColumn(
                 modifier = Modifier
-                    .width(250.dp)
+                    .padding(24.dp)
+                    .fillMaxWidth()
             ) {
 
-                item { DarkModeItem(isDarkMode, onDarkModeToggle = { viewModel.toggleDarkMode() }) }
                 item { SettingsItem(
-                    Icons.Outlined.Info, "Om strømstøtten",
+                    Icons.Outlined.Info, "Om strømstøtte",
                     onClick = { navController.navigate("ElectricitySubsidyScreen")}
                     ) }
+                item { SettingsItem(
+                    Icons.Outlined.Info, "Om solceller",
+                    onClick = { navController.navigate("SolarPanelInfoScreen")}
+                ) }
                 item { SettingsItem(
                     Icons.Outlined.Info, "Om oss",
                     onClick = { navController.navigate("AboutUsScreen")}
@@ -95,6 +99,7 @@ fun MenuScreen (navController: NavController) {
                     Icons.Outlined.Info, "Om utregningen",
                     onClick = {navController.navigate("CalculationInfoScreen")}
                 ) }
+                item { DarkModeItem(isDarkMode, onDarkModeToggle = { viewModel.toggleDarkMode() }) }
             }
         }
     }
@@ -120,14 +125,14 @@ fun SettingsItem(
             imageVector = icon,
             contentDescription = text,
             tint = iconColor,
-            modifier = Modifier.size(35.dp)
+            modifier = Modifier.size(32.dp)
         )
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(52.dp))
 
         Text(
             text = text,
-            fontSize = 20.sp,
+            fontSize = 24.sp,
             color = textColor
         )
     }
@@ -152,17 +157,17 @@ fun DarkModeItem(
             imageVector = if (isDarkMode) Icons.Default.DarkMode else Icons.Default.LightMode,
             contentDescription = "Dark Mode Icon",
             tint = iconColor,
-            modifier = Modifier.size(35.dp)
+            modifier = Modifier.size(32.dp)
         )
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(52.dp))
 
         Text(
-            text = "Dark Mode",
+            text = "Dark mode",
             color = textColor,
-            fontSize = 20.sp)
+            fontSize = 24.sp)
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(52.dp))
 
         Switch(
             checked = isDarkMode,

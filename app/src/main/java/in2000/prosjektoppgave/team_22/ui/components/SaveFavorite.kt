@@ -121,7 +121,7 @@ fun SaveFavorite(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack, //back arrow
                         contentDescription = "Back",
-                        modifier = Modifier.size(30.dp),
+                        modifier = Modifier.size(32.dp),
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
@@ -132,7 +132,7 @@ fun SaveFavorite(
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = "Close",
-                        modifier = Modifier.size(30.dp),
+                        modifier = Modifier.size(32.dp),
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
@@ -250,7 +250,7 @@ fun SaveFavorite(
                 modifier = Modifier
                     .border(
                         width = 1.dp,
-                        color = BorderColor,
+                        color = MaterialTheme.colorScheme.onBackground,
                         shape = RoundedCornerShape(size = 100.dp)
                     )
                     .height(40.dp)
