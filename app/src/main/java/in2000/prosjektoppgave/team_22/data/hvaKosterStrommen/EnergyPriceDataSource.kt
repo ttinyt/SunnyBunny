@@ -1,5 +1,6 @@
 package in2000.prosjektoppgave.team_22.data.hvaKosterStrommen
 
+import android.util.Log
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import in2000.prosjektoppgave.team_22.data.client
@@ -19,8 +20,10 @@ class EnergyPriceDataSource {
         try {
             val response:  HttpResponse = ktorclient.get("https://www.hvakosterstrommen.no/api/v1/prices/${year}/${month}-${day}_${priceZone}.json")
 
+            Log.d("PowerZone", "Link used for API is https://www.hvakosterstrommen.no/api/v1/prices/${year}/${month}-${day}_${priceZone}.json")
             if (response.status != HttpStatusCode.OK) {
                 throw IllegalStateException("Failed request with status: ${response.status}")
+                Log.d("PowerZone", "Failed :(")
             }
 
             val body = response.bodyAsText()
