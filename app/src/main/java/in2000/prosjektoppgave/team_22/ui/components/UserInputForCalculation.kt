@@ -232,6 +232,14 @@ fun UserInputForCalculation(
                 }
             }
 
+            Text(
+                "Areal",
+                fontSize = fontsize,
+                lineHeight = 12.sp,
+                color = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+            )
+
             // Row for area of roof
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -249,7 +257,8 @@ fun UserInputForCalculation(
                             areaFocusRequester.requestFocus()
                         },
                     contentAlignment = Alignment.Center
-                ) {
+                )
+                {
                     BasicTextField(
                         value = if (area != "") "$area m²" else "",
                         onValueChange = { newArea ->
@@ -290,7 +299,7 @@ fun UserInputForCalculation(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
                     modifier = Modifier
-                        .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 4.dp))
+                        .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 4.dp))
                         .height(50.dp)
                         .background(color = secondaryColor, shape = RoundedCornerShape(size = 4.dp))
                         .weight(1f)
@@ -485,7 +494,7 @@ fun UserInputForCalculation(
                     modifier = Modifier
                         .border(
                             width = 1.dp,
-                            color = BorderColor,
+                            color = MaterialTheme.colorScheme.onBackground,
                             shape = RoundedCornerShape(size = 100.dp)
                         )
                         .height(40.dp)
@@ -527,7 +536,7 @@ fun UserInputForCalculation(
                         modifier = Modifier
                             .border(
                                 width = 1.dp,
-                                color = BorderColor,
+                                color = MaterialTheme.colorScheme.onBackground,
                                 shape = RoundedCornerShape(size = 100.dp)
                             )
                             .height(40.dp)
