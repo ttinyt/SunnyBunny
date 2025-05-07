@@ -75,7 +75,7 @@ fun MenuScreen (navController: NavController) {
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
             )
 
-            Spacer(modifier = Modifier.height(40.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             //Column with each setting.
             LazyColumn(
