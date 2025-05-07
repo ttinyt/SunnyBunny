@@ -55,7 +55,7 @@ fun OnBoardingScreen (navController: NavController){
         OnBoardingPage(
             animation = R.raw.onboarding2,
             header = "Tast inn informasjon",
-            text = "For å beregne hvor mye strøm du produserer og penger du tjener trenger vi areal, vinkel og helning"
+            text = "For å beregne hvor mye strøm du produserer og penger du tjener trenger vi areal, vinkel og himmelretning"
         ),
         OnBoardingPage(
             animation = R.raw.onboarding3,
