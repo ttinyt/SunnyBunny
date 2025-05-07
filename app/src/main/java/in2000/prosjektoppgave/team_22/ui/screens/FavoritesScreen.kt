@@ -26,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.ArrowDropDownCircle
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Savings
 import androidx.compose.material3.AlertDialog
@@ -150,8 +151,8 @@ fun FavoritesScreen(
                                     //.padding(horizontal = 36.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Edit,
-                                    contentDescription = "Edit Icon",
+                                    imageVector = Icons.Outlined.ArrowDropDownCircle,
+                                    contentDescription = "Drop-down arrow",
                                     tint = MaterialTheme.colorScheme.onBackground
                                 )
                             }
@@ -218,7 +219,7 @@ fun FavoritesScreen(
 
 
             item {
-                Spacer(Modifier.padding(20.dp))
+                Spacer(Modifier.padding(16.dp))
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -243,14 +244,14 @@ fun FavoritesScreen(
                         Text(
                             "${chosenFavorite.value.powerGenerated} kWh",
                             color = MaterialTheme.colorScheme.onBackground,
-                            fontSize = 32.sp,
+                            fontSize = 28.sp,
                             fontWeight = FontWeight.Medium,
                             textAlign = TextAlign.Center,
                             lineHeight = 30.sp,
                         )
                     }
 
-                    Spacer(Modifier.padding(16.dp))
+                    Spacer(Modifier.padding(8.dp))
 
                     Column(
                         modifier = Modifier
@@ -272,7 +273,7 @@ fun FavoritesScreen(
                         Text(
                             "${chosenFavorite.value.moneySaved} KR",
                             color = MaterialTheme.colorScheme.onBackground,
-                            fontSize = 32.sp,
+                            fontSize = 28.sp,
                             fontWeight = FontWeight.Medium,
                             textAlign = TextAlign.Center
                         )
