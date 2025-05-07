@@ -176,7 +176,8 @@ fun DarkModeItem(
                 checkedThumbColor = MaterialTheme.colorScheme.tertiary,
                 checkedTrackColor = MaterialTheme.colorScheme.secondary,
                 uncheckedThumbColor = MaterialTheme.colorScheme.tertiary,
-                uncheckedTrackColor = MaterialTheme.colorScheme.secondary
+                uncheckedTrackColor = MaterialTheme.colorScheme.secondary,
+                checkedBorderColor = MaterialTheme.colorScheme.onBackground
             )
         )
     }
