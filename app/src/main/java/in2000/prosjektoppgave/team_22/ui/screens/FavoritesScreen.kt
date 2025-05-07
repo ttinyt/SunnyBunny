@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,15 +23,18 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Savings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -169,7 +173,7 @@ fun FavoritesScreen(
                                             modifier = Modifier.fillMaxWidth(),
                                             contentAlignment = Alignment.Center
                                         ) {
-                                            Text("No favorites found", textAlign = TextAlign.Center)
+                                            Text("Du har ingen favoritter", textAlign = TextAlign.Center)
                                         }
 
                                     },
@@ -221,7 +225,7 @@ fun FavoritesScreen(
                 ) {
                     Column(
                         modifier = Modifier
-                            .fillMaxWidth(0.75F)
+                            .fillMaxWidth(0.90F)
                             .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 16.dp))
                             .background(MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 16.dp))
                             .padding(24.dp),
@@ -229,18 +233,18 @@ fun FavoritesScreen(
 
                         ) {
                         Text(
-                            "Forventet årlig strøm:",
+                            "Forventet årlig strøm",
                             fontSize = 20.sp,
-                            //fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Normal,
                             color = MaterialTheme.colorScheme.onBackground,
                             textAlign = TextAlign.Center
                         )
-                        Spacer(Modifier.padding(4.dp))
+                        Spacer(Modifier.padding(8.dp))
                         Text(
                             "${chosenFavorite.value.powerGenerated} kWh",
                             color = MaterialTheme.colorScheme.onBackground,
                             fontSize = 32.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Medium,
                             textAlign = TextAlign.Center,
                             lineHeight = 30.sp,
                         )
@@ -250,26 +254,26 @@ fun FavoritesScreen(
 
                     Column(
                         modifier = Modifier
-                            .fillMaxWidth(0.75F)
+                            .fillMaxWidth(0.90F)
                             .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 16.dp))
                             .background(MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 16.dp))
                             .padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Text(
-                            "Forventet årlig sparing:",
+                            "Forventet årlig sparing",
                             fontSize = 20.sp,
-                            //fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Normal,
                             color = MaterialTheme.colorScheme.onBackground,
                             textAlign = TextAlign.Center,
                             lineHeight = 24.sp,
                         )
-                        Spacer(Modifier.padding(4.dp))
+                        Spacer(Modifier.padding(8.dp))
                         Text(
                             "${chosenFavorite.value.moneySaved} KR",
                             color = MaterialTheme.colorScheme.onBackground,
                             fontSize = 32.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Medium,
                             textAlign = TextAlign.Center
                         )
                     }
@@ -289,20 +293,32 @@ fun FavoritesScreen(
                     Button(
                         onClick = { navController.navigate("EditRoofsScreen") },
                         modifier = Modifier
-                            .fillMaxWidth(0.9F)
-                            //.background(color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp))
+                            .fillMaxWidth(0.64f)
                             .padding(vertical = 10.dp),
-                        //shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
                     ) {
-                        Text(
-                            text = "Rediger",
-                            color = MaterialTheme.colorScheme.onBackground,
-                            fontSize = 20.sp,
-                            textAlign = TextAlign.Center
-                        )
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "Rediger",
+                                color = MaterialTheme.colorScheme.onBackground,
+                                fontSize = 18.sp,
+                                //fontWeight = FontWeight.Normal,
+                                textAlign = TextAlign.Center
+                            )
+
+                            Icon(
+                                imageVector = Icons.Outlined.Edit,
+                                contentDescription = "Edit Icon",
+                                tint = MaterialTheme.colorScheme.onBackground,
+                                modifier = Modifier.align(Alignment.CenterEnd)
+                            )
+                        }
                     }
 
-                    Button(
+
+                    /*Button(
                         onClick = {},
                         modifier = Modifier
                             .fillMaxWidth(0.9F)
@@ -316,37 +332,74 @@ fun FavoritesScreen(
                             fontSize = 20.sp,
                             textAlign = TextAlign.Center
                         )
-                    }
+                    }*/
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp)
+                        .fillMaxWidth(0.90F),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
 
                     Button(
                         onClick = {},
                         modifier = Modifier
-                            .fillMaxWidth(0.9F)
-                            //.background(color = Tertiary)
+                            .fillMaxWidth(0.64f)
                             .padding(vertical = 10.dp),
-                        shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
                     ) {
-                        Text(
-                            text = "Sparing",
-                            color = MaterialTheme.colorScheme.onBackground,
-                            fontSize = 20.sp,
-                            textAlign = TextAlign.Center
-                        )
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "Sparing",
+                                color = MaterialTheme.colorScheme.onBackground,
+                                fontSize = 18.sp,
+                                textAlign = TextAlign.Center
+                            )
+
+                            Icon(
+                                imageVector = Icons.Outlined.Savings,
+                                contentDescription = "Edit Icon",
+                                tint = MaterialTheme.colorScheme.onBackground,
+                                modifier = Modifier.align(Alignment.CenterEnd)
+                            )
+                        }
                     }
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp)
+                            .fillMaxWidth(0.90F),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
 
                     Button(
                         onClick = {
                             openDeleteDialog.value = true
                         },
                         modifier = Modifier
-                            .fillMaxWidth(0.9F)
-                            //.background(color = Tertiary)
+                            .fillMaxWidth(0.64f)
                             .padding(vertical = 10.dp),
                         shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
                     ) {
-                        Text(text = "Slett", color = Color.Red, fontSize = 20.sp, textAlign = TextAlign.Center)
-                    }
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "Slett",
+                                color = Color.Red,
+                                fontSize = 18.sp,
+                                textAlign = TextAlign.Center
+                            )
 
+                            Icon(
+                                imageVector = Icons.Default.Delete,
+                                contentDescription = "Slett ikon",
+                                tint = Color.Red,
+                                modifier = Modifier.align(Alignment.CenterEnd)
+                            )
+                        }
+                    }
                 }
             }
             item {
