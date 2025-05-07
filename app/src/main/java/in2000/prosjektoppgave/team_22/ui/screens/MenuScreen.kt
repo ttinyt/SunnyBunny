@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
@@ -84,21 +85,50 @@ fun MenuScreen (navController: NavController) {
             ) {
 
                 item { SettingsItem(
-                    Icons.Outlined.Info, "Om strømstøtte",
+                    Icons.Outlined.Info, "Strømstøtte",
                     onClick = { navController.navigate("ElectricitySubsidyScreen")}
                     ) }
+                item {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                }
                 item { SettingsItem(
-                    Icons.Outlined.Info, "Om solceller",
+                    Icons.Outlined.Info, "Solceller",
                     onClick = { navController.navigate("SolarPanelInfoScreen")}
                 ) }
+                item {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+                item { SettingsItem(
+                    Icons.Outlined.Info, "Utregningen",
+                    onClick = {navController.navigate("CalculationInfoScreen")}
+                ) }
+                item {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+
                 item { SettingsItem(
                     Icons.Outlined.Info, "Om oss",
                     onClick = { navController.navigate("AboutUsScreen")}
                 ) }
-                item { SettingsItem(
-                    Icons.Outlined.Info, "Om utregningen",
-                    onClick = {navController.navigate("CalculationInfoScreen")}
-                ) }
+                item {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                }
                 item { DarkModeItem(isDarkMode, onDarkModeToggle = { viewModel.toggleDarkMode() }) }
             }
         }
@@ -137,6 +167,7 @@ fun SettingsItem(
         )
     }
 }
+
 
 @Composable
 fun DarkModeItem(
