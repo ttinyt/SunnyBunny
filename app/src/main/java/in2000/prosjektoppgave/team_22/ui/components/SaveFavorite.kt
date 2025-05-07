@@ -158,6 +158,7 @@ fun SaveFavorite(
                         keyboardController?.hide()
                     }),
                     textStyle = TextStyle(
+                        fontStyle = MaterialTheme.typography.bodyLarge.fontStyle,
                         fontSize = 16.sp,
                         lineHeight = 16.sp,
                         textAlign = TextAlign.Center ,
@@ -172,7 +173,8 @@ fun SaveFavorite(
                         .align(Alignment.CenterVertically)
                         .focusRequester(nameFocusRequester)
                         .onFocusChanged{ focusState ->
-                            favoriteName = favoriteName.copy(
+                            favoriteName =
+                                favoriteName.copy(
                                 selection = if (focusState.isFocused) {
                                     TextRange(favoriteName.text.length) // Move cursor to the end
                                 } else {
@@ -184,6 +186,9 @@ fun SaveFavorite(
 
                 Button(
                     onClick = {
+                        if (favoriteName.text == address) {
+                            favoriteName = TextFieldValue("") // Clear the field
+                        }
                         nameFocusRequester.requestFocus()
                     },
                     colors = ButtonDefaults.buttonColors(
@@ -243,7 +248,7 @@ fun SaveFavorite(
             Button(
                 onClick = {
                     heartIcon = Icons.Filled.Favorite
-                    onSaveFavouriteWithPropertyTypeClicked(isResidency, favoriteName.toString())
+                    onSaveFavouriteWithPropertyTypeClicked(isResidency, favoriteName.text)
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.secondary),
@@ -291,7 +296,9 @@ fun RadioButtonRow(
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable{ onClick()}
     ) {
         RadioButton(
             selected = isSelected,
@@ -313,6 +320,7 @@ fun RadioButtonRow(
         Text(
             text = label,
             style = TextStyle(
+                fontStyle = MaterialTheme.typography.bodyLarge.fontStyle,
                 fontSize = 15.sp,
                 lineHeight = 22.sp,
                 fontWeight = FontWeight(400),
