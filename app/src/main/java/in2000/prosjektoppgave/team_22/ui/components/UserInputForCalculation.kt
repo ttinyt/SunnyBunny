@@ -109,8 +109,17 @@ fun UserInputForCalculation(
     if (showErrorDialog) {
         AlertDialog(
             onDismissRequest = { showErrorDialog = false },
+            containerColor = MaterialTheme.colorScheme.surfaceBright,
             // Text shown to user as alert.
-            title = { Text("Du må skrive inn areal på tak før du kan gå videre") },
+            title = { Text("Du må skrive inn areal på tak før du kan gå videre",
+                color = Color.Black,
+                style = TextStyle(
+                    fontSize = 16.sp, // 👈 Change this to your desired size
+                    fontWeight = FontWeight.Medium
+                )
+            )
+        },
+
             confirmButton = {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
@@ -118,16 +127,13 @@ fun UserInputForCalculation(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     // Button that can be clicked to exit alert.
-                    TextButton(
+                    Button(
                         onClick = { showErrorDialog = false },
                         modifier = Modifier
-                            .background(secondaryColor, shape = RoundedCornerShape(100.dp))
-                            .border(
-                                width = 1.dp,
-                                color = MaterialTheme.colorScheme.onBackground,
-                                shape = RoundedCornerShape(100.dp)
-                            ),
-                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onBackground)
+                            .fillMaxWidth(0.5f),
+                        shape = RoundedCornerShape(100.dp),
+                        border = BorderStroke(1.dp, Color.Black),
+                        colors = ButtonDefaults.buttonColors(containerColor = secondaryColor)
                     ) {
                         Text(
                             "OK",
@@ -137,16 +143,11 @@ fun UserInputForCalculation(
                                 color = MaterialTheme.colorScheme.onBackground
                             )
                         )
+
                     }
                 }
             }
         )
-
-        // Makes alert disappear if button hasn't been clicked after 10s.
-        LaunchedEffect(showErrorDialog) {
-            delay(10000)
-            showErrorDialog = false
-        }
     }
 
     // Box for all content of component

@@ -45,7 +45,8 @@ private val DarkColorScheme = darkColorScheme(
     surface = BottomBarGrey, //Used for the BottomAppBar
     background = ComponentColor, //Used for the components on top of mapscreen
     onPrimaryContainer = InfoTextDark,
-    inverseSurface = HyperlinkDark
+    inverseSurface = HyperlinkDark,
+    surfaceBright = Warning
     )
 // Egne farger fra Figma
 private val LightColorScheme = lightColorScheme(
@@ -56,7 +57,8 @@ private val LightColorScheme = lightColorScheme(
     surface = BottomBarLight, //Used for the BottomAppBar
     background = TextDark,  //Used for the components on top of mapscreen
     onPrimaryContainer = InfoText,
-    inverseSurface = Hyperlink
+    inverseSurface = Hyperlink,
+    surfaceBright = Warning
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),
