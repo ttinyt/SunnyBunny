@@ -92,7 +92,6 @@ fun FavoritesScreen(
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.primary),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween
         ) {
 
 
@@ -153,7 +152,8 @@ fun FavoritesScreen(
                                 Icon(
                                     imageVector = Icons.Outlined.ArrowDropDownCircle,
                                     contentDescription = "Drop-down arrow",
-                                    tint = MaterialTheme.colorScheme.onBackground
+                                    tint = MaterialTheme.colorScheme.onBackground,
+                                    modifier = Modifier.rotate(rotation)
                                 )
                             }
 
@@ -192,7 +192,7 @@ fun FavoritesScreen(
                                                 modifier = Modifier.fillMaxWidth(),
                                                 contentAlignment = Alignment.Center
                                             ) {
-                                                Text(it.savedName, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onBackground)
+                                                Text(it.savedName, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onBackground,modifier = Modifier.padding(bottom = 2.dp))
                                             }
                                         },
 
@@ -219,7 +219,7 @@ fun FavoritesScreen(
 
 
             item {
-                Spacer(Modifier.padding(16.dp))
+                Spacer(Modifier.padding(24.dp))
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
