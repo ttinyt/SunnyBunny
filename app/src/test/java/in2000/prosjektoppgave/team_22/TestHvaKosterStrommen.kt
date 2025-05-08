@@ -1,5 +1,6 @@
 package in2000.prosjektoppgave.team_22
 
+import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.EnergyPriceHour
 import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.EnergyPriceRepository
 import kotlinx.coroutines.runBlocking
 import org.junit.Test
@@ -49,7 +50,7 @@ class TestHvaKosterStrommen {
     }
 
     @Test
-    fun `test collecting montly avg per year`() = runBlocking {
+    fun `test collecting monthly avg per year`() = runBlocking {
 
         val monthlyprices = hksRepository.monthlyAvgPricesPerYear(priceZone = pz, year="2022")
         println(monthlyprices.toString())
@@ -58,5 +59,25 @@ class TestHvaKosterStrommen {
         println(monthlyprices2.toString())
 
     }
+    @Test
+    fun `test addMva`() = runBlocking {
+        val prices = listOf(
+            EnergyPriceHour(nokPerKWh = 0.5),
+            EnergyPriceHour(nokPerKWh = 0.6),
+            EnergyPriceHour(nokPerKWh = 0.7)
+        )
+        val priceWithMva = hksRepository.addMva(priceZone = pz, prices = prices)
+        println(priceWithMva)
+    }
 
+    @Test
+    fun `test subtractSupport`() = runBlocking {
+        val prices = listOf(
+            EnergyPriceHour(nokPerKWh = 0.5),
+            EnergyPriceHour(nokPerKWh = 0.6),
+            EnergyPriceHour(nokPerKWh = 0.7)
+        )
+        val priceWithSupport = hksRepository.subtractSupport(priceZone = pz, prices = prices)
+        println(priceWithSupport)
+    }
 }
