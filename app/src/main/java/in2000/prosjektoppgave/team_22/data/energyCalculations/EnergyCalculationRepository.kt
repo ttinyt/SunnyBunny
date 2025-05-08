@@ -18,8 +18,8 @@ class EnergyCalculationRepository(
         elevation: Double,
         startyear: Int,
         endyear: Int,
-        selectrad: Int,
-        angle: Double, //=slope
+        selectrad: Int, // radiation for selected inclination angle
+        angle: Double,
         d2g: Int, // diffuse to global irr
         peakPowerWp: Double,  // Installert effekt i Wp
         systemEfficiency: Double, // Systemeffektivitet (80-90% typisk)
@@ -31,13 +31,12 @@ class EnergyCalculationRepository(
             val monthlyData = monthlyAverageIrradiationWithLosses(
                 latitude, longitude, elevation, startyear, endyear, selectrad, angle, d2g, azimuth
             )
-            var annualEnergy = 0.0
-            for ((_, values) in monthlyData) { // values.second is the monthly irradiation value on angled plane
-                val monthlyIrradiation = values.second.coerceAtLeast(0.0)
-                val monthlyEnergy = peakPowerkWp * monthlyIrradiation * areal * systemEfficiency
-                annualEnergy += monthlyEnergy
-            }
+            val annualEnergy = monthlyData.values
+                .map { it.second.coerceAtLeast(0.0) }
+                .sumOf { peakPowerkWp * it * areal * systemEfficiency }
+
             String.format(Locale.US, "%.3f", annualEnergy).toDouble()
+
         } catch (e: Exception) {
             println("Error fetching yearly energy output: ${e.message}")
             0.0
@@ -51,8 +50,8 @@ class EnergyCalculationRepository(
         startyear: Int,
         endyear: Int,
         selectrad: Int,
-        angle: Double, //=slope
-        d2g: Int, // diffuse to global irr
+        angle: Double,
+        d2g: Int,
         azimuth: Double
     ): Map<Int, Triple<Double, Double, Double?>> = coroutineScope {
         try {
@@ -67,8 +66,6 @@ class EnergyCalculationRepository(
             val cloudMap = toMonthMap(weatherDataFrost.meanCloudAreaFractionMonthly)
             val snowMap = toMonthMap(weatherDataFrost.meanSurfaceSnowThicknessMonthly)
 
-
-
             LossCalculations.applyLosses(
                 irradiationData,
                 tempMap,
@@ -80,7 +77,6 @@ class EnergyCalculationRepository(
             println("Error fetching monthly irradiation data: ${e.message}")
             emptyMap()
         }
-
     }
 
     fun toMonthMap(monthlyData: Any?): Map<Int, Double?> {
@@ -112,5 +108,4 @@ class EnergyCalculationRepository(
             else -> emptyMap()
         }
     }
-
 }
