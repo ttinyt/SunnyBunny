@@ -110,15 +110,13 @@ fun FavoritesScreen(
 
                     ) {
                         Row(
-                            //modifier = Modifier.fillMaxWidth(0.5F),
-                            //contentAlignment = Alignment.CenterEnd
+
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.Center
                         ) {
                             BasicTextField(
                                 state = TextFieldState(chosenFavorite.value.savedName),
                                 modifier = Modifier
-                                    //.weight(1f)
                                     .fillMaxWidth(0.9f)
                                     .padding(end = 2.dp)
                                     .menuAnchor(
@@ -126,7 +124,6 @@ fun FavoritesScreen(
                                     enabled = true
                                 )
                                     .background(Color.Transparent),
-                                    //.align(Alignment.Center),
 
                                 textStyle = TextStyle(
                                     fontSize = 28.sp,
@@ -139,15 +136,12 @@ fun FavoritesScreen(
 
                             )
 
-                            //Spacer(modifier = Modifier.padding(horizontal = 50.dp))
 
                             IconButton(
                                 onClick = {
                                     isExpanded = !isExpanded
                                 },
-                                //modifier = Modifier
-                                    //.align(Alignment.CenterEnd)
-                                    //.padding(horizontal = 36.dp)
+
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.ArrowDropDownCircle,
