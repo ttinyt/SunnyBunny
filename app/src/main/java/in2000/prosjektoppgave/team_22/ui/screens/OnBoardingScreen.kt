@@ -60,7 +60,7 @@ fun OnBoardingScreen (navController: NavController){
         OnBoardingPage(
             animation = R.raw.onboarding3,
             header = "Så mye sparer du",
-            text = "Dermed beregner vi hvor mye strøm du kan produsere og hvor mye penger du kan spare ved å installere solcellepanel"
+            text = "Deretter beregner vi hvor mye strøm du kan produsere og hvor mye penger du kan spare ved å installere solcellepanel"
         )
     )
 
@@ -84,7 +84,9 @@ fun OnBoardingScreen (navController: NavController){
             Text(
                 text = "Hopp over",
                 color = MaterialTheme.colorScheme.tertiary,
-                style = MaterialTheme.typography.bodyLarge,
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontSize = 20.sp,
+                ),
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .clickable {
@@ -143,7 +145,9 @@ fun OnBoardingScreen (navController: NavController){
             Text(
                 text = if (pagerState.currentPage == pagerState.pageCount -1) "Ferdig" else "Neste",
                 color = MaterialTheme.colorScheme.tertiary,
-                style = MaterialTheme.typography.bodyLarge,
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontSize = 20.sp
+                ),
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
