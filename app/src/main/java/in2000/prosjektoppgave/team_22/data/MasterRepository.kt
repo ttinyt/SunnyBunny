@@ -26,19 +26,19 @@ class MasterRepository {
         azimuth: Double// Area in m²
     ): Double {
 
-        return energyCalculationRepository.yearlyEnergyOutput(
+        return energyCalculationRepository.calculateYearlyEnergyOutput(
             latitude,
             longitude,
             elevation = 80.0,
-            startyear = 2018,
-            endyear = 2023,
-            selectrad = 1,
-            angle,
-            d2g = 1,
+            startYear = 2018,
+            endYear = 2023,
+            radiationSelection = 1,
+            panelAngle = angle,
+            diffuseToGlobalRatio = 1,
             peakPowerWp = 400.0,
             systemEfficiency = 0.85,
-            areal,
-            azimuth
+            panelArea = areal,
+            panelAzimuth = azimuth
         )
     }
     suspend fun getAvgEnergyPrice(
@@ -51,3 +51,4 @@ class MasterRepository {
         )
     }
 }
+
