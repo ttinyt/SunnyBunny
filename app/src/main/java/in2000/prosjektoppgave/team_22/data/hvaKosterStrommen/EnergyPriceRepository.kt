@@ -12,16 +12,16 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
 
     companion object {
         private const val MVA_RATE = 1.25
-        private const val SUPPORT_THRESHOLD_NO4 = 0.75
-        private const val SUPPORT_THRESHOLD_OTHER = 0.9375
+        private const val NO4_SUPPORT_THRESHOLD = 0.75
+        private const val OTHER_ZONES_SUPPORT_THRESHOLD = 0.9375
         private const val SUPPORT_PERCENTAGE = 0.90
         private const val DECIMAL_FORMAT_PATTERN = "#.00"
         private const val DAYS_TO_ADD = 1
     }
 
-    private val decimalFormat = DecimalFormat(DECIMAL_FORMAT_PATTERN)
+    private val priceFormatter = DecimalFormat(DECIMAL_FORMAT_PATTERN)
 
-    suspend fun energyPrices24Hours(
+    suspend fun getEnergyPricesFor24Hours(
         priceZone: String,
         day: String,
         month: String,
@@ -30,13 +30,13 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         return dataSource.getPriceResponse(priceZone, day, month, year)
     }
 
-    suspend fun dayAvg(priceZone: String, day: String, month: String, year: String): Double =
+    suspend fun getAverageDailyPrice(priceZone: String, day: String, month: String, year: String): Double =
         withContext(Dispatchers.IO) {
             val prices = dataSource.getPriceResponse(priceZone, day, month, year)
             prices.entries.map { it.nokPerKWh }.average()
         }
 
-    suspend fun monthAvg(priceZone: String, month: String, year: String): Double =
+    suspend fun getAverageMonthlyPrice(priceZone: String, month: String, year: String): Double =
         withContext(Dispatchers.IO) {
             val calendar = Calendar.getInstance().apply {
                 set(Calendar.YEAR, year.toInt())
@@ -48,7 +48,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             coroutineScope {
                 while (calendar.get(Calendar.MONTH) == month.toInt() - 1) {
                     val result = async(Dispatchers.IO) {
-                        dayAvg(
+                        getAverageDailyPrice(
                             priceZone = priceZone,
                             day = String.format(Locale.getDefault(), "%02d", calendar.get(Calendar.DAY_OF_MONTH)),
                             month = month,
@@ -62,7 +62,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             dailyAverages.filter { it.isFinite() }.average().takeIf { it.isFinite() } ?: 0.0
         }
 
-    suspend fun monthlyAvgPricesPerYear(priceZone: String, year: String): MonthlyAvgPerYear =
+    suspend fun getMonthlyAveragePricesPerYear(priceZone: String, year: String): MonthlyAvgPerYear =
         withContext(Dispatchers.IO) {
             val calendar = Calendar.getInstance().apply {
                 set(Calendar.YEAR, year.toInt())
@@ -70,10 +70,10 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
                 set(Calendar.DAY_OF_MONTH, 1)
             }
 
-            val monthlyAverageList = mutableListOf<Double>()
+            val monthlyAverages = mutableListOf<Double>()
             while (calendar.get(Calendar.YEAR) == year.toInt()) {
-                monthlyAverageList.add(
-                    monthAvg(
+                monthlyAverages.add(
+                    getAverageMonthlyPrice(
                         priceZone = priceZone,
                         month = String.format(Locale.getDefault(), "%02d", calendar.get(Calendar.MONTH) + 1),
                         year = year
@@ -83,28 +83,28 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             }
 
             MonthlyAvgPerYear(
-                jan = monthlyAverageList[0],
-                feb = monthlyAverageList[1],
-                mar = monthlyAverageList[2],
-                apr = monthlyAverageList[3],
-                may = monthlyAverageList[4],
-                jun = monthlyAverageList[5],
-                jul = monthlyAverageList[6],
-                aug = monthlyAverageList[7],
-                sep = monthlyAverageList[8],
-                oct = monthlyAverageList[9],
-                nov = monthlyAverageList[10],
-                dec = monthlyAverageList[11]
+                jan = monthlyAverages[0],
+                feb = monthlyAverages[1],
+                mar = monthlyAverages[2],
+                apr = monthlyAverages[3],
+                may = monthlyAverages[4],
+                jun = monthlyAverages[5],
+                jul = monthlyAverages[6],
+                aug = monthlyAverages[7],
+                sep = monthlyAverages[8],
+                oct = monthlyAverages[9],
+                nov = monthlyAverages[10],
+                dec = monthlyAverages[11]
             )
         }
 
-    suspend fun yearlyAvg(priceZone: String, year: String): Double =
+    suspend fun getAverageYearlyPrice(priceZone: String, year: String): Double =
         withContext(Dispatchers.IO) {
-            val yearValues = monthlyAvgPricesPerYear(priceZone, year)
-            yearValues.toList().average()
+            val yearlyAverages = getMonthlyAveragePricesPerYear(priceZone, year)
+            yearlyAverages.toList().average()
         }
 
-    fun addMva(priceZone: String, prices: List<EnergyPriceHour>): List<EnergyPriceHour> {
+    fun addMvaToPrices(priceZone: String, prices: List<EnergyPriceHour>): List<EnergyPriceHour> {
         return if (priceZone != "NO4") {
             prices.map { it.copy(nokPerKWh = it.nokPerKWh * MVA_RATE) }
         } else {
@@ -112,8 +112,8 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         }
     }
 
-    fun subtractSupport(priceZone: String, prices: List<EnergyPriceHour>): List<EnergyPriceHour> {
-        val threshold = if (priceZone == "NO4") SUPPORT_THRESHOLD_NO4 else SUPPORT_THRESHOLD_OTHER
+    fun subtractSupportFromPrices(priceZone: String, prices: List<EnergyPriceHour>): List<EnergyPriceHour> {
+        val threshold = if (priceZone == "NO4") NO4_SUPPORT_THRESHOLD else OTHER_ZONES_SUPPORT_THRESHOLD
         return prices.map { price ->
             if (price.nokPerKWh > threshold) {
                 val powerSupport = (price.nokPerKWh - threshold) * SUPPORT_PERCENTAGE

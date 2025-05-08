@@ -45,7 +45,7 @@ class MasterRepository {
         priceZone: String,
         year: String
     ): Double {
-        return energyPriceRepository.yearlyAvg(
+        return energyPriceRepository.getAverageYearlyPrice(
             priceZone,
             year
         )
