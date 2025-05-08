@@ -6,14 +6,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import java.text.DecimalFormat
 import java.util.Calendar
 
 
 
 class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = EnergyPriceDataSource()) {
 
-    val decimalFormat = DecimalFormat("#.00")
     private val mva: Double = 1.25
 
     // Threshold is 0.75, 0.9375 with MVA
@@ -21,7 +19,8 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
     private val supportThresholdMVA: Double = 0.9375
     private val supportPercentage: Double = 0.90
 
-    suspend fun energyPrices24Hours(priceZone: String, day: String, month: String, year: String): DailyEnergyPrices {
+    suspend fun energyPrices24Hours(priceZone: String, day: String, month: String, year: String)
+    : DailyEnergyPrices {
         return dataSource.getPriceResponse(priceZone = priceZone, day=day, month=month, year=year)
     }
 
@@ -30,7 +29,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         priceZone: String,
         day: String,
         month: String,
-        year: String): Double {
+        year: String) : Double {
 
         val prices = dataSource.getPriceResponse(priceZone = priceZone, day=day, month=month, year=year)
 
@@ -38,12 +37,11 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             sum + entry.nokPerKWh
         }
         return sum / prices.entries.size
-        //the game
     }
 
-    //gets average monthly price
+    //gets average monthly price in NOK/kWh
     @SuppressLint("DefaultLocale")
-    suspend fun monthAvg(priceZone: String, month: String, year: String): Double {
+    suspend fun monthAvg(priceZone: String, month: String, year: String) : Double {
 
         val calendar = Calendar.getInstance()
         calendar.set(Calendar.YEAR, year.toInt())
@@ -65,7 +63,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
                         month = month, year = year
                     )
                 }
-                calendar.add(Calendar.DAY_OF_MONTH, 4)
+                calendar.add(Calendar.DAY_OF_MONTH, 4) // from every 4th day for performance
                 dayCount++;
 
                 results.add(result)
@@ -83,39 +81,46 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
     @SuppressLint("DefaultLocale")
     suspend fun monthlyAvgPricesPerYear(priceZone: String, year: String) : MonthlyAvgPerYear {
 
-        val calendar = Calendar.getInstance()
-        calendar.set(Calendar.YEAR, year.toInt())
-        calendar.set(Calendar.MONTH, Calendar.JANUARY)
-        calendar.set(Calendar.DAY_OF_MONTH, 1)
+//        val calendar = Calendar.getInstance()
+//        calendar.set(Calendar.YEAR, year.toInt())
+//        calendar.set(Calendar.MONTH, Calendar.JANUARY)
+//        calendar.set(Calendar.DAY_OF_MONTH, 1)
+//
+//        val monthlyAverageList = mutableListOf<Double>()
+//
+//        while (calendar.get(Calendar.YEAR) == year.toInt()) {
+//            monthlyAverageList.add(monthAvg(
+//                priceZone = priceZone,
+//                month= String.format("%02d", calendar.get(Calendar.MONTH)+1),
+//                year=year))
+//            calendar.add(Calendar.MONTH, 1)
+//        }
 
-        val monthlyAverageList = mutableListOf<Double>()
-
-        while (calendar.get(Calendar.YEAR) == year.toInt()) {
-            monthlyAverageList.add(monthAvg(
+        val monthlyAverages = (1..12).map { month ->
+            monthAvg(
                 priceZone = priceZone,
-                month= String.format("%02d", calendar.get(Calendar.MONTH)+1),
-                year=year))
-            calendar.add(Calendar.MONTH, 1)
+                month = String.format("%02d", month),
+                year = year
+            )
         }
 
         return MonthlyAvgPerYear(
-            jan = monthlyAverageList[0],
-            feb = monthlyAverageList[1],
-            mar = monthlyAverageList[2],
-            apr = monthlyAverageList[3],
-            may = monthlyAverageList[4],
-            jun = monthlyAverageList[5],
-            jul = monthlyAverageList[6],
-            aug = monthlyAverageList[7],
-            sep = monthlyAverageList[8],
-            oct = monthlyAverageList[9],
-            nov = monthlyAverageList[10],
-            dec = monthlyAverageList[11]
+            jan = monthlyAverages[0],
+            feb = monthlyAverages[1],
+            mar = monthlyAverages[2],
+            apr = monthlyAverages[3],
+            may = monthlyAverages[4],
+            jun = monthlyAverages[5],
+            jul = monthlyAverages[6],
+            aug = monthlyAverages[7],
+            sep = monthlyAverages[8],
+            oct = monthlyAverages[9],
+            nov = monthlyAverages[10],
+            dec = monthlyAverages[11]
         )
     }
 
     suspend fun yearlyAvg(priceZone: String, year: String) : Double {
-
         val yearValues = monthlyAvgPricesPerYear(priceZone = priceZone, year= year)
         val sum = yearValues.toList().fold(0.0) { sum, item ->
             sum + item
@@ -124,19 +129,18 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
     }
 
     fun addMva(priceZone: String, prices: List<EnergyPriceHour>): List<EnergyPriceHour> {
-        if (priceZone != "NO4") {
+        return if (priceZone != "NO4") {
             prices.map {
-                it.nokPerKWh *= mva
+                it.copy(nokPerKWh = it.nokPerKWh * mva)
             }
+        } else{
+            prices
         }
-        return prices
     }
 
     //Support only subtracted if plot is a residence
-    fun subtractSupport(
-        priceZone: String,
-        prices: List<EnergyPriceHour>) : 
-            List<EnergyPriceHour> {
+    fun subtractSupport(priceZone: String, prices: List<EnergyPriceHour>)
+    : List<EnergyPriceHour> {
 
         val threshold: Double = if (priceZone == "NO4") supportThreshold else supportThresholdMVA
 
