@@ -60,7 +60,7 @@ fun OnBoardingScreen (navController: NavController){
         OnBoardingPage(
             animation = R.raw.onboarding3,
             header = "Så mye sparer du",
-            text = "Deretter beregner vi hvor mye strøm du kan produsere og hvor mye penger du kan spare ved å installere solcellepanel"
+            text = "Dermed beregner vi hvor mye strøm du kan produsere og hvor mye penger du kan spare ved å installere solcellepanel"
         )
     )
 
