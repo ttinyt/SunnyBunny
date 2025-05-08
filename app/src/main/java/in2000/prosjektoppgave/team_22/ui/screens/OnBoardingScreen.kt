@@ -83,8 +83,10 @@ fun OnBoardingScreen (navController: NavController){
             //directly to mapscreen.
             Text(
                 text = "Hopp over",
-                color = MaterialTheme.colorScheme.secondary,
-                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.tertiary,
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontSize = 20.sp,
+                ),
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .clickable {
@@ -105,15 +107,18 @@ fun OnBoardingScreen (navController: NavController){
             page -> OnBoardingItem(onBoardingPages[page])
         }
 
-        //Row with skip, the icon showing which page and next
-        Row(
+        //Row with the icon showing which page and next
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(30.dp),
-            horizontalArrangement = Arrangement.SpaceBetween
+            contentAlignment = Alignment.Center
         ){
 
             Row(
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+
             ){
                 repeat(onBoardingPages.size){ index ->
                     val selected = pagerState.currentPage == index
@@ -139,10 +144,14 @@ fun OnBoardingScreen (navController: NavController){
             val coroutineScope = rememberCoroutineScope()
             Text(
                 text = if (pagerState.currentPage == pagerState.pageCount -1) "Ferdig" else "Neste",
-                color = MaterialTheme.colorScheme.secondary,
-                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.tertiary,
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontSize = 20.sp
+                ),
                 fontWeight = FontWeight.Bold,
-                modifier = Modifier.clickable {
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .clickable {
                     if (pagerState.currentPage == pagerState.pageCount -1){
 
                         //Set onboarding as completed - DataStore makes sure this is always stored
