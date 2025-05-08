@@ -13,7 +13,6 @@ import java.util.Calendar
 class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = EnergyPriceDataSource()) {
 
     private val mva: Double = 1.25
-
     // Threshold is 0.75, 0.9375 with MVA
     private val supportThreshold: Double = 0.75
     private val supportThresholdMVA: Double = 0.9375
@@ -42,11 +41,9 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         calendar.set(Calendar.MONTH, month.toInt() - 1)
         calendar.set(Calendar.DAY_OF_MONTH, 1)
 
-        // val dayCount = calendar.getActualMaximum(Calendar.DAY_OF_MONTH)
         var dayCount = 0
         val results = mutableListOf<Deferred<Double>>()
 
-        // var sum = 0.0
         coroutineScope {
             while (calendar.get(Calendar.MONTH) == month.toInt()-1) {
 
