@@ -55,12 +55,12 @@ fun OnBoardingScreen (navController: NavController){
         OnBoardingPage(
             animation = R.raw.onboarding2,
             header = "Tast inn informasjon",
-            text = "For å beregne hvor mye strøm du produserer og penger du tjener trenger vi areal, vinkel og helning"
+            text = "For å beregne hvor mye strøm du produserer og penger du kan spare trenger vi areal, vinkel og himmelretning"
         ),
         OnBoardingPage(
             animation = R.raw.onboarding3,
             header = "Så mye sparer du",
-            text = "Dermed beregner vi hvor mye strøm du kan produsere og hvor mye penger du sparer ved å installere solcellepanel"
+            text = "Dermed beregner vi hvor mye strøm du kan produsere og hvor mye penger du kan spare ved å installere solcellepanel"
         )
     )
 
@@ -83,8 +83,10 @@ fun OnBoardingScreen (navController: NavController){
             //directly to mapscreen.
             Text(
                 text = "Hopp over",
-                color = MaterialTheme.colorScheme.secondary,
-                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.tertiary,
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontSize = 20.sp,
+                ),
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .clickable {
@@ -105,15 +107,18 @@ fun OnBoardingScreen (navController: NavController){
             page -> OnBoardingItem(onBoardingPages[page])
         }
 
-        //Row with skip, the icon showing which page and next
-        Row(
+        //Row with the icon showing which page and next
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(30.dp),
-            horizontalArrangement = Arrangement.SpaceBetween
+            contentAlignment = Alignment.Center
         ){
 
             Row(
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+
             ){
                 repeat(onBoardingPages.size){ index ->
                     val selected = pagerState.currentPage == index
@@ -139,10 +144,14 @@ fun OnBoardingScreen (navController: NavController){
             val coroutineScope = rememberCoroutineScope()
             Text(
                 text = if (pagerState.currentPage == pagerState.pageCount -1) "Ferdig" else "Neste",
-                color = MaterialTheme.colorScheme.secondary,
-                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.tertiary,
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontSize = 20.sp
+                ),
                 fontWeight = FontWeight.Bold,
-                modifier = Modifier.clickable {
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .clickable {
                     if (pagerState.currentPage == pagerState.pageCount -1){
 
                         //Set onboarding as completed - DataStore makes sure this is always stored

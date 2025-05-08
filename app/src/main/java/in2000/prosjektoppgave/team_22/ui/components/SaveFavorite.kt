@@ -86,30 +86,25 @@ fun SaveFavorite(
 
 
     Box(
-        Modifier
-            .fillMaxSize()
-            .padding(start = 35.dp, top = 150.dp, end = 35.dp, bottom = 20.dp),
+        Modifier.fillMaxSize()
+            .padding(start = 16.dp, top = 140.dp, end = 16.dp, bottom = 20.dp),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
             Modifier
-                .widthIn(max = 700.dp)
-                .fillMaxWidth(0.9f)
-                .fillMaxHeight(0.6f)
+                .width(400.dp)
+                .fillMaxHeight(0.8f)
                 .clickable(
                     onClick = {},
                     indication = null, // Removes ripple-effect on click.
                     interactionSource = remember { MutableInteractionSource() }
                 )
-                .background(
-                    color = MaterialTheme.colorScheme.background,
-                    shape = RoundedCornerShape(size = 28.dp)
-                )
-                .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
-                .padding(start = 19.dp, end = 19.dp, bottom = 19.dp),
+                .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
+                .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(28.dp))
+                .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
             verticalArrangement = Arrangement.SpaceEvenly,
             horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        ){
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -137,12 +132,12 @@ fun SaveFavorite(
                     )
                 }
             }
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             Row (
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 10.dp)
+                    .padding(start = 20.dp, end = 20.dp, bottom = 10.dp)
                 ,
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
