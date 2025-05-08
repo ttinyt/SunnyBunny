@@ -16,6 +16,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
+import com.google.android.gms.maps.MapsInitializer
 import in2000.prosjektoppgave.team_22.data.dataStore
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import kotlinx.coroutines.delay
@@ -29,6 +30,9 @@ fun SplashScreen(navController: NavHostController) {
     val favoritesViewModel: FavoritesViewModel = hiltViewModel()
 
     LaunchedEffect (Unit){
+
+        //Preload the Map
+        MapsInitializer.initialize(context)
 
         delay(2000)
 
@@ -45,8 +49,8 @@ fun SplashScreen(navController: NavHostController) {
         //else MenuScreen
         val nextScreen = when {
             !onboardingSeen -> "OnBoardingScreen"
-            numberOfFavoritesSaved > 0 -> "FavoritesScreen"
-            else -> "MenuScreen"
+            //numberOfFavoritesSaved > 0 -> "FavoritesScreen"
+            else -> "MapScreen"
         }
 
         navController.navigate( nextScreen){
