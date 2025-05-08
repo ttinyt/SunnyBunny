@@ -25,11 +25,8 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         val prices = dataSource.getPriceResponse(
             priceZone=priceZone, day=day, month=month, year=year
         )
-
-        val sum = prices.entries.fold(0.0) { sum, entry ->
-            sum + entry.nokPerKWh
-        }
-        return sum / prices.entries.size
+        //average for the day in NOK/kWh
+        return prices.entries.map { it.nokPerKWh }.average()
     }
 
     // gets average monthly price in NOK/kWh
@@ -83,7 +80,8 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             monthlyAverages.add(monthAvgPrice(
                 priceZone = priceZone,
                 month= String.format("%02d", calendar.get(Calendar.MONTH)+1),
-                year=year))
+                year=year)
+            )
             calendar.add(Calendar.MONTH, 1)
         }
 
