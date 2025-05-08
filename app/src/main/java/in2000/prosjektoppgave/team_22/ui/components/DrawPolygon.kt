@@ -103,9 +103,9 @@ fun DrawPolygon(
                 .widthIn(min = 100.dp, max = 400.dp)
                 .fillMaxWidth(0.9f) // Sets width of card
                 .padding(start = 16.dp, end = 16.dp, top = 70.dp)
-                .border(BorderStroke(1.dp, BorderColor), shape = RoundedCornerShape(12.dp))
+                .border(BorderStroke(1.dp, BorderColor), shape = RoundedCornerShape(8.dp))
                 .align(Alignment.TopCenter),
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(8.dp),
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.background
             )
@@ -178,11 +178,11 @@ fun DrawPolygon(
                         ),
                         modifier = Modifier.padding(top = 8.dp)
                     )
-                    IconButton(onClick = { onCloseComponentClick() }) {
+                    IconButton(onClick = {}, enabled = false) {
                         Icon(
-                            imageVector = Icons.Filled.Close,
-                            contentDescription = "Close",
-                            tint = MaterialTheme.colorScheme.onBackground
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack, // Any icon
+                            contentDescription = null,
+                            tint = Color.Transparent
                         )
                     }
                 }
@@ -206,12 +206,13 @@ fun DrawPolygon(
                             containerColor = MaterialTheme.colorScheme.error
                         ),
                         modifier = Modifier.wrapContentSize()
+                            .padding(horizontal = 8.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Delete,
-                            contentDescription = "Slett siste punkt"
+                            contentDescription = "Fjern siste punkt",
                         )
-                        Text("Slett siste")
+                        Text("Fjern siste")
                     }
 
                     Spacer(modifier = Modifier.width(8.dp)) // Reduced spacer width
@@ -228,12 +229,13 @@ fun DrawPolygon(
                             containerColor = MaterialTheme.colorScheme.error
                         ),
                         modifier = Modifier.wrapContentSize()
+                            .padding(horizontal = 8.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Delete,
                             contentDescription = "Slett alle punkter"
                         )
-                        Text("Slett alle")
+                        Text("Fjern alle")
                     }
                 }
 
@@ -244,11 +246,13 @@ fun DrawPolygon(
                     onClick = { onAreaSelected(areaInSquareMeters) },
                     enabled = polygonPoints.size >= 3,
                     modifier = Modifier
+                        .padding(horizontal = 8.dp)
+                        .border(BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground), shape = RoundedCornerShape(100.dp))
                         .fillMaxWidth()
                         .height(48.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = if (polygonPoints.size >= 3)
-                            Color(0xFF4CAF50) // Light green
+                            Color(0xFFCEFF7F) // Light green
                         else
                             MaterialTheme.colorScheme.secondary
                     )
@@ -257,7 +261,8 @@ fun DrawPolygon(
                         text = "Bruk areal",
                         style = TextStyle(
                             fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            color = Color.Black
                         )
                     )
                 }

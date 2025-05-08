@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.ArrowBackIosNew
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -38,17 +39,18 @@ fun CalculationInfoScreen(navController: NavController) {
                 )
                 {
                     Text(
-                        text = "Informasjon om utregningen",
+                        text = "Om utregningen",
                         style = MaterialTheme.typography.headlineLarge,
                         color = MaterialTheme.colorScheme.tertiary
                     )
                 }
             },
             navigationIcon = {
-                IconButton( onClick = {navController.navigate("MenuScreen")} ) {
+                IconButton(onClick = { navController.navigate("MenuScreen") }) {
                     Icon(
-                        imageVector = Icons.Outlined.ArrowBackIosNew,
-                        contentDescription = "Arrow Back"
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Back Arrow",
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             },

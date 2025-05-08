@@ -50,6 +50,9 @@ fun Navigation(
             composable("ElectricitySubsidyScreen") {
                 ElectricitySubsidyScreen(navController)
             }
+            composable("SolarPanelInfoScreen") {
+                SolarPanelInfoScreen(navController)
+            }
             composable("CalculationInfoScreen") {
                 CalculationInfoScreen(navController)
             }

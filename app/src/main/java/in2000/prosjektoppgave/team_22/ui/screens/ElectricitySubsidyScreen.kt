@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.ArrowBackIosNew
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
@@ -34,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -46,18 +48,18 @@ fun ElectricitySubsidyScreen (navController: NavController){
     //The list with questions answered - taken from Enova.no
     val questions = listOf(
         "Kan jeg få støtte?" to "Enovatilskuddet gir støtte til private" +
-                "husholdninger som gjennomfører klimatiltak. Dette gjelder både hjemmet ditt og fritidsboligen din. Målet" +
-                "med ordningen er å gi privatpersoner et intivativ til å gjennomføre smarte klimatiltak. " +
+                " husholdninger som gjennomfører klimatiltak. Dette gjelder både hjemmet ditt og fritidsboligen din. Målet" +
+                " med ordningen er å gi privatpersoner et intivativ til å gjennomføre smarte klimatiltak. " +
                 " Du kan få penger tilbake for installasjon av solcelleanlegg, vindmøller eller" +
                 "vannkraftverk i Norge, innen 12 måneder. Arbeidet må utføres av et registrert firma, med" +
-                "riktig dokumentasjon. Støtte er også tilgjengelig for el-produksjon ved nybygging som tilvalg",
+                " riktig dokumentasjon. Støtte er også tilgjengelig for el-produksjon ved nybygging som tilvalg",
         "Hva får jeg i støtte?" to "Du kan få inntil 32.500 kroner i støtte når du begynner å produsere din egen" +
-                "elektrisitet. Selve installasjonen av anlegget gir deg 7.500 kroner i støtte. Resten av støtten" +
-                "avhenger av hvor stor kapasitet anlegget har. Du får 1250 kroner per kWp installert effekt," +
-                "opptil 20 kW. ",
+                " elektrisitet. Selve installasjonen av anlegget gir deg 7.500 kroner i støtte. Resten av støtten" +
+                " avhenger av hvor stor kapasitet anlegget har. Du får 1250 kroner per kWp installert effekt," +
+                " opptil 20 kW. ",
         "Hvordan får jeg støtte" to "Når solcelle-anlegget er installert og betalt, registrerer du kostnadene hos Enova. " +
                 "Legg ved alle relevante fakturaer som dokumantasjon. Dette må gjøres innen 12 måneder etter anlegget er innkjøpt" +
-                "og montert. "
+                " og montert. "
     )
 
     //The screen itself
@@ -76,7 +78,7 @@ fun ElectricitySubsidyScreen (navController: NavController){
                 )
                 {
                     Text(
-                        text = "Om strømstøtten",
+                        text = "Om strømstøtte",
                         style = MaterialTheme.typography.headlineLarge,
                         color = MaterialTheme.colorScheme.tertiary
                     )
@@ -85,8 +87,9 @@ fun ElectricitySubsidyScreen (navController: NavController){
             navigationIcon = {
                 IconButton( onClick = {navController.navigate("MenuScreen")} ) {
                     Icon(
-                        imageVector = Icons.Outlined.ArrowBackIosNew,
-                        contentDescription = "Arrow Back"
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Back Arrow",
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             },
@@ -99,7 +102,7 @@ fun ElectricitySubsidyScreen (navController: NavController){
         //Column with the menu
         LazyColumn(
             modifier = Modifier
-                .padding(32.dp)
+                .padding(24.dp)
                 .fillMaxWidth()
         ) {
 
@@ -149,12 +152,16 @@ fun ExpandableElement(question: String, answer: String){
 
         //Line under the question
         HorizontalDivider(
-            modifier = Modifier.padding(top = 16.dp), thickness = 0.5.dp, color = Color.Black)
+            modifier = Modifier.padding(top = 16.dp, bottom = 8.dp), thickness = 0.5.dp, color = MaterialTheme.colorScheme.onBackground)
 
         //If expanded show answer under the row
         if (isExpaned) {
             Text(
-                text = answer
+                fontSize = 16.sp,
+                fontFamily = FontFamily.Default,
+                text = answer,
+                lineHeight = 32.sp,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
             )
         }
     }
@@ -167,7 +174,7 @@ fun OpenEnovaLink(){
 
     Text(
         text = "Les mer på Enova",
-        color = Color.Blue,
+        color = MaterialTheme.colorScheme.inverseSurface,
         textDecoration = TextDecoration.Underline,
         modifier = Modifier.clickable {
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))

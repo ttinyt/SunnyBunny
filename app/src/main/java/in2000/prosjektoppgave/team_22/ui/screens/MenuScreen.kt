@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
@@ -62,7 +63,7 @@ fun MenuScreen (navController: NavController) {
                         contentAlignment = Alignment.Center
                     ){
                         Text(
-                            text = "Innstillinger",
+                            text = "Informasjon",
                             style = MaterialTheme.typography.headlineLarge,
                             color = MaterialTheme.colorScheme.tertiary
                         )
@@ -74,27 +75,61 @@ fun MenuScreen (navController: NavController) {
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
             )
 
-            Spacer(modifier = Modifier.height(40.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             //Column with each setting.
             LazyColumn(
                 modifier = Modifier
-                    .width(250.dp)
+                    .padding(24.dp)
+                    .fillMaxWidth()
             ) {
 
-                item { DarkModeItem(isDarkMode, onDarkModeToggle = { viewModel.toggleDarkMode() }) }
                 item { SettingsItem(
-                    Icons.Outlined.Info, "Om strømstøtten",
+                    Icons.Outlined.Info, "Strømstøtte",
                     onClick = { navController.navigate("ElectricitySubsidyScreen")}
                     ) }
+                item {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+                item { SettingsItem(
+                    Icons.Outlined.Info, "Solceller",
+                    onClick = { navController.navigate("SolarPanelInfoScreen")}
+                ) }
+                item {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+                item { SettingsItem(
+                    Icons.Outlined.Info, "Utregningen",
+                    onClick = {navController.navigate("CalculationInfoScreen")}
+                ) }
+                item {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+
                 item { SettingsItem(
                     Icons.Outlined.Info, "Om oss",
                     onClick = { navController.navigate("AboutUsScreen")}
                 ) }
-                item { SettingsItem(
-                    Icons.Outlined.Info, "Om utregningen",
-                    onClick = {navController.navigate("CalculationInfoScreen")}
-                ) }
+                item {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+                item { DarkModeItem(isDarkMode, onDarkModeToggle = { viewModel.toggleDarkMode() }) }
             }
         }
     }
@@ -120,18 +155,19 @@ fun SettingsItem(
             imageVector = icon,
             contentDescription = text,
             tint = iconColor,
-            modifier = Modifier.size(35.dp)
+            modifier = Modifier.size(32.dp)
         )
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(52.dp))
 
         Text(
             text = text,
-            fontSize = 20.sp,
+            fontSize = 24.sp,
             color = textColor
         )
     }
 }
+
 
 @Composable
 fun DarkModeItem(
@@ -152,17 +188,17 @@ fun DarkModeItem(
             imageVector = if (isDarkMode) Icons.Default.DarkMode else Icons.Default.LightMode,
             contentDescription = "Dark Mode Icon",
             tint = iconColor,
-            modifier = Modifier.size(35.dp)
+            modifier = Modifier.size(32.dp)
         )
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(52.dp))
 
         Text(
-            text = "Dark Mode",
+            text = "Dark mode",
             color = textColor,
-            fontSize = 20.sp)
+            fontSize = 24.sp)
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(52.dp))
 
         Switch(
             checked = isDarkMode,
@@ -171,7 +207,8 @@ fun DarkModeItem(
                 checkedThumbColor = MaterialTheme.colorScheme.tertiary,
                 checkedTrackColor = MaterialTheme.colorScheme.secondary,
                 uncheckedThumbColor = MaterialTheme.colorScheme.tertiary,
-                uncheckedTrackColor = MaterialTheme.colorScheme.secondary
+                uncheckedTrackColor = MaterialTheme.colorScheme.secondary,
+                checkedBorderColor = MaterialTheme.colorScheme.onBackground
             )
         )
     }
