@@ -21,7 +21,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
 
 
     // gets average daily price
-    suspend fun dayAvg( priceZone: String, day: String, month: String, year: String) : Double {
+    suspend fun dayAvgPrice(priceZone: String, day: String, month: String, year: String) : Double {
 
         val prices = dataSource.getPriceResponse(
             priceZone=priceZone, day=day, month=month, year=year
@@ -35,7 +35,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
 
     // gets average monthly price in NOK/kWh
     @SuppressLint("DefaultLocale")
-    suspend fun monthAvg(priceZone: String, month: String, year: String) : Double {
+    suspend fun monthAvgPrice(priceZone: String, month: String, year: String) : Double {
 
         val calendar = Calendar.getInstance()
         calendar.set(Calendar.YEAR, year.toInt())
@@ -51,7 +51,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             while (calendar.get(Calendar.MONTH) == month.toInt()-1) {
 
                 val result = async(Dispatchers.IO) {
-                    dayAvg(
+                    dayAvgPrice(
                         priceZone = priceZone,
                         day = String.format("%02d", calendar.get(Calendar.DAY_OF_MONTH)),
                         month = month, year = year
@@ -83,7 +83,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         val monthlyAverages = mutableListOf<Double>()
 
         while (calendar.get(Calendar.YEAR) == year.toInt()) {
-            monthlyAverages.add(monthAvg(
+            monthlyAverages.add(monthAvgPrice(
                 priceZone = priceZone,
                 month= String.format("%02d", calendar.get(Calendar.MONTH)+1),
                 year=year))
@@ -107,7 +107,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
     }
 
     // gets average yearly price in NOK/kWh
-    suspend fun yearlyAvg(priceZone: String, year: String) : Double {
+    suspend fun yearAvgPrice(priceZone: String, year: String) : Double {
 
         val yearValues = monthlyAvgPricesPerYear(priceZone = priceZone, year= year)
         val sum = yearValues.toList().fold(0.0) { sum, item ->

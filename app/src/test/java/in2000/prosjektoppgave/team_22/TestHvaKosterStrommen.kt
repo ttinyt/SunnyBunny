@@ -24,7 +24,7 @@ class TestHvaKosterStrommen {
         assert(!result2.isNaN())
         assert(result2 > 0)*/
 
-        val result3 = hksRepository.dayAvg(priceZone = pz, day="15", month="03", year="2022")
+        val result3 = hksRepository.dayAvgPrice(priceZone = pz, day="15", month="03", year="2022")
         assert(!result3.isNaN())
         assert(result3 > 0)
         println(result3)
@@ -32,12 +32,12 @@ class TestHvaKosterStrommen {
 
     @Test
     fun `test collecting monthly avg`() = runBlocking {
-        val monthly1 = hksRepository.monthAvg(priceZone = pz, month="03", year="2022")
+        val monthly1 = hksRepository.monthAvgPrice(priceZone = pz, month="03", year="2022")
         println(monthly1)
         assert(!monthly1.isNaN())
         assert(monthly1 > 0)
 
-        val monthly2 = hksRepository.monthAvg(priceZone = pz, month="04", year="2022")
+        val monthly2 = hksRepository.monthAvgPrice(priceZone = pz, month="04", year="2022")
         println(monthly2)
         assert(!monthly2.isNaN())
         assert(monthly2 > 0)
@@ -45,7 +45,7 @@ class TestHvaKosterStrommen {
 
     @Test
     fun `test collecting yearly avg`() = runBlocking {
-        val yearly = hksRepository.yearlyAvg(priceZone = pz, year="2022")
+        val yearly = hksRepository.yearAvgPrice(priceZone = pz, year="2022")
         println(yearly)
     }
 

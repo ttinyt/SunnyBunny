@@ -5,7 +5,6 @@ import in2000.prosjektoppgave.team_22.data.frost.ClimateRepository
 import in2000.prosjektoppgave.team_22.data.photovoltaic.MonthlyIrradiationRepository
 import in2000.prosjektoppgave.team_22.data.energyCalculations.EnergyCalculationRepository
 import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.EnergyPriceRepository
-import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.MonthlyAvgPerYear
 
 class MasterRepository {
     private val climateRepository = ClimateRepository()
@@ -45,7 +44,7 @@ class MasterRepository {
         priceZone: String,
         year: String
     ): Double {
-        return energyPriceRepository.yearlyAvg(
+        return energyPriceRepository.yearAvgPrice(
             priceZone,
             year
         )
