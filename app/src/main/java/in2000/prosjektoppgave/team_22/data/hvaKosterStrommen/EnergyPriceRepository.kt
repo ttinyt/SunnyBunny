@@ -19,19 +19,13 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
     private val supportThresholdMVA: Double = 0.9375
     private val supportPercentage: Double = 0.90
 
-    suspend fun energyPrices24Hours(priceZone: String, day: String, month: String, year: String)
-    : DailyEnergyPrices {
-        return dataSource.getPriceResponse(priceZone = priceZone, day=day, month=month, year=year)
-    }
 
-    //gets average daily price
-    suspend fun dayAvg(
-        priceZone: String,
-        day: String,
-        month: String,
-        year: String) : Double {
+    // gets average daily price
+    suspend fun dayAvg( priceZone: String, day: String, month: String, year: String) : Double {
 
-        val prices = dataSource.getPriceResponse(priceZone = priceZone, day=day, month=month, year=year)
+        val prices = dataSource.getPriceResponse(
+            priceZone=priceZone, day=day, month=month, year=year
+        )
 
         val sum = prices.entries.fold(0.0) { sum, entry ->
             sum + entry.nokPerKWh
@@ -39,7 +33,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         return sum / prices.entries.size
     }
 
-    //gets average monthly price in NOK/kWh
+    // gets average monthly price in NOK/kWh
     @SuppressLint("DefaultLocale")
     suspend fun monthAvg(priceZone: String, month: String, year: String) : Double {
 
@@ -48,11 +42,11 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         calendar.set(Calendar.MONTH, month.toInt() - 1)
         calendar.set(Calendar.DAY_OF_MONTH, 1)
 
-        //val dayCount = calendar.getActualMaximum(Calendar.DAY_OF_MONTH)
-        var dayCount = 0;
+        // val dayCount = calendar.getActualMaximum(Calendar.DAY_OF_MONTH)
+        var dayCount = 0
         val results = mutableListOf<Deferred<Double>>()
 
-        //var sum = 0.0;
+        // var sum = 0.0
         coroutineScope {
             while (calendar.get(Calendar.MONTH) == month.toInt()-1) {
 
@@ -64,44 +58,36 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
                     )
                 }
                 calendar.add(Calendar.DAY_OF_MONTH, 4) // from every 4th day for performance
-                dayCount++;
+                dayCount++
 
                 results.add(result)
             }
         }
 
         val final = results.awaitAll()
-
         val sum = final.filterNot { it.isNaN() }.sum()
 
         return sum/dayCount
 
     }
 
+    // gets average monthly price in NOK/kWh throghout a year
     @SuppressLint("DefaultLocale")
     suspend fun monthlyAvgPricesPerYear(priceZone: String, year: String) : MonthlyAvgPerYear {
 
-//        val calendar = Calendar.getInstance()
-//        calendar.set(Calendar.YEAR, year.toInt())
-//        calendar.set(Calendar.MONTH, Calendar.JANUARY)
-//        calendar.set(Calendar.DAY_OF_MONTH, 1)
-//
-//        val monthlyAverageList = mutableListOf<Double>()
-//
-//        while (calendar.get(Calendar.YEAR) == year.toInt()) {
-//            monthlyAverageList.add(monthAvg(
-//                priceZone = priceZone,
-//                month= String.format("%02d", calendar.get(Calendar.MONTH)+1),
-//                year=year))
-//            calendar.add(Calendar.MONTH, 1)
-//        }
+        val calendar = Calendar.getInstance()
+        calendar.set(Calendar.YEAR, year.toInt())
+        calendar.set(Calendar.MONTH, Calendar.JANUARY)
+        calendar.set(Calendar.DAY_OF_MONTH, 1)
 
-        val monthlyAverages = (1..12).map { month ->
-            monthAvg(
+        val monthlyAverages = mutableListOf<Double>()
+
+        while (calendar.get(Calendar.YEAR) == year.toInt()) {
+            monthlyAverages.add(monthAvg(
                 priceZone = priceZone,
-                month = String.format("%02d", month),
-                year = year
-            )
+                month= String.format("%02d", calendar.get(Calendar.MONTH)+1),
+                year=year))
+            calendar.add(Calendar.MONTH, 1)
         }
 
         return MonthlyAvgPerYear(
@@ -120,36 +106,42 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         )
     }
 
+    // gets average yearly price in NOK/kWh
     suspend fun yearlyAvg(priceZone: String, year: String) : Double {
+
         val yearValues = monthlyAvgPricesPerYear(priceZone = priceZone, year= year)
         val sum = yearValues.toList().fold(0.0) { sum, item ->
             sum + item
         }
+
         return sum/12
     }
 
+    // adds MVA to the price, if priceZone is not NO4
     fun addMva(priceZone: String, prices: List<EnergyPriceHour>): List<EnergyPriceHour> {
+
         return if (priceZone != "NO4") {
             prices.map {
-                it.copy(nokPerKWh = it.nokPerKWh * mva)
+                it.copy(nokPerKWh = it.nokPerKWh * mva) // use copy to preserve immutability
             }
         } else{
             prices
         }
     }
 
-    //Support only subtracted if plot is a residence
+    // Support only subtracted if plot is a residence
     fun subtractSupport(priceZone: String, prices: List<EnergyPriceHour>)
     : List<EnergyPriceHour> {
 
         val threshold: Double = if (priceZone == "NO4") supportThreshold else supportThresholdMVA
 
-        prices.map {
-            if (it.nokPerKWh > threshold) {
-                val powerSupport: Double = (it.nokPerKWh - threshold)*supportPercentage
-                it.nokPerKWh -= powerSupport
+        return prices.map { price ->
+            if (price.nokPerKWh > threshold) {
+                val support = (price.nokPerKWh - threshold) * supportPercentage
+                price.copy(nokPerKWh = price.nokPerKWh - support)
+            } else {
+                price
             }
         }
-        return prices
     }
 }
