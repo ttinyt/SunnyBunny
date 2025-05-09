@@ -99,7 +99,6 @@ fun EditRoofsScreen(
                 savedFavoriteName = chosenFavorite.value.savedName
             },
         horizontalAlignment = Alignment.CenterHorizontally,
-        //verticalArrangement = Arrangement.SpaceBetween
 
     ) {
 
