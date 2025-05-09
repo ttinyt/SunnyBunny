@@ -303,10 +303,10 @@ fun UserInputForCalculation(
                         .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 4.dp))
                         .height(50.dp)
                         .background(color = secondaryColor, shape = RoundedCornerShape(size = 4.dp))
-                        .weight(1f)
+                        //.weight(1f)
                 ) {
                     Text(
-                        text = "Tegn inn \npå kart",
+                        text = "Tegn inn \ni kart",
                         style = TextStyle(
                             fontSize = fontsize,
                             fontWeight = FontWeight(500),
