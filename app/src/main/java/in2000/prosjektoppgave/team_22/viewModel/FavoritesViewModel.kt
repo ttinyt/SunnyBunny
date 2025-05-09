@@ -117,4 +117,9 @@ class FavoritesViewModel @Inject constructor (
             getAllAddresses()
         }
     }
+
+    //Function to return size of allFavorties
+    suspend fun getFavoritesCount() : Int{
+        return repository.getAllAddresses().size
+    }
 }

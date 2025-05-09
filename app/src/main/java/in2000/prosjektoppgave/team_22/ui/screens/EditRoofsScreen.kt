@@ -256,21 +256,22 @@ fun EditRoofsScreen(
                                     Icon(
                                         imageVector = Icons.Outlined.Delete,
                                         contentDescription = "Deletion",
-                                        tint = Color.Black
+                                        tint = Color.Black,
+                                        modifier = Modifier.size(32.dp)
                                     )
                                 }
                             }
                         }
-                        Spacer(Modifier.padding(5.dp))
+                        Spacer(Modifier.padding(8.dp))
 
                         Text("${it.yearlyPower} kWh",
                             modifier = Modifier
                                 .padding(start = 12.dp),
                             fontSize = 16.sp
                         )
-                        Spacer(Modifier.padding(5.dp))
+                        Spacer(Modifier.padding(4.dp))
                     }
-                    Spacer(Modifier.padding(5.dp))
+                    Spacer(Modifier.padding(8.dp))
                 }
             }
 
@@ -318,7 +319,7 @@ fun EditRoofsScreen(
                 Icon(
                     imageVector = Icons.Outlined.AddCircle,
                     contentDescription = "Add New Roof",
-                    tint = Color.Black
+                    tint = MaterialTheme.colorScheme.onBackground
                 )
             }
         }

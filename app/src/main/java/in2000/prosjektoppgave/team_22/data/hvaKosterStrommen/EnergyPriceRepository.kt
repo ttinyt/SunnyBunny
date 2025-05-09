@@ -10,7 +10,6 @@ import java.text.DecimalFormat
 import java.util.Calendar
 
 
-
 class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = EnergyPriceDataSource()) {
 
     val decimalFormat = DecimalFormat("#.00")

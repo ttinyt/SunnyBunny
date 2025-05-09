@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
@@ -74,7 +75,7 @@ fun MenuScreen (navController: NavController) {
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
             )
 
-            Spacer(modifier = Modifier.height(40.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             //Column with each setting.
             LazyColumn(
@@ -84,21 +85,61 @@ fun MenuScreen (navController: NavController) {
             ) {
 
                 item { SettingsItem(
-                    Icons.Outlined.Info, "Om strømstøtte",
+                    Icons.Outlined.Info, "Strømstøtte",
                     onClick = { navController.navigate("ElectricitySubsidyScreen")}
                     ) }
+                item {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                }
                 item { SettingsItem(
-                    Icons.Outlined.Info, "Om solceller",
+                    Icons.Outlined.Info, "Solceller",
                     onClick = { navController.navigate("SolarPanelInfoScreen")}
                 ) }
+                item {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+                item { SettingsItem(
+                    Icons.Outlined.Info, "Utregningen",
+                    onClick = {navController.navigate("CalculationInfoScreen")}
+                ) }
+                item {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+
                 item { SettingsItem(
                     Icons.Outlined.Info, "Om oss",
                     onClick = { navController.navigate("AboutUsScreen")}
                 ) }
+                item {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                }
                 item { SettingsItem(
-                    Icons.Outlined.Info, "Om utregningen",
-                    onClick = {navController.navigate("CalculationInfoScreen")}
+                    Icons.Outlined.Info, "Onboarding",
+                    onClick = {navController.navigate("OnBoardingScreen")}
                 ) }
+                item {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                }
                 item { DarkModeItem(isDarkMode, onDarkModeToggle = { viewModel.toggleDarkMode() }) }
             }
         }
@@ -138,6 +179,7 @@ fun SettingsItem(
     }
 }
 
+
 @Composable
 fun DarkModeItem(
     isDarkMode: Boolean,
@@ -176,7 +218,8 @@ fun DarkModeItem(
                 checkedThumbColor = MaterialTheme.colorScheme.tertiary,
                 checkedTrackColor = MaterialTheme.colorScheme.secondary,
                 uncheckedThumbColor = MaterialTheme.colorScheme.tertiary,
-                uncheckedTrackColor = MaterialTheme.colorScheme.secondary
+                uncheckedTrackColor = MaterialTheme.colorScheme.secondary,
+                checkedBorderColor = MaterialTheme.colorScheme.onBackground
             )
         )
     }

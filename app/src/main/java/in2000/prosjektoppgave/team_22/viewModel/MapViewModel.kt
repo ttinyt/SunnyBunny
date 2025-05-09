@@ -168,42 +168,28 @@ class MapViewModel @Inject constructor(
         }
     }
 
-   fun calculateYearlyEnergyProductionAllPanels(
+    // Calculate yearly energy production for solar panels
+    fun calculateYearlyEnergyProductionAllPanels(
         panels: MutableList<SavedPanel>,
         longitude: Double,
         latitude: Double,
         onResult: (Double) -> Unit
    ) {
 
-       viewModelScope.launch {
+       viewModelScope.launch(Dispatchers.IO) {
+           if (!initialized.value) {
+               initializeIfNeeded()
+               // optionally wait until _initialized flips true, or just proceed
+           }
+    
            val result = masterRepository.calculateYearlyEnergyProductionAllPanels(
-               panels = panels, longitude = longitude, latitude = latitude
-           )
-           onResult(result)
-       }
-   }
-
-    // Calculate yearly energy production for solar panels
-    /*
-    fun calculateYearlyEnergyProduction(
-        latitude: Double,
-        longitude: Double,
-        panel: SavedPanel
-    ) {
-        viewModelScope.launch(Dispatchers.IO) {
-            if (!initialized.value) initializeIfNeeded()
-                // optionally wait until _initialized flips true, or just proceed
-
-           panel.yearlyPower = masterRepository.getYearlyEnergyProduction(
-                latitude = latitude,
-                longitude = longitude,
-                angle = panel.angle,
-                areal = panel.area,
-                azimuth = panel.direction
-            )
+                   panels = panels, longitude = longitude, latitude = latitude
+               )
+               onResult(result)
+           }
         }
-    }
-    */
+
+   
 
     // Get average energy price for given parameters
     fun getYearlyAvgPrice(
@@ -213,6 +199,7 @@ class MapViewModel @Inject constructor(
         year: String,
         onResult: (Double) -> Unit
     ) {
+        Log.d("PowerZone", "PowerZone is $priceZone")
         viewModelScope.launch(Dispatchers.IO) {
             if (!initialized.value) {
                 initializeIfNeeded()
@@ -226,6 +213,10 @@ class MapViewModel @Inject constructor(
         }
     }
 
+    // Function that returns powerzone of a given location as a String. Ex "N01".
+    fun getPowerZone(latitude: Double, longitude: Double): String {
+        return masterRepository.getPowerZone(latitude, longitude)
+    }
 }
 
 // Data class holding location information

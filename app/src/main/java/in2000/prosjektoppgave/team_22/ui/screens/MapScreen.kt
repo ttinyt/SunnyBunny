@@ -286,7 +286,10 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel) {
                     },
                     onCalculateClicked = {
                         /* mapViewModel.getYearlyAvgPrice(
-                            priceZone = "NO1",
+                            priceZone = priceZone = mapViewModel.getPowerZone(
+                                    latitude = it.latLng.latitude,
+                                    longitude = it.latLng.longitude
+                                ),
                             year = "2024"
                         ) { energyPrice -> */
                         mapViewModel.calculateYearlyEnergyProductionAllPanels(
@@ -408,7 +411,6 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel) {
         }
 
         if (navFromFavorites.value) {
-            Log.i("CRONK", "hell yeah?")
             val coords = LatLng(chosenFav.value.latitude, chosenFav.value.longitude)
             mapViewModel.updateSelectedLocation(coords)
             cameraPositionState.position =

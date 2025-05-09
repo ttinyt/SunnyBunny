@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,9 +25,9 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.Help
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -35,7 +36,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -59,6 +59,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
+import in2000.prosjektoppgave.team_22.ui.theme.CustomPadding
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 import kotlinx.coroutines.delay
 
@@ -79,8 +80,9 @@ fun UserInputForCalculation(
     var direction by remember { mutableStateOf<Float?>(180f) }
     var directionText by remember { mutableStateOf("(Syd)") }
 
-    // Variables used for error message when user attempts to continue without setting areaValue.
-    var showErrorDialog by remember { mutableStateOf(false) }
+    // Variables used on-screen altert to user.
+    var showErrorDialog by remember { mutableStateOf(false) } // When user attempts to continue without setting areaValue.
+    var showHelpDialog by remember { mutableStateOf(false) }
 
     // Font sizes used in this component
     val fontsize = 14.sp
@@ -107,46 +109,18 @@ fun UserInputForCalculation(
 
     // Show error dialog when user attempts to continue without setting areaValue
     if (showErrorDialog) {
-        AlertDialog(
-            onDismissRequest = { showErrorDialog = false },
-            // Text shown to user as alert.
-            title = { Text("Du må skrive inn areal på tak før du kan gå videre") },
-            confirmButton = {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.Bottom,
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    // Button that can be clicked to exit alert.
-                    TextButton(
-                        onClick = { showErrorDialog = false },
-                        modifier = Modifier
-                            .background(secondaryColor, shape = RoundedCornerShape(100.dp))
-                            .border(
-                                width = 1.dp,
-                                color = MaterialTheme.colorScheme.onBackground,
-                                shape = RoundedCornerShape(100.dp)
-                            ),
-                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onBackground)
-                    ) {
-                        Text(
-                            "OK",
-                            style = TextStyle(
-                                fontSize = fontsize,
-                                fontWeight = FontWeight(500),
-                                color = MaterialTheme.colorScheme.onBackground
-                            )
-                        )
-                    }
-                }
-            }
-        )
+        NoSelectedAreaAlertDialog(onDismissRequest = { showErrorDialog = false })
 
         // Makes alert disappear if button hasn't been clicked after 10s.
         LaunchedEffect(showErrorDialog) {
             delay(10000)
             showErrorDialog = false
         }
+    }
+
+    // Show "How to use" alert to user.
+    if (showHelpDialog) {
+        HowToUseAlert(onDismissRequest = { showHelpDialog = false })
     }
 
     // Box for all content of component
@@ -167,22 +141,32 @@ fun UserInputForCalculation(
                     indication = null,
                     interactionSource = remember { MutableInteractionSource() }
                 )
-                .background(
-                    color = MaterialTheme.colorScheme.background,
-                    shape = RoundedCornerShape(size = 28.dp)
-                )
+                .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
-                .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
+                .padding(
+                    start = CustomPadding.paddings.start,
+                    top = CustomPadding.paddings.top,
+                    end = CustomPadding.paddings.end,
+                    bottom = CustomPadding.paddings.bottom),
             verticalArrangement = Arrangement.SpaceEvenly,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Row for back-icon and close-icon
+            // Row for back-icon, help-icon and close-icon
             Row {
                 IconButton(onClick = { onBackClick() }) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "BackArrow",
                         tint = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+                Spacer(Modifier.weight(1f))
+                IconButton(onClick = { showHelpDialog = true }) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Outlined.Help,
+                        contentDescription = "Help",
+                        tint = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.size(32.dp)
                     )
                 }
                 Spacer(Modifier.weight(1f))
@@ -235,6 +219,14 @@ fun UserInputForCalculation(
                 }
             }
 
+            Text(
+                "Areal",
+                fontSize = fontsize,
+                lineHeight = 12.sp,
+                color = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+            )
+
             // Row for area of roof
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -252,7 +244,8 @@ fun UserInputForCalculation(
                             areaFocusRequester.requestFocus()
                         },
                     contentAlignment = Alignment.Center
-                ) {
+                )
+                {
                     BasicTextField(
                         value = if (area != "") "$area m²" else "",
                         onValueChange = { newArea ->
@@ -293,11 +286,7 @@ fun UserInputForCalculation(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
                     modifier = Modifier
-                        .border(
-                            width = 1.dp,
-                            color = BorderColor,
-                            shape = RoundedCornerShape(size = 4.dp)
-                        )
+                        .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 4.dp))
                         .height(50.dp)
                         .background(color = secondaryColor, shape = RoundedCornerShape(size = 4.dp))
                         .weight(1f)
@@ -508,7 +497,7 @@ fun UserInputForCalculation(
                     modifier = Modifier
                         .border(
                             width = 1.dp,
-                            color = BorderColor,
+                            color = MaterialTheme.colorScheme.onBackground,
                             shape = RoundedCornerShape(size = 100.dp)
                         )
                         .height(40.dp)
@@ -547,7 +536,7 @@ fun UserInputForCalculation(
                         modifier = Modifier
                             .border(
                                 width = 1.dp,
-                                color = BorderColor,
+                                color = MaterialTheme.colorScheme.onBackground,
                                 shape = RoundedCornerShape(size = 100.dp)
                             )
                             .height(40.dp)
