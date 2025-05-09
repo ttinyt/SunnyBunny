@@ -529,6 +529,7 @@ fun UserInputForCalculation(
                                 showErrorDialog = true
                             } else {
                                 // areaValue   has been changed. Can proceed!
+                                updateBooleanValues()
                                 onCalculateClicked()
                             }
                         },
