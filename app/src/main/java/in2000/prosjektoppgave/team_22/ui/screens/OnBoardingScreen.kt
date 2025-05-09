@@ -72,6 +72,8 @@ fun OnBoardingScreen (navController: NavController){
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.primary)) {
 
+        Spacer(modifier = Modifier.height(32.dp))
+
         //The skip-icon
         Row(
             modifier = Modifier
@@ -85,7 +87,7 @@ fun OnBoardingScreen (navController: NavController){
                 text = "Hopp over",
                 color = MaterialTheme.colorScheme.tertiary,
                 style = MaterialTheme.typography.bodyLarge.copy(
-                    fontSize = 20.sp,
+                    fontSize = 18.sp,
                 ),
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
@@ -116,8 +118,9 @@ fun OnBoardingScreen (navController: NavController){
         ){
 
             Row(
+                modifier = Modifier.padding(bottom = 32.dp),
                 horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
 
             ){
                 repeat(onBoardingPages.size){ index ->
@@ -151,6 +154,7 @@ fun OnBoardingScreen (navController: NavController){
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
+                    .padding(bottom = 32.dp)
                     .clickable {
                     if (pagerState.currentPage == pagerState.pageCount -1){
 
