@@ -26,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.ArrowDropDown
 import androidx.compose.material.icons.outlined.ArrowDropDownCircle
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Savings
@@ -94,7 +95,6 @@ fun FavoritesScreen(
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.primary),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween
         ) {
 
 
@@ -102,7 +102,7 @@ fun FavoritesScreen(
                 Column(
                     modifier = Modifier.fillMaxWidth()
                         .background(color = MaterialTheme.colorScheme.primary)
-                        .padding(10.dp),
+                        .padding(top = 72.dp),
 
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
@@ -113,23 +113,20 @@ fun FavoritesScreen(
 
                     ) {
                         Row(
-                            //modifier = Modifier.fillMaxWidth(0.5F),
-                            //contentAlignment = Alignment.CenterEnd
+
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.Center
                         ) {
                             BasicTextField(
                                 state = TextFieldState(chosenFavorite.value.savedName),
                                 modifier = Modifier
-                                    //.weight(1f)
-                                    .fillMaxWidth(0.8f)
+                                    .fillMaxWidth(0.9f)
                                     .padding(end = 2.dp)
                                     .menuAnchor(
                                     type = MenuAnchorType.PrimaryNotEditable,
                                     enabled = true
                                 )
                                     .background(Color.Transparent),
-                                    //.align(Alignment.Center),
 
                                 textStyle = TextStyle(
                                     fontSize = 28.sp,
@@ -142,7 +139,6 @@ fun FavoritesScreen(
 
                             )
 
-                            //Spacer(modifier = Modifier.padding(horizontal = 50.dp))
 
                             IconButton(
                                 onClick = {
@@ -151,9 +147,10 @@ fun FavoritesScreen(
 
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.ArrowDropDownCircle,
+                                    imageVector = Icons.Outlined.ArrowDropDown,
                                     contentDescription = "Drop-down arrow",
-                                    tint = MaterialTheme.colorScheme.onBackground
+                                    tint = MaterialTheme.colorScheme.onBackground,
+                                    modifier = Modifier.rotate(rotation)
                                 )
                             }
 
@@ -192,7 +189,7 @@ fun FavoritesScreen(
                                                 modifier = Modifier.fillMaxWidth(),
                                                 contentAlignment = Alignment.Center
                                             ) {
-                                                Text(it.savedName, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onBackground)
+                                                Text(it.savedName, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onBackground,modifier = Modifier.padding(bottom = 2.dp))
                                             }
                                         },
 
@@ -219,7 +216,7 @@ fun FavoritesScreen(
 
 
             item {
-                Spacer(Modifier.padding(16.dp))
+                Spacer(Modifier.padding(24.dp))
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -275,12 +272,14 @@ fun FavoritesScreen(
                             color = MaterialTheme.colorScheme.onBackground,
                             fontSize = 28.sp,
                             fontWeight = FontWeight.Medium,
-                            textAlign = TextAlign.Center
+                            textAlign = TextAlign.Center,
+
                         )
                     }
                 }
 
             }
+
 
             item {
                 // andre knapper
@@ -290,7 +289,7 @@ fun FavoritesScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.SpaceBetween
                 ) {
-
+                    Spacer(Modifier.padding(16.dp))
                     Button(
                         onClick = { navController.navigate("EditRoofsScreen") },
                         modifier = Modifier

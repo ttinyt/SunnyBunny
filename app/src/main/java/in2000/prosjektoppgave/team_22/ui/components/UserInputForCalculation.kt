@@ -109,13 +109,47 @@ fun UserInputForCalculation(
 
     // Show error dialog when user attempts to continue without setting areaValue
     if (showErrorDialog) {
-        NoSelectedAreaAlertDialog(onDismissRequest = { showErrorDialog = false })
+        AlertDialog(
+            onDismissRequest = { showErrorDialog = false },
+            containerColor = MaterialTheme.colorScheme.surfaceBright,
+            // Text shown to user as alert.
+            title = { Text("Du må skrive inn areal på tak før du kan gå videre",
+                color = Color.Black,
+                style = TextStyle(
+                    fontSize = 16.sp, // 👈 Change this to your desired size
+                    fontWeight = FontWeight.Medium
+                )
+            )
+        },
 
-        // Makes alert disappear if button hasn't been clicked after 10s.
-        LaunchedEffect(showErrorDialog) {
-            delay(10000)
-            showErrorDialog = false
-        }
+            confirmButton = {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.Bottom,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    // Button that can be clicked to exit alert.
+                    Button(
+                        onClick = { showErrorDialog = false },
+                        modifier = Modifier
+                            .fillMaxWidth(0.5f),
+                        shape = RoundedCornerShape(100.dp),
+                        border = BorderStroke(1.dp, Color.Black),
+                        colors = ButtonDefaults.buttonColors(containerColor = secondaryColor)
+                    ) {
+                        Text(
+                            "OK",
+                            style = TextStyle(
+                                fontSize = fontsize,
+                                fontWeight = FontWeight(500),
+                                color = MaterialTheme.colorScheme.onBackground
+                            )
+                        )
+
+                    }
+                }
+            }
+        )
     }
 
     // Show "How to use" alert to user.
@@ -289,10 +323,10 @@ fun UserInputForCalculation(
                         .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 4.dp))
                         .height(50.dp)
                         .background(color = secondaryColor, shape = RoundedCornerShape(size = 4.dp))
-                        .weight(1f)
+                        //.weight(1f)
                 ) {
                     Text(
-                        text = "Tegn inn \npå kart",
+                        text = "Tegn inn \ni kart",
                         style = TextStyle(
                             fontSize = fontsize,
                             fontWeight = FontWeight(500),

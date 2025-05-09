@@ -47,19 +47,15 @@ fun SolarPanelInfoScreen (navController: NavController){
 
     //The list with questions answered - taken from Enova.no
     val questions = listOf(
-        "Hva koster det?" to "Enovatilskuddet gir støtte til private" +
-                " husholdninger som gjennomfører klimatiltak. Dette gjelder både hjemmet ditt og fritidsboligen din. Målet" +
-                " med ordningen er å gi privatpersoner et intivativ til å gjennomføre smarte klimatiltak. " +
-                " Du kan få penger tilbake for installasjon av solcelleanlegg, vindmøller eller" +
-                "vannkraftverk i Norge, innen 12 måneder. Arbeidet må utføres av et registrert firma, med" +
-                " riktig dokumentasjon. Støtte er også tilgjengelig for el-produksjon ved nybygging som tilvalg",
-        "Lønner det seg?" to "Du kan få inntil 32.500 kroner i støtte når du begynner å produsere din egen" +
-                " elektrisitet. Selve installasjonen av anlegget gir deg 7.500 kroner i støtte. Resten av støtten" +
-                " avhenger av hvor stor kapasitet anlegget har. Du får 1250 kroner per kWp installert effekt," +
-                " opptil 20 kW. ",
-        "Kan jeg selg strøm?" to "Når solcelle-anlegget er installert og betalt, registrerer du kostnadene hos Enova. " +
-                "Legg ved alle relevante fakturaer som dokumantasjon. Dette må gjøres innen 12 måneder etter anlegget er innkjøpt" +
-                " og montert. "
+        "Hva koster det?" to "Solcellerpaneler koster typisk mellom 2000 og 4000 kroner per kvadratmeter. I tillegg kommer installasjon. "+
+        "For nøyaktige pristilbud lønner det seg å kontakte flere ulike tilbydere.",
+
+        "Lønner det seg?" to "Det er vanskelig å si om et solcelleanlegg til lønne seg eller ikke." +
+                "Typisk ser man at man kan tjene inn det man har brukt på anlegget i løpet av 15-20 år.",
+
+        "Kan jeg selg strøm?" to "Ja, du kan selge overskuddsstrøm. " +
+                "Typisk vil strømmen som er til overs automatisk selges til din strømleverandør "+
+                "og dette trekkes fra på neste strømregning. Dette kan avtales med din strømleverandør."
     )
 
     //The screen itself
