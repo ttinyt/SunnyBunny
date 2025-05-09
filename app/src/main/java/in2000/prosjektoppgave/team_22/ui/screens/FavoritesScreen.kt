@@ -26,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.ArrowDropDown
 import androidx.compose.material.icons.outlined.ArrowDropDownCircle
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Savings
@@ -99,7 +100,7 @@ fun FavoritesScreen(
                 Column(
                     modifier = Modifier.fillMaxWidth()
                         .background(color = MaterialTheme.colorScheme.primary)
-                        .padding(10.dp),
+                        .padding(top = 72.dp),
 
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
@@ -144,7 +145,7 @@ fun FavoritesScreen(
 
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.ArrowDropDownCircle,
+                                    imageVector = Icons.Outlined.ArrowDropDown,
                                     contentDescription = "Drop-down arrow",
                                     tint = MaterialTheme.colorScheme.onBackground,
                                     modifier = Modifier.rotate(rotation)
@@ -269,12 +270,14 @@ fun FavoritesScreen(
                             color = MaterialTheme.colorScheme.onBackground,
                             fontSize = 28.sp,
                             fontWeight = FontWeight.Medium,
-                            textAlign = TextAlign.Center
+                            textAlign = TextAlign.Center,
+
                         )
                     }
                 }
 
             }
+
 
             item {
                 // andre knapper
@@ -284,7 +287,7 @@ fun FavoritesScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.SpaceBetween
                 ) {
-
+                    Spacer(Modifier.padding(16.dp))
                     Button(
                         onClick = { navController.navigate("EditRoofsScreen") },
                         modifier = Modifier
