@@ -1,5 +1,6 @@
 package in2000.prosjektoppgave.team_22.ui.screens
 
+import android.Manifest
 import android.graphics.Rect
 import android.util.Log
 import android.view.ViewTreeObserver
@@ -28,6 +29,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.android.gms.maps.model.CameraPosition
+import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MapStyleOptions
 import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapProperties
@@ -41,6 +43,7 @@ import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.components.Animation
 import in2000.prosjektoppgave.team_22.ui.components.CheckMark
+import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.components.DrawPolygon
 import in2000.prosjektoppgave.team_22.ui.components.NoInternetBanner
 import in2000.prosjektoppgave.team_22.ui.components.SaveFavorite
@@ -57,14 +60,14 @@ import kotlinx.coroutines.launch
 
 
 @Composable
-fun MapScreen(modifier: Modifier) {
+fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel) {
     val context = LocalContext.current
     val googleKey = getApiKeyFromManifest(context).toString()
     val scope = rememberCoroutineScope()
 
     // ViewModels
     val mapViewModel: MapViewModel = hiltViewModel()
-    val favoritesViewModel: FavoritesViewModel = hiltViewModel()
+    //val favoritesViewModel: FavoritesViewModel = hiltViewModel()
     val sharedViewModel: MenuScreenViewModel = hiltViewModel()
 
     val cameraPositionState = rememberCameraPositionState()
@@ -83,6 +86,9 @@ fun MapScreen(modifier: Modifier) {
     var showSaveFavouriteComponent by remember { mutableStateOf(false) }
     var showDrawPolygonComponent by remember { mutableStateOf(false) }
 
+    var showConfirmationDialog by remember {mutableStateOf(false)}
+    var confirmationDialogText by remember{mutableStateOf("")}
+
     // Temporary storage for calculation results
     var estimatedPowerProduction by remember { mutableIntStateOf(0) }
     var estimatedSavedMoney by remember { mutableIntStateOf(0) }
@@ -97,6 +103,8 @@ fun MapScreen(modifier: Modifier) {
 
     //for adding panels
     val savedPanelList by favoritesViewModel.savedPanelList.collectAsState()
+    val navFromFavorites = favoritesViewModel.navFromFavorites.collectAsState()
+    val chosenFav = favoritesViewModel.chosenFavorite.collectAsState()
 
     // Permission handling
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -125,7 +133,7 @@ fun MapScreen(modifier: Modifier) {
     // Trigger permission request when needed
     LaunchedEffect(permissionRequest) {
         if (permissionRequest) {
-            permissionLauncher.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
+            permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
         }
     }
 
@@ -276,25 +284,28 @@ fun MapScreen(modifier: Modifier) {
                         hideAllOnScreenComponents()
                         showSavedMoneyComponent = true
                     },
-                    onCalculateClicked = { area, angle, azimuth, roofName: String ->
+                    onCalculateClicked = {
                         /* mapViewModel.getYearlyAvgPrice(
                             priceZone = "NO1",
                             year = "2024"
                         ) { energyPrice -> */
-                            mapViewModel.calculateYearlyEnergyProduction(
-                                latitude = it.latLng.latitude,
-                                longitude = it.latLng.longitude,
-                                angle = angle,
-                                area = area,
-                                azimuth = azimuth
-                            ) { result ->
-                                estimatedPowerProduction = result.toInt()
-                                estimatedSavedMoney = (result * 1.5).toInt() // EGENTLIG energyprice istedenfor 1.5, vil ikke bli banned
-                                hideAllOnScreenComponents()
-                                showSavedMoneyComponent = true
-                                keyboardController?.hide()
-                            }
+                        mapViewModel.calculateYearlyEnergyProductionAllPanels(
+                            panels = savedPanelList,
+                            longitude = it.latLng.longitude,
+                            latitude = it.latLng.latitude
+                        ) {
+                            result ->
+                            estimatedPowerProduction = result.toInt()
+                            estimatedSavedMoney = (result * 1.5).toInt() // EGENTLIG energyprice (the avg) istedenfor 1.5, vil ikke bli banned
+                            hideAllOnScreenComponents()
+                            showSavedMoneyComponent = true
+                            keyboardController?.hide()
+                        }
 
+
+
+                    },
+                    addRoofButtonClicked = { area: Double, angle: Double, azimuth: Double, roofName: String ->
                         favoritesViewModel.addPanelToFavorite(
                             SavedPanel(
                                 id = (savedPanelList.size).toString(),
@@ -306,8 +317,12 @@ fun MapScreen(modifier: Modifier) {
                             )
                         )
 
-                        //}
-
+                        confirmationDialogText = "Tak lagt til."
+                        showConfirmationDialog = true
+                        hideAllOnScreenComponents()
+                        if (!navFromFavorites.value) {
+                            showUserInputForCalculationComponent = true
+                        }
 
                     }
                 )
@@ -381,12 +396,26 @@ fun MapScreen(modifier: Modifier) {
                             panels = savedPanelList
                         )
                         favoritesViewModel.addFavorite(saveFavorite)
-                        //?
                         favoritesViewModel.resetPanelList()
                         hideAllOnScreenComponents()
                     }
                 )
             }
+        }
+
+        if (showConfirmationDialog) {
+            ConfirmationDialog(text = confirmationDialogText, onDismissRequest = {showConfirmationDialog = false})
+        }
+
+        if (navFromFavorites.value) {
+            Log.i("CRONK", "hell yeah?")
+            val coords = LatLng(chosenFav.value.latitude, chosenFav.value.longitude)
+            mapViewModel.updateSelectedLocation(coords)
+            cameraPositionState.position =
+                CameraPosition.fromLatLngZoom(coords, 15f)
+            showUserInputForCalculationComponent = true
+            favoritesViewModel.flipNavFlag()
+
         }
     }
 }

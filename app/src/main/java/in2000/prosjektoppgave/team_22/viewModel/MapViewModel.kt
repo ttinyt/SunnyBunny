@@ -16,6 +16,7 @@ import com.google.maps.android.compose.CameraPositionState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import in2000.prosjektoppgave.team_22.data.MasterRepository
+import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.components.getElevation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -167,32 +168,42 @@ class MapViewModel @Inject constructor(
         }
     }
 
+   fun calculateYearlyEnergyProductionAllPanels(
+        panels: MutableList<SavedPanel>,
+        longitude: Double,
+        latitude: Double,
+        onResult: (Double) -> Unit
+   ) {
+
+       viewModelScope.launch {
+           val result = masterRepository.calculateYearlyEnergyProductionAllPanels(
+               panels = panels, longitude = longitude, latitude = latitude
+           )
+           onResult(result)
+       }
+   }
+
     // Calculate yearly energy production for solar panels
+    /*
     fun calculateYearlyEnergyProduction(
         latitude: Double,
         longitude: Double,
-        angle: Double,
-        area: Double,
-        azimuth: Double,
-        onResult: (Double) -> Unit
+        panel: SavedPanel
     ) {
         viewModelScope.launch(Dispatchers.IO) {
-            if (!initialized.value) {
-                initializeIfNeeded()
+            if (!initialized.value) initializeIfNeeded()
                 // optionally wait until _initialized flips true, or just proceed
-            }
 
-            val result = masterRepository.getYearlyEnergyProduction(
+           panel.yearlyPower = masterRepository.getYearlyEnergyProduction(
                 latitude = latitude,
                 longitude = longitude,
-                angle = angle,
-                areal = area,
-                azimuth = azimuth
+                angle = panel.angle,
+                areal = panel.area,
+                azimuth = panel.direction
             )
-            Log.d("MapViewModel", "Yearly energy production: $result")
-            onResult(result)
         }
     }
+    */
 
     // Get average energy price for given parameters
     fun getYearlyAvgPrice(
