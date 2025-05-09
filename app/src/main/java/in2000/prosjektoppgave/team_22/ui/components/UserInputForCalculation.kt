@@ -28,6 +28,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Help
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -111,12 +112,12 @@ fun UserInputForCalculation(
     if (showErrorDialog) {
         AlertDialog(
             onDismissRequest = { showErrorDialog = false },
-            containerColor = MaterialTheme.colorScheme.surfaceBright,
+            containerColor = MaterialTheme.colorScheme.background,
             // Text shown to user as alert.
-            title = { Text("Du må skrive inn areal på tak før du kan gå videre",
-                color = Color.Black,
+            title = { Text("Du må skrive inn areal på takflate før du kan gå videre",
+                color = MaterialTheme.colorScheme.onBackground,
                 style = TextStyle(
-                    fontSize = 16.sp, // 👈 Change this to your desired size
+                    fontSize = 16.sp,
                     fontWeight = FontWeight.Medium
                 )
             )
@@ -134,7 +135,7 @@ fun UserInputForCalculation(
                         modifier = Modifier
                             .fillMaxWidth(0.5f),
                         shape = RoundedCornerShape(100.dp),
-                        border = BorderStroke(1.dp, Color.Black),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground),
                         colors = ButtonDefaults.buttonColors(containerColor = secondaryColor)
                     ) {
                         Text(

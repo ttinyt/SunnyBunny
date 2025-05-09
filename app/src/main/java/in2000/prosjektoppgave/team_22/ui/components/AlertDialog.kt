@@ -1,5 +1,6 @@
 package in2000.prosjektoppgave.team_22.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +19,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -28,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 // Component for showing error when user has not selected any area for roof.
-@OptIn(ExperimentalMaterial3Api::class)
+/*@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NoSelectedAreaAlertDialog(onDismissRequest: () -> Unit) {
     BasicAlertDialog(
@@ -87,6 +89,8 @@ fun NoSelectedAreaAlertDialog(onDismissRequest: () -> Unit) {
     }
 }
 
+ */
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HowToUseAlert(onDismissRequest: () -> Unit) {
@@ -109,8 +113,8 @@ fun HowToUseAlert(onDismissRequest: () -> Unit) {
             ) {
                 // Title
                 Text(
-                    text = "Hvordan bruke",
-                    style = MaterialTheme.typography.headlineMedium,
+                    text = "Hvordan bruke?",
+                    style = MaterialTheme.typography.headlineSmall,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(bottom = 16.dp)
                 )
@@ -119,13 +123,13 @@ fun HowToUseAlert(onDismissRequest: () -> Unit) {
                 val textLines = listOf(
                     buildAnnotatedString {
                         append("Legg til informasjon om én takflate der du ønsker å installere panel. Dersom du ønsker å legge til "+
-                                "flere takflater på samme tomt, bruk \"Legg til Tak\"-knappen etter at du har lagt til denne takflate.")
+                                "flere takflater på samme tomt, bruk \"Legg til tak\"-knappen etter at du har lagt til denne takflate.")
                     },
                     buildAnnotatedString {
                         withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
                             append("1. Areal: ")
                         }
-                        append("Skriv inn areal for ønsket størrelse på panel. Er du usikker kan du trykke \"Tegn inn på kartet\"")
+                        append("Skriv inn arealet på takflaten. Er du usikker kan du trykke \"Tegn inn i kart\"")
                     },
                     buildAnnotatedString {
                         withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
@@ -137,7 +141,7 @@ fun HowToUseAlert(onDismissRequest: () -> Unit) {
                         withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
                             append("3. Himmelretning: ")
                         }
-                        append("Hvilken retning peker taket? Det mest ideelle er stort sett tak som peker sørover.")
+                        append("Hvilken retning peker taket? Det mest ideelle er stort sett tak som peker sydover.")
                     }
                 )
 
@@ -145,8 +149,10 @@ fun HowToUseAlert(onDismissRequest: () -> Unit) {
                 for (line in textLines) {
                     Text(
                         text = line,
-                        style = MaterialTheme.typography.titleMedium,
+                        fontSize = 14.sp,
+                        //style = MaterialTheme.typography.titleMedium,
                         textAlign = TextAlign.Center,
+                        lineHeight = 24.sp,
                         modifier = Modifier.padding(bottom = 16.dp)
                     )
                 }

@@ -71,8 +71,7 @@ private val DarkColorScheme = darkColorScheme(
     surfaceBright = Warning
     )
 // Egne farger fra Figma
-    inverseSurface = HyperlinkDark,
-)
+
 // Colors matching design in Figma
 private val LightColorScheme = lightColorScheme(
     primary = Primary, // Main color
@@ -94,7 +93,6 @@ private val LightColorScheme = lightColorScheme(
     onBackground = Color(0xFF1C1B1F),
     onSurface = Color(0xFF1C1B1F),
     */
-    inverseSurface = Hyperlink
 )
 
 @Composable
