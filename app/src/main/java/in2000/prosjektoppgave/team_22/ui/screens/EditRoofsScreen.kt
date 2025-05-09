@@ -310,11 +310,14 @@ fun EditRoofsScreen(
                 modifier = Modifier
                     .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 5.dp))
                     .background(color = MaterialTheme.colorScheme.secondary, shape = RoundedCornerShape(5.dp)),
-                onClick = {},
+                onClick = {
+                    viewModel.flipNavFlag()
+                    navController.navigate("MapScreen")
+                },
             ) {
                 Icon(
                     imageVector = Icons.Outlined.AddCircle,
-                    contentDescription = "Edit",
+                    contentDescription = "Add New Roof",
                     tint = Color.Black
                 )
             }

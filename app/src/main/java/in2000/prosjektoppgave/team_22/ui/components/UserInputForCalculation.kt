@@ -68,8 +68,9 @@ fun UserInputForCalculation(
     onBackClick: () -> Unit,
     onCloseComponentClick: () -> Unit,
     onDrawOnMapClicked: () -> Unit,
+    addRoofButtonClicked: (Double, Double, Double, String) -> Unit,
     updateBooleanValues: () -> Unit,
-    onCalculateClicked: (Double, Double, Double, String) -> Unit
+    onCalculateClicked: () -> Unit
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     var roofName by remember { mutableStateOf("Navn på tak") }
@@ -166,7 +167,10 @@ fun UserInputForCalculation(
                     indication = null,
                     interactionSource = remember { MutableInteractionSource() }
                 )
-                .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
+                .background(
+                    color = MaterialTheme.colorScheme.background,
+                    shape = RoundedCornerShape(size = 28.dp)
+                )
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
             verticalArrangement = Arrangement.SpaceEvenly,
@@ -289,7 +293,11 @@ fun UserInputForCalculation(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
                     modifier = Modifier
-                        .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 4.dp))
+                        .border(
+                            width = 1.dp,
+                            color = BorderColor,
+                            shape = RoundedCornerShape(size = 4.dp)
+                        )
                         .height(50.dp)
                         .background(color = secondaryColor, shape = RoundedCornerShape(size = 4.dp))
                         .weight(1f)
@@ -478,7 +486,23 @@ fun UserInputForCalculation(
                 // Button for adding panel
                 Button(
                     onClick = {
-                        // Adds panel to list of panels.
+                        val areaValue = area.toDoubleOrNull() ?: 0.0
+                        if (areaValue == 0.0) {
+                            // areaValue has not been changed. Shows warning to user.
+                            showErrorDialog = true
+                        } else {
+                            //updateBooleanValues()
+                            val angleValue = angle?.toDouble() ?: 0.0
+                            val azimuthValue = direction?.toDouble() ?: 0.0
+                            addRoofButtonClicked(areaValue, angleValue, azimuthValue, roofName)
+
+                            roofName = "Navn på tak"
+                            area = initialArea.ifEmpty { "Areal" }
+                            angle = 45f
+                            direction = 180f
+                            directionText = "(Syd)"
+
+                        }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
                     modifier = Modifier
@@ -510,16 +534,13 @@ fun UserInputForCalculation(
                         onClick = {
                             val areaValue = area.toDoubleOrNull() ?: 0.0
 
-                            // Checks if areaValue has been changed.
+                            // Checks if there are any roofs added
                             if (areaValue == 0.0) {
                                 // areaValue has not been changed. Shows warning to user.
                                 showErrorDialog = true
                             } else {
                                 // areaValue   has been changed. Can proceed!
-                                updateBooleanValues()
-                                val angleValue = angle?.toDouble() ?: 0.0
-                                val azimuthValue = direction?.toDouble() ?: 0.0
-                                onCalculateClicked(areaValue, angleValue, azimuthValue, roofName)
+                                onCalculateClicked()
                             }
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
@@ -558,6 +579,7 @@ fun UserInputForCalculationPreview() {
         onCloseComponentClick = {},
         onDrawOnMapClicked = {},
         updateBooleanValues = {},
-        onCalculateClicked = { _, _, _, _ -> }
+        onCalculateClicked = {},
+        addRoofButtonClicked = {_, _, _, _ ->}
     )
 }

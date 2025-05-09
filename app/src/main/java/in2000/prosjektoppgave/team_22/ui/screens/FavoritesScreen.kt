@@ -142,7 +142,6 @@ fun FavoritesScreen(
                             IconButton(
                                 onClick = {
                                     isExpanded = !isExpanded
-
                                 },
 
                             ) {
@@ -404,76 +403,3 @@ fun FavoritesScreen(
         ConfirmationDialog(onDismissRequest = { openConfirmationDialog.value = false }, text = "Favoritt slettet.")
     }
 }
-
-@Composable
-fun DeleteDialog(
-    onDismissRequest: () -> Unit,
-    onConfirmation: () -> Unit,
-    dialogTitle: String,
-    dialogText: String,
-) {
-
-    AlertDialog(
-        icon = {
-            Icon(
-                imageVector = Icons.Default.Info,
-                contentDescription = "Deletion",
-                tint = Color.Black
-            )
-        },
-        title = {
-            Text(dialogTitle)
-        },
-        text = {
-            Text(dialogText)
-        },
-        onDismissRequest = {
-            onDismissRequest()
-        },
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    onConfirmation()
-                }
-            ) {
-                Text("Slett", color = Color.Red)
-            }
-        },
-        dismissButton = {
-            TextButton(
-                onClick = {
-                    onDismissRequest()
-                }
-            ) {
-                Text("Avbryt", color = Color.Black)
-            }
-        }
-    )
-}
-
-@Composable
-fun ConfirmationDialog(onDismissRequest: () -> Unit) {
-    Dialog(onDismissRequest = { onDismissRequest() }) {
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(200.dp)
-                .padding(16.dp),
-            shape = RoundedCornerShape(16.dp),
-        ) {
-            Text(
-                text = "Favoritt slettet.",
-                modifier = Modifier
-                    .fillMaxSize()
-                    .wrapContentSize(Alignment.Center),
-                textAlign = TextAlign.Center,
-            )
-        }
-    }
-}
-
-//@Preview
-//@Composable
-//fun FavoriteScreenPreview() {
-//    FavoritesScreen(modifier = Modifier)
-//}
