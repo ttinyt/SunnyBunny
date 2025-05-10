@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,6 +25,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.Help
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.AlertDialog
@@ -35,7 +37,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -59,9 +60,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
+import in2000.prosjektoppgave.team_22.ui.theme.CustomPadding
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 import kotlinx.coroutines.delay
-import timber.log.Timber
 
 @Composable
 fun UserInputForCalculation(
@@ -69,8 +70,9 @@ fun UserInputForCalculation(
     onBackClick: () -> Unit,
     onCloseComponentClick: () -> Unit,
     onDrawOnMapClicked: () -> Unit,
+    addRoofButtonClicked: (Double, Double, Double, String) -> Unit,
     updateBooleanValues: () -> Unit,
-    onCalculateClicked: (Double, Double, Double) -> Unit
+    onCalculateClicked: () -> Unit
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     var roofName by remember { mutableStateOf("Navn på tak") }
@@ -79,8 +81,9 @@ fun UserInputForCalculation(
     var direction by remember { mutableStateOf<Float?>(180f) }
     var directionText by remember { mutableStateOf("(Syd)") }
 
-    // Variables used for error message when user attempts to continue without setting areaValue.
-    var showErrorDialog by remember { mutableStateOf(false) }
+    // Variables used on-screen altert to user.
+    var showErrorDialog by remember { mutableStateOf(false) } // When user attempts to continue without setting areaValue.
+    var showHelpDialog by remember { mutableStateOf(false) }
 
     // Font sizes used in this component
     val fontsize = 14.sp
@@ -109,8 +112,17 @@ fun UserInputForCalculation(
     if (showErrorDialog) {
         AlertDialog(
             onDismissRequest = { showErrorDialog = false },
+            containerColor = MaterialTheme.colorScheme.background,
             // Text shown to user as alert.
-            title = { Text("Du må skrive inn areal på tak før du kan gå videre") },
+            title = { Text("Du må skrive inn areal på takflate før du kan gå videre",
+                color = MaterialTheme.colorScheme.onBackground,
+                style = TextStyle(
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            )
+        },
+
             confirmButton = {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
@@ -118,16 +130,13 @@ fun UserInputForCalculation(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     // Button that can be clicked to exit alert.
-                    TextButton(
+                    Button(
                         onClick = { showErrorDialog = false },
                         modifier = Modifier
-                            .background(secondaryColor, shape = RoundedCornerShape(100.dp))
-                            .border(
-                                width = 1.dp,
-                                color = MaterialTheme.colorScheme.onBackground,
-                                shape = RoundedCornerShape(100.dp)
-                            ),
-                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onBackground)
+                            .fillMaxWidth(0.5f),
+                        shape = RoundedCornerShape(100.dp),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground),
+                        colors = ButtonDefaults.buttonColors(containerColor = secondaryColor)
                     ) {
                         Text(
                             "OK",
@@ -137,16 +146,16 @@ fun UserInputForCalculation(
                                 color = MaterialTheme.colorScheme.onBackground
                             )
                         )
+
                     }
                 }
             }
         )
+    }
 
-        // Makes alert disappear if button hasn't been clicked after 10s.
-        LaunchedEffect(showErrorDialog) {
-            delay(10000)
-            showErrorDialog = false
-        }
+    // Show "How to use" alert to user.
+    if (showHelpDialog) {
+        HowToUseAlert(onDismissRequest = { showHelpDialog = false })
     }
 
     // Box for all content of component
@@ -169,17 +178,30 @@ fun UserInputForCalculation(
                 )
                 .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
-                .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
+                .padding(
+                    start = CustomPadding.paddings.start,
+                    top = CustomPadding.paddings.top,
+                    end = CustomPadding.paddings.end,
+                    bottom = CustomPadding.paddings.bottom),
             verticalArrangement = Arrangement.SpaceEvenly,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Row for back-icon and close-icon
+            // Row for back-icon, help-icon and close-icon
             Row {
                 IconButton(onClick = { onBackClick() }) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "BackArrow",
                         tint = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+                Spacer(Modifier.weight(1f))
+                IconButton(onClick = { showHelpDialog = true }) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Outlined.Help,
+                        contentDescription = "Help",
+                        tint = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.size(32.dp)
                     )
                 }
                 Spacer(Modifier.weight(1f))
@@ -302,10 +324,10 @@ fun UserInputForCalculation(
                         .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 4.dp))
                         .height(50.dp)
                         .background(color = secondaryColor, shape = RoundedCornerShape(size = 4.dp))
-                        .weight(1f)
+                        //.weight(1f)
                 ) {
                     Text(
-                        text = "Tegn inn \npå kart",
+                        text = "Tegn inn \ni kart",
                         style = TextStyle(
                             fontSize = fontsize,
                             fontWeight = FontWeight(500),
@@ -488,7 +510,23 @@ fun UserInputForCalculation(
                 // Button for adding panel
                 Button(
                     onClick = {
-                        // Adds panel to list of panels.
+                        val areaValue = area.toDoubleOrNull() ?: 0.0
+                        if (areaValue == 0.0) {
+                            // areaValue has not been changed. Shows warning to user.
+                            showErrorDialog = true
+                        } else {
+                            //updateBooleanValues()
+                            val angleValue = angle?.toDouble() ?: 0.0
+                            val azimuthValue = direction?.toDouble() ?: 0.0
+                            addRoofButtonClicked(areaValue, angleValue, azimuthValue, roofName)
+
+                            roofName = "Navn på tak"
+                            area = initialArea.ifEmpty { "Areal" }
+                            angle = 45f
+                            direction = 180f
+                            directionText = "(Syd)"
+
+                        }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
                     modifier = Modifier
@@ -520,16 +558,14 @@ fun UserInputForCalculation(
                         onClick = {
                             val areaValue = area.toDoubleOrNull() ?: 0.0
 
-                            // Checks if areaValue has been changed.
+                            // Checks if there are any roofs added
                             if (areaValue == 0.0) {
                                 // areaValue has not been changed. Shows warning to user.
                                 showErrorDialog = true
                             } else {
-                                // areaValue has been changed. Can proceed!
+                                // areaValue   has been changed. Can proceed!
                                 updateBooleanValues()
-                                val angleValue = angle?.toDouble() ?: 0.0
-                                val azimuthValue = direction?.toDouble() ?: 0.0
-                                onCalculateClicked(areaValue, angleValue, azimuthValue)
+                                onCalculateClicked()
                             }
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
@@ -568,6 +604,7 @@ fun UserInputForCalculationPreview() {
         onCloseComponentClick = {},
         onDrawOnMapClicked = {},
         updateBooleanValues = {},
-        onCalculateClicked = { _, _, _ -> }
+        onCalculateClicked = {},
+        addRoofButtonClicked = {_, _, _, _ ->}
     )
 }

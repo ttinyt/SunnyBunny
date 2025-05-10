@@ -42,6 +42,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
+import in2000.prosjektoppgave.team_22.ui.theme.CustomPadding
 
 @Composable
 fun ShowSavedMoney(
@@ -68,8 +69,12 @@ fun ShowSavedMoney(
                     interactionSource = remember { MutableInteractionSource() }
                 )
                 .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
-                .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(28.dp))
-                .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
+                .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
+                .padding(
+                    start = CustomPadding.paddings.start,
+                    top = CustomPadding.paddings.top,
+                    end = CustomPadding.paddings.end,
+                    bottom = CustomPadding.paddings.bottom),
             verticalArrangement = Arrangement.SpaceEvenly,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {

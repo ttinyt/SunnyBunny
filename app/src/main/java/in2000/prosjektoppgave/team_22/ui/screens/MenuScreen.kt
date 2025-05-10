@@ -129,6 +129,17 @@ fun MenuScreen (navController: NavController) {
                         color = MaterialTheme.colorScheme.onBackground
                     )
                 }
+                item { SettingsItem(
+                    Icons.Outlined.Info, "Onboarding",
+                    onClick = {navController.navigate("OnBoardingScreen")}
+                ) }
+                item {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                }
                 item { DarkModeItem(isDarkMode, onDarkModeToggle = { viewModel.toggleDarkMode() }) }
             }
         }

@@ -10,6 +10,7 @@ val TextLight = Color(0xFF000000)
 val BottomBarLight = Color(0xFFFDF3D0)
 val InfoText = Color.DarkGray
 val Hyperlink = Color.Blue
+val Warning = Color(0xFFFFF2B3)
 
 //Dark colors
 val TextDark = Color(0xFFF5F5F5)

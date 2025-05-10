@@ -24,8 +24,16 @@ class FavoritesViewModel @Inject constructor (
     private val _chosenFavorite = MutableStateFlow(SavedFavorite(savedName = ""))
     val chosenFavorite = _chosenFavorite.asStateFlow()
 
+    private val _savedPanelList = MutableStateFlow<MutableList<SavedPanel>>(mutableListOf())
+    val savedPanelList = _savedPanelList.asStateFlow()
+
+    //for EditRoofScreen
     private val _chosenRoof = MutableStateFlow(SavedPanel())
     val chosenRoof = _chosenRoof.asStateFlow()
+
+    //for å legge til tak
+    private val _navigatedFromFavorites = MutableStateFlow(false)
+    val navFromFavorites = _navigatedFromFavorites.asStateFlow()
 
 //Testing purposes
     private val panelliste : List<SavedPanel>  = listOf(
@@ -47,6 +55,25 @@ class FavoritesViewModel @Inject constructor (
         }
     }
 
+    fun flipNavFlag() {
+        _navigatedFromFavorites.value = !_navigatedFromFavorites.value
+    }
+
+    fun addPanelToFavorite(panel: SavedPanel) {
+        _savedPanelList.value.add(panel)
+
+        if (_navigatedFromFavorites.value) {
+            _chosenFavorite.value.panels.add(panel)
+            editFavorite(chosenFavorite.value)
+        }
+    }
+
+    //for new address
+    fun resetPanelList() {
+        _savedPanelList.value = mutableListOf()
+    }
+
+
     fun selectRoof(panel: SavedPanel) {
         viewModelScope.launch {
             _chosenRoof.value = panel
@@ -61,7 +88,7 @@ class FavoritesViewModel @Inject constructor (
         }
     }
 
-    private fun getAllAddresses() {
+    fun getAllAddresses() {
         //handle empty
         viewModelScope.launch {
             _allFavorites.value = repository.getAllAddresses()

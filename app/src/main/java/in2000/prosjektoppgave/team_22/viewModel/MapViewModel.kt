@@ -16,6 +16,7 @@ import com.google.maps.android.compose.CameraPositionState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import in2000.prosjektoppgave.team_22.data.MasterRepository
+import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.components.getElevation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -168,30 +169,27 @@ class MapViewModel @Inject constructor(
     }
 
     // Calculate yearly energy production for solar panels
-    fun calculateYearlyEnergyProduction(
-        latitude: Double,
+    fun calculateYearlyEnergyProductionAllPanels(
+        panels: MutableList<SavedPanel>,
         longitude: Double,
-        angle: Double,
-        area: Double,
-        azimuth: Double,
+        latitude: Double,
         onResult: (Double) -> Unit
-    ) {
-        viewModelScope.launch(Dispatchers.IO) {
-            if (!initialized.value) {
-                initializeIfNeeded()
-                // optionally wait until _initialized flips true, or just proceed
-            }
+   ) {
 
-            val result = masterRepository.getYearlyEnergyProduction(
-                latitude = latitude,
-                longitude = longitude,
-                angle = angle,
-                areal = area,
-                azimuth = azimuth
-            )
-            onResult(result)
+       viewModelScope.launch(Dispatchers.IO) {
+           if (!initialized.value) {
+               initializeIfNeeded()
+               // optionally wait until _initialized flips true, or just proceed
+           }
+    
+           val result = masterRepository.calculateYearlyEnergyProductionAllPanels(
+                   panels = panels, longitude = longitude, latitude = latitude
+               )
+               onResult(result)
+           }
         }
-    }
+
+   
 
     // Get average energy price for given parameters
     fun getYearlyAvgPrice(

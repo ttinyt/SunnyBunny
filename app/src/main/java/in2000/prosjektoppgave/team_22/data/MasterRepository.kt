@@ -7,6 +7,7 @@ import in2000.prosjektoppgave.team_22.data.photovoltaic.MonthlyIrradiationReposi
 import in2000.prosjektoppgave.team_22.data.energyCalculations.EnergyCalculationRepository
 import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.EnergyPriceRepository
 import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.MonthlyAvgPerYear
+import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 
 class MasterRepository {
     private val climateRepository = ClimateRepository()
@@ -32,30 +33,43 @@ class MasterRepository {
         return powerZoneLocator.findZone(latitude, longitude)
     }
 
+    suspend fun calculateYearlyEnergyProductionAllPanels(
+        panels: MutableList<SavedPanel>,
+        longitude: Double,
+        latitude: Double): Double = panels.sumOf { panel ->
+        getYearlyEnergyProduction(
+            latitude  = latitude,
+            longitude = longitude,
+            panel = panel
+        )
+    }
+
+    //alt version
     suspend fun getYearlyEnergyProduction(
         latitude: Double,
         longitude: Double,
         //elevation: Double,
-        angle: Double, //=slope
-        areal: Double,
-        azimuth: Double// Area in m²
+        panel: SavedPanel
     ): Double {
-
-        return energyCalculationRepository.yearlyEnergyOutput(
+        val energyCalculationRoof = energyCalculationRepository.yearlyEnergyOutput(
             latitude,
             longitude,
             elevation = 80.0,
             startyear = 2018,
             endyear = 2023,
             selectrad = 1,
-            angle,
+            panel.angle,
             d2g = 1,
             peakPowerWp = 400.0,
             systemEfficiency = 0.85,
-            areal,
-            azimuth
+            panel.area,
+            panel.direction
         )
+        panel.yearlyPower = energyCalculationRoof
+        return energyCalculationRoof
     }
+
+
     suspend fun getAvgEnergyPrice(
         priceZone: String,
         year: String

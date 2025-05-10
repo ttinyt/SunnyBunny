@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
+import in2000.prosjektoppgave.team_22.ui.theme.CustomPadding
 
 @Composable
 fun UseAddress(
@@ -64,7 +65,11 @@ fun UseAddress(
                 )
                 .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
-                .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 32.dp),
+                .padding(
+                    start = CustomPadding.paddings.start,
+                    top = CustomPadding.paddings.top,
+                    end = CustomPadding.paddings.end,
+                    bottom = CustomPadding.paddings.bottom),
             verticalArrangement = Arrangement.spacedBy(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {

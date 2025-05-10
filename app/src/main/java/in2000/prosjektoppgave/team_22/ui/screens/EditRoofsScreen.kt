@@ -99,7 +99,6 @@ fun EditRoofsScreen(
                 savedFavoriteName = chosenFavorite.value.savedName
             },
         horizontalAlignment = Alignment.CenterHorizontally,
-        //verticalArrangement = Arrangement.SpaceBetween
 
     ) {
 
@@ -215,7 +214,7 @@ fun EditRoofsScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
 
-                            Text(it.id,
+                            Text(it.name,
                                 modifier = Modifier
                                     .weight(1f)
                                     .padding(start = 12.dp),
@@ -311,11 +310,14 @@ fun EditRoofsScreen(
                 modifier = Modifier
                     .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 5.dp))
                     .background(color = MaterialTheme.colorScheme.secondary, shape = RoundedCornerShape(5.dp)),
-                onClick = {},
+                onClick = {
+                    viewModel.flipNavFlag()
+                    navController.navigate("MapScreen")
+                },
             ) {
                 Icon(
                     imageVector = Icons.Outlined.AddCircle,
-                    contentDescription = "Edit",
+                    contentDescription = "Add New Roof",
                     tint = MaterialTheme.colorScheme.onBackground
                 )
             }
@@ -341,7 +343,7 @@ fun EditRoofsScreen(
                 openConfirmationDialog.value = true
 
             },
-            dialogTitle = "Slett \"${chosenRoof.value.id}\"",
+            dialogTitle = "Slett \"${chosenRoof.value.name}\"",
             dialogText = "Er du sikker på at du vil slette denne takoverflaten?"
         )
     }

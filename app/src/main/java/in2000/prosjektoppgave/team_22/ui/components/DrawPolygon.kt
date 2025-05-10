@@ -107,12 +107,13 @@ fun DrawPolygon(
                 .align(Alignment.TopCenter),
             shape = RoundedCornerShape(8.dp),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.background
+                containerColor = MaterialTheme.colorScheme.tertiary,
+                contentColor = Color.Black
             )
         ) {
             Row(
                 modifier = Modifier
-                    .padding(top = 5.dp, bottom = 5.dp),
+                    .padding(top = 8.dp, bottom = 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -126,7 +127,7 @@ fun DrawPolygon(
                     modifier = Modifier.padding(end = 15.dp),
                     imageVector = Icons.Outlined.TouchApp,
                     contentDescription = "TouchApp",
-                    tint = MaterialTheme.colorScheme.onBackground
+                    tint = Color.Black
                 )
             }
         }
@@ -252,7 +253,7 @@ fun DrawPolygon(
                         .height(48.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = if (polygonPoints.size >= 3)
-                            Color(0xFFCEFF7F) // Light green
+                            Color(0xFFCEFF7F)// Light green
                         else
                             MaterialTheme.colorScheme.secondary
                     )

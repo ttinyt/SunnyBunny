@@ -39,7 +39,8 @@ fun Navigation(
                 OnBoardingScreen(navController)
             }
             composable("MapScreen") {
-                MapScreen(modifier)
+                val viewModel: FavoritesViewModel = hiltViewModel(viewModelStoreOwner)
+                MapScreen(modifier, viewModel)
             }
             composable("MenuScreen") {
                 MenuScreen(navController)

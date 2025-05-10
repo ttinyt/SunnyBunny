@@ -49,8 +49,8 @@ fun ElectricitySubsidyScreen (navController: NavController){
     val questions = listOf(
         "Kan jeg få støtte?" to "Enovatilskuddet gir støtte til private" +
                 " husholdninger som gjennomfører klimatiltak. Dette gjelder både hjemmet ditt og fritidsboligen din. Målet" +
-                " med ordningen er å gi privatpersoner et intivativ til å gjennomføre smarte klimatiltak. " +
-                " Du kan få penger tilbake for installasjon av solcelleanlegg, vindmøller eller" +
+                " med ordningen er å gi privatpersoner et intivativ til å gjennomføre smarte klimatiltak.\n" +
+                "\nDu kan få penger tilbake for installasjon av solcelleanlegg, vindmøller eller" +
                 "vannkraftverk i Norge, innen 12 måneder. Arbeidet må utføres av et registrert firma, med" +
                 " riktig dokumentasjon. Støtte er også tilgjengelig for el-produksjon ved nybygging som tilvalg",
         "Hva får jeg i støtte?" to "Du kan få inntil 32.500 kroner i støtte når du begynner å produsere din egen" +

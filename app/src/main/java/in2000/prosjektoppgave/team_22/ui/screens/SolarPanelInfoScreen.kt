@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -43,40 +44,39 @@ import androidx.navigation.NavController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SolarPanelInfoScreen (navController: NavController){
+fun SolarPanelInfoScreen (navController: NavController) {
 
     //The list with questions answered - taken from Enova.no
     val questions = listOf(
-        "Hva koster det?" to "Enovatilskuddet gir støtte til private" +
-                " husholdninger som gjennomfører klimatiltak. Dette gjelder både hjemmet ditt og fritidsboligen din. Målet" +
-                " med ordningen er å gi privatpersoner et intivativ til å gjennomføre smarte klimatiltak. " +
-                " Du kan få penger tilbake for installasjon av solcelleanlegg, vindmøller eller" +
-                "vannkraftverk i Norge, innen 12 måneder. Arbeidet må utføres av et registrert firma, med" +
-                " riktig dokumentasjon. Støtte er også tilgjengelig for el-produksjon ved nybygging som tilvalg",
-        "Lønner det seg?" to "Du kan få inntil 32.500 kroner i støtte når du begynner å produsere din egen" +
-                " elektrisitet. Selve installasjonen av anlegget gir deg 7.500 kroner i støtte. Resten av støtten" +
-                " avhenger av hvor stor kapasitet anlegget har. Du får 1250 kroner per kWp installert effekt," +
-                " opptil 20 kW. ",
-        "Kan jeg selg strøm?" to "Når solcelle-anlegget er installert og betalt, registrerer du kostnadene hos Enova. " +
-                "Legg ved alle relevante fakturaer som dokumantasjon. Dette må gjøres innen 12 måneder etter anlegget er innkjøpt" +
-                " og montert. "
+        "Hva koster det?" to "Solcellerpaneler koster typisk mellom 2000 og 4000 kroner per kvadratmeter. I tillegg kommer installasjon. " +
+                "For nøyaktige pristilbud lønner det seg å kontakte flere ulike tilbydere.",
+
+        "Lønner det seg?" to "Det er vanskelig å si om et solcelleanlegg til lønne seg eller ikke." +
+                "Typisk ser man at man kan tjene inn det man har brukt på anlegget i løpet av 15-20 år.",
+
+        "Kan jeg selg strøm?" to "Ja, du kan selge overskuddsstrøm. " +
+                "Typisk vil strømmen som er til overs automatisk selges til din strømleverandør " +
+                "og dette trekkes fra på neste strømregning. Dette kan avtales med din strømleverandør.",
+
+        "Solceller om vinteren" to "Solceller vil ikke nødvendigvis fungere like godt om vinteren som om sommeren.",
+
+        "Solceller og miljø" to "Solceller er en ren energikilde som ikke produserer noen utslipp.",
+
+        "Solkonto" to "Opprett solkonto hos din strømleverandør"
     )
 
-    //The screen itself
-    Column (
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .background(color = MaterialTheme.colorScheme.primary),
         horizontalAlignment = Alignment.CenterHorizontally
-    ){
-
+    ) {
         LargeTopAppBar(
             title = {
                 Box(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center
-                )
-                {
+                ) {
                     Text(
                         text = "Om solceller",
                         style = MaterialTheme.typography.headlineLarge,
@@ -85,7 +85,7 @@ fun SolarPanelInfoScreen (navController: NavController){
                 }
             },
             navigationIcon = {
-                IconButton( onClick = {navController.navigate("MenuScreen")} ) {
+                IconButton(onClick = { navController.navigate("MenuScreen") }) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "Back Arrow",
@@ -96,27 +96,23 @@ fun SolarPanelInfoScreen (navController: NavController){
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
         )
 
-
         Spacer(modifier = Modifier.padding(16.dp))
 
-        //Column with the menu
+        // 🔽 Make only the list scrollable
         LazyColumn(
             modifier = Modifier
-                .padding(24.dp)
+                .padding(horizontal = 24.dp)
+                .weight(1f) // <- this allows it to fill the remaining space and scroll
                 .fillMaxWidth()
         ) {
-
             items(questions) { (question, answer) ->
                 ExpandableElements(question, answer)
             }
+
+            item {
+                Spacer(modifier = Modifier.height(32.dp))
+            }
         }
-
-        Spacer(modifier = Modifier.weight(1f))
-
-
-
-        Spacer(modifier = Modifier.weight(1f))
-
     }
 }
 

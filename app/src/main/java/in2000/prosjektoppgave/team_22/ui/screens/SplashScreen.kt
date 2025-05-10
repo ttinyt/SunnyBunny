@@ -49,7 +49,7 @@ fun SplashScreen(navController: NavHostController) {
         //else MenuScreen
         val nextScreen = when {
             !onboardingSeen -> "OnBoardingScreen"
-            //numberOfFavoritesSaved > 0 -> "FavoritesScreen"
+            numberOfFavoritesSaved > 0 -> "FavoritesScreen"
             else -> "MapScreen"
         }
 
