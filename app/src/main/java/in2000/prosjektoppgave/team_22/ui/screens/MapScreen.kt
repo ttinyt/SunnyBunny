@@ -407,7 +407,13 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel) {
         }
 
         if (showConfirmationDialog) {
-            ConfirmationDialog(text = confirmationDialogText, onDismissRequest = {showConfirmationDialog = false})
+            ConfirmationDialog(
+                text = confirmationDialogText,
+                onDismissRequest = {
+                    showConfirmationDialog = false
+                    //hideAllOnScreenComponents()
+                }
+            )
         }
 
         if (navFromFavorites.value) {
