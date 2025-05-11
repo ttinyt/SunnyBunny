@@ -40,7 +40,10 @@ fun Navigation(
             }
             composable("MapScreen") {
                 val viewModel: FavoritesViewModel = hiltViewModel(viewModelStoreOwner)
-                MapScreen(modifier, viewModel)
+                MapScreen(
+                    modifier = modifier,
+                    favoritesViewModel = viewModel,
+                    navigateToFavorites = {navController.navigate("FavoritesScreen")})
             }
             composable("MenuScreen") {
                 MenuScreen(navController)

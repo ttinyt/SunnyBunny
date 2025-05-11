@@ -61,7 +61,7 @@ import kotlinx.coroutines.launch
 
 
 @Composable
-fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel) {
+fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, navigateToFavorites: () -> Unit) {
     val context = LocalContext.current
     val googleKey = getApiKeyFromManifest(context).toString()
     val scope = rememberCoroutineScope()
@@ -336,8 +336,10 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel) {
                                 latitude = it.latLng.latitude
                             ) {
                                 favoritesViewModel.recalculateYearlyPower(chosenFav.value)
-                            }
 
+                            }
+                            favoritesViewModel.setWaitingFlag(true)
+                            navigateToFavorites()
                             favoritesViewModel.setNavFlag(false)
                         } else {
                             showUserInputForCalculationComponent = true
