@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -69,6 +70,7 @@ fun GenericAlertDialog(
                 TextButton(
                     onClick = { onDismissRequest() },
                     modifier = Modifier
+                        .fillMaxWidth(0.5f)
                         .background(
                             MaterialTheme.colorScheme.secondary,
                             shape = RoundedCornerShape(100.dp)
@@ -144,11 +146,12 @@ fun HowToUseAlert(onDismissRequest: () -> Unit) {
                         modifier = Modifier.padding(bottom = 16.dp)
                     )
                 }
-
+                Spacer(modifier = Modifier.padding(8.dp))
                 // Confirmation button
                 TextButton(
                     onClick = { onDismissRequest() },
                     modifier = Modifier
+                        .fillMaxWidth(0.5f)
                         .background(
                             MaterialTheme.colorScheme.secondary,
                             shape = RoundedCornerShape(100.dp)

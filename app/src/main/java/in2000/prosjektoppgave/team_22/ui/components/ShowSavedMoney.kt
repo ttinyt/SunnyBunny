@@ -88,7 +88,6 @@ fun ShowSavedMoney(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack, //back arrow
                         contentDescription = "Back",
-                        modifier = Modifier.size(32.dp),
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
@@ -99,7 +98,6 @@ fun ShowSavedMoney(
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = "Close",
-                        modifier = Modifier.size(32.dp),
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }

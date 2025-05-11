@@ -127,6 +127,7 @@ fun WhatCanPowerBeUsedForAlert(powerGenerated: Double, onDismissRequest: () -> U
                 TextButton(
                     onClick = { onDismissRequest() },
                     modifier = Modifier
+                        .fillMaxWidth(0.5f)
                         .background(
                             MaterialTheme.colorScheme.secondary,
                             shape = RoundedCornerShape(100.dp)

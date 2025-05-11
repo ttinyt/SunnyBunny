@@ -143,7 +143,6 @@ fun SaveFavorite(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack, //back arrow
                         contentDescription = "Back",
-                        modifier = Modifier.size(32.dp),
                         tint = accentColor
                     )
                 }
@@ -156,7 +155,6 @@ fun SaveFavorite(
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = "Close",
-                        modifier = Modifier.size(32.dp),
                         tint = accentColor
                     )
                 }

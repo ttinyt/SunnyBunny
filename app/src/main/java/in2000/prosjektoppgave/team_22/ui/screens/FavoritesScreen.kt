@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.ArrowDropDown
 import androidx.compose.material.icons.outlined.ArrowDropDownCircle
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Power
 import androidx.compose.material.icons.outlined.Savings
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenuItem
@@ -278,7 +279,7 @@ fun FavoritesScreen(
                         onClick = { showPowerDialog = true },
                         buttonText = "Kan brukes til",
                         color = MaterialTheme.colorScheme.onBackground,
-                        icon = Icons.Outlined.Savings,
+                        icon = Icons.Outlined.Power,
                         description = "Hva kan strøm brukes til "
                     )
 
