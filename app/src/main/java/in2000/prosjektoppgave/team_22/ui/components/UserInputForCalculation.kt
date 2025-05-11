@@ -71,7 +71,9 @@ fun UserInputForCalculation(
     onDrawOnMapClicked: () -> Unit,
     addRoofButtonClicked: (Double, Double, Double, String) -> Unit,
     updateBooleanValues: () -> Unit,
-    onCalculateClicked: () -> Unit
+    onCalculateClicked: () -> Unit,
+    panelListCount: Int = 0,
+    navFromFavorites: Boolean = false
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     var roofName by remember { mutableStateOf("Navn på tak") }
@@ -515,23 +517,16 @@ fun UserInputForCalculation(
                     )
                 }
 
-                var antallTak = 1 // HAS TO BE CHANGED WITH ACTUAL ROOF NUMER LOGIC
+                //var antallTak = 1 // HAS TO BE CHANGED WITH ACTUAL ROOF NUMER LOGIC
 
-                if (antallTak > 0) {
+                if (panelListCount > 0 && !navFromFavorites) {
                     // Button for calculating results
                     Button(
                         onClick = {
-                            val areaValue = area.toDoubleOrNull() ?: 0.0
-
                             // Checks if there are any roofs added
-                            if (areaValue == 0.0) {
-                                // areaValue has not been changed. Shows warning to user.
-                                showErrorDialog = true
-                            } else {
-                                // areaValue   has been changed. Can proceed!
-                                updateBooleanValues()
-                                onCalculateClicked()
-                            }
+                            updateBooleanValues()
+                            onCalculateClicked()
+
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
                         modifier = Modifier
