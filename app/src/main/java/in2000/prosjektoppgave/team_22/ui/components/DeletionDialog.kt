@@ -16,6 +16,7 @@ fun DeleteDialog(
     onConfirmation: () -> Unit,
     dialogTitle: String,
     dialogText: String,
+    confirmButtonText: String,
     containerColor: Color = MaterialTheme.colorScheme.primary
 ) {
 
@@ -42,7 +43,7 @@ fun DeleteDialog(
                     onConfirmation()
                 }
             ) {
-                Text("Slett", color = Color.Red)
+                Text(confirmButtonText, color = Color.Red)
             }
         },
         dismissButton = {
