@@ -35,28 +35,23 @@ class FavoritesViewModel @Inject constructor (
     private val _navigatedFromFavorites = MutableStateFlow(false)
     val navFromFavorites = _navigatedFromFavorites.asStateFlow()
 
-//Testing purposes
-    private val panelliste : List<SavedPanel>  = listOf(
-        SavedPanel(id = "1", area = 5.0, angle = 0.0, direction = 24.0, yearlyPower = 2393.0),
-        SavedPanel(id = "2", area = 3.0, angle = 0.0, direction = 74.0, yearlyPower = 432.0),
-    )
-
-    private val address1 : SavedFavorite = SavedFavorite(uid = 1, savedName = "hytta", city= "Alvdal", postcode = "2560", isResidency = false, address = "Hytteveien 43", panels = mutableListOf(panelliste[0], panelliste[1]), powerGenerated = 11832.9, moneySaved = 3450.9)
-    private val address2 : SavedFavorite = SavedFavorite(uid = 2, savedName = "hjem", city = "Oslo", postcode = "0152", isResidency = true, address = "Storbygata 33", powerGenerated = 14832.9, moneySaved = 4420.2)
-
 
     init {
         viewModelScope.launch {
-
-            //!Remove these later
-            addFavorite(address1)
-            addFavorite(address2)
             getAllAddresses()
         }
     }
 
-    fun flipNavFlag() {
-        _navigatedFromFavorites.value = !_navigatedFromFavorites.value
+    fun setNavFlag(bool: Boolean) {
+        _navigatedFromFavorites.value = bool
+    }
+
+    fun recalculateYearlyPower(favorite: SavedFavorite) {
+        viewModelScope.launch {
+            favorite.powerGenerated = favorite.panels.sumOf {it.yearlyPower}
+            favorite.moneySaved = favorite.powerGenerated*favorite.yearlyAvgPowerPrice
+            editFavorite(favorite)
+        }
     }
 
     fun addPanelToFavorite(panel: SavedPanel) {
@@ -64,8 +59,16 @@ class FavoritesViewModel @Inject constructor (
 
         if (_navigatedFromFavorites.value) {
             _chosenFavorite.value.panels.add(panel)
-            editFavorite(chosenFavorite.value)
         }
+    }
+
+    fun removePanelFromFavorite(panel: SavedPanel) {
+        val updatedPanels = _chosenFavorite.value.panels.toMutableList().apply {
+            remove(panel)
+        }
+        _chosenFavorite.value = _chosenFavorite.value.copy(panels = updatedPanels)
+        recalculateYearlyPower(_chosenFavorite.value)
+        getAllAddresses()
     }
 
     //for new address
