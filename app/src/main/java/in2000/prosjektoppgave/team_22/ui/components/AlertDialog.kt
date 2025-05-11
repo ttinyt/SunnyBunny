@@ -33,8 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.R
 
-// Component for showing error when user has not selected any area for roof.
-/*@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GenericAlertDialog(
     titleText: String,
@@ -96,8 +95,6 @@ fun GenericAlertDialog(
         }
     }
 }
-
- */
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
