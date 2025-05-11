@@ -1,7 +1,6 @@
 package in2000.prosjektoppgave.team_22.ui.screens
 
 import android.annotation.SuppressLint
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -206,9 +205,9 @@ fun FavoritesScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
 
-                    FavoriteInfo(topText = "Forventet årlig strøm", bottomText = "${chosenFavorite.value.powerGenerated} kWh")
+                    FavoriteInfo(topText = "Forventet årlig strøm", bottomText = "${chosenFavorite.value.powerGenerated.toInt()} kWh")
                     Spacer(Modifier.padding(8.dp))
-                    FavoriteInfo(topText = "Forventet årlig sparing",  bottomText = "${chosenFavorite.value.moneySaved} KR")
+                    FavoriteInfo(topText = "Forventet årlig sparing",  bottomText = "${chosenFavorite.value.moneySaved.toInt()} KR")
 
                 }
 

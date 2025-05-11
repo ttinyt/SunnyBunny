@@ -224,7 +224,6 @@ fun EditRoofsScreen(
             Spacer(Modifier.padding(12.dp))
         }
 
-        //Spacer(Modifier.padding(2.dp))
         item {
             SquareButton(
                 icon = Icons.Outlined.AddCircle,
@@ -247,8 +246,7 @@ fun EditRoofsScreen(
             onDismissRequest = {openDeleteDialog.value = false},
             onConfirmation = {
 
-                chosenFavorite.value.panels.remove(chosenRoof.value)
-                viewModel.editFavorite(chosenFavorite.value)
+                viewModel.removePanelFromFavorite(chosenRoof.value)
                 viewModel.selectRoof(SavedPanel())
 
                 openDeleteDialog.value = false
@@ -314,7 +312,7 @@ fun RoofInfo(panel: SavedPanel, onDelete: () -> Unit, onEdit: () -> Unit) {
         }
         Spacer(Modifier.padding(8.dp))
 
-        Text("${panel.yearlyPower} kWh",
+        Text("${panel.yearlyPower.toInt()} kWh",
             modifier = Modifier
                 .padding(start = 12.dp),
             fontSize = 16.sp
