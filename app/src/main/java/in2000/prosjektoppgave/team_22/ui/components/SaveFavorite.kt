@@ -58,10 +58,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 
 
 @Composable
@@ -92,12 +90,11 @@ fun SaveFavorite(
     val smallerFontsize = 14.sp
 
     // Colors used in this component
-    val textColor = MaterialTheme.colorScheme.onBackground
+    val accentColor = MaterialTheme.colorScheme.onBackground //used for text, borders and icons
     val dialogColor = MaterialTheme.colorScheme.onSecondary
 
     // A dialog to confirm if the user wants to close the component on close-icon click
     var showCloseConfirmationDialog by remember { mutableStateOf(false) }
-
     if (showCloseConfirmationDialog) {
         DeleteDialog(
             onDismissRequest = { showCloseConfirmationDialog = false },
@@ -112,68 +109,6 @@ fun SaveFavorite(
         )
     }
 
-//    if (showCloseConfirmationDialog) {
-//        AlertDialog(
-//            onDismissRequest = { showCloseConfirmationDialog = false },
-//            // Text shown to user as alert.
-//            title = {
-//                Text("Er du sikker på at du vil lukke uten å lagre? Resultatene dine vil gå tapt.",
-//                style = TextStyle(
-//                    fontSize = 16.sp,
-//                    fontWeight = FontWeight.Medium
-//                )
-//            )},
-//            confirmButton = {
-//                Column(
-//                    modifier = Modifier.fillMaxWidth(),
-//                    verticalArrangement = Arrangement.Bottom,
-//                    horizontalAlignment = Alignment.CenterHorizontally
-//                ) {
-//                    // Button that can be clicked to exit alert.
-//                    Button(
-//                        onClick = { showCloseConfirmationDialog = false },
-//                        modifier = Modifier
-//                            .fillMaxWidth(0.5f),
-//                        shape = RoundedCornerShape(100.dp),
-//                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground),
-//                        colors = ButtonDefaults.buttonColors(containerColor = secondaryColor)
-//                    ) {
-//                        Text(
-//                            "Avbryt",
-//                            style = TextStyle(
-//                                fontSize = fontsize,
-//                                fontWeight = FontWeight(500),
-//                                color = MaterialTheme.colorScheme.onBackground
-//                            )
-//                        )
-//
-//                    }
-//                    Button(
-//                        onClick = {
-//                            showCloseConfirmationDialog = false
-//                                  onCloseComponentClick()
-//                        },
-//                        modifier = Modifier
-//                            .fillMaxWidth(0.5f),
-//                        shape = RoundedCornerShape(100.dp),
-//                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground),
-//                        colors = ButtonDefaults.buttonColors(containerColor = secondaryColor)
-//                    ) {
-//                        Text(
-//                            "Lukk uten å lagre",
-//                            style = TextStyle(
-//                                fontSize = fontsize,
-//                                fontWeight = FontWeight(500),
-//                                color = MaterialTheme.colorScheme.onBackground
-//                            )
-//                        )
-//
-//                    }
-//                }
-//            }
-//        )
-//    }
-
     Box(
         Modifier.fillMaxSize()
             .padding(start = 16.dp, top = 140.dp, end = 16.dp, bottom = 20.dp),
@@ -184,12 +119,15 @@ fun SaveFavorite(
                 .width(400.dp)
                 .fillMaxHeight(0.8f)
                 .clickable(
-                    onClick = {},
+                    onClick = {}, //So clicking on the background does not close the component
                     indication = null, // Removes ripple-effect on click.
                     interactionSource = remember { MutableInteractionSource() }
                 )
-                .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
-                .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(28.dp))
+                .background(
+                    color = MaterialTheme.colorScheme.background,
+                    shape = RoundedCornerShape(size = 28.dp)
+                )
+                .border(width = 1.dp, color = accentColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
             verticalArrangement = Arrangement.SpaceEvenly,
             horizontalAlignment = Alignment.CenterHorizontally
@@ -206,7 +144,7 @@ fun SaveFavorite(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack, //back arrow
                         contentDescription = "Back",
                         modifier = Modifier.size(32.dp),
-                        tint = textColor
+                        tint = accentColor
                     )
                 }
                 Spacer(modifier = Modifier.weight(1f))
@@ -219,11 +157,10 @@ fun SaveFavorite(
                         imageVector = Icons.Default.Close,
                         contentDescription = "Close",
                         modifier = Modifier.size(32.dp),
-                        tint = textColor
+                        tint = accentColor
                     )
                 }
             }
-            Spacer(modifier = Modifier.height(16.dp))
 
             Row (
                 modifier = Modifier
@@ -244,12 +181,11 @@ fun SaveFavorite(
                         keyboardController?.hide()
                     }),
                     textStyle = TextStyle(
-                        fontStyle = MaterialTheme.typography.bodyLarge.fontStyle,
                         fontSize = fontsize,
                         lineHeight = fontsize,
                         textAlign = TextAlign.Center ,
                         fontWeight = FontWeight(400),
-                        color = textColor
+                        color = accentColor
                     ),
                     singleLine = true,
                     modifier = Modifier
@@ -288,7 +224,7 @@ fun SaveFavorite(
                         imageVector = Icons.Outlined.Edit,
                         contentDescription = "Edit Icon",
                         modifier = Modifier.size(30.dp),
-                        tint = textColor
+                        tint = accentColor
                     )
                 }
             }
@@ -300,7 +236,7 @@ fun SaveFavorite(
                     lineHeight = 20.sp,
                     fontWeight = FontWeight(500),
                     textAlign = TextAlign.Center,
-                    color = textColor,
+                    color = accentColor,
                 )
             )
 
@@ -327,9 +263,7 @@ fun SaveFavorite(
                 }
             }
 
-
             Spacer(Modifier.width(32.dp))
-
 
             Button(
                 onClick = {
@@ -341,11 +275,11 @@ fun SaveFavorite(
                 modifier = Modifier
                     .border(
                         width = 1.dp,
-                        color = textColor,
+                        color = accentColor,
                         shape = RoundedCornerShape(size = 100.dp)
                     )
                     .height(40.dp)
-                    .widthIn(0.dp, 320.dp)
+                    .widthIn(30.dp, 320.dp)
                     .fillMaxWidth(0.7f)
                 ,
                 contentPadding = PaddingValues(4.dp)
@@ -357,7 +291,7 @@ fun SaveFavorite(
                         lineHeight = 22.sp,
                         fontWeight = FontWeight(400),
                         textAlign = TextAlign.Center,
-                        color = textColor,
+                        color = accentColor,
                     )
                 )
                 Spacer(modifier = Modifier.width(5.dp))
@@ -365,7 +299,7 @@ fun SaveFavorite(
                     imageVector = heartIcon, //heart
                     contentDescription = "Favorite Icon",
                     modifier = Modifier.size(20.dp),
-                    tint = textColor
+                    tint = accentColor
                 )
             }
         }
@@ -381,6 +315,8 @@ fun RadioButtonRow(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
+    val accentColor = MaterialTheme.colorScheme.onBackground //used for text, borders and icons
+
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -392,7 +328,7 @@ fun RadioButtonRow(
             onClick = onClick,
             colors = RadioButtonDefaults.colors(
                 selectedColor = MaterialTheme.colorScheme.tertiary,
-                unselectedColor = MaterialTheme.colorScheme.onBackground
+                unselectedColor = accentColor
             )
         )
         Icon(
@@ -402,35 +338,17 @@ fun RadioButtonRow(
                 .size(33.dp)
                 .padding(end = 8.dp),
 
-            tint = MaterialTheme.colorScheme.onBackground
+            tint = accentColor
         )
         Text(
             text = label,
             style = TextStyle(
-                fontStyle = MaterialTheme.typography.bodyLarge.fontStyle,
                 fontSize = 15.sp,
                 lineHeight = 22.sp,
                 fontWeight = FontWeight(400),
                 textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onBackground
+                color = accentColor
             )
-        )
-    }
-}
-
-
-
-@Preview(showBackground = true,
-    device = "spec:width=1440px,height=2560px,dpi=565", name = "HTC10"
-)
-@Composable
-fun SaveFavouritePreview() {
-    Team_22Theme{
-        SaveFavorite(
-            address = "Osloveien 63, 0404 Oslo ggggg",
-            onBackClick = {},
-            onCloseComponentClick ={},
-            onSaveFavouriteWithPropertyTypeClicked = {_, _ ->}
         )
     }
 }
