@@ -157,7 +157,7 @@ fun EditRoofsScreen(
                         .focusRequester(focusRequester),
 
                     )
-                //Spacer(modifier = Modifier.weight(1f))
+
                 IconButton(
                     onClick = {
                         focusRequester.requestFocus()
@@ -167,7 +167,6 @@ fun EditRoofsScreen(
                     Icon(
                         imageVector = Icons.Outlined.Edit,
                         contentDescription = "Edit Icon",
-                        //modifier = Modifier.size(20.dp),
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
@@ -245,10 +244,7 @@ fun EditRoofsScreen(
         DeleteDialog(
             onDismissRequest = {openDeleteDialog.value = false},
             onConfirmation = {
-
                 viewModel.removePanelFromFavorite(chosenRoof.value)
-                viewModel.selectRoof(SavedPanel())
-
                 openDeleteDialog.value = false
                 dialogText.value = "Takoverflate slettet."
                 openConfirmationDialog.value = true
