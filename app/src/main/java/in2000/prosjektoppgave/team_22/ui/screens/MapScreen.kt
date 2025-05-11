@@ -392,14 +392,14 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel) {
                             savedName = favoriteName,
                             address = it.address,
                             isResidency = isResidency,
-                            city = "Oslo",
-                            postcode = "0000",
                             powerGenerated = estimatedPowerProduction.toDouble(),
                             moneySaved = estimatedSavedMoney.toDouble(),
                             panels = savedPanelList
                         )
                         favoritesViewModel.addFavorite(saveFavorite)
                         favoritesViewModel.resetPanelList()
+                        confirmationDialogText = "Favoritt lagret."
+                        showConfirmationDialog = true
                         hideAllOnScreenComponents()
                     }
                 )
@@ -407,7 +407,13 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel) {
         }
 
         if (showConfirmationDialog) {
-            ConfirmationDialog(text = confirmationDialogText, onDismissRequest = {showConfirmationDialog = false})
+            ConfirmationDialog(
+                text = confirmationDialogText,
+                onDismissRequest = {
+                    showConfirmationDialog = false
+                    //hideAllOnScreenComponents()
+                }
+            )
         }
 
         if (navFromFavorites.value) {

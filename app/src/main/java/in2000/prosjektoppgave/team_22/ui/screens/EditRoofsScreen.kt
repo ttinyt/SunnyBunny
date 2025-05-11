@@ -344,7 +344,8 @@ fun EditRoofsScreen(
 
             },
             dialogTitle = "Slett \"${chosenRoof.value.name}\"",
-            dialogText = "Er du sikker på at du vil slette denne takoverflaten?"
+            dialogText = "Er du sikker på at du vil slette denne takoverflaten?",
+            confirmButtonText = "Slett"
         )
     }
 

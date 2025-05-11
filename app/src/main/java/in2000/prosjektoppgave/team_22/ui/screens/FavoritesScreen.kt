@@ -494,7 +494,8 @@ fun FavoritesScreen(
 
             },
             dialogTitle = "Slett \"${chosenFavorite.value.savedName}\"",
-            dialogText = "Er du sikker på at du vil slette denne favoritten?"
+            dialogText = "Er du sikker på at du vil slette denne favoritten?",
+            confirmButtonText = "Slett"
         )
     }
 

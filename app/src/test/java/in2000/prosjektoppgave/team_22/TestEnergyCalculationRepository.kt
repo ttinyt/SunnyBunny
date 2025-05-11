@@ -1,10 +1,12 @@
 package in2000.prosjektoppgave.team_22
 import com.google.gson.GsonBuilder
 import in2000.prosjektoppgave.team_22.data.energyCalculations.EnergyCalculationRepository
+import in2000.prosjektoppgave.team_22.data.frost.ApiInitializer
 import in2000.prosjektoppgave.team_22.data.frost.ClimateRepository
 import in2000.prosjektoppgave.team_22.data.photovoltaic.MonthlyIrradiationRepository
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
+import org.junit.BeforeClass
 import org.junit.Test
 
 class TestEnergyCalculationRepository {
@@ -13,6 +15,13 @@ class TestEnergyCalculationRepository {
         MonthlyIrradiationRepository(),
         ClimateRepository()
     )
+    companion object {
+        @BeforeClass
+        @JvmStatic
+        fun setup() {
+            ApiInitializer // Initialize once before all tests
+        }
+    }
 
     @Test
     fun `test monthlyAverageIrradiationWithLosses with real API responses`() = runBlocking {
