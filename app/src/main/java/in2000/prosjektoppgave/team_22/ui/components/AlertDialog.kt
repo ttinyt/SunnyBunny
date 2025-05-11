@@ -36,7 +36,11 @@ import in2000.prosjektoppgave.team_22.R
 // Component for showing error when user has not selected any area for roof.
 /*@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun NoSelectedAreaAlertDialog(onDismissRequest: () -> Unit) {
+fun GenericAlertDialog(
+    titleText: String,
+    buttonText: String = "OK",
+    onDismissRequest: () -> Unit
+) {
     BasicAlertDialog(
         onDismissRequest = onDismissRequest
     ) {
@@ -56,7 +60,7 @@ fun NoSelectedAreaAlertDialog(onDismissRequest: () -> Unit) {
             ) {
                 // Title
                 Text(
-                    text = "Du må skrive inn areal på tak før du kan gå videre",
+                    text = titleText,
                     style = MaterialTheme.typography.titleMedium,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(bottom = 16.dp)
@@ -80,7 +84,7 @@ fun NoSelectedAreaAlertDialog(onDismissRequest: () -> Unit) {
                     )
                 ) {
                     Text(
-                        text = "OK",
+                        text = buttonText,
                         style = TextStyle(
                             fontSize = 14.sp,
                             fontWeight = FontWeight(500),

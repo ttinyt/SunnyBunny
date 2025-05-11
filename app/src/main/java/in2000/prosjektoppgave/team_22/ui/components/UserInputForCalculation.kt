@@ -73,7 +73,9 @@ fun UserInputForCalculation(
     onDrawOnMapClicked: () -> Unit,
     addRoofButtonClicked: (Double, Double, Double, String) -> Unit,
     updateBooleanValues: () -> Unit,
-    onCalculateClicked: () -> Unit
+    onCalculateClicked: () -> Unit,
+    panelListCount: Int = 0,
+    navFromFavorites: Boolean = false
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
 
@@ -122,6 +124,10 @@ fun UserInputForCalculation(
 
     // Show error dialog when user attempts to continue without setting areaValue
     if (showErrorDialog) {
+        /*GenericAlertDialog(
+            titleText = "Du må skrive inn areal på tak før du kan gå videre",
+            onDismissRequest = { showErrorDialog = false })*/
+
         AlertDialog(
             onDismissRequest = { showErrorDialog = false },
             containerColor = MaterialTheme.colorScheme.background,
@@ -531,6 +537,8 @@ fun UserInputForCalculation(
                             //updateBooleanValues()
                             val angleValue = angle?.toDouble() ?: 0.0
                             val azimuthValue = direction?.toDouble() ?: 0.0
+                            //!!EDIT
+                            if(roofName == initialRoofName || roofName.isBlank()) roofName = "Tak ${panelListCount+1}"
                             addRoofButtonClicked(areaValue, angleValue, azimuthValue, roofName)
 
                             roofName = initialRoofName
@@ -563,23 +571,14 @@ fun UserInputForCalculation(
                     )
                 }
 
-                var antallTak = 1 // HAS TO BE CHANGED WITH ACTUAL ROOF NUMER LOGIC
-
-                if (antallTak > 0) {
+                if (panelListCount > 0 && !navFromFavorites) {
                     // Button for calculating results
                     Button(
                         onClick = {
-                            val areaValue = area.toDoubleOrNull() ?: 0.0
-
                             // Checks if there are any roofs added
-                            if (areaValue == 0.0) {
-                                // areaValue has not been changed. Shows warning to user.
-                                showErrorDialog = true
-                            } else {
-                                // areaValue   has been changed. Can proceed!
-                                updateBooleanValues()
-                                onCalculateClicked()
-                            }
+                            updateBooleanValues()
+                            onCalculateClicked()
+
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
                         modifier = Modifier

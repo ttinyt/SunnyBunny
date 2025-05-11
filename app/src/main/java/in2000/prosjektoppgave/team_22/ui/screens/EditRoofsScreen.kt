@@ -9,12 +9,10 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -24,13 +22,9 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.AddCircle
-import androidx.compose.material.icons.outlined.ArrowBackIosNew
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -46,10 +40,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextStyle
@@ -80,7 +74,6 @@ fun EditRoofsScreen(
     val dialogText = remember {mutableStateOf("")}
 
     val chosenRoof = viewModel.chosenRoof.collectAsState()
-
     var savedFavoriteName by remember { mutableStateOf(chosenFavorite.value.savedName) }
 
     val focusManager = LocalFocusManager.current // Needed for clearing focus
@@ -116,8 +109,6 @@ fun EditRoofsScreen(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
             )
         }
-
-
 
         item  {
             Row (
@@ -165,7 +156,7 @@ fun EditRoofsScreen(
                         .focusRequester(focusRequester),
 
                     )
-                //Spacer(modifier = Modifier.weight(1f))
+
                 IconButton(
                     onClick = {
                         focusRequester.requestFocus()
@@ -175,7 +166,6 @@ fun EditRoofsScreen(
                     Icon(
                         imageVector = Icons.Outlined.Edit,
                         contentDescription = "Edit Icon",
-                        //modifier = Modifier.size(20.dp),
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
@@ -185,7 +175,6 @@ fun EditRoofsScreen(
             Spacer(Modifier.padding(12.dp))
         }
 
-
         item {
             Text("Rediger Tak", color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Bold, fontSize = 28.sp)
         }
@@ -194,90 +183,19 @@ fun EditRoofsScreen(
             Spacer(Modifier.padding(12.dp))
         }
 
-
         if (chosenFavorite.value.panels.isNotEmpty()) {
-
             item {
                 chosenFavorite.value.panels.forEach {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth(0.9F)
-                            .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 10.dp))
-                            .background(color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 10.dp))
-                            .padding(10.dp),
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(5.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
+                    RoofInfo(
+                        panel = it,
+                        onDelete = {
+                            viewModel.selectRoof(it)
+                            openDeleteDialog.value = true},
+                        onEdit = {})
 
-                            Text(it.name,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .padding(start = 12.dp),
-                                fontSize = 22.sp)
-
-                            //Buttons
-                            Row (
-                                modifier = Modifier.padding(3.dp),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = Alignment.CenterVertically
-
-                        ) {
-                            //edit button
-                            IconButton(
-                                modifier = Modifier
-                                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 4.dp))
-                                    .background(color = MaterialTheme.colorScheme.secondary, shape = RoundedCornerShape(4.dp)),
-                                onClick = {},
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Edit,
-                                    contentDescription = "Edit",
-                                    tint = MaterialTheme.colorScheme.onBackground,
-                                    modifier = Modifier.size(32.dp)
-                                )
-                            }
-
-                                //delete button
-                                IconButton(
-                                    modifier = Modifier
-                                        .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 5.dp))
-                                        .background(color = Color(0xFFFF9773), shape = RoundedCornerShape(5.dp)),
-                                    onClick = {
-                                        viewModel.selectRoof(it)
-                                        openDeleteDialog.value = true
-                                    },
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.Delete,
-                                        contentDescription = "Deletion",
-                                        tint = Color.Black,
-                                        modifier = Modifier.size(32.dp)
-                                    )
-                                }
-                            }
-                        }
-                        Spacer(Modifier.padding(8.dp))
-
-                        Text("${it.yearlyPower} kWh",
-                            modifier = Modifier
-                                .padding(start = 12.dp),
-                            fontSize = 16.sp
-                        )
-                        Spacer(Modifier.padding(4.dp))
-                    }
                     Spacer(Modifier.padding(8.dp))
                 }
             }
-
-
-
-
-
 
         } else {
             item {
@@ -304,23 +222,16 @@ fun EditRoofsScreen(
             Spacer(Modifier.padding(12.dp))
         }
 
-        //Spacer(Modifier.padding(2.dp))
         item {
-            IconButton(
-                modifier = Modifier
-                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 5.dp))
-                    .background(color = MaterialTheme.colorScheme.secondary, shape = RoundedCornerShape(5.dp)),
+            SquareButton(
+                icon = Icons.Outlined.AddCircle,
+                backgroundColor = MaterialTheme.colorScheme.secondary,
+                description = "Legg til nytt tak",
                 onClick = {
-                    viewModel.flipNavFlag()
+                    viewModel.setNavFlag(true)
                     navController.navigate("MapScreen")
-                },
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.AddCircle,
-                    contentDescription = "Add New Roof",
-                    tint = MaterialTheme.colorScheme.onBackground
-                )
-            }
+                }
+            )
         }
 
         item {
@@ -332,12 +243,7 @@ fun EditRoofsScreen(
         DeleteDialog(
             onDismissRequest = {openDeleteDialog.value = false},
             onConfirmation = {
-
-                chosenFavorite.value.panels.remove(chosenRoof.value)
-                viewModel.editFavorite(chosenFavorite.value)
-                //for recomposing (fix?)
-                viewModel.selectRoof(SavedPanel())
-
+                viewModel.removePanelFromFavorite(chosenRoof.value)
                 openDeleteDialog.value = false
                 dialogText.value = "Takoverflate slettet."
                 openConfirmationDialog.value = true
@@ -349,13 +255,86 @@ fun EditRoofsScreen(
         )
     }
 
-
-
     if (openConfirmationDialog.value) {
         ConfirmationDialog(onDismissRequest = { openConfirmationDialog.value = false }, text = dialogText.value)
     }
-
-
 }
 
+@Composable
+fun RoofInfo(panel: SavedPanel, onDelete: () -> Unit, onEdit: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth(0.9F)
+            .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 10.dp))
+            .background(color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 10.dp))
+            .padding(10.dp),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
 
+            Text(panel.name,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 12.dp),
+                fontSize = 22.sp)
+
+            //Buttons
+            Row (
+                modifier = Modifier.padding(3.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+
+            ) {
+                //edit button
+                SquareButton(
+                    icon = Icons.Outlined.Edit,
+                    backgroundColor = MaterialTheme.colorScheme.secondary,
+                    description = "Rediger Tak",
+                    onClick = {})
+
+
+                //delete button
+                SquareButton(
+                    icon = Icons.Outlined.Delete,
+                    backgroundColor = Color(0xFFFF9773),
+                    description = "Slett Tak",
+                    onClick = { onDelete() })
+            }
+        }
+        Spacer(Modifier.padding(8.dp))
+
+        Text("${panel.yearlyPower.toInt()} kWh",
+            modifier = Modifier
+                .padding(start = 12.dp),
+            fontSize = 16.sp
+        )
+        Spacer(Modifier.padding(4.dp))
+    }
+}
+
+@Composable
+fun SquareButton(
+    icon: ImageVector,
+    backgroundColor: Color,
+    description: String,
+    onClick: () -> Unit
+) {
+    IconButton(
+        modifier = Modifier
+            .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 4.dp))
+            .background(color = backgroundColor, shape = RoundedCornerShape(4.dp)),
+        onClick = { onClick() },
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = description,
+            tint = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.size(32.dp)
+        )
+    }
+}
