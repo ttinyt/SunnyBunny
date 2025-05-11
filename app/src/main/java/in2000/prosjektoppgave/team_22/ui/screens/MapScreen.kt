@@ -279,7 +279,13 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
                     initialArea = calculatedArea?.let { String.format("%.0f", it) } ?: "",
                     onBackClick = {
                         hideAllOnScreenComponents()
-                        showUseAddressComponent = true
+
+                        if (navFromFavorites.value) {
+                            favoritesViewModel.setNavFlag(false)
+                            navigateToFavorites()
+                        } else {
+                            showUseAddressComponent = true
+                        }
                     },
                     onCloseComponentClick = {hideAllOnScreenComponents()
                         favoritesViewModel.setNavFlag(false)},
