@@ -16,7 +16,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.outlined.Calculate
+import androidx.compose.material.icons.outlined.FormatListNumbered
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.SolarPower
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -96,7 +99,7 @@ fun MenuScreen (navController: NavController) {
                     )
                 }
                 item { SettingsItem(
-                    Icons.Outlined.Info, "Solceller",
+                    Icons.Outlined.SolarPower, "Solceller",
                     onClick = { navController.navigate("SolarPanelInfoScreen")}
                 ) }
                 item {
@@ -107,7 +110,7 @@ fun MenuScreen (navController: NavController) {
                     )
                 }
                 item { SettingsItem(
-                    Icons.Outlined.Info, "Utregningen",
+                    Icons.Outlined.Calculate, "Utregningen",
                     onClick = {navController.navigate("CalculationInfoScreen")}
                 ) }
                 item {
@@ -130,7 +133,7 @@ fun MenuScreen (navController: NavController) {
                     )
                 }
                 item { SettingsItem(
-                    Icons.Outlined.Info, "Onboarding",
+                    Icons.Outlined.FormatListNumbered, "Onboarding",
                     onClick = {navController.navigate("OnBoardingScreen")}
                 ) }
                 item {
