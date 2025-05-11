@@ -46,6 +46,7 @@ import in2000.prosjektoppgave.team_22.ui.components.Animation
 import in2000.prosjektoppgave.team_22.ui.components.CheckMark
 import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.components.DrawPolygon
+import in2000.prosjektoppgave.team_22.ui.components.GenericAlertDialog
 import in2000.prosjektoppgave.team_22.ui.components.NoInternetBanner
 import in2000.prosjektoppgave.team_22.ui.components.SaveFavorite
 import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
@@ -89,6 +90,7 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
 
     var showConfirmationDialog by remember {mutableStateOf(false)}
     var confirmationDialogText by remember{mutableStateOf("")}
+    var navigateBackToFavoritesDialog by remember{mutableStateOf(false)}
 
     // Temporary storage for calculation results
     var estimatedPowerProduction by remember { mutableIntStateOf(0) }
@@ -287,7 +289,8 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
                             showUseAddressComponent = true
                         }
                     },
-                    onCloseComponentClick = {hideAllOnScreenComponents()
+                    onCloseComponentClick = {
+                        hideAllOnScreenComponents()
                         favoritesViewModel.setNavFlag(false)},
                     onDrawOnMapClicked = {
                         hideAllOnScreenComponents()
@@ -329,25 +332,25 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
                             direction = azimuth,
                             yearlyPower = 0.0//energyPrice
                         )
-                        favoritesViewModel.addPanelToFavorite(panel)
 
+                        favoritesViewModel.addPanelToFavorite(panel)
                         confirmationDialogText = "Tak lagt til."
-                        showConfirmationDialog = true
                         hideAllOnScreenComponents()
 
                         if (navFromFavorites.value) {
+                            favoritesViewModel.setWaitingFlag(true)
+                            favoritesViewModel.setNavFlag(false)
+
                             mapViewModel.calculateYearlyEnergyProductionAllPanels(
                                 panels = savedPanelList,
                                 longitude = it.latLng.longitude,
                                 latitude = it.latLng.latitude
                             ) {
                                 favoritesViewModel.recalculateYearlyPower(chosenFav.value)
-
                             }
-                            favoritesViewModel.setWaitingFlag(true)
-                            navigateToFavorites()
-                            favoritesViewModel.setNavFlag(false)
+                            navigateBackToFavoritesDialog = true
                         } else {
+                            showConfirmationDialog = true
                             showUserInputForCalculationComponent = true
                         }
                     },
@@ -436,6 +439,11 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
 
         if (showConfirmationDialog) {
             ConfirmationDialog(text = confirmationDialogText, onDismissRequest = {showConfirmationDialog = false})
+        }
+        if (navigateBackToFavoritesDialog) {
+            GenericAlertDialog(
+                titleText = confirmationDialogText,
+                onDismissRequest = { navigateToFavorites()})
         }
 
         if (navFromFavorites.value) {

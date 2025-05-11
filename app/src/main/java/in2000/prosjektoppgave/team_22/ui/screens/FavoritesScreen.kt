@@ -63,9 +63,6 @@ fun FavoritesScreen(
     navController: NavController,
     roomViewModel: FavoritesViewModel = hiltViewModel()
 ) {
-
-
-
     roomViewModel.getAllAddresses()
 
     var isExpanded by remember { mutableStateOf(false) }
