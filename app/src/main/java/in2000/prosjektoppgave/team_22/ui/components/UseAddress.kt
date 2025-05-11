@@ -30,11 +30,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 import in2000.prosjektoppgave.team_22.ui.theme.CustomPadding
 
@@ -110,7 +112,7 @@ fun UseAddress(
                     .height(40.dp)
             ) {
                 Text(
-                    text = "Bruk adresse",
+                    text = stringResource(R.string.use_address),
                     style = TextStyle(
                         fontSize = 14.sp,
                         fontWeight = FontWeight(500),

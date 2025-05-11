@@ -20,14 +20,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import in2000.prosjektoppgave.team_22.R
 
 // Component for showing error when user has not selected any area for roof.
 /*@OptIn(ExperimentalMaterial3Api::class)
@@ -121,28 +125,11 @@ fun HowToUseAlert(onDismissRequest: () -> Unit) {
 
                 // All lines that should be shown to user.
                 val textLines = listOf(
-                    buildAnnotatedString {
-                        append("Legg til informasjon om én takflate der du ønsker å installere panel. Dersom du ønsker å legge til "+
-                                "flere takflater på samme tomt, bruk \"Legg til tak\"-knappen etter at du har lagt til denne takflate.")
-                    },
-                    buildAnnotatedString {
-                        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-                            append("1. Areal: ")
-                        }
-                        append("Skriv inn arealet på takflaten. Er du usikker kan du trykke \"Tegn inn i kart\"")
-                    },
-                    buildAnnotatedString {
-                        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-                            append("2. Takvinkel: ")
-                        }
-                        append("Vanlig takvinkel er 22°. Er taket flatt setter du verdien 0°.")
-                    },
-                    buildAnnotatedString {
-                        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-                            append("3. Himmelretning: ")
-                        }
-                        append("Hvilken retning peker taket? Det mest ideelle er stort sett tak som peker sydover.")
-                    }
+                    // This funky way of using "fromHtml" is needed as we wanted bold text in the string.
+                    AnnotatedString.fromHtml(stringResource(R.string.how_to_use_1)),
+                    AnnotatedString.fromHtml(stringResource(R.string.how_to_use_2)),
+                    AnnotatedString.fromHtml(stringResource(R.string.how_to_use_3)),
+                    AnnotatedString.fromHtml(stringResource(R.string.how_to_use_4))
                 )
 
                 // Creates Text-components for each line in textLines

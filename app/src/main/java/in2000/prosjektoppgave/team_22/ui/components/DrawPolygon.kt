@@ -18,6 +18,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -27,6 +28,7 @@ import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.*
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 import kotlin.math.abs
 import kotlin.math.sin
@@ -118,7 +120,7 @@ fun DrawPolygon(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Trykk på hjørnene av ønsket takflate",
+                    text = stringResource(R.string.click_corners_of_roof),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f)
@@ -171,7 +173,7 @@ fun DrawPolygon(
                     }
                     // Area display
                     Text(
-                        text = "Areal: $areaText",
+                        text = stringResource(R.string.area_with_semicolon),
                         style = TextStyle(
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
@@ -213,7 +215,7 @@ fun DrawPolygon(
                             imageVector = Icons.Default.Delete,
                             contentDescription = "Fjern siste punkt",
                         )
-                        Text("Fjern siste")
+                        Text(stringResource(R.string.remove_last_point))
                     }
 
                     Spacer(modifier = Modifier.width(8.dp)) // Reduced spacer width
@@ -236,7 +238,7 @@ fun DrawPolygon(
                             imageVector = Icons.Default.Delete,
                             contentDescription = "Slett alle punkter"
                         )
-                        Text("Fjern alle")
+                        Text(stringResource(R.string.remove_all_points))
                     }
                 }
 
@@ -259,7 +261,7 @@ fun DrawPolygon(
                     )
                 ) {
                     Text(
-                        text = "Bruk areal",
+                        text = stringResource(R.string.use_area),
                         style = TextStyle(
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,

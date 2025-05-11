@@ -1,5 +1,6 @@
 package in2000.prosjektoppgave.team_22.ui.components
 
+import android.provider.Settings.Global.getString
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -38,7 +39,6 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,6 +51,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -59,10 +60,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 import in2000.prosjektoppgave.team_22.ui.theme.CustomPadding
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
-import kotlinx.coroutines.delay
 
 @Composable
 fun UserInputForCalculation(
@@ -75,11 +76,22 @@ fun UserInputForCalculation(
     onCalculateClicked: () -> Unit
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
-    var roofName by remember { mutableStateOf("Navn på tak") }
-    var area by remember { mutableStateOf(initialArea.ifEmpty { "Areal" }) }
+
+    // Roof name
+    val initialRoofName = stringResource(R.string.name_of_roof_text)
+    var roofName by remember { mutableStateOf(initialRoofName) }
+
+    // Roof area
+    val initialAreaText = stringResource(R.string.area)
+    var area by remember { mutableStateOf(initialArea.ifEmpty { initialAreaText }) }
+
+    // Roof angle
     var angle by remember { mutableStateOf<Float?>(45f) }
+
+    // Roof direction
     var direction by remember { mutableStateOf<Float?>(180f) }
-    var directionText by remember { mutableStateOf("(Syd)") }
+    val initialDirectionText = stringResource(R.string.south)
+    var directionText by remember { mutableStateOf(initialDirectionText) }
 
     // Variables used on-screen altert to user.
     var showErrorDialog by remember { mutableStateOf(false) } // When user attempts to continue without setting areaValue.
@@ -99,10 +111,10 @@ fun UserInputForCalculation(
     // Updates directionText based on direction
     val directionForText = direction ?: 0f
     when (directionForText) {
-        in 0.0..44.9, in 315.0..359.9 -> directionText = "(Nord)"
-        in 45.0..134.9 -> directionText = "(Øst)"
-        in 135.0..224.9 -> directionText = "(Syd)"
-        in 225.0..314.9 -> directionText = "(Vest)"
+        in 0.0..44.9, in 315.0..359.9 -> directionText = stringResource(R.string.north)
+        in 45.0..134.9 -> directionText = stringResource(R.string.east)
+        in 135.0..224.9 -> directionText = stringResource(R.string.south)
+        in 225.0..314.9 -> directionText = stringResource(R.string.west)
     }
 
     val tertiaryColor = MaterialTheme.colorScheme.tertiary
@@ -114,14 +126,15 @@ fun UserInputForCalculation(
             onDismissRequest = { showErrorDialog = false },
             containerColor = MaterialTheme.colorScheme.background,
             // Text shown to user as alert.
-            title = { Text("Du må skrive inn areal på takflate før du kan gå videre",
+            title = { Text(
+                stringResource(R.string.warning_no_area),
                 color = MaterialTheme.colorScheme.onBackground,
                 style = TextStyle(
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium
                 )
             )
-        },
+            },
 
             confirmButton = {
                 Column(
@@ -139,7 +152,7 @@ fun UserInputForCalculation(
                         colors = ButtonDefaults.buttonColors(containerColor = secondaryColor)
                     ) {
                         Text(
-                            "OK",
+                            stringResource(R.string.ok_upper_case),
                             style = TextStyle(
                                 fontSize = fontsize,
                                 fontWeight = FontWeight(500),
@@ -255,7 +268,7 @@ fun UserInputForCalculation(
             }
 
             Text(
-                "Areal",
+                stringResource(R.string.area),
                 fontSize = fontsize,
                 lineHeight = 12.sp,
                 color = MaterialTheme.colorScheme.onBackground,
@@ -324,10 +337,10 @@ fun UserInputForCalculation(
                         .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 4.dp))
                         .height(50.dp)
                         .background(color = secondaryColor, shape = RoundedCornerShape(size = 4.dp))
-                        //.weight(1f)
+                        .weight(1f)
                 ) {
                     Text(
-                        text = "Tegn inn \ni kart",
+                        text = stringResource(R.string.draw_on_map),
                         style = TextStyle(
                             fontSize = fontsize,
                             fontWeight = FontWeight(500),
@@ -338,7 +351,7 @@ fun UserInputForCalculation(
             }
 
             Text(
-                "Takvinkel",
+                stringResource(R.string.roof_angle),
                 fontSize = fontsize,
                 lineHeight = 12.sp,
                 color = MaterialTheme.colorScheme.onBackground,
@@ -407,7 +420,7 @@ fun UserInputForCalculation(
             }
 
             Text(
-                "Himmelretning",
+                stringResource(R.string.sky_direction),
                 fontSize = fontsize,
                 color = MaterialTheme.colorScheme.onBackground,
                 lineHeight = 12.sp,
@@ -502,7 +515,7 @@ fun UserInputForCalculation(
                 }
             }
 
-            // Row for "Optimalize values" text and icon
+            // Row for bottom buttons
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(15.dp)
@@ -520,11 +533,11 @@ fun UserInputForCalculation(
                             val azimuthValue = direction?.toDouble() ?: 0.0
                             addRoofButtonClicked(areaValue, angleValue, azimuthValue, roofName)
 
-                            roofName = "Navn på tak"
-                            area = initialArea.ifEmpty { "Areal" }
+                            roofName = initialRoofName
+                            area = initialArea.ifEmpty { initialAreaText }
                             angle = 45f
                             direction = 180f
-                            directionText = "(Syd)"
+                            directionText = initialDirectionText
 
                         }
                     },
@@ -538,7 +551,7 @@ fun UserInputForCalculation(
                         .height(40.dp)
                 ) {
                     Text(
-                        text = "Legg til tak",
+                        text = stringResource(R.string.add_roof),
                         style = TextStyle(
                             fontSize = 16.sp,
                             lineHeight = 24.sp,
@@ -578,7 +591,7 @@ fun UserInputForCalculation(
                             .height(40.dp)
                     ) {
                         Text(
-                            text = "Beregn",
+                            text = stringResource(R.string.calculate),
                             style = TextStyle(
                                 fontSize = 16.sp,
                                 lineHeight = 24.sp,
