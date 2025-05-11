@@ -111,7 +111,9 @@ fun UserInputForCalculation(
 
     // Show error dialog when user attempts to continue without setting areaValue
     if (showErrorDialog) {
-        NoSelectedAreaAlertDialog(onDismissRequest = { showErrorDialog = false })
+        GenericAlertDialog(
+            titleText = "Du må skrive inn areal på tak før du kan gå videre",
+            onDismissRequest = { showErrorDialog = false })
 
         // Makes alert disappear if button hasn't been clicked after 10s.
         LaunchedEffect(showErrorDialog) {
