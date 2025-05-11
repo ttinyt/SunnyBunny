@@ -16,7 +16,9 @@ import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 
 
 @Composable
-fun Animation() {
+fun Animation(
+    borderColor: Color = BorderColor
+) {
     val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.animasjon))
     val progress by animateLottieCompositionAsState(
         composition = composition,
@@ -33,7 +35,7 @@ fun Animation() {
                 .fillMaxWidth(0.9f)
                 .fillMaxHeight(0.8f)
                 .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
-                .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
+                .border(width = 1.dp, color = borderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
