@@ -84,8 +84,19 @@ fun FavoritesScreen(
     val allFavorites = roomViewModel.allFavorites.collectAsState()
     val rotation by animateFloatAsState(if (isExpanded) 180f else 0f)
 
+    // Logic for showing "What can power be used for" alert
+    var showPowerDialog by remember { mutableStateOf(false)}
+
     if (allFavorites.value.isNotEmpty() && chosenFavorite.value.savedName.isBlank()) {
         roomViewModel.selectFavorite(allFavorites.value[0])
+    }
+
+    // Show "What can power be used for" alert to user.
+    if (showPowerDialog) {
+        WhatCanPowerBeUsedForAlert(
+            powerGenerated = chosenFavorite.value.powerGenerated,
+            onDismissRequest = { showPowerDialog = false }
+        )
     }
 
     //Screen
@@ -365,6 +376,42 @@ fun FavoritesScreen(
                             )
                         }
                     }
+
+                    // !! MAY REMOVE UNDER
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 4.dp)
+                            .fillMaxWidth(0.90F),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+
+                    Button(
+                        onClick = { showPowerDialog = true},
+                        modifier = Modifier
+                            .fillMaxWidth(0.64f)
+                            .padding(vertical = 10.dp),
+                    ) {
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "Kan brukes til",
+                                color = MaterialTheme.colorScheme.onBackground,
+                                fontSize = 18.sp,
+                                textAlign = TextAlign.Center
+                            )
+
+                            Icon(
+                                imageVector = Icons.Outlined.Savings,
+                                contentDescription = "Edit Icon",
+                                tint = MaterialTheme.colorScheme.onBackground,
+                                modifier = Modifier.align(Alignment.CenterEnd)
+                            )
+                        }
+                    }
+
+                    // !! MAY REMOVE ABOVE
                     HorizontalDivider(
                         modifier = Modifier.padding(vertical = 4.dp)
                             .fillMaxWidth(0.90F),
