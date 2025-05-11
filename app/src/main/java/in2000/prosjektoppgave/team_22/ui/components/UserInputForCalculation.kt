@@ -485,6 +485,7 @@ fun UserInputForCalculation(
                             //updateBooleanValues()
                             val angleValue = angle?.toDouble() ?: 0.0
                             val azimuthValue = direction?.toDouble() ?: 0.0
+                            if(roofName == "Navn på tak" || roofName == "") roofName = "Tak ${panelListCount+1}"
                             addRoofButtonClicked(areaValue, angleValue, azimuthValue, roofName)
 
                             roofName = "Navn på tak"

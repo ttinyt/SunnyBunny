@@ -343,7 +343,7 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel) {
                             showUserInputForCalculationComponent = true
                         }
                     },
-                    panelListCount = savedPanelList.size, //for beregn knapp
+                    panelListCount = if (navFromFavorites.value) chosenFav.value.panels.size else savedPanelList.size,
                     navFromFavorites = navFromFavorites.value
                 )
             }
