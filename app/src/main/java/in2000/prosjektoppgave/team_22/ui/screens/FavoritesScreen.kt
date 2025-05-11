@@ -1,6 +1,7 @@
 package in2000.prosjektoppgave.team_22.ui.screens
 
 import android.annotation.SuppressLint
+import android.util.Log
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -49,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import in2000.prosjektoppgave.team_22.ui.components.Animation
 import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.components.DeleteDialog
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
@@ -62,6 +64,8 @@ fun FavoritesScreen(
     roomViewModel: FavoritesViewModel = hiltViewModel()
 ) {
 
+
+
     roomViewModel.getAllAddresses()
 
     var isExpanded by remember { mutableStateOf(false) }
@@ -70,13 +74,16 @@ fun FavoritesScreen(
 
     val chosenFavorite = roomViewModel.chosenFavorite.collectAsState()
     val allFavorites = roomViewModel.allFavorites.collectAsState()
+    val waitingForRecalculation = roomViewModel.waitingForRecalculation.collectAsState()
+
+    Log.i("UHH", "${waitingForRecalculation.value}")
 
     if (allFavorites.value.isNotEmpty() && chosenFavorite.value.savedName.isBlank()) {
         roomViewModel.selectFavorite(allFavorites.value[0])
     }
 
     //Screen
-    if (allFavorites.value.isNotEmpty()) {
+    if (allFavorites.value.isNotEmpty() && !waitingForRecalculation.value ) {
         LazyColumn(
             modifier = modifier
                 .fillMaxSize()
@@ -87,7 +94,8 @@ fun FavoritesScreen(
 
             stickyHeader {
                 Column(
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
                         .background(color = MaterialTheme.colorScheme.primary)
                         .padding(10.dp),
 
@@ -110,9 +118,9 @@ fun FavoritesScreen(
                                     .fillMaxWidth(0.8f)
                                     .padding(end = 2.dp)
                                     .menuAnchor(
-                                    type = MenuAnchorType.PrimaryNotEditable,
-                                    enabled = true
-                                )
+                                        type = MenuAnchorType.PrimaryNotEditable,
+                                        enabled = true
+                                    )
                                     .background(Color.Transparent),
                                     //.align(Alignment.Center),
 
@@ -232,8 +240,9 @@ fun FavoritesScreen(
 
 
                     HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 4.dp)
-                        .fillMaxWidth(0.90F),
+                        modifier = Modifier
+                            .padding(vertical = 4.dp)
+                            .fillMaxWidth(0.90F),
                         thickness = 0.5.dp,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -247,7 +256,8 @@ fun FavoritesScreen(
                     )
 
                     HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 4.dp)
+                        modifier = Modifier
+                            .padding(vertical = 4.dp)
                             .fillMaxWidth(0.90F),
                         thickness = 0.5.dp,
                         color = MaterialTheme.colorScheme.onBackground
@@ -268,7 +278,9 @@ fun FavoritesScreen(
 
         }
 
-    } else {
+    } else if (waitingForRecalculation.value) {
+        Animation(borderColor = MaterialTheme.colorScheme.background)
+    } else{
         Column(
             modifier = modifier
                 .fillMaxSize()
@@ -359,7 +371,11 @@ fun FavoriteInfo(topText: String, bottomText: String) {
     Column(
         modifier = Modifier
             .fillMaxWidth(0.90F)
-            .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 16.dp))
+            .border(
+                width = 2.dp,
+                color = MaterialTheme.colorScheme.tertiary,
+                shape = RoundedCornerShape(size = 16.dp)
+            )
             .background(MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 16.dp))
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

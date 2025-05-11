@@ -35,6 +35,8 @@ class FavoritesViewModel @Inject constructor (
     private val _navigatedFromFavorites = MutableStateFlow(false)
     val navFromFavorites = _navigatedFromFavorites.asStateFlow()
 
+    private val _waitingForRecalculation = MutableStateFlow(false)
+    val waitingForRecalculation = _waitingForRecalculation.asStateFlow()
 
     init {
         viewModelScope.launch {
@@ -46,11 +48,17 @@ class FavoritesViewModel @Inject constructor (
         _navigatedFromFavorites.value = bool
     }
 
+    fun setWaitingFlag(bool: Boolean) {
+        _waitingForRecalculation.value = bool
+    }
+
     fun recalculateYearlyPower(favorite: SavedFavorite) {
+        _waitingForRecalculation.value = true
         viewModelScope.launch {
             favorite.powerGenerated = favorite.panels.sumOf {it.yearlyPower}
             favorite.moneySaved = favorite.powerGenerated*favorite.yearlyAvgPowerPrice
             editFavorite(favorite)
+            _waitingForRecalculation.value = false
         }
     }
 
