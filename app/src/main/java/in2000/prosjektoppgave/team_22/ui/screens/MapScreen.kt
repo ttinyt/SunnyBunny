@@ -392,14 +392,14 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel) {
                             savedName = favoriteName,
                             address = it.address,
                             isResidency = isResidency,
-                            city = "Oslo",
-                            postcode = "0000",
                             powerGenerated = estimatedPowerProduction.toDouble(),
                             moneySaved = estimatedSavedMoney.toDouble(),
                             panels = savedPanelList
                         )
                         favoritesViewModel.addFavorite(saveFavorite)
                         favoritesViewModel.resetPanelList()
+                        confirmationDialogText = "Favoritt lagret."
+                        showConfirmationDialog = true
                         hideAllOnScreenComponents()
                     }
                 )
