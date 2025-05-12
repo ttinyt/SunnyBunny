@@ -120,13 +120,14 @@ fun DrawPolygon(
                     text = stringResource(R.string.click_corners_of_roof),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.onBackground
                 )
                 Icon(
                     modifier = Modifier.padding(end = 15.dp),
                     imageVector = Icons.Outlined.TouchApp,
                     contentDescription = "TouchApp",
-                    tint = Color.Black
+                    tint = MaterialTheme.colorScheme.onBackground
                 )
             }
         }
@@ -170,7 +171,7 @@ fun DrawPolygon(
                     }
                     // Area display
                     Text(
-                        text = stringResource(R.string.area_with_semicolon),
+                        text = stringResource(R.string.area_with_semicolon) + " " + areaText,
                         style = TextStyle(
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
