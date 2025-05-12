@@ -30,6 +30,7 @@
 <!--    For SearchFunction.kt -->
     <string name="search_placeholder_text">Adresse…</string>
 <!--    For CalculationInfoScreen.kt -->
+    <string name="how_we_calculate_title">Om utregningen</string>
     <string name="how_we_calculate_solarpower_info_title">Hvordan regner vi ut strømproduksjonen
         og pengene du sparer?</string>
     <string name="calculate_intro">For å beregne hvor mye strøm solcellepanelet ditt kan produsere og hvor mye du potensielt sparer,
