@@ -1,6 +1,5 @@
 package in2000.prosjektoppgave.team_22.data.frost
 
-import android.util.Log
 import com.google.gson.JsonParser
 import in2000.prosjektoppgave.team_22.data.client
 import io.ktor.client.call.body

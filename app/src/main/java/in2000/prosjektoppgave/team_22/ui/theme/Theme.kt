@@ -15,9 +15,9 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.googlefonts.GoogleFont
-import androidx.compose.ui.text.googlefonts.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.googlefonts.Font
+import androidx.compose.ui.text.googlefonts.GoogleFont
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import in2000.prosjektoppgave.team_22.R
@@ -29,16 +29,16 @@ val provider = GoogleFont.Provider(
     certificates = R.array.com_google_android_gms_fonts_certs // Sertifikatene fra resources
 )
 
-// Defines Google without provider
-val roboto = GoogleFont("Roboto")
-
-// Defines font-family
-val robotoFontFamily = FontFamily(
-    Font(googleFont = roboto, fontProvider = provider)
-)
-
-// Sett standard font
-val customFontFamily = robotoFontFamily // Bruk som standard font i temaet
+//// Defines Google without provider
+//val roboto = GoogleFont("Roboto")
+//
+//// Defines font-family
+//val robotoFontFamily = FontFamily(
+//    Font(googleFont = roboto, fontProvider = provider)
+//)
+//
+//// Sett standard font
+//val customFontFamily = robotoFontFamily // Bruk som standard font i temaet
 
 // Defined custom padding for use in components loaded on MapScreen
 data class MapScreenComponentsPadding(
@@ -83,16 +83,6 @@ private val LightColorScheme = lightColorScheme(
     onPrimaryContainer = InfoText,
     inverseSurface = Hyperlink,
     surfaceBright = Warning
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
 )
 
 @Composable
