@@ -167,8 +167,6 @@ fun SaveFavorite(
                     .fillMaxWidth()
                     .padding(start = 20.dp, end = 20.dp, bottom = 10.dp)
                 ,
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
             ){
                 BasicTextField(
                     value = favoriteName,
@@ -223,7 +221,6 @@ fun SaveFavorite(
                     Icon(
                         imageVector = Icons.Outlined.Edit,
                         contentDescription = "Edit Icon",
-                        modifier = Modifier.size(30.dp),
                         tint = accentColor
                     )
                 }
