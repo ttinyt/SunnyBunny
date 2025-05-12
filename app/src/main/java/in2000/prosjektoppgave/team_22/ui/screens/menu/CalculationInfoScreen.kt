@@ -71,6 +71,8 @@ fun CalculationInfoScreen(modifier: Modifier, navController: NavController) {
                     SectionTitle(title = stringResource(R.string.how_we_calculate_solarpower_info_title))
                     SectionText(text = AnnotatedString.fromHtml(stringResource(R.string.calculate_intro)))
 
+                    Spacer(modifier=Modifier.padding(6.dp))
+
                     SectionTitle(title = stringResource(R.string.solar_energy_info_title))
                     SectionText(text = AnnotatedString.fromHtml(stringResource(R.string.solar_energy_info)))
 
@@ -113,15 +115,5 @@ fun CalculationInfoScreen(modifier: Modifier, navController: NavController) {
                 }
             }
         }
-    }
-}
-
-
-@Preview
-@Composable
-fun CalculationInfoScreenPreview(){
-    Team_22Theme{
-        val navController = rememberNavController()
-        CalculationInfoScreen(navController = navController, modifier = Modifier)
     }
 }
