@@ -9,17 +9,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import in2000.prosjektoppgave.team_22.ui.screens.menu.components.ExpandableElement
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.CustomMediumTopAppBar
+import in2000.prosjektoppgave.team_22.ui.screens.menu.components.ExpandableElement
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SolarPanelInfoScreen (modifier: Modifier, navController: NavController) {
 
