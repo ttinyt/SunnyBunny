@@ -1,8 +1,8 @@
 package in2000.prosjektoppgave.team_22.ui.screens.map
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.graphics.Rect
-import android.util.Log
 import android.view.ViewTreeObserver
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -43,10 +43,10 @@ import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.generic_components.Animation
-import in2000.prosjektoppgave.team_22.ui.screens.map.components.CheckMark
 import in2000.prosjektoppgave.team_22.ui.generic_components.ConfirmationDialog
-import in2000.prosjektoppgave.team_22.ui.screens.map.components.DrawPolygon
 import in2000.prosjektoppgave.team_22.ui.generic_components.GenericAlertDialog
+import in2000.prosjektoppgave.team_22.ui.screens.map.components.CheckMark
+import in2000.prosjektoppgave.team_22.ui.screens.map.components.DrawPolygon
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.NoInternetBanner
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.SaveFavorite
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.SearchFunction
@@ -60,7 +60,7 @@ import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 import kotlinx.coroutines.launch
 
-
+@SuppressLint("DefaultLocale")
 @Composable
 fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, navigateToFavorites: () -> Unit) {
     val context = LocalContext.current
@@ -78,7 +78,7 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
     val permissionRequest by mapViewModel.permissionRequest
 
     // State for selecting map type. NORMAL // SATELLITE // HYBRID
-    var mapType by remember { mutableStateOf(MapType.NORMAL) }
+    val mapType by remember { mutableStateOf(MapType.NORMAL) }
 
     // Flags controlling which components to show
     var showUseAddressComponent by remember { mutableStateOf(false) }
@@ -150,24 +150,9 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
         showDrawPolygonComponent = false
     }
 
-    // Functions for changing map type.
-    fun setMapTypeNormal() {
-        mapType = MapType.NORMAL
-    }
-
-    fun setMapTypeSatellite() {
-        mapType = MapType.SATELLITE
-    }
-
-    fun setMapTypeHybrid() {
-        mapType = MapType.HYBRID
-    }
-
     LaunchedEffect(Unit) {
         val elevation = mapViewModel.fetchElevation(googleKey)
-        Log.d("MapScreenEvaluation", "Elevation at search result is $elevation meters")
     }
-
 
     // Visual component.
     Box(modifier = modifier.fillMaxSize()) {
@@ -202,10 +187,6 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
 
                         scope.launch {
                             val elevation = mapViewModel.fetchElevation(googleKey)
-                            Log.d(
-                                "MapScreenElevation",
-                                "Elevation at clicked location is $elevation meters"
-                            )
                         }
                     }
                 },
@@ -367,7 +348,6 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
                         hideAllOnScreenComponents()
                         showUserInputForCalculationComponent = true
                     },
-                    onCloseComponentClick = { hideAllOnScreenComponents() },
                     onAreaSelected = { area ->
                         calculatedArea = area
                         hideAllOnScreenComponents()

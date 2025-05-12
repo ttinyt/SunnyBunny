@@ -37,7 +37,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FavoriteDropdownMenu(

@@ -8,7 +8,8 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import in2000.prosjektoppgave.team_22.ui.screens.*
+import in2000.prosjektoppgave.team_22.ui.screens.OnBoardingScreen
+import in2000.prosjektoppgave.team_22.ui.screens.SplashScreen
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.EditRoofsScreen
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.FavoritesScreen
 import in2000.prosjektoppgave.team_22.ui.screens.map.MapScreen
@@ -18,8 +19,6 @@ import in2000.prosjektoppgave.team_22.ui.screens.menu.ElectricitySubsidyScreen
 import in2000.prosjektoppgave.team_22.ui.screens.menu.MenuScreen
 import in2000.prosjektoppgave.team_22.ui.screens.menu.SolarPanelInfoScreen
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
-import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
-import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 
 @SuppressLint("SuspiciousIndentation")
 @Composable
@@ -34,10 +33,6 @@ fun Navigation(
     }
 
     val favoritesViewModel: FavoritesViewModel = hiltViewModel(viewModelStoreOwner)
-
-    val mapViewModelStoreOwner = checkNotNull(LocalViewModelStoreOwner.current) {
-        "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
-    }
 
     NavHost(
         navController = navController,
