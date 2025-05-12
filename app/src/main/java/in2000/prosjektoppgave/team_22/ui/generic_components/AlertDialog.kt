@@ -61,6 +61,7 @@ fun GenericAlertDialog(
                     modifier = Modifier.padding(bottom = 16.dp)
                 )
 
+                Spacer(modifier = Modifier.padding(8.dp))
                 // Confirm-button
                 TextButton(
                     onClick = { onDismissRequest() },
