@@ -242,8 +242,10 @@ fun DrawPolygon(
                         Icon(
                             imageVector = Icons.Default.Delete,
                             contentDescription = "Fjern siste punkt",
+                            tint = MaterialTheme.colorScheme.onBackground
                         )
-                        Text(stringResource(R.string.remove_last_point))
+                        Text(stringResource(R.string.remove_last_point),
+                            color = MaterialTheme.colorScheme.onBackground)
                     }
 
                     Spacer(modifier = Modifier.width(8.dp)) // Reduced spacer width
@@ -264,9 +266,11 @@ fun DrawPolygon(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Delete,
-                            contentDescription = "Slett alle punkter"
+                            contentDescription = "Slett alle punkter",
+                            tint = MaterialTheme.colorScheme.onBackground
                         )
-                        Text(stringResource(R.string.remove_all_points))
+                        Text(stringResource(R.string.remove_all_points),
+                        color = MaterialTheme.colorScheme.onBackground)
                     }
                 }
 
