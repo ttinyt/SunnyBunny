@@ -181,7 +181,13 @@ fun ShowSavedMoney(
                 ) {
                     Text(
                         text = "Lagre favoritt  ",
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = TextStyle(
+                            fontSize = 16.sp,
+                            lineHeight = 24.sp,
+                            fontWeight = FontWeight(500),
+                            color = MaterialTheme.colorScheme.onBackground,
+                            textAlign = TextAlign.Center,
+                            letterSpacing = 0.15.sp),
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     Icon(
