@@ -18,7 +18,7 @@ lottieCompose = "6.1.0"
 robolectric = "4.8.2"
 roomRuntime = "2.7.1"
 junitKtx = "1.2.1"
-media3TestUtils = "1.5.1"
+media3TestUtils = "1.6.1"
 
 # Hilt & Dagger
 hiltVersion = "2.56"
