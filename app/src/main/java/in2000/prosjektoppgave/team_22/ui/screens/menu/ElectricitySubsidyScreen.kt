@@ -1,4 +1,4 @@
-package in2000.prosjektoppgave.team_22.ui.screens
+package in2000.prosjektoppgave.team_22.ui.screens.menu
 
 import android.content.Intent
 import android.net.Uri
@@ -10,13 +10,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.ArrowBackIosNew
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -34,7 +32,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextDecoration
@@ -44,48 +41,49 @@ import androidx.navigation.NavController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SolarPanelInfoScreen (navController: NavController) {
+fun ElectricitySubsidyScreen (navController: NavController){
 
     //The list with questions answered - taken from Enova.no
     val questions = listOf(
-        "Hva koster det?" to "Solcellerpaneler koster typisk mellom 2000 og 4000 kroner per kvadratmeter. I tillegg kommer installasjon. " +
-                "For nøyaktige pristilbud lønner det seg å kontakte flere ulike tilbydere.",
-
-        "Lønner det seg?" to "Det er vanskelig å si om et solcelleanlegg til lønne seg eller ikke." +
-                "Typisk ser man at man kan tjene inn det man har brukt på anlegget i løpet av 15-20 år.",
-
-        "Kan jeg selg strøm?" to "Ja, du kan selge overskuddsstrøm. " +
-                "Typisk vil strømmen som er til overs automatisk selges til din strømleverandør " +
-                "og dette trekkes fra på neste strømregning. Dette kan avtales med din strømleverandør.",
-
-        "Solceller om vinteren" to "Solceller vil ikke nødvendigvis fungere like godt om vinteren som om sommeren.",
-
-        "Solceller og miljø" to "Solceller er en ren energikilde som ikke produserer noen utslipp.",
-
-        "Solkonto" to "Opprett solkonto hos din strømleverandør"
+        "Kan jeg få støtte?" to "Enovatilskuddet gir støtte til private" +
+                " husholdninger som gjennomfører klimatiltak. Dette gjelder både hjemmet ditt og fritidsboligen din. Målet" +
+                " med ordningen er å gi privatpersoner et intivativ til å gjennomføre smarte klimatiltak.\n" +
+                "\nDu kan få penger tilbake for installasjon av solcelleanlegg, vindmøller eller" +
+                "vannkraftverk i Norge, innen 12 måneder. Arbeidet må utføres av et registrert firma, med" +
+                " riktig dokumentasjon. Støtte er også tilgjengelig for el-produksjon ved nybygging som tilvalg",
+        "Hva får jeg i støtte?" to "Du kan få inntil 32.500 kroner i støtte når du begynner å produsere din egen" +
+                " elektrisitet. Selve installasjonen av anlegget gir deg 7.500 kroner i støtte. Resten av støtten" +
+                " avhenger av hvor stor kapasitet anlegget har. Du får 1250 kroner per kWp installert effekt," +
+                " opptil 20 kW. ",
+        "Hvordan får jeg støtte" to "Når solcelle-anlegget er installert og betalt, registrerer du kostnadene hos Enova. " +
+                "Legg ved alle relevante fakturaer som dokumantasjon. Dette må gjøres innen 12 måneder etter anlegget er innkjøpt" +
+                " og montert. "
     )
 
-    Column(
+    //The screen itself
+    Column (
         modifier = Modifier
             .fillMaxSize()
             .background(color = MaterialTheme.colorScheme.primary),
         horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+    ){
+
         LargeTopAppBar(
             title = {
                 Box(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center
-                ) {
+                )
+                {
                     Text(
-                        text = "Om solceller",
+                        text = "Om strømstøtte",
                         style = MaterialTheme.typography.headlineLarge,
                         color = MaterialTheme.colorScheme.tertiary
                     )
                 }
             },
             navigationIcon = {
-                IconButton(onClick = { navController.navigate("MenuScreen") }) {
+                IconButton( onClick = {navController.navigate("MenuScreen")} ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "Back Arrow",
@@ -96,28 +94,33 @@ fun SolarPanelInfoScreen (navController: NavController) {
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
         )
 
+
         Spacer(modifier = Modifier.padding(16.dp))
 
-        // 🔽 Make only the list scrollable
+        //Column with the menu
         LazyColumn(
             modifier = Modifier
-                .padding(horizontal = 24.dp)
-                .weight(1f) // <- this allows it to fill the remaining space and scroll
+                .padding(24.dp)
                 .fillMaxWidth()
         ) {
-            items(questions) { (question, answer) ->
-                ExpandableElements(question, answer)
-            }
 
-            item {
-                Spacer(modifier = Modifier.height(32.dp))
+            items(questions) { (question, answer) ->
+                ExpandableElement(question, answer)
             }
         }
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        //URL to Enova - correct?
+        OpenEnovaLink()
+
+        Spacer(modifier = Modifier.weight(1f))
+
     }
 }
 
 @Composable
-fun ExpandableElements(question: String, answer: String){
+fun ExpandableElement(question: String, answer: String){
 
     var isExpaned by remember { mutableStateOf(false) }
 
@@ -147,7 +150,7 @@ fun ExpandableElements(question: String, answer: String){
 
         //Line under the question
         HorizontalDivider(
-            modifier = Modifier.padding(top = 16.dp, bottom = 8.dp), thickness = 0.5.dp, color = Color.Black)
+            modifier = Modifier.padding(top = 16.dp, bottom = 8.dp), thickness = 0.5.dp, color = MaterialTheme.colorScheme.onBackground)
 
         //If expanded show answer under the row
         if (isExpaned) {
@@ -161,3 +164,29 @@ fun ExpandableElements(question: String, answer: String){
         }
     }
 }
+
+@Composable
+fun OpenEnovaLink(){
+    val context = LocalContext.current
+    val url = "https://www.enova.no/"
+
+    Text(
+        text = "Les mer på Enova",
+        color = MaterialTheme.colorScheme.inverseSurface,
+        textDecoration = TextDecoration.Underline,
+        modifier = Modifier.clickable {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            context.startActivity(intent)
+        }
+    )
+}
+
+/*
+@Preview
+@Composable
+fun PreviewScreen(){
+    Team_22Theme {
+        ElectricitySubsidyScreen()
+    }
+}
+ */

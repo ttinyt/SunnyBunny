@@ -1,4 +1,4 @@
-package in2000.prosjektoppgave.team_22.ui.components
+package in2000.prosjektoppgave.team_22.ui.screens.map.components
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
