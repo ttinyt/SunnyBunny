@@ -63,7 +63,7 @@ fun RoofInfo(panel: SavedPanel, onDelete: () -> Unit, onEdit: () -> Unit) {
                 //delete button
                 SquareButton(
                     icon = Icons.Outlined.Delete,
-                    backgroundColor = Color(0xFFFF9773),
+                    backgroundColor = MaterialTheme.colorScheme.error,
                     description = "Slett Tak",
                     onClick = { onDelete() })
             }
