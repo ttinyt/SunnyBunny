@@ -21,10 +21,6 @@ val InfoTextDark = Color.LightGray
 val HyperlinkDark = Color(0xFF00E5FF)
 val ErrorDark = Color(0xFFB71C1C)
 
-//Dark colors - brown theme
-val Brown = Color(0xFF2B1F00)
-val SoftBrown = Color(0xFF4D3800)
-val BottomBarBrown = Color(0xFF2B1F00)
 
 //Dark colors - grey theme
 val Grey = Color(0xFF2C2C2C)
