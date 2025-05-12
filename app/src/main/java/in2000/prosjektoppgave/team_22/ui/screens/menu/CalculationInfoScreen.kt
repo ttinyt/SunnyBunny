@@ -7,10 +7,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -21,20 +23,20 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CalculationInfoScreen(navController: NavController) {
-
-    //Text
-    val textColor = MaterialTheme.colorScheme.onBackground
-    val textStyle = MaterialTheme.typography.bodyLarge
-    val textSize = MaterialTheme.typography.bodyLarge.fontSize
 
     //The whole screen
     Column (
@@ -51,7 +53,7 @@ fun CalculationInfoScreen(navController: NavController) {
                 )
                 {
                     Text(
-                        text = "Om utregningen",
+                        text = stringResource(R.string.how_we_calculate_title),
                         style = MaterialTheme.typography.headlineLarge,
                         color = MaterialTheme.colorScheme.tertiary
                     )
@@ -62,7 +64,7 @@ fun CalculationInfoScreen(navController: NavController) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "Back Arrow",
-                        tint = textColor
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             },
@@ -87,46 +89,61 @@ fun CalculationInfoScreen(navController: NavController) {
                     horizontalAlignment = Alignment.Start,
                     verticalArrangement = Arrangement.SpaceEvenly
                 ) {
-
-                    Text(
-                        text = "For å gi et realistisk estimat på hvor mye strøm solcellepanelene dine kan produsere," +
-                                " henter vi inn værforholdene på adressen din.",
-                        style = textStyle,
-                        color = textColor,
-                        //modifier = Modifier.padding(bottom = 16.dp)
+                    SectionTitle(
+                        title = stringResource(R.string.how_we_calculate_solarpower_info_title)
                     )
-                    Text(
-                        text = "Vi bruker værdata fra Frost -\nsom temperatur, skydekke og snødybde. " +
-                                "For å justere hvor mye solenergi som faktisk når panelene dine. " +
-                                "For eksempel kan snø dekke til panelene, skyer redusere sollyset, " +
-                                "og høy temperatur påvirke effektiviteten.",
-                        style = textStyle,
-                        color = textColor,
-                        modifier = Modifier.padding(top = 16.dp)
+                    SectionText(
+                        text = AnnotatedString.fromHtml(stringResource(R.string.calculate_intro))
                     )
-                    Text(
-                        text = "Dette kombineres med solinnstrålingsdata fra PVGIS," +
-                                "som gir et utgangspunkt for hvor mye solenergi som treffer taket ditt" +
-                                "basert på beliggenhet, vinkel og himmelretning." +
-                                "PVGIS henter solstrålingsdata fra hele Europa og tilbyr en solid historisk database.",
-                        style = textStyle,
-                        color = textColor,
-                        modifier = Modifier.padding(top = 16.dp)
+                    SectionTitle(
+                        title = stringResource(R.string.sunrays_info_title)
                     )
-                    Text(
-                        text = "Basert på det justerte sollyset og hvor stor del av taket som dekkes av paneler," +
-                                "regner appen ut hvor mye strøm du kan forvente å produsere i løpet av et år.",
-                        style = textStyle,
-                        color = textColor,
-                        modifier = Modifier.padding(top = 16.dp)
+                    SectionText(
+                        text = AnnotatedString.fromHtml(stringResource(R.string.sunrays_info))
                     )
-                    Text(
-                        text = "Til slutt bruker vi strømprisdata fra Hvakosterstrømmen for å beregne " +
-                                "hvor mye du potensielt kunne spart. Ved å multiplisere" +
-                                "strømproduksjonen med gjennomsnittlig strømpris i din region.",
-                        style = textStyle,
-                        color = textColor,
-                        modifier = Modifier.padding(vertical = 16.dp)
+                    SectionTitle(
+                        title = stringResource(R.string.weather_and_environment_adjustments_info_title)
+                    )
+                    SectionText(
+                        text = AnnotatedString.fromHtml(stringResource(R.string.adjustment_intro))
+                    )
+                    SectionTextRow(
+                        text = AnnotatedString.fromHtml(stringResource(R.string.cloud_cover_info)),
+                        icon = TODO(),
+                        contentDescription = "cloud"
+                    )
+                    SectionTextRow(
+                        text = AnnotatedString.fromHtml(stringResource(R.string.snow_depth_info)),
+                        icon = TODO(),
+                        contentDescription =""
+                    )
+                    SectionTextRow(
+                        text = AnnotatedString.fromHtml(stringResource(R.string.temperature_info)),
+                        icon = TODO(),
+                        contentDescription =""
+                    )
+                    SectionTextRow(
+                        text = AnnotatedString.fromHtml(stringResource(R.string.sky_direction_info)),
+                        icon = TODO(),
+                        contentDescription =""
+                    )
+                    SectionTitle(
+                        title = stringResource(R.string.loss_and_effectivity_info_title)
+                    )
+                    SectionText(
+                        text = AnnotatedString.fromHtml(stringResource(R.string.solar_energy_loss_efficiency_info))
+                    )
+                    SectionTitle(
+                        title = stringResource(R.string.electricity_production_info_title)
+                    )
+                    SectionText(
+                        text = AnnotatedString.fromHtml(stringResource(R.string.electricity_production_info_body))
+                    )
+                    SectionTitle(
+                        title = stringResource(R.string.money_saved_info_title)
+                    )
+                    SectionText(
+                        text = AnnotatedString.fromHtml(stringResource(R.string.money_saved_info_body))
                     )
                 }
             }
@@ -139,21 +156,34 @@ private fun SectionTitle(title: String){
     Text(
         text = title,
         style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.onBackground
+        color = MaterialTheme.colorScheme.secondary
     )
 }
 
 @Composable
-private fun SectionText(text: String) {
+private fun SectionText(text: AnnotatedString) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onBackground
     )
 }
-
-
-
+@Composable
+private fun SectionTextRow(text: AnnotatedString, icon: ImageVector, contentDescription: String){
+    Icon(
+        imageVector = icon,
+        contentDescription = contentDescription,
+        modifier = Modifier
+            .size(33.dp)
+            .padding(end = 8.dp),
+        tint = MaterialTheme.colorScheme.onBackground
+    )
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onBackground
+    )
+}
 
 @Preview
 @Composable
