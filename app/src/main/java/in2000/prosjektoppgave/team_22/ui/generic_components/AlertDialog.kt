@@ -135,7 +135,6 @@ fun HowToUseAlert(onDismissRequest: () -> Unit) {
                     Text(
                         text = line,
                         fontSize = 14.sp,
-                        //style = MaterialTheme.typography.titleMedium,
                         textAlign = TextAlign.Center,
                         lineHeight = 24.sp,
                         modifier = Modifier.padding(bottom = 16.dp)
