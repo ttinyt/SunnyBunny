@@ -85,7 +85,6 @@ fun FavoritesScreen(
         ) {
 
             stickyHeader {
-
                 FavoriteDropdownMenu(
                     value = chosenFavorite.value.savedName,
                     itemList = allFavorites.value,
@@ -93,7 +92,6 @@ fun FavoritesScreen(
                         roomViewModel.selectFavorite(value)
                     }
                 )
-
             }
 
             item {
