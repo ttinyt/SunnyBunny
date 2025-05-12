@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.CustomMediumTopAppBar
+import androidx.core.net.toUri
 
 @Composable
 fun ElectricitySubsidyScreen (modifier: Modifier,navController: NavController){
@@ -143,7 +144,7 @@ fun OpenEnovaLink(){
         color = MaterialTheme.colorScheme.inverseSurface,
         textDecoration = TextDecoration.Underline,
         modifier = Modifier.clickable {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            val intent = Intent(Intent.ACTION_VIEW, url.toUri())
             context.startActivity(intent)
         }
     )

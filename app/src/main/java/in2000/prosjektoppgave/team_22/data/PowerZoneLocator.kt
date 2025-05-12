@@ -1,8 +1,6 @@
 package in2000.prosjektoppgave.team_22.data
 
 import android.graphics.PointF
-import android.util.Log
-import timber.log.Timber
 
 // Class for finding powerzone of a given lat/long coordinate.
 class PowerZoneLocator {

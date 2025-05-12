@@ -65,7 +65,6 @@ import kotlin.math.sin
 fun DrawPolygon(
     initialPosition: LatLng,
     onBackClick: () -> Unit,
-    onCloseComponentClick: () -> Unit,
     onAreaSelected: (Double) -> Unit
 ) {
     // State for polygon points
