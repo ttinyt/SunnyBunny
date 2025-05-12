@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -25,6 +26,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.AddCircle
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -147,7 +150,7 @@ fun EditRoofsScreen(
                         textAlign = TextAlign.Center,
                         color = MaterialTheme.colorScheme.tertiary,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 32.sp
+                        fontSize = 28.sp
                     ),
                     singleLine = true,
                     modifier = Modifier
@@ -172,15 +175,15 @@ fun EditRoofsScreen(
             }
         }
         item {
-            Spacer(Modifier.padding(12.dp))
+            Spacer(Modifier.padding(16.dp))
         }
 
         item {
-            Text("Rediger Tak", color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Bold, fontSize = 28.sp)
+            Text("Rediger Tak", color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Medium, fontSize = 18.sp)
         }
 
         item {
-            Spacer(Modifier.padding(12.dp))
+            Spacer(Modifier.padding(8.dp))
         }
 
         if (chosenFavorite.value.panels.isNotEmpty()) {
@@ -223,15 +226,25 @@ fun EditRoofsScreen(
         }
 
         item {
-            SquareButton(
-                icon = Icons.Outlined.AddCircle,
-                backgroundColor = MaterialTheme.colorScheme.secondary,
-                description = "Legg til nytt tak",
+            Button(
                 onClick = {
                     viewModel.setNavFlag(true)
                     navController.navigate("MapScreen")
-                }
-            )
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary
+                )
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.AddCircle,
+                    contentDescription = "Legg til takflate",
+                    tint = MaterialTheme.colorScheme.onBackground
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Takflate",
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+            }
         }
 
         item {
