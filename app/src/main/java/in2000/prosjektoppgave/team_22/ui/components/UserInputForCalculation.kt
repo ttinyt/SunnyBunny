@@ -124,51 +124,9 @@ fun UserInputForCalculation(
 
     // Show error dialog when user attempts to continue without setting areaValue
     if (showErrorDialog) {
-        /*GenericAlertDialog(
+        GenericAlertDialog(
             titleText = "Du må skrive inn areal på tak før du kan gå videre",
-            onDismissRequest = { showErrorDialog = false })*/
-
-        AlertDialog(
-            onDismissRequest = { showErrorDialog = false },
-            containerColor = MaterialTheme.colorScheme.background,
-            // Text shown to user as alert.
-            title = { Text(
-                stringResource(R.string.warning_no_area),
-                color = MaterialTheme.colorScheme.onBackground,
-                style = TextStyle(
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Medium
-                )
-            )
-            },
-
-            confirmButton = {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.Bottom,
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    // Button that can be clicked to exit alert.
-                    Button(
-                        onClick = { showErrorDialog = false },
-                        modifier = Modifier
-                            .fillMaxWidth(0.5f),
-                        shape = RoundedCornerShape(100.dp),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground),
-                        colors = ButtonDefaults.buttonColors(containerColor = secondaryColor)
-                    ) {
-                        Text(
-                            stringResource(R.string.ok_upper_case),
-                            style = TextStyle(
-                                fontSize = fontsize,
-                                fontWeight = FontWeight(500),
-                                color = MaterialTheme.colorScheme.onBackground
-                            )
-                        )
-
-                    }
-                }
-            }
+            onDismissRequest = { showErrorDialog = false }
         )
     }
 
