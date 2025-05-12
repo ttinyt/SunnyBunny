@@ -18,6 +18,7 @@ import in2000.prosjektoppgave.team_22.ui.screens.menu.ElectricitySubsidyScreen
 import in2000.prosjektoppgave.team_22.ui.screens.menu.MenuScreen
 import in2000.prosjektoppgave.team_22.ui.screens.menu.SolarPanelInfoScreen
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
+import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 
 @SuppressLint("SuspiciousIndentation")
@@ -27,55 +28,54 @@ fun Navigation(
     modifier: Modifier,
     startDestination: String) {
 
-    //Shared viewmodel
-    val sharedViewModel: MenuScreenViewModel = hiltViewModel()
-    val favoritesViewModel: FavoritesViewModel = hiltViewModel()
-
     //to remember state in favoritescreen after navigating
     val viewModelStoreOwner = checkNotNull(LocalViewModelStoreOwner.current) {
         "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
     }
 
-        NavHost(
-            navController = navController,
-            startDestination = startDestination
-        ) {
-            composable("Splash"){
-                SplashScreen(navController)
-            }
-            composable("OnBoardingScreen"){
-                OnBoardingScreen(navController)
-            }
-            composable("MapScreen") {
-                val viewModel: FavoritesViewModel = hiltViewModel(viewModelStoreOwner)
-                MapScreen(
-                    modifier = modifier,
-                    favoritesViewModel = viewModel,
-                    navigateToFavorites = {navController.navigate("FavoritesScreen")})
-            }
-            composable("MenuScreen") {
-                MenuScreen(modifier, navController)
-            }
-            composable("AboutUsScreen") {
-                AboutUsScreen(modifier, navController)
-            }
-            composable("ElectricitySubsidyScreen") {
-                ElectricitySubsidyScreen(modifier, navController)
-            }
-            composable("SolarPanelInfoScreen") {
-                SolarPanelInfoScreen(modifier, navController)
-            }
-            composable("CalculationInfoScreen") {
-                CalculationInfoScreen(modifier, navController)
-            }
-            composable("FavoritesScreen") {
-                val viewModel: FavoritesViewModel = hiltViewModel(viewModelStoreOwner)
-                FavoritesScreen(modifier, navController, viewModel)
-            }
+    val favoritesViewModel: FavoritesViewModel = hiltViewModel(viewModelStoreOwner)
 
-            composable("EditRoofsScreen") {
-                val viewModel: FavoritesViewModel = hiltViewModel(viewModelStoreOwner)
-                EditRoofsScreen(modifier, navController, viewModel)
-            }
+    val mapViewModelStoreOwner = checkNotNull(LocalViewModelStoreOwner.current) {
+        "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
+    }
+
+    NavHost(
+        navController = navController,
+        startDestination = startDestination
+    ) {
+        composable("Splash"){
+            SplashScreen(navController)
+        }
+        composable("OnBoardingScreen"){
+            OnBoardingScreen(navController)
+        }
+        composable("MapScreen") {
+            MapScreen(
+                modifier = modifier,
+                favoritesViewModel = favoritesViewModel,
+                navigateToFavorites = {navController.navigate("FavoritesScreen")}
+            )
+        }
+        composable("MenuScreen") {
+            MenuScreen(modifier, navController)
+        }
+        composable("AboutUsScreen") {
+            AboutUsScreen(modifier, navController)
+        }
+        composable("ElectricitySubsidyScreen") {
+            ElectricitySubsidyScreen(modifier, navController)
+        }
+        composable("SolarPanelInfoScreen") {
+            SolarPanelInfoScreen(modifier, navController)
+        }
+        composable("CalculationInfoScreen") {
+            CalculationInfoScreen(modifier, navController)
+        }
+        composable("FavoritesScreen") {
+            FavoritesScreen(modifier, navController, favoritesViewModel)
+        }
+        composable("EditRoofsScreen") {
+            EditRoofsScreen(modifier, navController, favoritesViewModel)
         }
     }
+}

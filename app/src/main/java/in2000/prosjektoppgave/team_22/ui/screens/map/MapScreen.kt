@@ -69,7 +69,6 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
 
     // ViewModels
     val mapViewModel: MapViewModel = hiltViewModel()
-    //val favoritesViewModel: FavoritesViewModel = hiltViewModel()
     val sharedViewModel: MenuScreenViewModel = hiltViewModel()
 
     val cameraPositionState = rememberCameraPositionState()
@@ -321,7 +320,6 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
                             showSavedMoneyComponent = true
                             keyboardController?.hide()
                         }
-
                     },
                     addRoofButtonClicked = { area: Double, angle: Double, azimuth: Double, roofName: String ->
                         val panel = SavedPanel(
