@@ -31,15 +31,11 @@
     <string name="search_placeholder_text">Adresse…</string>
 <!--    For CalculationInfoScreen.kt -->
     <string name="how_we_calculate_title">Om utregningen</string>
-    <string name="how_we_calculate_solarpower_info_title">Hvordan regner vi ut strømproduksjonen
-        og pengene du sparer?</string>
-    <string name="calculate_intro">For å beregne hvor mye strøm solcellepanelet ditt kan produsere og hvor mye du potensielt sparer,
-        henter vi inn værforholdene og solinnstrålingen på adressen din. Slik brukes de for å gi et reaslistisk estimat:</string>
+    <string name="how_we_calculate_solarpower_info_title">Hvordan regner vi ut strømproduksjonenog pengene du sparer?</string>
+    <string name="calculate_intro">For å beregne hvor mye strøm solcellepanelet ditt kan produsere og hvor mye du potensielt sparer, henter vi inn værforholdene og solinnstrålingen på adressen din. Slik brukes de for å gi et reaslistisk estimat:</string>
 
-    <string name="sunrays_info_title">1. Hvordan regner vi ut strømproduksjonen og pengene du sparer?</string>
-    <string name="sunrays_info">Vi henter månedlig data for hvor mye solenergi som treffer bakken i
-        ditt område – både på horisontal flate og tilpasset helningen (vinkelen) på panelet ditt.
-        Dette hentes fra databasen PVGIS som har data for hele Europa. </string>
+    <string name="solar_energy_info_title">1. Solinnstråling</string>
+    <string name="solar_energy_info">Vi henter månedlig data for hvor mye solenergi som treffer bakken i ditt område – både på horisontal flate og tilpasset helningen (vinkelen) på panelet ditt. Dette hentes fra databasen PVGIS som har data for hele Europa. </string>
 
     <string name="weather_and_environment_adjustments_info_title">2. Justering for vær og omgivelser</string>
     <string name="adjustment_intro">Vi reduserer solenergien basert på faktiske værforhold:</string>
@@ -49,18 +45,16 @@
     <string name="sky_direction_info"><![CDATA[<b>Himmelretning</b>: Paneler som ikke peker mot sør mister litt effektivitet. For eksempel vil paneler som peker rett nord miste opptil 35 %.]]></string>
 
     <string name="loss_and_effectivity_info_title">3. Tap og effektivitet</string>
-    <string name="solar_energy_loss_efficiency_info">
-    Vi beregner et samlet tap ut fra faktorene over. Deretter ganger vi den justerte solenergien med:<br/>
-    • &lt;b&gt;Effekten på paneler typisk i Norge (i watt-peak, Wp)&lt;/b&gt;<br/>
-    • &lt;b&gt;Arealet til panelet (m²)&lt;/b&gt;<br/>
-    • &lt;b&gt;Systemeffektivitet&lt;/b&gt; – dette tar hensyn til kabler, omformere, skygger og andre tekniske tap (typisk 80–90 %)
-    </string>
+    <string name="energy_loss_efficieny_info_intro"><![CDATA[Vi beregner et samlet tap ut fra faktorene over. Deretter ganger vi den justerte solenergien med:]]></string>
+    <string name="energy_loss_efficiency_power"><![CDATA[<b>Effekten på paneler typisk i Norge (i watt-peak, Wp)</b>]]></string>
+    <string name="energy_loss_efficiency_area"><![CDATA[<b>Arealet til panelet (m²)</b>]]></string>
+    <string name="energy_loss_efficiency_system"><![CDATA[<b>Systemeffektivitet</b> - dette tar hensyn til kabler, omformere, skygger og andre tekniske tap (typisk 80–90 %)]]></string>
 
     <string name="electricity_production_info_title">4. Strømproduksjon (kWh)</string>
     <string name="electricity_production_info_body"><![CDATA[Vi summerer den justerte strømproduksjonen for hver måned for å gi deg et estimat på årlig strømproduksjon i kilowattimer (kWh)]]>.</string>
 
     <string name="money_saved_info_title">4. Strømproduksjon (kWh)</string>
-    <string name="money_saved_info_body">Basert på gjennomsnittlig strømpris kan du beregne hvor mye du sparer i året. For eksempel: \n1 kWh produsert og brukt selv = én kWh du slipper å kjøpe</string>
+    <string name="money_saved_info_body"><![CDATA[Basert på gjennomsnittlig strømpris kan du beregne hvor mye du sparer i året. For eksempel:<br/>1 kWh produsert og brukt selv = én kWh du slipper å kjøpe]]></string>
 
 
 
