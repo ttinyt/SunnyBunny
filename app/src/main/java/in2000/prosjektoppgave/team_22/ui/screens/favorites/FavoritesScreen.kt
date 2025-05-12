@@ -1,38 +1,22 @@
 package in2000.prosjektoppgave.team_22.ui.screens.favorites
 
 import android.annotation.SuppressLint
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.outlined.ArrowDropDown
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Power
-import androidx.compose.material.icons.outlined.Savings
-import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -42,24 +26,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.WhatCanPowerBeUsedForAlert
 import in2000.prosjektoppgave.team_22.ui.generic_components.Animation
 import in2000.prosjektoppgave.team_22.ui.generic_components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.generic_components.DeleteDialog
+import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.FavoriteButton
+import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.FavoriteDropdownMenu
+import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.FavoriteInfo
+import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.WhatCanPowerBeUsedForAlert
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 
+@OptIn(ExperimentalFoundationApi::class)
 @SuppressLint("UnrememberedGetBackStackEntry")
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun FavoritesScreen(
     modifier: Modifier,
@@ -68,14 +51,13 @@ fun FavoritesScreen(
 ) {
     roomViewModel.getAllAddresses()
 
-    var isExpanded by remember { mutableStateOf(false) }
+
     val openDeleteDialog = remember { mutableStateOf(false) }
     val openConfirmationDialog = remember { mutableStateOf(false) }
 
     val chosenFavorite = roomViewModel.chosenFavorite.collectAsState()
     val allFavorites = roomViewModel.allFavorites.collectAsState()
     val waitingForRecalculation = roomViewModel.waitingForRecalculation.collectAsState()
-    val rotation by animateFloatAsState(if (isExpanded) 180f else 0f)
 
 
     // Logic for showing "What can power be used for" alert
@@ -103,121 +85,26 @@ fun FavoritesScreen(
         ) {
 
             stickyHeader {
-                Column(
-                    modifier = Modifier.fillMaxWidth()
-                        .background(color = MaterialTheme.colorScheme.primary)
-                        .padding(top = 72.dp),
-
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    ExposedDropdownMenuBox(
-                        expanded = isExpanded,
-                        onExpandedChange = { isExpanded = it },
-                        modifier = Modifier.fillMaxWidth(0.6F)
-
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center
-                        ) {
-                            BasicTextField(
-                                state = TextFieldState(chosenFavorite.value.savedName),
-                                modifier = Modifier
-                                    .fillMaxWidth(0.9f)
-                                    .padding(end = 2.dp)
-                                    .menuAnchor(
-                                        type = MenuAnchorType.PrimaryNotEditable,
-                                        enabled = true
-                                    )
-                                    .background(Color.Transparent),
-
-                                textStyle = TextStyle(
-                                    fontSize = 28.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.tertiary,
-                                    textAlign = TextAlign.Center
-                                ),
-                                enabled = false,
-                                lineLimits = TextFieldLineLimits.SingleLine,
-
-                            )
-
-                            IconButton(
-                                onClick = {
-                                    isExpanded = !isExpanded
-                                },
-
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.ArrowDropDown, // Icons.Outlined.ArrowDropDownCircle
-                                    contentDescription = "Drop-down arrow",
-                                    tint = MaterialTheme.colorScheme.onBackground,
-                                    modifier = Modifier.rotate(rotation)
-                                )
-                            }
-
-                        }
-
-                        ExposedDropdownMenu(
-                            expanded = isExpanded,
-                            onDismissRequest = { isExpanded = false },
-                            modifier = Modifier.background(color = MaterialTheme.colorScheme.secondary)
-
-                        ) {
-
-                            if (allFavorites.value.isEmpty()) {
-                                DropdownMenuItem(
-                                    text = {
-                                        Box(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Text("Du har ingen favoritter", textAlign = TextAlign.Center)
-                                        }
-
-                                    },
-                                    onClick = {},
-                                    enabled = false,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .background(Color.Transparent)
-                                )
-                            } else {
-                                allFavorites.value.forEach {
-                                    DropdownMenuItem(
-                                        text = {
-                                            Box(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                contentAlignment = Alignment.Center
-                                            ) {
-                                                Text(it.savedName, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onBackground,modifier = Modifier.padding(bottom = 2.dp))
-                                            }
-                                        },
-
-                                        onClick = {
-                                            roomViewModel.selectFavorite(it)
-                                            isExpanded = false
-                                        },
-                                        modifier = Modifier.background(MaterialTheme.colorScheme.secondary)
-                                    )
-                                }
-                            }
-                        }
+                FavoriteDropdownMenu(
+                    value = chosenFavorite.value.savedName,
+                    itemList = allFavorites.value,
+                    onClick = { value ->
+                        roomViewModel.selectFavorite(value)
                     }
-                }
-
+                )
             }
 
             item {
                 Text(
                     "${chosenFavorite.value.address}\n${chosenFavorite.value.postcode}, ${chosenFavorite.value.city}",
-                    color = Color.Gray
+                    color = Color.Gray,
+                    textAlign = TextAlign.Center
                 )
             }
 
 
             item {
-                Spacer(Modifier.padding(24.dp))
+                Spacer(Modifier.padding(16.dp))
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -250,12 +137,7 @@ fun FavoritesScreen(
                         description = "Rediger-Ikon"
                     )
 
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 4.dp)
-                        .fillMaxWidth(0.90F),
-                        thickness = 0.5.dp,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
+                    FavoriteDivider()
 
 
                     FavoriteButton(
@@ -266,12 +148,7 @@ fun FavoritesScreen(
                         description = "Hva kan strøm brukes til "
                     )
 
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 4.dp)
-                            .fillMaxWidth(0.90F),
-                        thickness = 0.5.dp,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
+                    FavoriteDivider()
 
                     FavoriteButton(
                         onClick = { openDeleteDialog.value = true },
@@ -340,73 +217,16 @@ fun FavoritesScreen(
 }
 
 @Composable
-fun FavoriteButton(
-    onClick: () -> Unit,
-    buttonText: String,
-    color: Color,
-    icon: ImageVector,
-    description: String
-) {
-    Button(
-        onClick = {
-            onClick()
-        },
-        modifier = Modifier
-            .fillMaxWidth(0.64f)
-            .padding(vertical = 10.dp),
-        shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
-    ) {
-        Box(
-            modifier = Modifier.fillMaxWidth(),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = buttonText,
-                color = color,
-                fontSize = 18.sp,
-                textAlign = TextAlign.Center
-            )
-
-            Icon(
-                imageVector = icon,
-                contentDescription = description,
-                tint = color,
-                modifier = Modifier.align(Alignment.CenterEnd)
-            )
-        }
-    }
+fun FavoriteDivider() {
+    HorizontalDivider(
+        modifier = Modifier.padding(vertical = 4.dp)
+            .fillMaxWidth(0.90F),
+        thickness = 0.5.dp,
+        color = MaterialTheme.colorScheme.onBackground
+    )
 }
 
-@Composable
-fun FavoriteInfo(topText: String, bottomText: String) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth(0.90F)
-            .border(
-                width = 2.dp,
-                color = MaterialTheme.colorScheme.tertiary,
-                shape = RoundedCornerShape(size = 16.dp)
-            )
-            .background(MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 16.dp))
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
 
-        ) {
-        Text(
-            topText,
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Normal,
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center
-        )
-        Spacer(Modifier.padding(8.dp))
-        Text(
-            bottomText,
-            color = MaterialTheme.colorScheme.onBackground,
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Medium,
-            textAlign = TextAlign.Center,
-            lineHeight = 30.sp,
-        )
-    }
-}
+
+
+

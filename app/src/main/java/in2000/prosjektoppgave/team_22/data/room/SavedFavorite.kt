@@ -5,7 +5,6 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.TypeConverters
 
-
 @Entity(tableName = "savedfavorites")
 @TypeConverters(ConvertSavedPanel::class)
 data class SavedFavorite(

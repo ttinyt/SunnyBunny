@@ -104,9 +104,9 @@ fun ShowSavedMoney(
             Text(
                 text = address,
                 style = TextStyle(
-                    fontSize = 17.sp,
-                    lineHeight = 20.sp,
-                    fontWeight = FontWeight(500),
+                    fontSize = 16.sp,
+                    lineHeight = 24.sp,
+                    fontWeight = FontWeight.Normal,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
@@ -120,9 +120,9 @@ fun ShowSavedMoney(
             Text(
                 text = "Forventet årlig produksjon:",
                 style = TextStyle(
-                    fontSize = 17.sp,
-                    lineHeight = 20.sp,
-                    fontWeight = FontWeight(500),
+                    fontSize = 16.sp,
+                    lineHeight = 24.sp,
+                    fontWeight = FontWeight.Medium,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onBackground,
 
@@ -131,7 +131,7 @@ fun ShowSavedMoney(
             Text(
                 text = "$estimatedPowerProduction kWh",
                 style = TextStyle(
-                    fontSize = 17.sp,
+                    fontSize = 18.sp,
                     lineHeight = 20.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
@@ -145,11 +145,11 @@ fun ShowSavedMoney(
                 tint = MaterialTheme.colorScheme.tertiary
             )
             Text(
-                text = "Forventet årlig sparing ved innstallasjon:",
+                text = "Forventet årlig sparing:",
                 style = TextStyle(
-                    fontSize = 17.sp,
-                    lineHeight = 20.sp,
-                    fontWeight = FontWeight(500),
+                    fontSize = 16.sp,
+                    lineHeight = 24.sp,
+                    fontWeight = FontWeight.Medium,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
@@ -157,16 +157,15 @@ fun ShowSavedMoney(
             Text(
                 text = "$estimatedSavedMoney KR",
                 style = TextStyle(
-                    fontSize = 17.sp,
-                    lineHeight = 20.sp,
+                    fontSize = 18.sp,
+                    lineHeight = 24.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
             )
 
-//            Spacer(Modifier.weight(1F))
-
+            Spacer(Modifier.height(8.dp))
             Button(
                 onClick = {onSaveFavoriteClicked() },
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary),
@@ -182,7 +181,13 @@ fun ShowSavedMoney(
                 ) {
                     Text(
                         text = "Lagre favoritt  ",
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = TextStyle(
+                            fontSize = 16.sp,
+                            lineHeight = 24.sp,
+                            fontWeight = FontWeight(500),
+                            color = MaterialTheme.colorScheme.onBackground,
+                            textAlign = TextAlign.Center,
+                            letterSpacing = 0.15.sp),
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     Icon(
@@ -192,6 +197,7 @@ fun ShowSavedMoney(
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
+
             }
         }
     }

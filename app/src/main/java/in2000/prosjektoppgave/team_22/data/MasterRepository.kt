@@ -1,13 +1,12 @@
 package in2000.prosjektoppgave.team_22.data
 
-import android.util.Log
+import in2000.prosjektoppgave.team_22.data.energyCalculations.EnergyCalculationRepository
 import in2000.prosjektoppgave.team_22.data.frost.ApiInitializer
 import in2000.prosjektoppgave.team_22.data.frost.ClimateRepository
-import in2000.prosjektoppgave.team_22.data.photovoltaic.MonthlyIrradiationRepository
-import in2000.prosjektoppgave.team_22.data.energyCalculations.EnergyCalculationRepository
 import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.EnergyPriceRepository
-import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.MonthlyAvgPerYear
+import in2000.prosjektoppgave.team_22.data.photovoltaic.MonthlyIrradiationRepository
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
+import timber.log.Timber
 
 class MasterRepository {
     private val climateRepository = ClimateRepository()
@@ -24,7 +23,7 @@ class MasterRepository {
         try {
             ApiInitializer
         } catch (e: Exception) {
-            Log.w("MasterRepository", "Frost API init failed (no internet?)", e)
+            Timber.tag("MasterRepository").w(e, "Frost API init failed (no internet?)")
         }
     }
 
@@ -44,8 +43,7 @@ class MasterRepository {
         )
     }
 
-    //alt version
-    suspend fun getYearlyEnergyProduction(
+    private suspend fun getYearlyEnergyProduction(
         latitude: Double,
         longitude: Double,
         //elevation: Double,
