@@ -128,7 +128,7 @@ fun CalculationInfoScreen(navController: NavController) {
                     )
                     SectionTextRow(
                         text = AnnotatedString.fromHtml(stringResource(R.string.sky_direction_info)),
-                        icon = Icons.Outlined."360",
+                        icon = Icons.Filled.ThreeSixty,
                         contentDescription ="direction 360 arrow"
                     )
                     SectionTitle(
