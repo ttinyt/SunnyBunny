@@ -59,23 +59,21 @@ object LossCalculations {
     }
 
     fun applyLosses(
-        irradiationData: Map<Int, Triple<Double, Double, Double?>>,
+        irradiationData: Map<Int, Double>,
         tempMap: Map<Int, Double?>,
         cloudMap: Map<Int, Double?>,
         snowMap: Map<Int, Double?>,
         azimuth: Double
-    ): Map<Int, Triple<Double, Double, Double?>> {
+    ): Map<Int, Double> {
         return irradiationData.mapValues { (month, values) ->
-            val temp = tempMap[month] ?: 25.0
-            val cloudFraction = cloudMap[month] ?: 4.0  // Default medium cloud cover (4/8)
+            val temp = tempMap[month] ?: 0.4
+            val cloudFraction = cloudMap[month] ?: 3.0  // Default medium cloud cover (3/8)
             val snowDepth = snowMap[month] ?: 0.0
 
             // Adjust irradiance using cloud cover model
-            val adjustedIrradiance = adjustIrradianceForClouds(values.first, cloudFraction)
+            val adjustedIrradiance = adjustIrradianceForClouds(values, cloudFraction)
 
             // Calculate losses
-
-
             val losses = listOf(
                 calculateTemperatureLoss(temp),
                 calculateSnowLoss(snowDepth, temp),
@@ -84,11 +82,7 @@ object LossCalculations {
 
             val totalLossFactor = 1 - calculateTotalLoss(losses)
 
-            Triple(
-                adjustedIrradiance * totalLossFactor, // irradiance
-                values.second * totalLossFactor, // Irradiance on angle
-                values.third?.let { it * totalLossFactor } // Diffuse ratio
-            )
+            adjustedIrradiance * totalLossFactor // Irradiance on angle
         }
     }
 }
