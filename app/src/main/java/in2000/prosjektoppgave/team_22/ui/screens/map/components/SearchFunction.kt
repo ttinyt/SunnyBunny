@@ -238,13 +238,6 @@ fun SearchFunction(
                                 onSearchCompleted()
                                 keyboardController?.hide()
                                 focusManager.clearFocus()
-
-                                // Launch coroutine to fetch elevation
-                                coroutineScope.launch {
-                                    val elevationSearch = mapViewModel.fetchElevation(apiKey)
-                                    Log.d("MapScreenElevation", "Elevation: $elevationSearch meters")
-                                }
-
                                 suggestions.clear()
                             }
                         }
@@ -262,12 +255,6 @@ fun SearchFunction(
                             keyboardController?.hide()
                             focusManager.clearFocus()
                             suggestions.clear()
-
-                            // Launch coroutine to fetch elevation
-                            coroutineScope.launch {
-                                val elevationSearch = mapViewModel.fetchElevation(apiKey)
-                                Log.d("MapScreenElevation", "Elevation: $elevationSearch meters")
-                            }
                         }
                     },
                     modifier = Modifier.align(Alignment.CenterEnd)
@@ -312,11 +299,6 @@ fun SearchFunction(
                                     keyboardController?.hide()
                                     focusManager.clearFocus()
                                     suggestions.clear()
-
-                                    coroutineScope.launch {
-                                        val elevationSearch = mapViewModel.fetchElevation(apiKey)
-                                        Log.d("MapScreenElevation", "Elevation: $elevationSearch meters")
-                                    }
                                 }
                                 .padding(horizontal = 16.dp, vertical = 16.dp),
                             color = MaterialTheme.colorScheme.onBackground
