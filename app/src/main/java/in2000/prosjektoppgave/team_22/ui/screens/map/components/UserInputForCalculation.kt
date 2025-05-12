@@ -27,9 +27,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Help
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.outlined.AddCircle
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonDefaults.buttonColors
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -234,6 +237,7 @@ fun UserInputForCalculation(
             Text(
                 stringResource(R.string.area),
                 fontSize = fontsize,
+                fontWeight = FontWeight.Medium,
                 lineHeight = 12.sp,
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
@@ -296,18 +300,26 @@ fun UserInputForCalculation(
                         focusManager.clearFocus()
                         onDrawOnMapClicked()
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
+                    colors = buttonColors(Color.Transparent),
                     modifier = Modifier
                         .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 4.dp))
                         .height(50.dp)
-                        .background(color = secondaryColor, shape = RoundedCornerShape(size = 4.dp))
+                        .background(color = Color.Transparent, shape = RoundedCornerShape(size = 4.dp))
                         .weight(1f)
                 ) {
+                    Icon(
+                        imageVector = Icons.Outlined.TouchApp,
+                        contentDescription = "TouchApp",
+                        tint = MaterialTheme.colorScheme.onBackground
+                    )
+
+                    Spacer(modifier = Modifier.width(8.dp))
+                    
                     Text(
                         text = stringResource(R.string.draw_on_map),
                         style = TextStyle(
                             fontSize = fontsize,
-                            fontWeight = FontWeight(500),
+                            fontWeight = FontWeight.Normal,
                             color = MaterialTheme.colorScheme.onBackground
                         )
                     )
@@ -317,6 +329,7 @@ fun UserInputForCalculation(
             Text(
                 stringResource(R.string.roof_angle),
                 fontSize = fontsize,
+                fontWeight = FontWeight.Medium,
                 lineHeight = 12.sp,
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.padding(top = 20.dp, bottom = 8.dp)
@@ -386,6 +399,7 @@ fun UserInputForCalculation(
             Text(
                 stringResource(R.string.sky_direction),
                 fontSize = fontsize,
+                fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onBackground,
                 lineHeight = 12.sp,
                 modifier = Modifier.padding(top = 20.dp, bottom = 8.dp)
@@ -479,6 +493,8 @@ fun UserInputForCalculation(
                 }
             }
 
+            Spacer(Modifier.height(8.dp))
+
             // Row for bottom buttons
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -507,7 +523,7 @@ fun UserInputForCalculation(
 
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
+                    colors = buttonColors(Color.Transparent),
                     modifier = Modifier
                         .border(
                             width = 1.dp,
@@ -516,6 +532,12 @@ fun UserInputForCalculation(
                         )
                         .height(40.dp)
                 ) {
+                    Icon(
+                        imageVector = Icons.Outlined.AddCircle,
+                        contentDescription = "Legg til takflate",
+                        tint = MaterialTheme.colorScheme.onBackground
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = stringResource(R.string.add_roof),
                         style = TextStyle(

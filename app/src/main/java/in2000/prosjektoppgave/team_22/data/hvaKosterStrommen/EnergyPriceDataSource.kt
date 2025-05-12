@@ -1,6 +1,5 @@
 package in2000.prosjektoppgave.team_22.data.hvaKosterStrommen
 
-import android.util.Log
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import in2000.prosjektoppgave.team_22.data.client
@@ -8,6 +7,7 @@ import io.ktor.client.request.get
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpStatusCode
+import timber.log.Timber
 
 
 class EnergyPriceDataSource {
@@ -21,8 +21,8 @@ class EnergyPriceDataSource {
             val response:  HttpResponse = ktorclient.get("https://www.hvakosterstrommen.no/api/v1/prices/${year}/${month}-${day}_${priceZone}.json")
 
             if (response.status != HttpStatusCode.OK) {
+                Timber.tag("PowerZone").d("Failed :(")
                 throw IllegalStateException("Failed request with status: ${response.status}")
-                Log.d("PowerZone", "Failed :(")
             }
 
             val body = response.bodyAsText()
@@ -33,7 +33,6 @@ class EnergyPriceDataSource {
             return DailyEnergyPrices(priceZone=priceZone, entries = entries)
 
         } catch(e: Exception) {
-            //handle empty?
             return DailyEnergyPrices()
         }
     }

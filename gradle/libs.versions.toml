@@ -8,9 +8,10 @@ junitVersion = "1.2.1"
 espressoCore = "3.6.1"
 lifecycleRuntimeKtx = "2.9.0"
 activityCompose = "1.10.1"
-composeBom = "2025.05.00"
+composeBom = "2025.05.00" #updated from 2025.03.00
 ktorVersion = "3.1.1"
 googleFontVersion = "1.8.1"
+pagerVersion = "1.7.2" #removing gives errors?
 
 # Room-database
 lottieCompose = "6.1.0"
@@ -31,7 +32,7 @@ slf4jApi = "2.0.16"
 
 # Google Maps
 mapsCompose = "4.3.3"
-places = "4.2.0"
+places = "3.5.0" # Updating gives errors to cornerSize and cornerFamily linking references?
 playServicesMaps = "19.2.0"
 timber = "5.0.1"
 

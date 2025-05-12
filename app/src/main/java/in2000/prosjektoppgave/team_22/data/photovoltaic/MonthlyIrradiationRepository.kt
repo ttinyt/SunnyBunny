@@ -87,8 +87,5 @@ class MonthlyIrradiationRepository{
                 sum.third?.let { "%.3f".format(it / count).toDouble() } // Average Kd, handling null values
             )
         }
-
     }
-
 }
-

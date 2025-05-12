@@ -61,6 +61,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.ui.generic_components.DeleteDialog
+import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 
 
 @Composable
@@ -128,7 +129,7 @@ fun SaveFavorite(
                     color = MaterialTheme.colorScheme.background,
                     shape = RoundedCornerShape(size = 28.dp)
                 )
-                .border(width = 1.dp, color = accentColor, shape = RoundedCornerShape(28.dp))
+                .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
             verticalArrangement = Arrangement.SpaceEvenly,
             horizontalAlignment = Alignment.CenterHorizontally
@@ -166,8 +167,6 @@ fun SaveFavorite(
                     .fillMaxWidth()
                     .padding(start = 20.dp, end = 20.dp, bottom = 10.dp)
                 ,
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
             ){
                 BasicTextField(
                     value = favoriteName,
@@ -222,7 +221,6 @@ fun SaveFavorite(
                     Icon(
                         imageVector = Icons.Outlined.Edit,
                         contentDescription = "Edit Icon",
-                        modifier = Modifier.size(30.dp),
                         tint = accentColor
                     )
                 }
@@ -267,40 +265,38 @@ fun SaveFavorite(
             Button(
                 onClick = {
                     heartIcon = Icons.Filled.Favorite
-                    onSaveFavouriteWithPropertyTypeClicked(isResidency, favoriteName.text)
-                },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.secondary),
-                modifier = Modifier
-                    .border(
-                        width = 1.dp,
-                        color = accentColor,
-                        shape = RoundedCornerShape(size = 100.dp)
-                    )
-                    .height(40.dp)
-                    .widthIn(30.dp, 320.dp)
-                    .fillMaxWidth(0.7f)
-                ,
-                contentPadding = PaddingValues(4.dp)
-            ) {
-                Text(
-                    text = "Lagre favoritt",
-                    style = TextStyle(
-                        fontSize = smallerFontsize,
-                        lineHeight = 22.sp,
-                        fontWeight = FontWeight(400),
-                        textAlign = TextAlign.Center,
-                        color = accentColor,
-                    )
-                )
-                Spacer(modifier = Modifier.width(5.dp))
-                Icon(
-                    imageVector = heartIcon, //heart
-                    contentDescription = "Favorite Icon",
-                    modifier = Modifier.size(20.dp),
-                    tint = accentColor
-                )
-            }
+                    onSaveFavouriteWithPropertyTypeClicked(isResidency, favoriteName.text) },
+                        colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary),
+                        modifier = Modifier
+                            .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 100.dp))
+                            .padding(0.5.dp)
+                            .width(182.dp)
+                            .height(40.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Text(
+                                text = "Lagre favoritt  ",
+                                style = TextStyle(
+                                    fontSize = 16.sp,
+                                    lineHeight = 24.sp,
+                                    fontWeight = FontWeight(500),
+                                    color = MaterialTheme.colorScheme.onBackground,
+                                    textAlign = TextAlign.Center,
+                                    letterSpacing = 0.15.sp),
+                                color = MaterialTheme.colorScheme.onBackground
+                            )
+                            Icon(
+                                imageVector = Icons.Outlined.FavoriteBorder,
+                                contentDescription = "Favorite Icon",
+                                modifier = Modifier.size(18.dp),
+                                tint = MaterialTheme.colorScheme.onBackground
+                            )
+                        }
+
+                    }
         }
     }
 }

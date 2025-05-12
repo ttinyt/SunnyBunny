@@ -1,7 +1,5 @@
 package in2000.prosjektoppgave.team_22.data.hvaKosterStrommen
 
-import com.google.gson.annotations.SerializedName
-
 data class MonthlyAvgPerYear (
     val jan: Double = 0.0,
     val feb: Double = 0.0,
