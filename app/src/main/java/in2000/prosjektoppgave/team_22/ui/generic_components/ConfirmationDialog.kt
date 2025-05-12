@@ -1,4 +1,4 @@
-package in2000.prosjektoppgave.team_22.ui.components
+package in2000.prosjektoppgave.team_22.ui.generic_components
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth

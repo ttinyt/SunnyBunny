@@ -1,4 +1,4 @@
-package in2000.prosjektoppgave.team_22.ui.screens
+package in2000.prosjektoppgave.team_22.ui.screens.favorites
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -57,8 +57,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
-import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
-import in2000.prosjektoppgave.team_22.ui.components.DeleteDialog
+import in2000.prosjektoppgave.team_22.ui.generic_components.ConfirmationDialog
+import in2000.prosjektoppgave.team_22.ui.generic_components.DeleteDialog
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 
 
