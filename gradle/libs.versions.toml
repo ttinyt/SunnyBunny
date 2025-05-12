@@ -16,7 +16,7 @@ pagerVersion = "1.7.2" #removing gives errors?
 # Room-database
 lottieCompose = "6.1.0"
 robolectric = "4.8.2"
-roomRuntime = "2.6.1"
+roomRuntime = "2.7.1"
 junitKtx = "1.2.1"
 media3TestUtils = "1.5.1"
 
