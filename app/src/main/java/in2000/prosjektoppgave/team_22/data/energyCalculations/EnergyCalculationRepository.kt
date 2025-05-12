@@ -18,9 +18,7 @@ class EnergyCalculationRepository(
         elevation: Double,
         startyear: Int,
         endyear: Int,
-        selectrad: Int, // radiation for selected inclination angle
         angle: Double,
-        d2g: Int, // diffuse to global irr
         peakPowerWp: Double,  // Installert effekt i Wp
         systemEfficiency: Double, // Systemeffektivitet (80-90% typisk)
         areal: Double,
@@ -29,10 +27,10 @@ class EnergyCalculationRepository(
         try {
             val peakPowerkWp = peakPowerWp / 1000
             val monthlyData = monthlyAverageIrradiationWithLosses(
-                latitude, longitude, elevation, startyear, endyear, selectrad, angle, d2g, azimuth
+                latitude, longitude, elevation, startyear, endyear, angle, azimuth
             )
             val annualEnergy = monthlyData.values
-                .map { it.second.coerceAtLeast(0.0) }
+                .map { it.coerceAtLeast(0.0) }
                 .sumOf { peakPowerkWp * it * areal * systemEfficiency }
 
             String.format(Locale.US, "%.3f", annualEnergy).toDouble()
@@ -49,17 +47,15 @@ class EnergyCalculationRepository(
         elevation: Double,
         startyear: Int,
         endyear: Int,
-        selectrad: Int,
         angle: Double,
-        d2g: Int,
         azimuth: Double
-    ): Map<Int, Triple<Double, Double, Double?>> = coroutineScope {
+    ): Map<Int, Double> = coroutineScope {
         try {
             climateRepository.getDataFromFrostDataSource(latitude, longitude)
             val weatherDataFrost = climateRepository.fetchWeatherDataFromFrostRepository()
 
             val irradiationData = monthlyIrradiationRepository.monthlyAverageIrradiation(
-                latitude, longitude, elevation, startyear, endyear, selectrad, angle, d2g
+                latitude, longitude, elevation, startyear, endyear, angle
             )
 
             val tempMap = toMonthMap(weatherDataFrost.meanAirTemperatureMonthly)
@@ -79,7 +75,7 @@ class EnergyCalculationRepository(
         }
     }
 
-    fun toMonthMap(monthlyData: Any?): Map<Int, Double?> {
+    private fun toMonthMap(monthlyData: Any?): Map<Int, Double?> {
         return when (monthlyData) {
             is MeanAirTemperatureMonthly -> mapOf(
                 1 to monthlyData.january, 2 to monthlyData.february,
