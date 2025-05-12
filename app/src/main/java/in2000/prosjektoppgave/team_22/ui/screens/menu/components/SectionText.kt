@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -35,7 +36,8 @@ fun SectionTextRow(text: AnnotatedString, icon: ImageVector, contentDescription:
             imageVector = icon,
             contentDescription = contentDescription,
             modifier = Modifier
-                .padding(8.dp),
+                .size(25.dp)
+                .padding(start = 4.dp, end = 1.dp),
             tint = MaterialTheme.colorScheme.onBackground,
         )
         SectionText(text)
@@ -47,7 +49,8 @@ fun SectionTitle(title: String){
     Text(
         text = title,
         style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.tertiary
+        color = MaterialTheme.colorScheme.tertiary,
+        modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 5.dp, bottom = 4.dp)
     )
 }
 

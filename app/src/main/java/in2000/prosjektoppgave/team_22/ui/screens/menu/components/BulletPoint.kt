@@ -12,12 +12,15 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun BulletPoint(text: AnnotatedString) {
-    Row {
+    Row (
+        modifier = Modifier
+            .padding(vertical = 4.dp)
+    ){
         Text(
             text = "•",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.padding(end = 8.dp, start = 8.dp)
+            modifier = Modifier.padding(start = 6.dp)
         )
         SectionText(text)
     }
