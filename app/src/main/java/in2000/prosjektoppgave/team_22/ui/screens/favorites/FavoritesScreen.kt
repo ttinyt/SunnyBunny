@@ -56,6 +56,8 @@ import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.WhatCanPow
 import in2000.prosjektoppgave.team_22.ui.generic_components.Animation
 import in2000.prosjektoppgave.team_22.ui.generic_components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.generic_components.DeleteDialog
+import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.FavoriteButton
+import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.FavoriteInfo
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 
 @SuppressLint("UnrememberedGetBackStackEntry")
@@ -250,12 +252,7 @@ fun FavoritesScreen(
                         description = "Rediger-Ikon"
                     )
 
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 4.dp)
-                        .fillMaxWidth(0.90F),
-                        thickness = 0.5.dp,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
+                    FavoriteDivider()
 
 
                     FavoriteButton(
@@ -266,12 +263,7 @@ fun FavoritesScreen(
                         description = "Hva kan strøm brukes til "
                     )
 
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 4.dp)
-                            .fillMaxWidth(0.90F),
-                        thickness = 0.5.dp,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
+                    FavoriteDivider()
 
                     FavoriteButton(
                         onClick = { openDeleteDialog.value = true },
@@ -340,73 +332,14 @@ fun FavoritesScreen(
 }
 
 @Composable
-fun FavoriteButton(
-    onClick: () -> Unit,
-    buttonText: String,
-    color: Color,
-    icon: ImageVector,
-    description: String
-) {
-    Button(
-        onClick = {
-            onClick()
-        },
-        modifier = Modifier
-            .fillMaxWidth(0.64f)
-            .padding(vertical = 10.dp),
-        shape = RoundedCornerShape(topStart = 10.dp, topEnd = 10.dp),
-    ) {
-        Box(
-            modifier = Modifier.fillMaxWidth(),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = buttonText,
-                color = color,
-                fontSize = 18.sp,
-                textAlign = TextAlign.Center
-            )
-
-            Icon(
-                imageVector = icon,
-                contentDescription = description,
-                tint = color,
-                modifier = Modifier.align(Alignment.CenterEnd)
-            )
-        }
-    }
+fun FavoriteDivider() {
+    HorizontalDivider(
+        modifier = Modifier.padding(vertical = 4.dp)
+            .fillMaxWidth(0.90F),
+        thickness = 0.5.dp,
+        color = MaterialTheme.colorScheme.onBackground
+    )
 }
 
-@Composable
-fun FavoriteInfo(topText: String, bottomText: String) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth(0.90F)
-            .border(
-                width = 2.dp,
-                color = MaterialTheme.colorScheme.tertiary,
-                shape = RoundedCornerShape(size = 16.dp)
-            )
-            .background(MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 16.dp))
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
 
-        ) {
-        Text(
-            topText,
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Normal,
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center
-        )
-        Spacer(Modifier.padding(8.dp))
-        Text(
-            bottomText,
-            color = MaterialTheme.colorScheme.onBackground,
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Medium,
-            textAlign = TextAlign.Center,
-            lineHeight = 30.sp,
-        )
-    }
-}
+

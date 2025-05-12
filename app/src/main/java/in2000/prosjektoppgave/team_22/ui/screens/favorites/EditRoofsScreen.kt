@@ -56,6 +56,8 @@ import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.generic_components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.generic_components.DeleteDialog
+import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.RoofInfo
+import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.SquareButton
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 
 
@@ -155,7 +157,7 @@ fun EditRoofsScreen(
                         .fillMaxWidth(0.9f)
                         .focusRequester(focusRequester),
 
-                    )
+                )
 
                 IconButton(
                     onClick = {
@@ -260,81 +262,6 @@ fun EditRoofsScreen(
     }
 }
 
-@Composable
-fun RoofInfo(panel: SavedPanel, onDelete: () -> Unit, onEdit: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth(0.9F)
-            .border(width = 2.dp, color = MaterialTheme.colorScheme.tertiary, shape = RoundedCornerShape(size = 10.dp))
-            .background(color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(size = 10.dp))
-            .padding(10.dp),
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(5.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-
-            Text(panel.name,
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(start = 12.dp),
-                fontSize = 22.sp)
-
-            //Buttons
-            Row (
-                modifier = Modifier.padding(3.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-
-            ) {
-                //edit button
-                SquareButton(
-                    icon = Icons.Outlined.Edit,
-                    backgroundColor = MaterialTheme.colorScheme.secondary,
-                    description = "Rediger Tak",
-                    onClick = {})
 
 
-                //delete button
-                SquareButton(
-                    icon = Icons.Outlined.Delete,
-                    backgroundColor = Color(0xFFFF9773),
-                    description = "Slett Tak",
-                    onClick = { onDelete() })
-            }
-        }
-        Spacer(Modifier.padding(8.dp))
 
-        Text("${panel.yearlyPower.toInt()} kWh",
-            modifier = Modifier
-                .padding(start = 12.dp),
-            fontSize = 16.sp
-        )
-        Spacer(Modifier.padding(4.dp))
-    }
-}
-
-@Composable
-fun SquareButton(
-    icon: ImageVector,
-    backgroundColor: Color,
-    description: String,
-    onClick: () -> Unit
-) {
-    IconButton(
-        modifier = Modifier
-            .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 4.dp))
-            .background(color = backgroundColor, shape = RoundedCornerShape(4.dp)),
-        onClick = { onClick() },
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = description,
-            tint = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.size(32.dp)
-        )
-    }
-}
