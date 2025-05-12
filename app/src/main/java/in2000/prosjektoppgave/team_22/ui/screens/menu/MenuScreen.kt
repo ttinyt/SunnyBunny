@@ -2,6 +2,7 @@ package in2000.prosjektoppgave.team_22.ui.screens.menu
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.outlined.Calculate
@@ -23,8 +25,10 @@ import androidx.compose.material.icons.outlined.SolarPower
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -40,11 +44,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import in2000.prosjektoppgave.team_22.ui.screens.menu.components.CustomMediumTopAppBar
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MenuScreen (navController: NavController) {
+fun MenuScreen (modifier: Modifier, navController: NavController) {
     val viewModel: MenuScreenViewModel = hiltViewModel()
 
     //State for UI - used for switch
@@ -52,33 +57,15 @@ fun MenuScreen (navController: NavController) {
 
     //The whole screen itself
         Column(
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.primary),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-
             //Top bar - "Innstillinger"
-            LargeTopAppBar(
-                title = {
-                    Box (
-                        modifier = Modifier.fillMaxWidth(),
-                        contentAlignment = Alignment.Center
-                    ){
-                        Text(
-                            text = "Informasjon",
-                            style = MaterialTheme.typography.headlineLarge,
-                            color = MaterialTheme.colorScheme.tertiary
-                        )
-                    }
-                },
-                navigationIcon = {
-                    null
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
-            )
+            CustomMediumTopAppBar("Informasjon", navController, "", false)
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             //Column with each setting.
             LazyColumn(

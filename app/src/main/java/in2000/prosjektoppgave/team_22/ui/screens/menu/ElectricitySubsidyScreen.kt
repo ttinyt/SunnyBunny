@@ -23,6 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -38,10 +39,11 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import in2000.prosjektoppgave.team_22.ui.screens.menu.components.CustomMediumTopAppBar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ElectricitySubsidyScreen (navController: NavController){
+fun ElectricitySubsidyScreen (modifier: Modifier,navController: NavController){
 
     //The list with questions answered - taken from Enova.no
     val questions = listOf(
@@ -62,40 +64,14 @@ fun ElectricitySubsidyScreen (navController: NavController){
 
     //The screen itself
     Column (
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .background(color = MaterialTheme.colorScheme.primary),
         horizontalAlignment = Alignment.CenterHorizontally
     ){
+        CustomMediumTopAppBar("Om strømstøtte", navController, "MenuScreen", true)
 
-        LargeTopAppBar(
-            title = {
-                Box(
-                    modifier = Modifier.fillMaxWidth(),
-                    contentAlignment = Alignment.Center
-                )
-                {
-                    Text(
-                        text = "Om strømstøtte",
-                        style = MaterialTheme.typography.headlineLarge,
-                        color = MaterialTheme.colorScheme.tertiary
-                    )
-                }
-            },
-            navigationIcon = {
-                IconButton( onClick = {navController.navigate("MenuScreen")} ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Back Arrow",
-                        tint = MaterialTheme.colorScheme.onBackground
-                    )
-                }
-            },
-            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary)
-        )
-
-
-        Spacer(modifier = Modifier.padding(16.dp))
+        Spacer(modifier = Modifier.padding(12.dp))
 
         //Column with the menu
         LazyColumn(

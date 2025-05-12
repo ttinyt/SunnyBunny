@@ -54,19 +54,19 @@ fun Navigation(
                     navigateToFavorites = {navController.navigate("FavoritesScreen")})
             }
             composable("MenuScreen") {
-                MenuScreen(navController)
+                MenuScreen(modifier, navController)
             }
             composable("AboutUsScreen") {
-                AboutUsScreen(navController)
+                AboutUsScreen(modifier, navController)
             }
             composable("ElectricitySubsidyScreen") {
-                ElectricitySubsidyScreen(navController)
+                ElectricitySubsidyScreen(modifier, navController)
             }
             composable("SolarPanelInfoScreen") {
-                SolarPanelInfoScreen(navController)
+                SolarPanelInfoScreen(modifier, navController)
             }
             composable("CalculationInfoScreen") {
-                CalculationInfoScreen(navController)
+                CalculationInfoScreen(modifier, navController)
             }
             composable("FavoritesScreen") {
                 val viewModel: FavoritesViewModel = hiltViewModel(viewModelStoreOwner)
