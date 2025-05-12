@@ -30,7 +30,7 @@ fun SquareButton(
             imageVector = icon,
             contentDescription = description,
             tint = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.size(32.dp)
+            modifier = Modifier.size(24.dp)
         )
     }
 }
