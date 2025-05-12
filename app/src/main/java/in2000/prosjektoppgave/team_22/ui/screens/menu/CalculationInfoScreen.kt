@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,10 +13,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined._360
 import androidx.compose.material.icons.outlined.AcUnit
 import androidx.compose.material.icons.outlined.Cloud
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Thermostat
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -128,7 +128,7 @@ fun CalculationInfoScreen(navController: NavController) {
                     )
                     SectionTextRow(
                         text = AnnotatedString.fromHtml(stringResource(R.string.sky_direction_info)),
-                        icon = Icons.Filled.ThreeSixty,
+                        icon = Icons.AutoMirrored.Outlined._360,
                         contentDescription ="direction 360 arrow"
                     )
                     SectionTitle(
@@ -174,19 +174,23 @@ private fun SectionText(text: AnnotatedString) {
 }
 @Composable
 private fun SectionTextRow(text: AnnotatedString, icon: ImageVector, contentDescription: String){
-    Icon(
-        imageVector = icon,
-        contentDescription = contentDescription,
+    Row (
         modifier = Modifier
-            .size(20.dp)
-            .padding(end = 8.dp),
-        tint = MaterialTheme.colorScheme.onBackground
-    )
-    Text(
-        text = text,
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onBackground
-    )
+            .fillMaxWidth()
+            .padding(vertical = 8.dp),
+        horizontalArrangement = Arrangement.Start,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            modifier = Modifier
+                .size(20.dp)
+                .padding(end = 8.dp),
+            tint = MaterialTheme.colorScheme.onBackground
+        )
+        SectionText(text)
+    }
 }
 
 @Preview
