@@ -10,12 +10,9 @@ import androidx.room.TypeConverters
 @TypeConverters(ConvertSavedPanel::class)
 abstract class AppDatabase : RoomDatabase() {
 
-    // one abstract method per DAO class
+    // One abstract method per DAO class
     abstract fun addressDao() : FavoriteDAO
 
-
-    // Thread safe singleton pattern
-    //TODO: Change to match Hilt
     companion object {
         @Volatile
         private var INSTANCE: AppDatabase? = null

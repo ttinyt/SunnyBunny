@@ -6,14 +6,8 @@ data class MonthlyIrradiation(
     val year: Int,
     val month: Int,
 
-    //@SerializedName("H(h)_m")
-    //val horizontalIrradiation: Double, //Irradiation on horizontal plane
-
     @SerializedName("H(i_opt)_m")
     val optimallyInclinedIrradiation: Double, //kWh/m2/mo
-
-    //@SerializedName("Hb(n)_m")
-    //val monthlyBeamIrradiation: Double,
 
     @SerializedName("H(i)_m")
     val planeIrradiationOnAngle: Double, //Irradiation on plane at angle

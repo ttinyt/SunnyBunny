@@ -43,10 +43,10 @@ import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.generic_components.Animation
-import in2000.prosjektoppgave.team_22.ui.screens.map.components.CheckMark
 import in2000.prosjektoppgave.team_22.ui.generic_components.ConfirmationDialog
-import in2000.prosjektoppgave.team_22.ui.screens.map.components.DrawPolygon
 import in2000.prosjektoppgave.team_22.ui.generic_components.GenericAlertDialog
+import in2000.prosjektoppgave.team_22.ui.screens.map.components.CheckMark
+import in2000.prosjektoppgave.team_22.ui.screens.map.components.DrawPolygon
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.NoInternetBanner
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.SaveFavorite
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.SearchFunction
@@ -59,7 +59,6 @@ import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 import kotlinx.coroutines.launch
-
 
 @Composable
 fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, navigateToFavorites: () -> Unit) {

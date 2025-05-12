@@ -1,6 +1,6 @@
 package in2000.prosjektoppgave.team_22.data.elhub
 
-import android.util.Log
+import timber.log.Timber
 
 class EnergyMunicipalityRepository {
 
@@ -14,7 +14,7 @@ class EnergyMunicipalityRepository {
             _energyMunicipalityDataSource.fetchEnergyMunicipality(latitude, longitude, startDate, endDate)
         }
         catch (e: Exception){
-            Log.e("API_ERROR", "Error fetching data: ${e.message}")
+            Timber.tag("API_ERROR").e("Error fetching data: ${e.message}")
             null
         }
     }

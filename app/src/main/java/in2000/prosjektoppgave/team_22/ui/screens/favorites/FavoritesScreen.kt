@@ -23,7 +23,6 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.outlined.ArrowDropDown
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Power
-import androidx.compose.material.icons.outlined.Savings
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -52,10 +51,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.WhatCanPowerBeUsedForAlert
 import in2000.prosjektoppgave.team_22.ui.generic_components.Animation
 import in2000.prosjektoppgave.team_22.ui.generic_components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.generic_components.DeleteDialog
+import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.WhatCanPowerBeUsedForAlert
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 
 @SuppressLint("UnrememberedGetBackStackEntry")
@@ -149,7 +148,7 @@ fun FavoritesScreen(
 
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.ArrowDropDown, // Icons.Outlined.ArrowDropDownCircle
+                                    imageVector = Icons.Outlined.ArrowDropDown,
                                     contentDescription = "Drop-down arrow",
                                     tint = MaterialTheme.colorScheme.onBackground,
                                     modifier = Modifier.rotate(rotation)

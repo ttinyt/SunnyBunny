@@ -2,6 +2,7 @@ package in2000.prosjektoppgave.team_22.data
 
 import android.graphics.PointF
 import android.util.Log
+import timber.log.Timber
 
 // Class for finding powerzone of a given lat/long coordinate.
 class PowerZoneLocator {
@@ -21,13 +22,11 @@ class PowerZoneLocator {
         // Iterates through all zones and checks if the point is in any of them
         for (zone in zones) {
             if (isPointInPolygon(point, zone.points)) {
-                Log.d("PowerZoneLocator", "PowerZoneLocator.kt: Point is in zone ${zone.id}")
                 return zone.id
             }
         }
 
         // If point is not in any zone, return default zone N05
-        Log.d("PowerZoneLocator", "PowerZoneLocator.kt: Point is in zone N05")
         return "NO5"
     }
 
