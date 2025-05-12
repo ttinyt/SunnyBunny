@@ -104,7 +104,7 @@ fun FavoritesScreen(
 
 
             item {
-                Spacer(Modifier.padding(24.dp))
+                Spacer(Modifier.padding(16.dp))
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
