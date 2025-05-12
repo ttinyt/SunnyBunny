@@ -334,7 +334,7 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
                         )
 
                         favoritesViewModel.addPanelToFavorite(panel)
-                        confirmationDialogText = "Tak lagt til."
+                        confirmationDialogText = "Takflate lagt til."
                         hideAllOnScreenComponents()
 
                         if (navFromFavorites.value) {
