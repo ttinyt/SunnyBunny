@@ -40,6 +40,7 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.R
+import in2000.prosjektoppgave.team_22.data.room.MapDataStore
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.generic_components.Animation
@@ -62,20 +63,30 @@ import kotlinx.coroutines.launch
 
 @SuppressLint("DefaultLocale")
 @Composable
-fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, navigateToFavorites: () -> Unit) {
+fun MapScreen(
+    modifier: Modifier,
+    mapViewModel: MapViewModel,
+    favoritesViewModel: FavoritesViewModel,
+    sharedViewModel: MenuScreenViewModel,
+    navigateToFavorites: () -> Unit,
+    mapDataStore: MapDataStore
+    ) {
     val context = LocalContext.current
     val googleKey = getApiKeyFromManifest(context).toString()
     val scope = rememberCoroutineScope()
 
     // ViewModels
-    val mapViewModel: MapViewModel = hiltViewModel()
-    val sharedViewModel: MenuScreenViewModel = hiltViewModel()
+//    val mapViewModel: MapViewModel = hiltViewModel()
+//    val sharedViewModel: MenuScreenViewModel = hiltViewModel()
 
     val cameraPositionState = rememberCameraPositionState()
     val keyboardController = LocalSoftwareKeyboardController.current
     val isKeyboardVisible by keyboardVisibility()
     val selectedLocation by mapViewModel.selectedLocation
     val permissionRequest by mapViewModel.permissionRequest
+
+    // Last map location
+    val lastMapLocation = mapDataStore.getLastMapPosition.collectAsState("").value
 
     // State for selecting map type. NORMAL // SATELLITE // HYBRID
     val mapType by remember { mutableStateOf(MapType.NORMAL) }
@@ -150,10 +161,6 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
         showDrawPolygonComponent = false
     }
 
-    LaunchedEffect(Unit) {
-        val elevation = mapViewModel.fetchElevation(googleKey)
-    }
-
     // Visual component.
     Box(modifier = modifier.fillMaxSize()) {
 
@@ -171,36 +178,48 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
         }
 
         if (isInternetAvailable) {
+            val mapUiSettings = remember {
+                MapUiSettings(
+                    zoomControlsEnabled = true,
+                    zoomGesturesEnabled = true
+                )
+            }
+
+            val mapProperties = remember(mapType, mapStyleOptions) {
+                MapProperties(
+                    mapType = mapType,
+                    isBuildingEnabled = true,
+                    minZoomPreference = 5f,
+                    maxZoomPreference = 20f,
+                    mapStyleOptions = mapStyleOptions
+                )
+            }
+
             GoogleMap(
-                modifier = Modifier
-                    .fillMaxSize(),
-                //.padding(bottom = 50.dp),
+                modifier = Modifier.fillMaxSize(),
                 cameraPositionState = cameraPositionState,
+                onMapLoaded = {
+                    if (lastMapLocation != "") {
+                        val split = lastMapLocation.split("|")
+                        mapViewModel.updateSelectedLocation(latLng = LatLng(split[0].toDouble(), split[1].toDouble()))
+                    }
+                },
                 onMapClick = { latLng ->
                     hideAllOnScreenComponents() // Hide all components when map is clicked
+
+                    scope.launch {
+                        mapDataStore.setLastMapPosition("${latLng.latitude}|${latLng.longitude}")
+                    }
 
                     if (isKeyboardVisible) {
                         keyboardController?.hide()
                     } else {
                         mapViewModel.updateSelectedLocation(latLng)
                         mapClicked = true
-
-                        scope.launch {
-                            val elevation = mapViewModel.fetchElevation(googleKey)
-                        }
                     }
                 },
-                uiSettings = MapUiSettings(
-                    zoomControlsEnabled = true,
-                    zoomGesturesEnabled = true
-                ),
-                properties = MapProperties(
-                    mapType = mapType,
-                    isBuildingEnabled = true,
-                    minZoomPreference = 5f,
-                    maxZoomPreference = 20f,
-                    mapStyleOptions = mapStyleOptions
-                ),
+                uiSettings = mapUiSettings,
+                properties = mapProperties,
             ) {
                 // Show marker at selected location
                 selectedLocation?.let { location ->
