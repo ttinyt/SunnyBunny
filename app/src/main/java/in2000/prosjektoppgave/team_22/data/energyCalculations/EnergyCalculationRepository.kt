@@ -1,6 +1,9 @@
 package in2000.prosjektoppgave.team_22.data.energyCalculations
 
 import in2000.prosjektoppgave.team_22.data.frost.ClimateRepository
+import in2000.prosjektoppgave.team_22.data.frost.MeanAirTemperatureMonthly
+import in2000.prosjektoppgave.team_22.data.frost.MeanCloudAreaFractionMonthly
+import in2000.prosjektoppgave.team_22.data.frost.MeanSurfaceSnowThicknessMonthly
 import in2000.prosjektoppgave.team_22.data.photovoltaic.MonthlyIrradiationRepository
 import kotlinx.coroutines.coroutineScope
 import java.util.Locale
@@ -15,8 +18,8 @@ class EnergyCalculationRepository(
         elevation: Double,
         startyear: Int,
         endyear: Int,
-        selectrad: Int,
-        angle: Double, //=slope
+        selectrad: Int, // radiation for selected inclination angle
+        angle: Double,
         d2g: Int, // diffuse to global irr
         peakPowerWp: Double,  // Installert effekt i Wp
         systemEfficiency: Double, // Systemeffektivitet (80-90% typisk)
@@ -25,14 +28,15 @@ class EnergyCalculationRepository(
     ): Double = coroutineScope {
         try {
             val peakPowerkWp = peakPowerWp / 1000
-            val monthlyData = monthlyAverageIrradiationWithLosses(latitude, longitude, elevation, startyear, endyear, selectrad, angle, d2g, azimuth)
-            var annualEnergy = 0.0
-            for ((_, values) in monthlyData) { // values.second is the monthly irradiation value on angled plane
-                val monthlyIrradiation = values.second.coerceAtLeast(0.0)
-                val monthlyEnergy = peakPowerkWp * monthlyIrradiation * areal * systemEfficiency
-                annualEnergy += monthlyEnergy
-            }
+            val monthlyData = monthlyAverageIrradiationWithLosses(
+                latitude, longitude, elevation, startyear, endyear, selectrad, angle, d2g, azimuth
+            )
+            val annualEnergy = monthlyData.values
+                .map { it.second.coerceAtLeast(0.0) }
+                .sumOf { peakPowerkWp * it * areal * systemEfficiency }
+
             String.format(Locale.US, "%.3f", annualEnergy).toDouble()
+
         } catch (e: Exception) {
             println("Error fetching yearly energy output: ${e.message}")
             0.0
@@ -46,8 +50,8 @@ class EnergyCalculationRepository(
         startyear: Int,
         endyear: Int,
         selectrad: Int,
-        angle: Double, //=slope
-        d2g: Int, // diffuse to global irr
+        angle: Double,
+        d2g: Int,
         azimuth: Double
     ): Map<Int, Triple<Double, Double, Double?>> = coroutineScope {
         try {
@@ -58,32 +62,9 @@ class EnergyCalculationRepository(
                 latitude, longitude, elevation, startyear, endyear, selectrad, angle, d2g
             )
 
-            val tempMap: Map<Int, Double?> = mapOf(
-                1 to weatherDataFrost.meanAirTemperatureMonthly?.january, 2 to weatherDataFrost.meanAirTemperatureMonthly?.february,
-                3 to weatherDataFrost.meanAirTemperatureMonthly?.march, 4 to weatherDataFrost.meanAirTemperatureMonthly?.april,
-                5 to weatherDataFrost.meanAirTemperatureMonthly?.may, 6 to weatherDataFrost.meanAirTemperatureMonthly?.june,
-                7 to weatherDataFrost.meanAirTemperatureMonthly?.july, 8 to weatherDataFrost.meanAirTemperatureMonthly?.august,
-                9 to weatherDataFrost.meanAirTemperatureMonthly?.september, 10 to weatherDataFrost.meanAirTemperatureMonthly?.october,
-                11 to weatherDataFrost.meanAirTemperatureMonthly?.november, 12 to weatherDataFrost.meanAirTemperatureMonthly?.december
-            )
-
-            val cloudMap: Map<Int, Double?> = mapOf(
-                1 to weatherDataFrost.meanCloudAreaFractionMonthly?.january, 2 to weatherDataFrost.meanCloudAreaFractionMonthly?.february,
-                3 to weatherDataFrost.meanCloudAreaFractionMonthly?.march, 4 to weatherDataFrost.meanCloudAreaFractionMonthly?.april,
-                5 to weatherDataFrost.meanCloudAreaFractionMonthly?.may, 6 to weatherDataFrost.meanCloudAreaFractionMonthly?.june,
-                7 to weatherDataFrost.meanCloudAreaFractionMonthly?.july, 8 to weatherDataFrost.meanCloudAreaFractionMonthly?.august,
-                9 to weatherDataFrost.meanCloudAreaFractionMonthly?.september, 10 to weatherDataFrost.meanCloudAreaFractionMonthly?.october,
-                11 to weatherDataFrost.meanCloudAreaFractionMonthly?.november, 12 to weatherDataFrost.meanCloudAreaFractionMonthly?.december
-            )
-
-            val snowMap: Map<Int, Double?> = mapOf(
-                1 to weatherDataFrost.meanSurfaceSnowThicknessMonthly?.january, 2 to weatherDataFrost.meanSurfaceSnowThicknessMonthly?.february,
-                3 to weatherDataFrost.meanSurfaceSnowThicknessMonthly?.march, 4 to weatherDataFrost.meanSurfaceSnowThicknessMonthly?.april,
-                5 to weatherDataFrost.meanSurfaceSnowThicknessMonthly?.may, 6 to weatherDataFrost.meanSurfaceSnowThicknessMonthly?.june,
-                7 to weatherDataFrost.meanSurfaceSnowThicknessMonthly?.july, 8 to weatherDataFrost.meanSurfaceSnowThicknessMonthly?.august,
-                9 to weatherDataFrost.meanSurfaceSnowThicknessMonthly?.september, 10 to weatherDataFrost.meanSurfaceSnowThicknessMonthly?.october,
-                11 to weatherDataFrost.meanSurfaceSnowThicknessMonthly?.november, 12 to weatherDataFrost.meanSurfaceSnowThicknessMonthly?.december
-            )
+            val tempMap = toMonthMap(weatherDataFrost.meanAirTemperatureMonthly)
+            val cloudMap = toMonthMap(weatherDataFrost.meanCloudAreaFractionMonthly)
+            val snowMap = toMonthMap(weatherDataFrost.meanSurfaceSnowThicknessMonthly)
 
             LossCalculations.applyLosses(
                 irradiationData,
@@ -95,6 +76,36 @@ class EnergyCalculationRepository(
         } catch (e: Exception) {
             println("Error fetching monthly irradiation data: ${e.message}")
             emptyMap()
+        }
+    }
+
+    fun toMonthMap(monthlyData: Any?): Map<Int, Double?> {
+        return when (monthlyData) {
+            is MeanAirTemperatureMonthly -> mapOf(
+                1 to monthlyData.january, 2 to monthlyData.february,
+                3 to monthlyData.march, 4 to monthlyData.april,
+                5 to monthlyData.may, 6 to monthlyData.june,
+                7 to monthlyData.july, 8 to monthlyData.august,
+                9 to monthlyData.september, 10 to monthlyData.october,
+                11 to monthlyData.november, 12 to monthlyData.december
+            )
+            is MeanCloudAreaFractionMonthly -> mapOf(
+                1 to monthlyData.january, 2 to monthlyData.february,
+                3 to monthlyData.march, 4 to monthlyData.april,
+                5 to monthlyData.may, 6 to monthlyData.june,
+                7 to monthlyData.july, 8 to monthlyData.august,
+                9 to monthlyData.september, 10 to monthlyData.october,
+                11 to monthlyData.november, 12 to monthlyData.december
+            )
+            is MeanSurfaceSnowThicknessMonthly -> mapOf(
+                1 to monthlyData.january, 2 to monthlyData.february,
+                3 to monthlyData.march, 4 to monthlyData.april,
+                5 to monthlyData.may, 6 to monthlyData.june,
+                7 to monthlyData.july, 8 to monthlyData.august,
+                9 to monthlyData.september, 10 to monthlyData.october,
+                11 to monthlyData.november, 12 to monthlyData.december
+            )
+            else -> emptyMap()
         }
     }
 }
