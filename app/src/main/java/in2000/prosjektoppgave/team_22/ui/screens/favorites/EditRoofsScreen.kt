@@ -3,28 +3,16 @@ package in2000.prosjektoppgave.team_22.ui.screens.favorites
 import android.annotation.SuppressLint
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.AddCircle
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,22 +28,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.generic_components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.generic_components.DeleteDialog
+import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.EditableTextField
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.RoofInfo
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.SquareButton
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
@@ -70,17 +51,16 @@ fun EditRoofsScreen(
     viewModel: FavoritesViewModel
 ) {
 
+    val openConfirmationDialog = remember { mutableStateOf(false) }
     val chosenFavorite = viewModel.chosenFavorite.collectAsState()
     val openDeleteDialog = remember { mutableStateOf(false) }
-    val openConfirmationDialog = remember { mutableStateOf(false) }
     val dialogText = remember {mutableStateOf("")}
 
     val chosenRoof = viewModel.chosenRoof.collectAsState()
     var savedFavoriteName by remember { mutableStateOf(chosenFavorite.value.savedName) }
 
     val focusManager = LocalFocusManager.current // Needed for clearing focus
-    val keyboardController = LocalSoftwareKeyboardController.current // Needed for hiding keyboard
-    val focusRequester = remember { FocusRequester() }
+
 
     LazyColumn(
         modifier = modifier
@@ -113,65 +93,24 @@ fun EditRoofsScreen(
         }
 
         item  {
-            Row (
-                modifier = Modifier.fillMaxWidth(0.7F)
-                    .clickable(
-                    indication = null,
-                    interactionSource = remember { MutableInteractionSource() }
-                ) {
-                    focusManager.clearFocus()
-                    savedFavoriteName = chosenFavorite.value.savedName
-                },
-                horizontalArrangement = Arrangement.Center,
+            EditableTextField(
+                value = savedFavoriteName,
 
-            ){
-                BasicTextField(
-                    value = savedFavoriteName,
-                    onValueChange = { savedFavoriteName = it },
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = {
-
-                        if (savedFavoriteName.isNotEmpty()) {
-                            dialogText.value = "Byttet navn på favoritt."
-                            openConfirmationDialog.value = true
-                            chosenFavorite.value.savedName = savedFavoriteName
-                            viewModel.editFavorite(chosenFavorite.value)
-                        } else {
-                            dialogText.value = "Favoritt må ha et navn."
-                            openConfirmationDialog.value = true
-                            savedFavoriteName = chosenFavorite.value.savedName
-                        }
-                        focusManager.clearFocus()
-                        keyboardController?.hide()}
-                    ),
-                    textStyle = TextStyle(
-                        lineHeight = 22.sp,
-                        textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.tertiary,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 32.sp
-                    ),
-                    singleLine = true,
-                    modifier = Modifier
-                        .padding(8.dp)
-                        .fillMaxWidth(0.9f)
-                        .focusRequester(focusRequester),
-
-                )
-
-                IconButton(
-                    onClick = {
-                        focusRequester.requestFocus()
-                        keyboardController?.show()
+                onDone = { name ->
+                    if (name.isNotEmpty()) {
+                        savedFavoriteName = name
+                        dialogText.value = "Byttet navn på favoritt."
+                        openConfirmationDialog.value = true
+                        chosenFavorite.value.savedName = savedFavoriteName
+                        viewModel.editFavorite(chosenFavorite.value)
+                    } else {
+                        dialogText.value = "Favoritt må ha et navn."
+                        openConfirmationDialog.value = true
+                        savedFavoriteName = chosenFavorite.value.savedName
                     }
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Edit,
-                        contentDescription = "Edit Icon",
-                        tint = MaterialTheme.colorScheme.onBackground
-                    )
-                }
-            }
+                },
+                focusManager = focusManager
+            )
         }
         item {
             Spacer(Modifier.padding(12.dp))
@@ -261,7 +200,4 @@ fun EditRoofsScreen(
         ConfirmationDialog(onDismissRequest = { openConfirmationDialog.value = false }, text = dialogText.value)
     }
 }
-
-
-
 
