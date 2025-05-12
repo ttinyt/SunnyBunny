@@ -17,7 +17,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import in2000.prosjektoppgave.team_22.data.MasterRepository
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
-import in2000.prosjektoppgave.team_22.ui.components.getElevation
+import in2000.prosjektoppgave.team_22.ui.screens.map.components.getElevation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

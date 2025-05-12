@@ -1,10 +1,10 @@
-package in2000.prosjektoppgave.team_22.ui.components
+package in2000.prosjektoppgave.team_22.ui.generic_components
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,24 +19,23 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.R
 
-// Component for showing error when user has not selected any area for roof.
-/*@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun NoSelectedAreaAlertDialog(onDismissRequest: () -> Unit) {
+fun GenericAlertDialog(
+    titleText: String,
+    buttonText: String = "OK",
+    onDismissRequest: () -> Unit
+) {
     BasicAlertDialog(
         onDismissRequest = onDismissRequest
     ) {
@@ -56,7 +55,7 @@ fun NoSelectedAreaAlertDialog(onDismissRequest: () -> Unit) {
             ) {
                 // Title
                 Text(
-                    text = "Du må skrive inn areal på tak før du kan gå videre",
+                    text = titleText,
                     style = MaterialTheme.typography.titleMedium,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(bottom = 16.dp)
@@ -66,6 +65,7 @@ fun NoSelectedAreaAlertDialog(onDismissRequest: () -> Unit) {
                 TextButton(
                     onClick = { onDismissRequest() },
                     modifier = Modifier
+                        .fillMaxWidth(0.5f)
                         .background(
                             MaterialTheme.colorScheme.secondary,
                             shape = RoundedCornerShape(100.dp)
@@ -80,7 +80,7 @@ fun NoSelectedAreaAlertDialog(onDismissRequest: () -> Unit) {
                     )
                 ) {
                     Text(
-                        text = "OK",
+                        text = buttonText,
                         style = TextStyle(
                             fontSize = 14.sp,
                             fontWeight = FontWeight(500),
@@ -92,8 +92,6 @@ fun NoSelectedAreaAlertDialog(onDismissRequest: () -> Unit) {
         }
     }
 }
-
- */
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -143,11 +141,12 @@ fun HowToUseAlert(onDismissRequest: () -> Unit) {
                         modifier = Modifier.padding(bottom = 16.dp)
                     )
                 }
-
+                Spacer(modifier = Modifier.padding(8.dp))
                 // Confirmation button
                 TextButton(
                     onClick = { onDismissRequest() },
                     modifier = Modifier
+                        .fillMaxWidth(0.5f)
                         .background(
                             MaterialTheme.colorScheme.secondary,
                             shape = RoundedCornerShape(100.dp)

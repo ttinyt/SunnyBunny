@@ -9,6 +9,14 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import in2000.prosjektoppgave.team_22.ui.screens.*
+import in2000.prosjektoppgave.team_22.ui.screens.favorites.EditRoofsScreen
+import in2000.prosjektoppgave.team_22.ui.screens.favorites.FavoritesScreen
+import in2000.prosjektoppgave.team_22.ui.screens.map.MapScreen
+import in2000.prosjektoppgave.team_22.ui.screens.menu.AboutUsScreen
+import in2000.prosjektoppgave.team_22.ui.screens.menu.CalculationInfoScreen
+import in2000.prosjektoppgave.team_22.ui.screens.menu.ElectricitySubsidyScreen
+import in2000.prosjektoppgave.team_22.ui.screens.menu.MenuScreen
+import in2000.prosjektoppgave.team_22.ui.screens.menu.SolarPanelInfoScreen
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 
@@ -40,7 +48,10 @@ fun Navigation(
             }
             composable("MapScreen") {
                 val viewModel: FavoritesViewModel = hiltViewModel(viewModelStoreOwner)
-                MapScreen(modifier, viewModel)
+                MapScreen(
+                    modifier = modifier,
+                    favoritesViewModel = viewModel,
+                    navigateToFavorites = {navController.navigate("FavoritesScreen")})
             }
             composable("MenuScreen") {
                 MenuScreen(navController)

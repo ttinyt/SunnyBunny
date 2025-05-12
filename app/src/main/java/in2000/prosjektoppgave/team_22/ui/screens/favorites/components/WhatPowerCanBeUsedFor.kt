@@ -1,4 +1,4 @@
-package in2000.prosjektoppgave.team_22.ui.screens
+package in2000.prosjektoppgave.team_22.ui.screens.favorites.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -127,6 +127,7 @@ fun WhatCanPowerBeUsedForAlert(powerGenerated: Double, onDismissRequest: () -> U
                 TextButton(
                     onClick = { onDismissRequest() },
                     modifier = Modifier
+                        .fillMaxWidth(0.5f)
                         .background(
                             MaterialTheme.colorScheme.secondary,
                             shape = RoundedCornerShape(100.dp)

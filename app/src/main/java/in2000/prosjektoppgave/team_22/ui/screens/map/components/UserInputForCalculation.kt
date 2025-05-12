@@ -1,6 +1,5 @@
-package in2000.prosjektoppgave.team_22.ui.components
+package in2000.prosjektoppgave.team_22.ui.screens.map.components
 
-import android.provider.Settings.Global.getString
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -29,7 +28,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Help
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -61,6 +59,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.R
+import in2000.prosjektoppgave.team_22.ui.generic_components.GenericAlertDialog
+import in2000.prosjektoppgave.team_22.ui.generic_components.HowToUseAlert
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 import in2000.prosjektoppgave.team_22.ui.theme.CustomPadding
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
@@ -73,7 +73,9 @@ fun UserInputForCalculation(
     onDrawOnMapClicked: () -> Unit,
     addRoofButtonClicked: (Double, Double, Double, String) -> Unit,
     updateBooleanValues: () -> Unit,
-    onCalculateClicked: () -> Unit
+    onCalculateClicked: () -> Unit,
+    panelListCount: Int = 0,
+    navFromFavorites: Boolean = false
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
 
@@ -122,48 +124,10 @@ fun UserInputForCalculation(
 
     // Show error dialog when user attempts to continue without setting areaValue
     if (showErrorDialog) {
-        AlertDialog(
-            onDismissRequest = { showErrorDialog = false },
-            containerColor = MaterialTheme.colorScheme.background,
-            // Text shown to user as alert.
-            title = { Text(
-                stringResource(R.string.warning_no_area),
-                color = MaterialTheme.colorScheme.onBackground,
-                style = TextStyle(
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Medium
-                )
-            )
-            },
+        GenericAlertDialog(
+            titleText = "Du må skrive inn areal på tak før du kan gå videre",
+            onDismissRequest = { showErrorDialog = false })
 
-            confirmButton = {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.Bottom,
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    // Button that can be clicked to exit alert.
-                    Button(
-                        onClick = { showErrorDialog = false },
-                        modifier = Modifier
-                            .fillMaxWidth(0.5f),
-                        shape = RoundedCornerShape(100.dp),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground),
-                        colors = ButtonDefaults.buttonColors(containerColor = secondaryColor)
-                    ) {
-                        Text(
-                            stringResource(R.string.ok_upper_case),
-                            style = TextStyle(
-                                fontSize = fontsize,
-                                fontWeight = FontWeight(500),
-                                color = MaterialTheme.colorScheme.onBackground
-                            )
-                        )
-
-                    }
-                }
-            }
-        )
     }
 
     // Show "How to use" alert to user.
@@ -531,6 +495,8 @@ fun UserInputForCalculation(
                             //updateBooleanValues()
                             val angleValue = angle?.toDouble() ?: 0.0
                             val azimuthValue = direction?.toDouble() ?: 0.0
+                            //!!EDIT
+                            if(roofName == initialRoofName || roofName.isBlank()) roofName = "Tak ${panelListCount+1}"
                             addRoofButtonClicked(areaValue, angleValue, azimuthValue, roofName)
 
                             roofName = initialRoofName
@@ -563,23 +529,14 @@ fun UserInputForCalculation(
                     )
                 }
 
-                var antallTak = 1 // HAS TO BE CHANGED WITH ACTUAL ROOF NUMER LOGIC
-
-                if (antallTak > 0) {
+                if (panelListCount > 0 && !navFromFavorites) {
                     // Button for calculating results
                     Button(
                         onClick = {
-                            val areaValue = area.toDoubleOrNull() ?: 0.0
-
                             // Checks if there are any roofs added
-                            if (areaValue == 0.0) {
-                                // areaValue has not been changed. Shows warning to user.
-                                showErrorDialog = true
-                            } else {
-                                // areaValue   has been changed. Can proceed!
-                                updateBooleanValues()
-                                onCalculateClicked()
-                            }
+                            updateBooleanValues()
+                            onCalculateClicked()
+
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
                         modifier = Modifier
@@ -589,6 +546,7 @@ fun UserInputForCalculation(
                                 shape = RoundedCornerShape(size = 100.dp)
                             )
                             .height(40.dp)
+                            .width(182.dp)
                     ) {
                         Text(
                             text = stringResource(R.string.calculate),

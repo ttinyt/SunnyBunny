@@ -5,8 +5,8 @@ import androidx.compose.material.icons.outlined.House
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
-import in2000.prosjektoppgave.team_22.ui.components.RadioButtonRow
-import in2000.prosjektoppgave.team_22.ui.components.SaveFavorite
+import in2000.prosjektoppgave.team_22.ui.screens.map.components.RadioButtonRow
+import in2000.prosjektoppgave.team_22.ui.screens.map.components.SaveFavorite
 import org.junit.Rule
 import org.junit.Test
 
