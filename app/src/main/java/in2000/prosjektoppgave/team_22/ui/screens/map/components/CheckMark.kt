@@ -1,4 +1,4 @@
-package in2000.prosjektoppgave.team_22.ui.components
+package in2000.prosjektoppgave.team_22.ui.screens.map.components
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons

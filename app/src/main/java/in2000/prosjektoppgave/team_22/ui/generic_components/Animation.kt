@@ -1,4 +1,4 @@
-package in2000.prosjektoppgave.team_22.ui.components
+package in2000.prosjektoppgave.team_22.ui.generic_components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
