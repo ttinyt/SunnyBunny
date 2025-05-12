@@ -259,21 +259,6 @@ fun FavoritesScreen(
 
 
                     FavoriteButton(
-                        onClick = { },
-                        buttonText = "Sparing",
-                        color = MaterialTheme.colorScheme.onBackground,
-                        icon = Icons.Outlined.Savings,
-                        description = "Sparing"
-                    )
-
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 4.dp)
-                            .fillMaxWidth(0.90F),
-                        thickness = 0.5.dp,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-
-                    FavoriteButton(
                         onClick = { showPowerDialog = true },
                         buttonText = "Kan brukes til",
                         color = MaterialTheme.colorScheme.onBackground,

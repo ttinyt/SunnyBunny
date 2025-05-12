@@ -126,8 +126,8 @@ fun UserInputForCalculation(
     if (showErrorDialog) {
         GenericAlertDialog(
             titleText = "Du må skrive inn areal på tak før du kan gå videre",
-            onDismissRequest = { showErrorDialog = false }
-        )
+            onDismissRequest = { showErrorDialog = false })
+
     }
 
     // Show "How to use" alert to user.
@@ -546,6 +546,7 @@ fun UserInputForCalculation(
                                 shape = RoundedCornerShape(size = 100.dp)
                             )
                             .height(40.dp)
+                            .width(182.dp)
                     ) {
                         Text(
                             text = stringResource(R.string.calculate),
