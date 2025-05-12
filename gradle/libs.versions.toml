@@ -1,24 +1,23 @@
 [versions]
 agp = "8.8.2"
-datastorePreferences = "1.1.4"
+datastorePreferences = "1.1.6"
 kotlin = "2.1.10"
-coreKtx = "1.15.0"
+coreKtx = "1.16.0"
 junit = "4.13.2"
 junitVersion = "1.2.1"
 espressoCore = "3.6.1"
-lifecycleRuntimeKtx = "2.8.7"
+lifecycleRuntimeKtx = "2.9.0"
 activityCompose = "1.10.1"
-composeBom = "2025.03.00"
+composeBom = "2025.05.00"
 ktorVersion = "3.1.1"
-googleFontVersion = "1.7.8"
-pagerVersion = "1.7.2"
+googleFontVersion = "1.8.1"
 
 # Room-database
 lottieCompose = "6.1.0"
 robolectric = "4.8.2"
-roomRuntime = "2.6.1"
+roomRuntime = "2.7.1"
 junitKtx = "1.2.1"
-media3TestUtils = "1.5.1"
+media3TestUtils = "1.6.1"
 
 # Hilt & Dagger
 hiltVersion = "2.56"
@@ -32,8 +31,8 @@ slf4jApi = "2.0.16"
 
 # Google Maps
 mapsCompose = "4.3.3"
-places = "3.5.0"
-playServicesMaps = "19.0.0"
+places = "4.2.0"
+playServicesMaps = "19.2.0"
 timber = "5.0.1"
 
 
