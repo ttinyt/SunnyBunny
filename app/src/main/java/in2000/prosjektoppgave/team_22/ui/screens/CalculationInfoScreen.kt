@@ -87,6 +87,7 @@ fun CalculationInfoScreen(navController: NavController) {
                     horizontalAlignment = Alignment.Start,
                     verticalArrangement = Arrangement.SpaceEvenly
                 ) {
+
                     Text(
                         text = "For å gi et realistisk estimat på hvor mye strøm solcellepanelene dine kan produsere," +
                                 " henter vi inn værforholdene på adressen din.",
@@ -131,6 +132,24 @@ fun CalculationInfoScreen(navController: NavController) {
             }
         }
     }
+}
+
+@Composable
+private fun SectionTitle(title: String){
+    Text(
+        text = title,
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.onBackground
+    )
+}
+
+@Composable
+private fun SectionText(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onBackground
+    )
 }
 
 
