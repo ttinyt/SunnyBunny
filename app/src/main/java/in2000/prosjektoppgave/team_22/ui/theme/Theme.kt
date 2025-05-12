@@ -68,7 +68,8 @@ private val DarkColorScheme = darkColorScheme(
     background = ComponentColor, // Used for the components on top of mapscreen
     onPrimaryContainer = InfoTextDark,
     inverseSurface = HyperlinkDark,
-    surfaceBright = Warning
+    surfaceBright = Warning,
+    error = ErrorDark
     )
 // Egne farger fra Figma
 
@@ -82,7 +83,8 @@ private val LightColorScheme = lightColorScheme(
     background = TextDark,  // Used for the components on top of mapscreen
     onPrimaryContainer = InfoText,
     inverseSurface = Hyperlink,
-    surfaceBright = Warning
+    surfaceBright = Warning,
+    error = Error
 )
 
 @Composable
