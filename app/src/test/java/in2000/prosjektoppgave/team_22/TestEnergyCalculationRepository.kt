@@ -23,6 +23,14 @@ class TestEnergyCalculationRepository {
         }
     }
 
+    companion object {
+        @BeforeClass
+        @JvmStatic
+        fun setup() {
+            ApiInitializer // Initialize once before all tests
+        }
+    }
+
     @Test
     fun `test monthlyAverageIrradiationWithLosses with real API responses`() = runBlocking {
 
