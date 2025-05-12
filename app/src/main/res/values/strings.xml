@@ -54,7 +54,7 @@
     <string name="electricity_production_info_body"><![CDATA[Vi summerer den justerte strømproduksjonen for hver måned for å gi deg et estimat på årlig strømproduksjon i kilowattimer (kWh)]]>.</string>
 
     <string name="money_saved_info_title">5. Penger spart</string>
-    <string name="money_saved_info_body"><![CDATA[Basert på gjennomsnittlig strømpris kan du beregne hvor mye du sparer i året. For eksempel:<br/>1 kWh produsert og brukt selv = én kWh du slipper å kjøpe]]></string>
+    <string name="money_saved_info_body"><![CDATA[Basert på gjennomsnittlig strømpris kan du beregne hvor mye du sparer i året.<br/><i>For eksempel: 1 kWh produsert og brukt selv = én kWh du slipper å kjøpe</i>]]></string>
 
 
 
