@@ -32,8 +32,8 @@ slf4jApi = "2.0.16"
 
 # Google Maps
 mapsCompose = "4.3.3"
-places = "3.5.0"
-playServicesMaps = "19.0.0"
+places = "3.5.0" # Updating gives errors to cornerSize and cornerFamily linking references?
+playServicesMaps = "19.2.0"
 timber = "5.0.1"
 
 
