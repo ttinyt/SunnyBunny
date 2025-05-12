@@ -246,10 +246,6 @@ fun EditRoofsScreen(
                 )
             }
         }
-
-        item {
-            Spacer(Modifier.padding(20.dp))
-        }
     }
 
     if (openDeleteDialog.value) {
@@ -310,6 +306,7 @@ fun RoofInfo(panel: SavedPanel, onDelete: () -> Unit, onEdit: () -> Unit) {
                     description = "Rediger Tak",
                     onClick = {})
 
+                Spacer(modifier = Modifier.width (4.dp))
 
                 //delete button
                 SquareButton(
@@ -347,7 +344,7 @@ fun SquareButton(
             imageVector = icon,
             contentDescription = description,
             tint = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.size(32.dp)
+            modifier = Modifier.size(24.dp)
         )
     }
 }
