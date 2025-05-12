@@ -15,13 +15,6 @@ class TestEnergyCalculationRepository {
         MonthlyIrradiationRepository(),
         ClimateRepository()
     )
-    companion object {
-        @BeforeClass
-        @JvmStatic
-        fun setup() {
-            ApiInitializer // Initialize once before all tests
-        }
-    }
 
     companion object {
         @BeforeClass
