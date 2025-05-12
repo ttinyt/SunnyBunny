@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -75,6 +76,25 @@ fun RoofInfo(panel: SavedPanel, onDelete: () -> Unit, onEdit: () -> Unit) {
                 .padding(start = 12.dp),
             fontSize = 16.sp
         )
-        Spacer(Modifier.padding(4.dp))
+        Spacer(Modifier.padding(2.dp))
+
+        Text("Areal: ${panel.area.toInt()} m²",
+            modifier = Modifier
+                .padding(start = 12.dp),
+            fontSize = 16.sp
+        )
+        Spacer(Modifier.padding(2.dp))
+        Text( "Vinkel: ${panel.angle.toInt()}°",
+            modifier = Modifier
+                .padding(start = 12.dp),
+            fontSize = 16.sp
+        )
+        Spacer(Modifier.padding(2.dp))
+        Text("Retning: ${panel.direction.toInt()}°",
+            modifier = Modifier
+                .padding(start = 12.dp),
+            fontSize = 16.sp
+        )
+        Spacer(Modifier.height(2.dp))
     }
 }
