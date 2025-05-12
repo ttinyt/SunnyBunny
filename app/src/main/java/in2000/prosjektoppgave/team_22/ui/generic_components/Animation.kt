@@ -27,7 +27,8 @@ fun Animation(
     )
     Box(
         Modifier.fillMaxSize()
-            .padding(start = 16.dp, top = 150.dp, end = 16.dp, bottom = 20.dp),
+            .padding(horizontal = 16.dp)
+            .padding(top = 100.dp, bottom = 10.dp),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
@@ -35,7 +36,6 @@ fun Animation(
                 .fillMaxWidth(0.9f)
                 .fillMaxHeight(0.8f)
                 .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
-                .border(width = 1.dp, color = borderColor, shape = RoundedCornerShape(28.dp))
                 .padding(start = 50.dp, top = 26.dp, end = 50.dp, bottom = 19.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
