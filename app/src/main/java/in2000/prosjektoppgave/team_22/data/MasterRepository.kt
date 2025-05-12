@@ -35,10 +35,12 @@ class MasterRepository {
     suspend fun calculateYearlyEnergyProductionAllPanels(
         panels: MutableList<SavedPanel>,
         longitude: Double,
-        latitude: Double): Double = panels.sumOf { panel ->
+        latitude: Double,
+        elevation: Double): Double = panels.sumOf { panel ->
         getYearlyEnergyProduction(
             latitude  = latitude,
             longitude = longitude,
+            elevation = elevation,
             panel = panel
         )
     }
@@ -46,13 +48,13 @@ class MasterRepository {
     private suspend fun getYearlyEnergyProduction(
         latitude: Double,
         longitude: Double,
-        //elevation: Double,
+        elevation: Double,
         panel: SavedPanel
     ): Double {
         val energyCalculationRoof = energyCalculationRepository.yearlyEnergyOutput(
             latitude,
             longitude,
-            elevation = 80.0,
+            elevation = elevation,
             startyear = 2018,
             endyear = 2023,
             selectrad = 1,
