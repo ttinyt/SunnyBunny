@@ -23,7 +23,7 @@ var meanSurfaceSnowThicknessStations = listOf<String>()
 val formatter = DecimalFormat("#.##")
 
 /* Initializer. This fetches all stations in Norway that have data for our specific
-element ids the last 10 years. This only has to run once when opening app, then never again.
+element ids the last 1 year. This only has to run once when opening app, then never again.
 Placed into an init block so the function is only called once during lifetime of app.
 */
 object ApiInitializer {

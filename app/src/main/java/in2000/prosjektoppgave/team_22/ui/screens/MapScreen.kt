@@ -1,6 +1,8 @@
 package in2000.prosjektoppgave.team_22.ui.screens
 
+import android.Manifest
 import android.graphics.Rect
+import android.util.Log
 import android.view.ViewTreeObserver
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -13,11 +15,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -25,6 +30,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.android.gms.maps.model.CameraPosition
+import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MapStyleOptions
 import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapProperties
@@ -35,22 +41,35 @@ import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
+import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.components.Animation
-import in2000.prosjektoppgave.team_22.ui.components.SaveFavorite
+import in2000.prosjektoppgave.team_22.ui.components.CheckMark
+import in2000.prosjektoppgave.team_22.ui.components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.components.DrawPolygon
+import in2000.prosjektoppgave.team_22.ui.components.GenericAlertDialog
+import in2000.prosjektoppgave.team_22.ui.components.NoInternetBanner
+import in2000.prosjektoppgave.team_22.ui.components.SaveFavorite
 import in2000.prosjektoppgave.team_22.ui.components.SearchFunction
 import in2000.prosjektoppgave.team_22.ui.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.components.UseAddress
 import in2000.prosjektoppgave.team_22.ui.components.UserInputForCalculation
+import in2000.prosjektoppgave.team_22.ui.components.checkInternet
+import in2000.prosjektoppgave.team_22.utils.ManifestUtils.getApiKeyFromManifest
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
+import kotlinx.coroutines.launch
+
 
 @Composable
-fun MapScreen(modifier: Modifier) {
+fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, navigateToFavorites: () -> Unit) {
+    val context = LocalContext.current
+    val googleKey = getApiKeyFromManifest(context).toString()
+    val scope = rememberCoroutineScope()
+
     // ViewModels
     val mapViewModel: MapViewModel = hiltViewModel()
-    val favoritesViewModel: FavoritesViewModel = hiltViewModel()
+    //val favoritesViewModel: FavoritesViewModel = hiltViewModel()
     val sharedViewModel: MenuScreenViewModel = hiltViewModel()
 
     val cameraPositionState = rememberCameraPositionState()
@@ -69,10 +88,15 @@ fun MapScreen(modifier: Modifier) {
     var showSaveFavouriteComponent by remember { mutableStateOf(false) }
     var showDrawPolygonComponent by remember { mutableStateOf(false) }
 
+    var showConfirmationDialog by remember {mutableStateOf(false)}
+    var confirmationDialogText by remember{mutableStateOf("")}
+    var navigateBackToFavoritesDialog by remember{mutableStateOf(false)}
+
     // Temporary storage for calculation results
     var estimatedPowerProduction by remember { mutableIntStateOf(0) }
     var estimatedSavedMoney by remember { mutableIntStateOf(0) }
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
+    var avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }
 
     // State for checking if map is currently clicked
     var mapClicked by remember {
@@ -81,12 +105,28 @@ fun MapScreen(modifier: Modifier) {
         mutableStateOf(false)
     }
 
+    //for adding panels
+    val savedPanelList by favoritesViewModel.savedPanelList.collectAsState()
+    val navFromFavorites = favoritesViewModel.navFromFavorites.collectAsState()
+    val chosenFav = favoritesViewModel.chosenFavorite.collectAsState()
+
+
     // Permission handling
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
         if (isGranted) {
             mapViewModel.fetchUserLocation()
+        }
+    }
+
+    // State for checking internet
+    val isInternetAvailable by checkInternet(context)
+
+    // Checks if there is internet, if so initializes the API
+    LaunchedEffect(isInternetAvailable) {
+        if (isInternetAvailable) {
+            mapViewModel.initializeIfNeeded()
         }
     }
 
@@ -98,7 +138,7 @@ fun MapScreen(modifier: Modifier) {
     // Trigger permission request when needed
     LaunchedEffect(permissionRequest) {
         if (permissionRequest) {
-            permissionLauncher.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
+            permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
         }
     }
 
@@ -115,102 +155,143 @@ fun MapScreen(modifier: Modifier) {
     fun setMapTypeNormal() {
         mapType = MapType.NORMAL
     }
+
     fun setMapTypeSatellite() {
         mapType = MapType.SATELLITE
     }
+
     fun setMapTypeHybrid() {
         mapType = MapType.HYBRID
     }
 
+    LaunchedEffect(Unit) {
+        val elevation = mapViewModel.fetchElevation(googleKey)
+        Log.d("MapScreenEvaluation", "Elevation at search result is $elevation meters")
+    }
+
+
     // Visual component.
     Box(modifier = modifier.fillMaxSize()) {
 
-        val context = LocalContext.current
         val isDarkMode = sharedViewModel.isDarkTheme.collectAsState()
         val mapStyleOptions = remember(isDarkMode.value) {
-            if (isDarkMode.value){
+            if (isDarkMode.value) {
                 MapStyleOptions.loadRawResourceStyle(context, R.raw.map_style)
-            }
-            else {
+            } else {
                 null
             }
         }
 
-        GoogleMap(
-            modifier = Modifier
-                .fillMaxSize(),
-            cameraPositionState = cameraPositionState,
-            onMapClick = { latLng ->
-                hideAllOnScreenComponents() // Hide all components when map is clicked
-
-                if (isKeyboardVisible) {
-                    keyboardController?.hide()
-                } else {
-                    mapViewModel.updateSelectedLocation(latLng)
-                    mapClicked = true
-                }
-            },
-            uiSettings = MapUiSettings(
-                zoomControlsEnabled = true,
-                zoomGesturesEnabled = true
-            ),
-            properties = MapProperties(
-                mapType = mapType,
-                isBuildingEnabled = true,
-                minZoomPreference = 10f,
-                maxZoomPreference = 20f,
-                mapStyleOptions = mapStyleOptions
-            ),
-        ) {
-            // Show marker at selected location
-            selectedLocation?.let { location ->
-                Marker(
-                    state = MarkerState(position = location.latLng),
-                    title = "Marker",
-                    snippet = "Selected location"
-                )
-                // Center camera if not from user click
-                if (!mapClicked) {
-                    cameraPositionState.position = CameraPosition.fromLatLngZoom(location.latLng, 15f)
-                }
-                mapClicked = false
-            }
+        if (!isInternetAvailable) {
+            NoInternetBanner()
         }
 
-        // Searchbar at the top of screen.
-        SearchFunction(
-            modifier = Modifier.padding(top = 12.dp),
-            mapViewModel = mapViewModel,
-            cameraPositionState = cameraPositionState,
-            onSearchCompleted = {
-                hideAllOnScreenComponents()
-                showUseAddressComponent = true }
-        )
+        if (isInternetAvailable) {
+            GoogleMap(
+                modifier = Modifier
+                    .fillMaxSize(),
+                //.padding(bottom = 50.dp),
+                cameraPositionState = cameraPositionState,
+                onMapClick = { latLng ->
+                    hideAllOnScreenComponents() // Hide all components when map is clicked
 
-        // Show address confirmation dialog.
-        if (showUseAddressComponent) {
-            selectedLocation?.let {
-                UseAddress(
-                    address = it.address,
-                    onCloseComponentClick = {hideAllOnScreenComponents()},
-                    onUseAddressClicked = {
-                        hideAllOnScreenComponents()
-                        showUserInputForCalculationComponent = true
+                    if (isKeyboardVisible) {
+                        keyboardController?.hide()
+                    } else {
+                        mapViewModel.updateSelectedLocation(latLng)
+                        mapClicked = true
+
+                        scope.launch {
+                            val elevation = mapViewModel.fetchElevation(googleKey)
+                            Log.d(
+                                "MapScreenElevation",
+                                "Elevation at clicked location is $elevation meters"
+                            )
+                        }
                     }
-                )
+                },
+                uiSettings = MapUiSettings(
+                    zoomControlsEnabled = true,
+                    zoomGesturesEnabled = true
+                ),
+                properties = MapProperties(
+                    mapType = mapType,
+                    isBuildingEnabled = true,
+                    minZoomPreference = 5f,
+                    maxZoomPreference = 20f,
+                    mapStyleOptions = mapStyleOptions
+                ),
+            ) {
+                // Show marker at selected location
+                selectedLocation?.let { location ->
+                    Marker(
+                        state = MarkerState(position = location.latLng),
+                        title = "Marker",
+                        snippet = "Selected location"
+                    )
+                    // Center camera if not from user click
+                    if (!mapClicked) {
+                        cameraPositionState.position =
+                            CameraPosition.fromLatLngZoom(location.latLng, 15f)
+                    }
+                    mapClicked = false
+                }
+            }
+
+            // Places the CheckMark above zoom controls
+            CheckMark(
+                onCheckMarkClick = { showUseAddressComponent = true },
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 8.dp, bottom = 95.dp)
+            )
+
+            // Searchbar at the top of screen.
+            SearchFunction(
+                modifier = Modifier.padding(top = 12.dp), // Distance from top of screen to start of searchbar
+                mapViewModel = mapViewModel,
+                cameraPositionState = cameraPositionState,
+                onSearchCompleted = {
+                    hideAllOnScreenComponents()
+                    showUseAddressComponent = true
+                }
+            )
+
+            // Show address confirmation dialog.
+            if (showUseAddressComponent) {
+                //make sure savedPanelList is new
+                favoritesViewModel.resetPanelList()
+                selectedLocation?.let {
+                    UseAddress(
+                        address = it.address,
+                        onCloseComponentClick = { hideAllOnScreenComponents() },
+                        onUseAddressClicked = {
+                            hideAllOnScreenComponents()
+                            showUserInputForCalculationComponent = true
+                        }
+                    )
+                }
             }
         }
-
         // Show calculation input form.
         if (showUserInputForCalculationComponent) {
+            if (navFromFavorites.value) favoritesViewModel.resetPanelList()
             selectedLocation?.let {
                 UserInputForCalculation(
                     initialArea = calculatedArea?.let { String.format("%.0f", it) } ?: "",
                     onBackClick = {
                         hideAllOnScreenComponents()
-                        showUseAddressComponent = true
+
+                        if (navFromFavorites.value) {
+                            favoritesViewModel.setNavFlag(false)
+                            navigateToFavorites()
+                        } else {
+                            showUseAddressComponent = true
+                        }
                     },
-                    onCloseComponentClick = {hideAllOnScreenComponents()},
+                    onCloseComponentClick = {
+                        hideAllOnScreenComponents()
+                        favoritesViewModel.setNavFlag(false)},
                     onDrawOnMapClicked = {
                         hideAllOnScreenComponents()
                         showDrawPolygonComponent = true
@@ -219,26 +300,62 @@ fun MapScreen(modifier: Modifier) {
                         hideAllOnScreenComponents()
                         showSavedMoneyComponent = true
                     },
-                    onCalculateClicked = { area, angle, azimuth ->
-                        mapViewModel.getYearlyAvgPrice(
-                            priceZone = "NO1",
+                    onCalculateClicked = {
+                        /* mapViewModel.getYearlyAvgPrice(
+                            priceZone = priceZone = mapViewModel.getPowerZone(
+                                    latitude = it.latLng.latitude,
+                                    longitude = it.latLng.longitude
+                                ),
                             year = "2024"
-                        ) { energyPrice ->
-                            mapViewModel.calculateYearlyEnergyProduction(
-                                latitude = it.latLng.latitude,
-                                longitude = it.latLng.longitude,
-                                angle = angle,
-                                area = area,
-                                azimuth = azimuth
-                            ) { result ->
-                                estimatedPowerProduction = result.toInt()
-                                estimatedSavedMoney = (result * energyPrice).toInt()
-                                hideAllOnScreenComponents()
-                                showSavedMoneyComponent = true
-                                keyboardController?.hide()
-                            }
+                        ) { energyPrice -> */
+                        avgYearlyPrice = 0.7//energyPrice
+                        mapViewModel.calculateYearlyEnergyProductionAllPanels(
+                            panels = savedPanelList,
+                            longitude = it.latLng.longitude,
+                            latitude = it.latLng.latitude
+                        ) {
+                            result ->
+                            estimatedPowerProduction = result.toInt()
+                            estimatedSavedMoney = (result * avgYearlyPrice).toInt() // EGENTLIG energyprice (the avg) istedenfor 1.5, vil ikke bli banned
+                            hideAllOnScreenComponents()
+                            showSavedMoneyComponent = true
+                            keyboardController?.hide()
                         }
-                    }
+
+                    },
+                    addRoofButtonClicked = { area: Double, angle: Double, azimuth: Double, roofName: String ->
+                        val panel = SavedPanel(
+                            id = (savedPanelList.size).toString(),
+                            name = roofName,
+                            area = area,
+                            angle = angle,
+                            direction = azimuth,
+                            yearlyPower = 0.0//energyPrice
+                        )
+
+                        favoritesViewModel.addPanelToFavorite(panel)
+                        confirmationDialogText = "Tak lagt til."
+                        hideAllOnScreenComponents()
+
+                        if (navFromFavorites.value) {
+                            favoritesViewModel.setWaitingFlag(true)
+                            favoritesViewModel.setNavFlag(false)
+
+                            mapViewModel.calculateYearlyEnergyProductionAllPanels(
+                                panels = savedPanelList,
+                                longitude = it.latLng.longitude,
+                                latitude = it.latLng.latitude
+                            ) {
+                                favoritesViewModel.recalculateYearlyPower(chosenFav.value)
+                            }
+                            navigateBackToFavoritesDialog = true
+                        } else {
+                            showConfirmationDialog = true
+                            showUserInputForCalculationComponent = true
+                        }
+                    },
+                    panelListCount = if (navFromFavorites.value) chosenFav.value.panels.size else savedPanelList.size,
+                    navFromFavorites = navFromFavorites.value
                 )
             }
         }
@@ -276,7 +393,7 @@ fun MapScreen(modifier: Modifier) {
                             hideAllOnScreenComponents()
                             showUserInputForCalculationComponent = true
                         },
-                        onCloseComponentClick = { hideAllOnScreenComponents()},
+                        onCloseComponentClick = { hideAllOnScreenComponents() },
                         onSaveFavoriteClicked = {
                             hideAllOnScreenComponents()
                             showSaveFavouriteComponent = true
@@ -303,16 +420,44 @@ fun MapScreen(modifier: Modifier) {
                             savedName = favoriteName,
                             address = it.address,
                             isResidency = isResidency,
-                            city = "Oslo",
-                            postcode = "0000",
+                            longitude = it.latLng.longitude,
+                            latitude = it.latLng.latitude,
                             powerGenerated = estimatedPowerProduction.toDouble(),
                             moneySaved = estimatedSavedMoney.toDouble(),
+                            panels = savedPanelList,
+                            yearlyAvgPowerPrice = avgYearlyPrice
                         )
                         favoritesViewModel.addFavorite(saveFavorite)
+                        favoritesViewModel.resetPanelList()
+                        confirmationDialogText = "Favoritt lagret."
+                        showConfirmationDialog = true
                         hideAllOnScreenComponents()
                     }
                 )
             }
+        }
+
+        if (showConfirmationDialog) {
+            ConfirmationDialog(
+                text = confirmationDialogText,
+                onDismissRequest = {
+                    showConfirmationDialog = false
+                }
+            )
+        }
+        if (navigateBackToFavoritesDialog) {
+            GenericAlertDialog(
+                titleText = confirmationDialogText,
+                onDismissRequest = { navigateToFavorites()})
+        }
+
+        if (navFromFavorites.value) {
+            val coords = LatLng(chosenFav.value.latitude, chosenFav.value.longitude)
+            mapViewModel.updateSelectedLocation(coords)
+            cameraPositionState.position =
+                CameraPosition.fromLatLngZoom(coords, 15f)
+            showUserInputForCalculationComponent = true
+
         }
     }
 }

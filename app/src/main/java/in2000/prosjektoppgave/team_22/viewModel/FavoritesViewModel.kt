@@ -24,28 +24,66 @@ class FavoritesViewModel @Inject constructor (
     private val _chosenFavorite = MutableStateFlow(SavedFavorite(savedName = ""))
     val chosenFavorite = _chosenFavorite.asStateFlow()
 
+    private val _savedPanelList = MutableStateFlow<MutableList<SavedPanel>>(mutableListOf())
+    val savedPanelList = _savedPanelList.asStateFlow()
+
+    //for EditRoofScreen
     private val _chosenRoof = MutableStateFlow(SavedPanel())
     val chosenRoof = _chosenRoof.asStateFlow()
 
-//Testing purposes
-    private val panelliste : List<SavedPanel>  = listOf(
-        SavedPanel(id = "1", area = 5.0, angle = 0.0, direction = 24.0, yearlyPower = 2393.0),
-        SavedPanel(id = "2", area = 3.0, angle = 0.0, direction = 74.0, yearlyPower = 432.0),
-    )
+    //for å legge til tak
+    private val _navigatedFromFavorites = MutableStateFlow(false)
+    val navFromFavorites = _navigatedFromFavorites.asStateFlow()
 
-    private val address1 : SavedFavorite = SavedFavorite(uid = 1, savedName = "hytte men tester langt navn", city= "Alvdal", postcode = "2560", isResidency = false, address = "Hytteveien 43", panels = mutableListOf(panelliste[0], panelliste[1]), powerGenerated = 11832.9, moneySaved = 3450.9)
-    private val address2 : SavedFavorite = SavedFavorite(uid = 2, savedName = "hjem", city = "Oslo", postcode = "0152", isResidency = true, address = "Storbygata 33", powerGenerated = 14832.9, moneySaved = 4420.2)
-
+    private val _waitingForRecalculation = MutableStateFlow(false)
+    val waitingForRecalculation = _waitingForRecalculation.asStateFlow()
 
     init {
         viewModelScope.launch {
-
-            //!Remove these later
-            addFavorite(address1)
-            addFavorite(address2)
             getAllAddresses()
         }
     }
+
+    fun setNavFlag(bool: Boolean) {
+        _navigatedFromFavorites.value = bool
+    }
+
+    fun setWaitingFlag(bool: Boolean) {
+        _waitingForRecalculation.value = bool
+    }
+
+    fun recalculateYearlyPower(favorite: SavedFavorite) {
+        _waitingForRecalculation.value = true
+        viewModelScope.launch {
+            favorite.powerGenerated = favorite.panels.sumOf {it.yearlyPower}
+            favorite.moneySaved = favorite.powerGenerated*favorite.yearlyAvgPowerPrice
+            editFavorite(favorite)
+            _waitingForRecalculation.value = false
+        }
+    }
+
+    fun addPanelToFavorite(panel: SavedPanel) {
+        _savedPanelList.value.add(panel)
+
+        if (_navigatedFromFavorites.value) {
+            _chosenFavorite.value.panels.add(panel)
+        }
+    }
+
+    fun removePanelFromFavorite(panel: SavedPanel) {
+        val updatedPanels = _chosenFavorite.value.panels.toMutableList().apply {
+            remove(panel)
+        }
+        _chosenFavorite.value = _chosenFavorite.value.copy(panels = updatedPanels)
+        recalculateYearlyPower(_chosenFavorite.value)
+        getAllAddresses()
+    }
+
+    //for new address
+    fun resetPanelList() {
+        _savedPanelList.value = mutableListOf()
+    }
+
 
     fun selectRoof(panel: SavedPanel) {
         viewModelScope.launch {
@@ -61,7 +99,7 @@ class FavoritesViewModel @Inject constructor (
         }
     }
 
-    private fun getAllAddresses() {
+    fun getAllAddresses() {
         //handle empty
         viewModelScope.launch {
             _allFavorites.value = repository.getAllAddresses()
@@ -89,5 +127,10 @@ class FavoritesViewModel @Inject constructor (
             repository.updateAddress(favorite)
             getAllAddresses()
         }
+    }
+
+    //Function to return size of allFavorties
+    suspend fun getFavoritesCount() : Int{
+        return repository.getAllAddresses().size
     }
 }

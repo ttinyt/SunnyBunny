@@ -1,5 +1,6 @@
 package in2000.prosjektoppgave.team_22.ui.components
 
+import android.provider.Settings.Global.getString
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,9 +26,10 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.Help
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.SettingsSuggest
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -48,16 +51,18 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
+import in2000.prosjektoppgave.team_22.ui.theme.CustomPadding
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 
 @Composable
@@ -66,15 +71,35 @@ fun UserInputForCalculation(
     onBackClick: () -> Unit,
     onCloseComponentClick: () -> Unit,
     onDrawOnMapClicked: () -> Unit,
+    addRoofButtonClicked: (Double, Double, Double, String) -> Unit,
     updateBooleanValues: () -> Unit,
-    onCalculateClicked: (Double, Double, Double) -> Unit
+    onCalculateClicked: () -> Unit,
+    panelListCount: Int = 0,
+    navFromFavorites: Boolean = false
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
-    var roofName by remember { mutableStateOf("Navn på tak") }
-    var area by remember { mutableStateOf(initialArea.ifEmpty { "Areal" }) }
+
+    // Roof name
+    val initialRoofName = stringResource(R.string.name_of_roof_text)
+    var roofName by remember { mutableStateOf(initialRoofName) }
+
+    // Roof area
+    val initialAreaText = stringResource(R.string.area)
+    var area by remember { mutableStateOf(initialArea.ifEmpty { initialAreaText }) }
+
+    // Roof angle
     var angle by remember { mutableStateOf<Float?>(45f) }
+
+    // Roof direction
     var direction by remember { mutableStateOf<Float?>(180f) }
-    var directionText by remember { mutableStateOf("(Syd)") }
+    val initialDirectionText = stringResource(R.string.south)
+    var directionText by remember { mutableStateOf(initialDirectionText) }
+
+    // Variables used on-screen altert to user.
+    var showErrorDialog by remember { mutableStateOf(false) } // When user attempts to continue without setting areaValue.
+    var showHelpDialog by remember { mutableStateOf(false) }
+
+    // Font sizes used in this component
     val fontsize = 14.sp
     val smallFontsize = 12.sp
 
@@ -88,14 +113,69 @@ fun UserInputForCalculation(
     // Updates directionText based on direction
     val directionForText = direction ?: 0f
     when (directionForText) {
-        in 0.0..44.9, in 315.0..359.9 -> directionText = "(Nord)"
-        in 45.0..134.9 -> directionText = "(Øst)"
-        in 135.0..224.9 -> directionText = "(Syd)"
-        in 225.0..314.9 -> directionText = "(Vest)"
+        in 0.0..44.9, in 315.0..359.9 -> directionText = stringResource(R.string.north)
+        in 45.0..134.9 -> directionText = stringResource(R.string.east)
+        in 135.0..224.9 -> directionText = stringResource(R.string.south)
+        in 225.0..314.9 -> directionText = stringResource(R.string.west)
     }
 
     val tertiaryColor = MaterialTheme.colorScheme.tertiary
     val secondaryColor = MaterialTheme.colorScheme.secondary
+
+    // Show error dialog when user attempts to continue without setting areaValue
+    if (showErrorDialog) {
+        /*GenericAlertDialog(
+            titleText = "Du må skrive inn areal på tak før du kan gå videre",
+            onDismissRequest = { showErrorDialog = false })*/
+
+        AlertDialog(
+            onDismissRequest = { showErrorDialog = false },
+            containerColor = MaterialTheme.colorScheme.background,
+            // Text shown to user as alert.
+            title = { Text(
+                stringResource(R.string.warning_no_area),
+                color = MaterialTheme.colorScheme.onBackground,
+                style = TextStyle(
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            )
+            },
+
+            confirmButton = {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.Bottom,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    // Button that can be clicked to exit alert.
+                    Button(
+                        onClick = { showErrorDialog = false },
+                        modifier = Modifier
+                            .fillMaxWidth(0.5f),
+                        shape = RoundedCornerShape(100.dp),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground),
+                        colors = ButtonDefaults.buttonColors(containerColor = secondaryColor)
+                    ) {
+                        Text(
+                            stringResource(R.string.ok_upper_case),
+                            style = TextStyle(
+                                fontSize = fontsize,
+                                fontWeight = FontWeight(500),
+                                color = MaterialTheme.colorScheme.onBackground
+                            )
+                        )
+
+                    }
+                }
+            }
+        )
+    }
+
+    // Show "How to use" alert to user.
+    if (showHelpDialog) {
+        HowToUseAlert(onDismissRequest = { showHelpDialog = false })
+    }
 
     // Box for all content of component
     Box(
@@ -107,7 +187,7 @@ fun UserInputForCalculation(
     ) {
         Column(
             Modifier
-                .heightIn(min = 350.dp, max = 600.dp)
+                .heightIn(min = 450.dp, max = 650.dp)
                 .widthIn(max = 400.dp)
                 .fillMaxHeight(0.9f)
                 .clickable(
@@ -117,17 +197,30 @@ fun UserInputForCalculation(
                 )
                 .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
-                .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
+                .padding(
+                    start = CustomPadding.paddings.start,
+                    top = CustomPadding.paddings.top,
+                    end = CustomPadding.paddings.end,
+                    bottom = CustomPadding.paddings.bottom),
             verticalArrangement = Arrangement.SpaceEvenly,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Row for back-icon and close-icon
+            // Row for back-icon, help-icon and close-icon
             Row {
                 IconButton(onClick = { onBackClick() }) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = "BackArrow",
                         tint = MaterialTheme.colorScheme.onBackground
+                    )
+                }
+                Spacer(Modifier.weight(1f))
+                IconButton(onClick = { showHelpDialog = true }) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Outlined.Help,
+                        contentDescription = "Help",
+                        tint = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.size(32.dp)
                     )
                 }
                 Spacer(Modifier.weight(1f))
@@ -180,6 +273,14 @@ fun UserInputForCalculation(
                 }
             }
 
+            Text(
+                stringResource(R.string.area),
+                fontSize = fontsize,
+                lineHeight = 12.sp,
+                color = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+            )
+
             // Row for area of roof
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -197,7 +298,8 @@ fun UserInputForCalculation(
                             areaFocusRequester.requestFocus()
                         },
                     contentAlignment = Alignment.Center
-                ) {
+                )
+                {
                     BasicTextField(
                         value = if (area != "") "$area m²" else "",
                         onValueChange = { newArea ->
@@ -238,13 +340,13 @@ fun UserInputForCalculation(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
                     modifier = Modifier
-                        .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(size = 4.dp))
+                        .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 4.dp))
                         .height(50.dp)
                         .background(color = secondaryColor, shape = RoundedCornerShape(size = 4.dp))
                         .weight(1f)
                 ) {
                     Text(
-                        text = "Tegn inn \npå kart",
+                        text = stringResource(R.string.draw_on_map),
                         style = TextStyle(
                             fontSize = fontsize,
                             fontWeight = FontWeight(500),
@@ -255,7 +357,7 @@ fun UserInputForCalculation(
             }
 
             Text(
-                "Takvinkel",
+                stringResource(R.string.roof_angle),
                 fontSize = fontsize,
                 lineHeight = 12.sp,
                 color = MaterialTheme.colorScheme.onBackground,
@@ -296,7 +398,8 @@ fun UserInputForCalculation(
                         value = angle?.let { "%.0f".format(it) + "°" } ?: "",
                         onValueChange = { newAngle ->
                             val cleanedAngle = newAngle.replace("°", "")
-                            angle = if (cleanedAngle.isEmpty()) null else cleanedAngle.toFloatOrNull()
+                            // Ensures angle can at max be 90 degrees.
+                            angle = cleanedAngle.toFloatOrNull()?.coerceAtMost(90f)
                         },
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Number,
@@ -323,7 +426,7 @@ fun UserInputForCalculation(
             }
 
             Text(
-                "Himmelretning",
+                stringResource(R.string.sky_direction),
                 fontSize = fontsize,
                 color = MaterialTheme.colorScheme.onBackground,
                 lineHeight = 12.sp,
@@ -373,7 +476,8 @@ fun UserInputForCalculation(
                             value = direction?.let { "%.0f".format(it) + "°" } ?: "",
                             onValueChange = { newDirection ->
                                 val cleanedDirection = newDirection.replace("°", "")
-                                direction = if (cleanedDirection.isEmpty()) null else cleanedDirection.toFloatOrNull()
+                                // Ensures direction can never be more than 360 degrees.
+                                direction = cleanedDirection.toFloatOrNull()?.coerceAtMost(360f)
                             },
                             keyboardOptions = KeyboardOptions(
                                 keyboardType = KeyboardType.Number,
@@ -417,64 +521,87 @@ fun UserInputForCalculation(
                 }
             }
 
-            // Row for "Optimalize values" text and icon
+            // Row for bottom buttons
             Row(
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(15.dp)
             ) {
-                Text(
-                    text = "Optimaliser",
-                    style = TextStyle(
-                        fontSize = fontsize,
-                        lineHeight = 24.sp,
-                        fontWeight = FontWeight(500),
-                        color = MaterialTheme.colorScheme.onBackground,
-                        letterSpacing = 0.5.sp,
-                        textDecoration = TextDecoration.Underline
-                    ),
+                // Button for adding panel
+                Button(
+                    onClick = {
+                        val areaValue = area.toDoubleOrNull() ?: 0.0
+                        if (areaValue == 0.0) {
+                            // areaValue has not been changed. Shows warning to user.
+                            showErrorDialog = true
+                        } else {
+                            //updateBooleanValues()
+                            val angleValue = angle?.toDouble() ?: 0.0
+                            val azimuthValue = direction?.toDouble() ?: 0.0
+                            //!!EDIT
+                            if(roofName == initialRoofName || roofName.isBlank()) roofName = "Tak ${panelListCount+1}"
+                            addRoofButtonClicked(areaValue, angleValue, azimuthValue, roofName)
+
+                            roofName = initialRoofName
+                            area = initialArea.ifEmpty { initialAreaText }
+                            angle = 45f
+                            direction = 180f
+                            directionText = initialDirectionText
+
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
                     modifier = Modifier
-                        .clickable(onClick = {
-                            // TODO() Call function for placing optimal values
-                        })
-                        .padding(vertical = 8.dp)
-                )
-                IconButton(onClick = { /* TODO() Call same function as above */ }) {
-                    Icon(
-                        imageVector = Icons.Outlined.SettingsSuggest,
-                        contentDescription = "Close",
-                        tint = MaterialTheme.colorScheme.onBackground
+                        .border(
+                            width = 1.dp,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            shape = RoundedCornerShape(size = 100.dp)
+                        )
+                        .height(40.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.add_roof),
+                        style = TextStyle(
+                            fontSize = 16.sp,
+                            lineHeight = 24.sp,
+                            fontWeight = FontWeight(500),
+                            color = MaterialTheme.colorScheme.onBackground,
+                            textAlign = TextAlign.Center,
+                            letterSpacing = 0.15.sp
+                        )
                     )
                 }
-            }
 
-            // Button for calculating results
-            Button(
-                onClick = {
-                    updateBooleanValues()
-                    val areaValue = area.toDoubleOrNull() ?: 0.0
-                    val angleValue = angle?.toDouble() ?: 0.0
-                    val azimuthValue = direction?.toDouble() ?: 0.0
-                    onCalculateClicked(areaValue, angleValue, azimuthValue)
-                },
-                colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
-                modifier = Modifier
-                    .border(
-                        width = 1.dp,
-                        color = BorderColor,
-                        shape = RoundedCornerShape(size = 100.dp)
-                    )
-                    .height(40.dp)
-            ) {
-                Text(
-                    text = "Beregn",
-                    style = TextStyle(
-                        fontSize = 16.sp,
-                        lineHeight = 24.sp,
-                        fontWeight = FontWeight(500),
-                        color = MaterialTheme.colorScheme.onBackground,
-                        textAlign = TextAlign.Center,
-                        letterSpacing = 0.15.sp
-                    )
-                )
+                if (panelListCount > 0 && !navFromFavorites) {
+                    // Button for calculating results
+                    Button(
+                        onClick = {
+                            // Checks if there are any roofs added
+                            updateBooleanValues()
+                            onCalculateClicked()
+
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
+                        modifier = Modifier
+                            .border(
+                                width = 1.dp,
+                                color = MaterialTheme.colorScheme.onBackground,
+                                shape = RoundedCornerShape(size = 100.dp)
+                            )
+                            .height(40.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.calculate),
+                            style = TextStyle(
+                                fontSize = 16.sp,
+                                lineHeight = 24.sp,
+                                fontWeight = FontWeight(500),
+                                color = MaterialTheme.colorScheme.onBackground,
+                                textAlign = TextAlign.Center,
+                                letterSpacing = 0.15.sp
+                            )
+                        )
+                    }
+                }
             }
         }
     }
@@ -489,6 +616,7 @@ fun UserInputForCalculationPreview() {
         onCloseComponentClick = {},
         onDrawOnMapClicked = {},
         updateBooleanValues = {},
-        onCalculateClicked = { _, _, _ -> }
+        onCalculateClicked = {},
+        addRoofButtonClicked = {_, _, _, _ ->}
     )
 }

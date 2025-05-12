@@ -16,8 +16,8 @@ import com.google.maps.android.compose.CameraPositionState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import in2000.prosjektoppgave.team_22.data.MasterRepository
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import in2000.prosjektoppgave.team_22.data.room.SavedPanel
+import in2000.prosjektoppgave.team_22.ui.components.getElevation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -40,6 +40,33 @@ class MapViewModel @Inject constructor(
     private val _permissionRequest = mutableStateOf(false)
     val permissionRequest: State<Boolean> = _permissionRequest
 
+    // State for checking Internet
+    private val _initialized = mutableStateOf(false)
+    val initialized: State<Boolean> = _initialized
+
+    // State to remember the LatLng
+    private val _userLatLng = mutableStateOf(LatLng(0.0,0.0))
+    val userLatLng: State<LatLng> = _userLatLng
+
+    // State to remember the elevation
+    private val _elevation = mutableStateOf<Double?>(null)
+    val elevation: State<Double?> = _elevation
+
+
+    // Initializes the FrostApi if there is internet
+    fun initializeIfNeeded() {
+        if (_initialized.value) return
+
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                masterRepository.initializeFrostApi()
+            } catch (t: Throwable) {
+               // already caught in MasterRepository
+            }
+            _initialized.value = true
+        }
+    }
+
     // Check and handle location permission status
     fun checkLocationPermission() {
         viewModelScope.launch(Dispatchers.IO) {
@@ -51,16 +78,28 @@ class MapViewModel @Inject constructor(
         }
     }
 
+    // Fetch the evaluation of the selected place
+    suspend fun fetchElevation(apiKey: String): Double? {
+        val location = selectedLocation.value?.latLng ?: return null
+
+        val lat = location.latitude
+        val lng = location.longitude
+
+        return getElevation(lat, lng, apiKey)
+    }
+
+
+
     // Fetch user's current location if permission granted
     fun fetchUserLocation() {
         if (hasLocationPermission()) {
             try {
                 fusedLocationClient.lastLocation.addOnSuccessListener { location ->
                     location?.let {
-                        val userLatLng = LatLng(it.latitude, it.longitude)
+                        _userLatLng.value = LatLng(it.latitude, it.longitude)
                         viewModelScope.launch(Dispatchers.IO) {
-                            val address = getAddressFromLatLng(userLatLng)
-                            _selectedLocation.value = LocationData(userLatLng, address)
+                            val address = getAddressFromLatLng(_userLatLng.value)
+                            _selectedLocation.value = LocationData(_userLatLng.value, address)
                         }
                     }
                 }
@@ -130,26 +169,27 @@ class MapViewModel @Inject constructor(
     }
 
     // Calculate yearly energy production for solar panels
-    fun calculateYearlyEnergyProduction(
-        latitude: Double,
+    fun calculateYearlyEnergyProductionAllPanels(
+        panels: MutableList<SavedPanel>,
         longitude: Double,
-        angle: Double,
-        area: Double,
-        azimuth: Double,
+        latitude: Double,
         onResult: (Double) -> Unit
-    ) {
-        viewModelScope.launch(Dispatchers.IO) {
-            val result = masterRepository.getYearlyEnergyProduction(
-                latitude = latitude,
-                longitude = longitude,
-                angle = angle,
-                areal = area,
-                azimuth = azimuth
-            )
-            Log.d("MapViewModel", "Yearly energy production: $result")
-            onResult(result)
+   ) {
+
+       viewModelScope.launch(Dispatchers.IO) {
+           if (!initialized.value) {
+               initializeIfNeeded()
+               // optionally wait until _initialized flips true, or just proceed
+           }
+    
+           val result = masterRepository.calculateYearlyEnergyProductionAllPanels(
+                   panels = panels, longitude = longitude, latitude = latitude
+               )
+               onResult(result)
+           }
         }
-    }
+
+   
 
     // Get average energy price for given parameters
     fun getYearlyAvgPrice(
@@ -159,7 +199,12 @@ class MapViewModel @Inject constructor(
         year: String,
         onResult: (Double) -> Unit
     ) {
-        viewModelScope.launch {
+        Log.d("PowerZone", "PowerZone is $priceZone")
+        viewModelScope.launch(Dispatchers.IO) {
+            if (!initialized.value) {
+                initializeIfNeeded()
+                // optionally wait until _initialized flips true, or just proceed
+            }
             val result = masterRepository.getAvgEnergyPrice(
                 priceZone = priceZone,
                 year = year
@@ -168,6 +213,10 @@ class MapViewModel @Inject constructor(
         }
     }
 
+    // Function that returns powerzone of a given location as a String. Ex "N01".
+    fun getPowerZone(latitude: Double, longitude: Double): String {
+        return masterRepository.getPowerZone(latitude, longitude)
+    }
 }
 
 // Data class holding location information

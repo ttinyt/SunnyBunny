@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -41,6 +42,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
+import in2000.prosjektoppgave.team_22.ui.theme.CustomPadding
 
 @Composable
 fun ShowSavedMoney(
@@ -54,13 +56,13 @@ fun ShowSavedMoney(
 
     Box(
         Modifier.fillMaxSize()
-            .padding(start = 35.dp, top = 150.dp, end = 35.dp, bottom = 20.dp),
+            .padding(start = 16.dp, top = 140.dp, end = 16.dp, bottom = 20.dp),
         contentAlignment = Alignment.TopCenter
     ) {
         Column(
             Modifier
-                .fillMaxWidth(0.9f)
-                .fillMaxHeight(0.9f)
+                .width(400.dp)
+                .fillMaxHeight(0.8f)
                 .clickable(
                     onClick = {},
                     indication = null, // Removes ripple-effect on click.
@@ -68,7 +70,11 @@ fun ShowSavedMoney(
                 )
                 .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
                 .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
-                .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 25.dp),
+                .padding(
+                    start = CustomPadding.paddings.start,
+                    top = CustomPadding.paddings.top,
+                    end = CustomPadding.paddings.end,
+                    bottom = CustomPadding.paddings.bottom),
             verticalArrangement = Arrangement.SpaceEvenly,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -82,7 +88,6 @@ fun ShowSavedMoney(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack, //back arrow
                         contentDescription = "Back",
-                        modifier = Modifier.size(30.dp),
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
@@ -93,7 +98,6 @@ fun ShowSavedMoney(
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = "Close",
-                        modifier = Modifier.size(30.dp),
                         tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
@@ -169,9 +173,9 @@ fun ShowSavedMoney(
                 onClick = {onSaveFavoriteClicked() },
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary),
                 modifier = Modifier
-                    .border(width = 1.dp, color = Color(0xFF000000), shape = RoundedCornerShape(size = 100.dp))
+                    .border(width = 1.dp, color = MaterialTheme.colorScheme.onBackground, shape = RoundedCornerShape(size = 100.dp))
                     .padding(0.5.dp)
-                    .width(160.dp)
+                    .width(182.dp)
                     .height(40.dp)
             ) {
                 Row(
@@ -187,7 +191,7 @@ fun ShowSavedMoney(
                         imageVector = Icons.Outlined.FavoriteBorder,
                         contentDescription = "Favorite Icon",
                         modifier = Modifier.size(18.dp),
-                        tint = Color.Black
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 }
             }

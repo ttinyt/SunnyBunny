@@ -10,7 +10,7 @@ import androidx.room.TypeConverters
 @TypeConverters(ConvertSavedPanel::class)
 data class SavedFavorite(
     @PrimaryKey (autoGenerate = true) val uid: Int? = null ,
-    @ColumnInfo(name = "saved_name") val savedName: String,
+    @ColumnInfo(name = "saved_name") var savedName: String,
     @ColumnInfo(name = "is_residency") val isResidency: Boolean = true,
     val longitude : Double = 0.0,
     val latitude : Double = 0.0,
@@ -19,7 +19,8 @@ data class SavedFavorite(
     val postcode : String = "",
     var powerGenerated: Double = 0.0,
     var moneySaved : Double = 0.0,
-    val panels: MutableList<SavedPanel> = mutableListOf()
+    val panels: MutableList<SavedPanel> = mutableListOf(),
+    var yearlyAvgPowerPrice: Double = 0.0
 )
 
 

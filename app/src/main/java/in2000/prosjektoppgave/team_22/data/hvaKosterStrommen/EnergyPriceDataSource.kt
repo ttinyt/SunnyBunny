@@ -1,11 +1,12 @@
 package in2000.prosjektoppgave.team_22.data.hvaKosterStrommen
 
+import android.util.Log
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import in2000.prosjektoppgave.team_22.data.client
+import io.ktor.client.request.get
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
-import io.ktor.client.request.get
 import io.ktor.http.HttpStatusCode
 
 
@@ -21,6 +22,7 @@ class EnergyPriceDataSource {
 
             if (response.status != HttpStatusCode.OK) {
                 throw IllegalStateException("Failed request with status: ${response.status}")
+                Log.d("PowerZone", "Failed :(")
             }
 
             val body = response.bodyAsText()

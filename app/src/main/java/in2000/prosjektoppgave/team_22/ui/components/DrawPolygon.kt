@@ -18,6 +18,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -27,6 +28,7 @@ import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.*
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 import kotlin.math.abs
 import kotlin.math.sin
@@ -103,21 +105,22 @@ fun DrawPolygon(
                 .widthIn(min = 100.dp, max = 400.dp)
                 .fillMaxWidth(0.9f) // Sets width of card
                 .padding(start = 16.dp, end = 16.dp, top = 70.dp)
-                .border(BorderStroke(1.dp, BorderColor), shape = RoundedCornerShape(12.dp))
+                .border(BorderStroke(1.dp, BorderColor), shape = RoundedCornerShape(8.dp))
                 .align(Alignment.TopCenter),
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(8.dp),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.background
+                containerColor = MaterialTheme.colorScheme.tertiary,
+                contentColor = Color.Black
             )
         ) {
             Row(
                 modifier = Modifier
-                    .padding(top = 5.dp, bottom = 5.dp),
+                    .padding(top = 8.dp, bottom = 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Trykk på hjørnene av ønsket takflate",
+                    text = stringResource(R.string.click_corners_of_roof),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f)
@@ -126,7 +129,7 @@ fun DrawPolygon(
                     modifier = Modifier.padding(end = 15.dp),
                     imageVector = Icons.Outlined.TouchApp,
                     contentDescription = "TouchApp",
-                    tint = MaterialTheme.colorScheme.onBackground
+                    tint = Color.Black
                 )
             }
         }
@@ -170,7 +173,7 @@ fun DrawPolygon(
                     }
                     // Area display
                     Text(
-                        text = "Areal: $areaText",
+                        text = stringResource(R.string.area_with_semicolon),
                         style = TextStyle(
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
@@ -178,11 +181,11 @@ fun DrawPolygon(
                         ),
                         modifier = Modifier.padding(top = 8.dp)
                     )
-                    IconButton(onClick = { onCloseComponentClick() }) {
+                    IconButton(onClick = {}, enabled = false) {
                         Icon(
-                            imageVector = Icons.Filled.Close,
-                            contentDescription = "Close",
-                            tint = MaterialTheme.colorScheme.onBackground
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack, // Any icon
+                            contentDescription = null,
+                            tint = Color.Transparent
                         )
                     }
                 }
@@ -206,12 +209,13 @@ fun DrawPolygon(
                             containerColor = MaterialTheme.colorScheme.error
                         ),
                         modifier = Modifier.wrapContentSize()
+                            .padding(horizontal = 8.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Delete,
-                            contentDescription = "Slett siste punkt"
+                            contentDescription = "Fjern siste punkt",
                         )
-                        Text("Slett siste")
+                        Text(stringResource(R.string.remove_last_point))
                     }
 
                     Spacer(modifier = Modifier.width(8.dp)) // Reduced spacer width
@@ -228,12 +232,13 @@ fun DrawPolygon(
                             containerColor = MaterialTheme.colorScheme.error
                         ),
                         modifier = Modifier.wrapContentSize()
+                            .padding(horizontal = 8.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Delete,
                             contentDescription = "Slett alle punkter"
                         )
-                        Text("Slett alle")
+                        Text(stringResource(R.string.remove_all_points))
                     }
                 }
 
@@ -244,20 +249,23 @@ fun DrawPolygon(
                     onClick = { onAreaSelected(areaInSquareMeters) },
                     enabled = polygonPoints.size >= 3,
                     modifier = Modifier
+                        .padding(horizontal = 8.dp)
+                        .border(BorderStroke(1.dp, MaterialTheme.colorScheme.onBackground), shape = RoundedCornerShape(100.dp))
                         .fillMaxWidth()
                         .height(48.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = if (polygonPoints.size >= 3)
-                            Color(0xFF4CAF50) // Light green
+                            Color(0xFFCEFF7F)// Light green
                         else
                             MaterialTheme.colorScheme.secondary
                     )
                 ) {
                     Text(
-                        text = "Bruk areal",
+                        text = stringResource(R.string.use_area),
                         style = TextStyle(
                             fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            color = Color.Black
                         )
                     )
                 }

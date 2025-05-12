@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -15,6 +16,8 @@ fun DeleteDialog(
     onConfirmation: () -> Unit,
     dialogTitle: String,
     dialogText: String,
+    confirmButtonText: String,
+    containerColor: Color = MaterialTheme.colorScheme.primary
 ) {
 
     AlertDialog(
@@ -40,7 +43,7 @@ fun DeleteDialog(
                     onConfirmation()
                 }
             ) {
-                Text("Slett", color = Color.Red)
+                Text(confirmButtonText, color = Color.Red)
             }
         },
         dismissButton = {
@@ -49,8 +52,9 @@ fun DeleteDialog(
                     onDismissRequest()
                 }
             ) {
-                Text("Avbryt", color = Color.Black)
+                Text("Avbryt", color = MaterialTheme.colorScheme.onBackground)
             }
-        }
+        },
+        containerColor = containerColor
     )
 }

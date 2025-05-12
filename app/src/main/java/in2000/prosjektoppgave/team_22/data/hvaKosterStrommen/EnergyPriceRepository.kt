@@ -9,7 +9,6 @@ import kotlinx.coroutines.coroutineScope
 import java.util.Calendar
 
 
-
 class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = EnergyPriceDataSource()) {
 
     private val mva: Double = 1.25

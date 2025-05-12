@@ -18,8 +18,8 @@ val Typography = Typography(
 
     //Used for headlines in Screens
     headlineLarge = TextStyle(
-        fontSize = 30.sp,
-        fontFamily = FontFamily.Serif,
+        fontSize = 32.sp,
+        fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Bold
     )
     /* Other default text styles to override

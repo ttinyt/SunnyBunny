@@ -1,3 +1,32 @@
 <resources>
     <string name="app_name">team_22</string>
+    <string name="ok_upper_case">OK</string>
+<!--    For UserInputForCalculation.kt -->
+    <string name="warning_no_area">Du må skrive inn areal på takflate før du kan gå videre</string>
+    <string name="name_of_roof_text">Navn på tak</string>
+    <string name="area">Areal</string>
+    <string name="south">(Syd)</string>
+    <string name="north">(Nord)</string>
+    <string name="east">(Øst)</string>
+    <string name="west">(Vest)</string>
+    <string name="draw_on_map">Tegn inn \n i kart</string>
+    <string name="roof_angle">Takvinkel</string>
+    <string name="sky_direction">Himmelretning</string>
+    <string name="add_roof">Legg til tak</string>
+    <string name="calculate">Beregn</string>
+<!--    For UseAddress.kt -->
+    <string name="use_address">Bruk adresse</string>
+<!--    For DrawPolygon.kt -->
+    <string name="click_corners_of_roof">Trykk på hjørnene av ønsket takflate</string>
+    <string name="area_with_semicolon">Areal: </string>
+    <string name="remove_last_point">Fjern siste</string>
+    <string name="remove_all_points">Fjern alle</string>
+    <string name="use_area">Bruk areal</string>
+<!--    For AltertDialog.kt -->
+    <string name="how_to_use_1"><![CDATA[Legg til informasjon om én takflate der du ønsker å installere panel.<br/>Dersom du ønsker å legge til flere takflater på samme tomt, bruk "Legg til tak"-knappen etter at du har lagt til denne takflate.]]></string>
+    <string name="how_to_use_2"><![CDATA[<b>1. Areal: </b>Skriv inn arealet på takflaten. Er du usikker kan du trykke "Tegn inn i kart".]]></string>
+    <string name="how_to_use_3"><![CDATA[<b>2. Takvinkel: </b>Vanlig takvinkel er 22°. Er taket flatt setter du verdien 0°.]]></string>
+    <string name="how_to_use_4"><![CDATA[<b>3. Himmelretning: </b>Hvilken retning peker taket? Det mest ideelle er stort sett tak som peker sydover.]]></string>
+<!--    For SearchFunction.kt -->
+    <string name="search_placeholder_text">Adresse…</string>
 </resources>
