@@ -109,7 +109,7 @@ fun DrawPolygon(
                 .align(Alignment.TopCenter),
             shape = RoundedCornerShape(8.dp),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.tertiary,
+                containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = Color.Black
             )
         ) {
