@@ -12,7 +12,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.outlined.AcUnit
+import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Explore
+import androidx.compose.material.icons.outlined.Thermostat
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -109,23 +113,23 @@ fun CalculationInfoScreen(navController: NavController) {
                     )
                     SectionTextRow(
                         text = AnnotatedString.fromHtml(stringResource(R.string.cloud_cover_info)),
-                        icon = TODO(),
+                        icon = Icons.Outlined.Cloud,
                         contentDescription = "cloud"
                     )
                     SectionTextRow(
                         text = AnnotatedString.fromHtml(stringResource(R.string.snow_depth_info)),
-                        icon = TODO(),
-                        contentDescription =""
+                        icon = Icons.Outlined.AcUnit,
+                        contentDescription ="snow"
                     )
                     SectionTextRow(
                         text = AnnotatedString.fromHtml(stringResource(R.string.temperature_info)),
-                        icon = TODO(),
-                        contentDescription =""
+                        icon = Icons.Outlined.Thermostat,
+                        contentDescription ="thermostat"
                     )
                     SectionTextRow(
                         text = AnnotatedString.fromHtml(stringResource(R.string.sky_direction_info)),
-                        icon = TODO(),
-                        contentDescription =""
+                        icon = Icons.Outlined."360",
+                        contentDescription ="direction 360 arrow"
                     )
                     SectionTitle(
                         title = stringResource(R.string.loss_and_effectivity_info_title)
@@ -174,7 +178,7 @@ private fun SectionTextRow(text: AnnotatedString, icon: ImageVector, contentDesc
         imageVector = icon,
         contentDescription = contentDescription,
         modifier = Modifier
-            .size(33.dp)
+            .size(20.dp)
             .padding(end = 8.dp),
         tint = MaterialTheme.colorScheme.onBackground
     )
@@ -191,6 +195,5 @@ fun CalculationInfoScreenPreview(){
     Team_22Theme{
         val navController = rememberNavController()
         CalculationInfoScreen(navController = navController)
-
     }
 }
