@@ -29,4 +29,46 @@
     <string name="how_to_use_4"><![CDATA[<b>3. Himmelretning: </b>Hvilken retning peker taket? Det mest ideelle er stort sett tak som peker sydover.]]></string>
 <!--    For SearchFunction.kt -->
     <string name="search_placeholder_text">Adresse…</string>
+<!--    For CalculationInfoScreen.kt -->
+    <string name="how_we_calculate_solarpower_info_title">Hvordan regner vi ut strømproduksjonen
+        og pengene du sparer?</string>
+    <string name="calculate_intro">For å beregne hvor mye strøm solcellepanelet ditt kan produsere og hvor mye du potensielt sparer,
+        henter vi inn værforholdene og solinnstrålingen på adressen din. Slik brukes de for å gi et reaslistisk estimat:</string>
+
+    <string name="sunrays_info_title">1. Hvordan regner vi ut strømproduksjonen og pengene du sparer?</string>
+    <string name="sunrays_info">Vi henter månedlig data for hvor mye solenergi som treffer bakken i
+        ditt område – både på horisontal flate og tilpasset helningen (vinkelen) på panelet ditt.
+        Dette hentes fra databasen PVGIS som har data for hele Europa. </string>
+
+    <string name="weather_and_environment_adjustments_info_title">2. Justering for vær og omgivelser</string>
+    <string name="adjustment_intro">Vi reduserer solenergien basert på faktiske værforhold:</string>
+    <string name="cloud_cover_info"><![CDATA[<b>Skydekke</b>: Mer skyer betyr mindre sollys.
+        Vi bruker skydekke fra 0 (klar himmel) til 8 (helt overskyet).]]></string>
+    <string name="snow_depth_info"><![CDATA[<b>Snødybde</b>: Snø på panelet reduserer produksjonen.
+        Jo mer snø, jo mindre solstråling gjennom –
+        med justering for temperatur, siden snøen smelter raskere i varme.]]></string>
+    <string name="temperature_info"><![CDATA[<b>Temperatur</b>: Solcellepaneler yter dårligere i høye temperaturer.
+        Vi regner med et produksjonstap når temperaturen overstiger 25 °C.]]></string>
+    <string name="sky_direction_info"><![CDATA[<b>Himmelretning</b>: Paneler som ikke peker mot sør
+        mister litt effektivitet. For eksempel vil paneler som peker rett nord miste opptil 35 %.]]></string>
+
+    <string name="loss_and_effectivity_info_title">3. Tap og effektivitet</string>
+    <string name="loss_and_effectivity_intro">Vi beregner et samlet tap ut fra faktorene over.
+        Deretter ganger vi den justerte solenergien med:</string>
+    <string name="panel_effectivity"><![CDATA[<b>Effekten på paneler typisk i Norge (i watt-peak, Wp)</b>]]></string>
+    <string name="panel_area"><![CDATA[<b>Arealet til panelet (m²)</b>]]></string>
+    <string name="system_effectivy"><![CDATA[<b>Systemeffektivitet</b> – dette tar hensyn til kabler,
+        omformere, skygger og andre tekniske tap (typisk 80–90 %)]]></string>
+
+    <string name="electricity_production_info_title">4. Strømproduksjon (kWh)</string>
+    <string name="electricity_production_intro"><![CDATA[Vi summerer den justerte strømproduksjonen for hver måned
+        for å gi deg et estimat på årlig strømproduksjon i kilowattimer (kWh)]]>.</string>
+
+    <string name="money_saved_info_title">4. Strømproduksjon (kWh)</string>
+    <string name="money_saved_info">Basert på gjennomsnittlig strømpris kan du beregne hvor mye
+        du sparer i året. For eksempel:
+        \n1 kWh produsert og brukt selv = én kWh du slipper å kjøpe</string>
+
+
+
 </resources>
