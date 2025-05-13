@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">team_22</string>
     <string name="ok_upper_case">OK</string>
 <!--    For UserInputForCalculation.kt -->
@@ -53,6 +53,8 @@
     <string name="read_more_at_Enova">"Les mer på Enova"</string>
 <!--    For SolarPanelInfoScreen.kt -->
     <string name="terms_of_use">Bruksvilkår</string>
+
+
 <!--    For CalculationInfoScreen.kt -->
     <string name="how_we_calculate_title">Om utregningen</string>
     <string name="how_we_calculate_solarpower_info_title">Hvordan regner vi ut strømproduksjonen og pengene du sparer?</string>
@@ -81,9 +83,21 @@
     <string name="money_saved_info_body"><![CDATA[Basert på gjennomsnittlig strømpris kan du beregne hvor mye du sparer i året.<br/><i>For eksempel: 1 kWh produsert og brukt selv = én kWh du slipper å kjøpe</i>]]></string><!--    For UserInputForCalculation.kt --><!--    For CalculationInfoScreen.kt -->
 <!--    For AboutUsScreen.kt -->
 
+<!--    For OnboardingScreen.kt -->
+    <string name="onboarding_choose_address">Velg adresse</string>
+    <string name="onboarding_choose_address_text">Velg adressen du ønsker å installere solcellepanel på</string>
+    <string name="onboarding_put_in_information" tools:ignore="Typos">Tast inn informasjon</string>
+    <string name="onboarding_information_we_need">For å beregne hvor mye strøm du produserer og penger du kan spare trenger vi areal, vinkel og himmelretning</string>
+    <string name="onboarding_you_save_this_much">Så mye sparer du</string>
+    <string name="onboarding_then_we_calculate">Dermed beregner vi hvor mye strøm du kan produsere og hvor mye penger du kan spare ved å installere solcellepanel</string>
+    <string name="skip_onboarding">Hopp over</string>
+    <string name="done">Ferdig</string>
+    <string name="next">Neste</string>
 
-
-
+<!--    For Screen.kt -->
 
 
 </resources>
+
+
+<!--stringResource(R.string.s) -->
