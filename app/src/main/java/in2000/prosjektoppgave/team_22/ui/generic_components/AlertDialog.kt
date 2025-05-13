@@ -28,7 +28,7 @@ import in2000.prosjektoppgave.team_22.R
 @Composable
 fun GenericAlertDialog(
     titleText: String,
-    buttonText: String = "OK",
+    buttonText: String,
     onDismissRequest: () -> Unit
 ) {
     BasicAlertDialog(

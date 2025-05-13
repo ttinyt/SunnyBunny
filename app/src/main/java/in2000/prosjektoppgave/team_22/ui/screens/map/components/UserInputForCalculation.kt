@@ -31,7 +31,6 @@ import androidx.compose.material.icons.outlined.AddCircle
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonDefaults.buttonColors
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -114,9 +113,10 @@ fun UserInputForCalculation(
     // Show error dialog when user attempts to continue without setting areaValue
     if (showErrorDialog) {
         GenericAlertDialog(
-            titleText = "Du må skrive inn areal på tak før du kan gå videre",
-            onDismissRequest = { showErrorDialog = false })
-
+            titleText = stringResource(R.string.warning_no_area),
+            buttonText = stringResource(R.string.ok_upper_case),
+            onDismissRequest = { showErrorDialog = false }
+        )
     }
 
     // Show "How to use" alert to user.
@@ -405,7 +405,7 @@ fun UserInputForCalculation(
                             onCalculateClicked()
 
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = secondaryColor),
+                        colors = buttonColors(containerColor = secondaryColor),
                         modifier = Modifier
                             .border(
                                 width = 1.dp,

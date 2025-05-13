@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.android.gms.maps.model.CameraPosition
@@ -120,6 +121,11 @@ fun MapScreen(
     val savedPanelList by favoritesViewModel.savedPanelList.collectAsState()
     val navFromFavorites = favoritesViewModel.navFromFavorites.collectAsState()
     val chosenFav = favoritesViewModel.chosenFavorite.collectAsState()
+
+    //confirmation text
+    val confirmationPanelAdded = stringResource(R.string.panel_added)
+    val confirmationFavoriteSaved= stringResource(R.string.favorite_is_saved)
+
 
 
     // Permission handling
@@ -333,7 +339,7 @@ fun MapScreen(
                         )
 
                         favoritesViewModel.addPanelToFavorite(panel)
-                        confirmationDialogText = "Takflate lagt til."
+                        confirmationDialogText = confirmationPanelAdded
                         hideAllOnScreenComponents()
 
                         if (navFromFavorites.value) {
@@ -427,13 +433,15 @@ fun MapScreen(
                         )
                         favoritesViewModel.addFavorite(saveFavorite)
                         favoritesViewModel.resetPanelList()
-                        confirmationDialogText = "Favoritt lagret."
+                        confirmationDialogText = confirmationFavoriteSaved
                         showConfirmationDialog = true
                         hideAllOnScreenComponents()
+                        navigateToFavorites()
                     }
                 )
             }
         }
+
 
         if (showConfirmationDialog) {
             ConfirmationDialog(
@@ -446,7 +454,9 @@ fun MapScreen(
         if (navigateBackToFavoritesDialog) {
             GenericAlertDialog(
                 titleText = confirmationDialogText,
-                onDismissRequest = { navigateToFavorites()})
+                onDismissRequest = { navigateToFavorites()},
+                buttonText = stringResource(R.string.ok_upper_case)
+            )
         }
 
         if (navFromFavorites.value) {
@@ -455,7 +465,6 @@ fun MapScreen(
             cameraPositionState.position =
                 CameraPosition.fromLatLngZoom(coords, 15f)
             showUserInputForCalculationComponent = true
-
         }
     }
 }
