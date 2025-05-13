@@ -2,6 +2,7 @@ package in2000.prosjektoppgave.team_22.ui.screens.map
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
@@ -316,27 +317,33 @@ fun MapScreen(
                             latitude = it.latLng.latitude,
                             longitude = it.latLng.longitude
                         )
+                        Log.i("TESTINGHKS", "$priceZone")
                          mapViewModel.getMonthlyAvgPrices(
                             priceZone = priceZone,
                             year = "2024"
                         ) { energyPrice ->
                              monthlyAvgPerYear = energyPrice
+                             Log.i("TESTINGHKS", "${monthlyAvgPerYear.toString()}")
+
+                             mapViewModel.getYearlyAvgPrice(priceZone, monthlyAvgPerYear) { avgPrice ->
+                                 avgYearlyPrice = avgPrice
+                                 Log.i("TESTINGHKS", avgYearlyPrice.toString())
+
+                                 mapViewModel.calculateYearlyEnergyProductionAllPanels(
+                                     panels = savedPanelList,
+                                     longitude = it.latLng.longitude,
+                                     latitude = it.latLng.latitude
+                                 ) {
+                                         result ->
+                                     estimatedPowerProduction = result.toInt()
+                                     estimatedSavedMoney = (result * avgYearlyPrice).toInt() // EGENTLIG energyprice (the avg) istedenfor 1.5, vil ikke bli banned
+                                     hideAllOnScreenComponents()
+                                     showSavedMoneyComponent = true
+                                     keyboardController?.hide()
+                                 }
+                             }
                          }
-                        mapViewModel.getYearlyAvgPrice(priceZone, monthlyAvgPerYear) { avgPrice ->
-                            avgYearlyPrice = avgPrice
-                        }
-                        mapViewModel.calculateYearlyEnergyProductionAllPanels(
-                            panels = savedPanelList,
-                            longitude = it.latLng.longitude,
-                            latitude = it.latLng.latitude
-                        ) {
-                            result ->
-                            estimatedPowerProduction = result.toInt()
-                            estimatedSavedMoney = (result * avgYearlyPrice).toInt() // EGENTLIG energyprice (the avg) istedenfor 1.5, vil ikke bli banned
-                            hideAllOnScreenComponents()
-                            showSavedMoneyComponent = true
-                            keyboardController?.hide()
-                        }
+
                     },
                     addRoofButtonClicked = { area: Double, angle: Double, azimuth: Double, roofName: String ->
                         val panel = SavedPanel(
