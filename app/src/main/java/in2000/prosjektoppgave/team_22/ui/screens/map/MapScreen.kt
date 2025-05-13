@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.google.android.gms.maps.model.CameraPosition
@@ -35,6 +34,7 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.R
+import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.MonthlyAvgPerYear
 import in2000.prosjektoppgave.team_22.data.room.MapDataStore
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
@@ -105,6 +105,7 @@ fun MapScreen(
     var estimatedSavedMoney by remember { mutableIntStateOf(-1) }
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
     var avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }
+    var monthlyAvgPerYear by remember { mutableStateOf(MonthlyAvgPerYear()) }
 
     // State for checking if map is currently clicked
     var mapClicked by remember {
@@ -311,14 +312,19 @@ fun MapScreen(
                         showSavedMoneyComponent = true
                     },
                     onCalculateClicked = {
-                        /* mapViewModel.getYearlyAvgPrice(
-                            priceZone = priceZone = mapViewModel.getPowerZone(
-                                    latitude = it.latLng.latitude,
-                                    longitude = it.latLng.longitude
-                                ),
+                        val priceZone = mapViewModel.getPowerZone(
+                            latitude = it.latLng.latitude,
+                            longitude = it.latLng.longitude
+                        )
+                         mapViewModel.getMonthlyAvgPrices(
+                            priceZone = priceZone,
                             year = "2024"
-                        ) { energyPrice -> */
-                        avgYearlyPrice = 0.7//energyPrice
+                        ) { energyPrice ->
+                             monthlyAvgPerYear = energyPrice
+                         }
+                        mapViewModel.getYearlyAvgPrice(priceZone, monthlyAvgPerYear) { avgPrice ->
+                            avgYearlyPrice = avgPrice
+                        }
                         mapViewModel.calculateYearlyEnergyProductionAllPanels(
                             panels = savedPanelList,
                             longitude = it.latLng.longitude,
@@ -434,6 +440,7 @@ fun MapScreen(
                             powerGenerated = estimatedPowerProduction.toDouble(),
                             moneySaved = estimatedSavedMoney.toDouble(),
                             panels = savedPanelList,
+                            monthlyAvgPrices = monthlyAvgPerYear,
                             yearlyAvgPowerPrice = avgYearlyPrice
                         )
                         favoritesViewModel.addFavorite(saveFavorite)
