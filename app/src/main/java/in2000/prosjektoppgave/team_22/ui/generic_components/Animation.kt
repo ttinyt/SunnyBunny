@@ -56,7 +56,7 @@ fun Animation(
                     interactionSource = remember { MutableInteractionSource() }
                 )
                 .background(color = MaterialTheme.colorScheme.background, shape = RoundedCornerShape(size = 28.dp))
-                .border(width = 1.dp, color = BorderColor, shape = RoundedCornerShape(28.dp))
+                .border(width = 1.dp, color = borderColor, shape = RoundedCornerShape(28.dp))
                 .padding(
                     start = CustomPadding.paddings.start,
                     top = CustomPadding.paddings.top,

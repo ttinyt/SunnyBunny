@@ -41,9 +41,8 @@ import in2000.prosjektoppgave.team_22.viewModel.OnboardingViewModel
 import kotlinx.coroutines.launch
 
 @Composable
-fun OnBoardingScreen (navController: NavController){
+fun OnBoardingScreen (navController: NavController, onboardingViewModel: OnboardingViewModel){
 
-    val onboardingViewModel: OnboardingViewModel = hiltViewModel()
     //List with all the onBoardingPage objects used in the HorizontalPager
     //in the screen
     val onBoardingPages = listOf(

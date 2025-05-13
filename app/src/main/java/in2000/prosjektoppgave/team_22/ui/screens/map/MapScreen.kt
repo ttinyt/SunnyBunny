@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.android.gms.maps.model.CameraPosition
@@ -40,6 +41,7 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.R
+import in2000.prosjektoppgave.team_22.data.room.MapDataStore
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.generic_components.Animation
@@ -54,6 +56,7 @@ import in2000.prosjektoppgave.team_22.ui.screens.map.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.UseAddress
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.UserInputForCalculation
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.checkInternet
+import in2000.prosjektoppgave.team_22.ui.screens.map.components.keyboardVisibility
 import in2000.prosjektoppgave.team_22.utils.ManifestUtils.getApiKeyFromManifest
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
@@ -62,20 +65,30 @@ import kotlinx.coroutines.launch
 
 @SuppressLint("DefaultLocale")
 @Composable
-fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, navigateToFavorites: () -> Unit) {
+fun MapScreen(
+    modifier: Modifier,
+    mapViewModel: MapViewModel,
+    favoritesViewModel: FavoritesViewModel,
+    sharedViewModel: MenuScreenViewModel,
+    navigateToFavorites: () -> Unit,
+    mapDataStore: MapDataStore
+    ) {
     val context = LocalContext.current
     val googleKey = getApiKeyFromManifest(context).toString()
     val scope = rememberCoroutineScope()
 
     // ViewModels
-    val mapViewModel: MapViewModel = hiltViewModel()
-    val sharedViewModel: MenuScreenViewModel = hiltViewModel()
+//    val mapViewModel: MapViewModel = hiltViewModel()
+//    val sharedViewModel: MenuScreenViewModel = hiltViewModel()
 
     val cameraPositionState = rememberCameraPositionState()
     val keyboardController = LocalSoftwareKeyboardController.current
     val isKeyboardVisible by keyboardVisibility()
     val selectedLocation by mapViewModel.selectedLocation
     val permissionRequest by mapViewModel.permissionRequest
+
+    // Last map location
+    val lastMapLocation = mapDataStore.getLastMapPosition.collectAsState("").value
 
     // State for selecting map type. NORMAL // SATELLITE // HYBRID
     val mapType by remember { mutableStateOf(MapType.NORMAL) }
@@ -89,7 +102,8 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
 
     var showConfirmationDialog by remember {mutableStateOf(false)}
     var confirmationDialogText by remember{mutableStateOf("")}
-    var navigateBackToFavoritesDialog by remember{mutableStateOf(false)}
+    var buttonText by remember{mutableStateOf("")}
+    var navigateToFavoritesDialog by remember{mutableStateOf(false)}
 
     // Temporary storage for calculation results
     var estimatedPowerProduction by remember { mutableIntStateOf(0) }
@@ -108,6 +122,12 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
     val savedPanelList by favoritesViewModel.savedPanelList.collectAsState()
     val navFromFavorites = favoritesViewModel.navFromFavorites.collectAsState()
     val chosenFav = favoritesViewModel.chosenFavorite.collectAsState()
+
+    //confirmation text
+    val confirmationPanelAdded = stringResource(R.string.panel_added)
+    val confirmationFavoriteSaved= stringResource(R.string.favorite_is_saved)
+    val confirmationSavedFavoriteButtonText = stringResource(R.string.go_to_favorites)
+    val confirmButtonText = stringResource(R.string.ok_upper_case)
 
 
     // Permission handling
@@ -150,10 +170,6 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
         showDrawPolygonComponent = false
     }
 
-    LaunchedEffect(Unit) {
-        val elevation = mapViewModel.fetchElevation(googleKey)
-    }
-
     // Visual component.
     Box(modifier = modifier.fillMaxSize()) {
 
@@ -171,36 +187,48 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
         }
 
         if (isInternetAvailable) {
+            val mapUiSettings = remember {
+                MapUiSettings(
+                    zoomControlsEnabled = true,
+                    zoomGesturesEnabled = true
+                )
+            }
+
+            val mapProperties = remember(mapType, mapStyleOptions) {
+                MapProperties(
+                    mapType = mapType,
+                    isBuildingEnabled = true,
+                    minZoomPreference = 5f,
+                    maxZoomPreference = 20f,
+                    mapStyleOptions = mapStyleOptions
+                )
+            }
+
             GoogleMap(
-                modifier = Modifier
-                    .fillMaxSize(),
-                //.padding(bottom = 50.dp),
+                modifier = Modifier.fillMaxSize(),
                 cameraPositionState = cameraPositionState,
+                onMapLoaded = {
+                    if (lastMapLocation != "" && lastMapLocation != "N/A") {
+                        val split = lastMapLocation.split("|")
+                        mapViewModel.updateSelectedLocation(latLng = LatLng(split[0].toDouble(), split[1].toDouble()))
+                    }
+                },
                 onMapClick = { latLng ->
                     hideAllOnScreenComponents() // Hide all components when map is clicked
+
+                    scope.launch {
+                        mapDataStore.setLastMapPosition("${latLng.latitude}|${latLng.longitude}")
+                    }
 
                     if (isKeyboardVisible) {
                         keyboardController?.hide()
                     } else {
                         mapViewModel.updateSelectedLocation(latLng)
                         mapClicked = true
-
-                        scope.launch {
-                            val elevation = mapViewModel.fetchElevation(googleKey)
-                        }
                     }
                 },
-                uiSettings = MapUiSettings(
-                    zoomControlsEnabled = true,
-                    zoomGesturesEnabled = true
-                ),
-                properties = MapProperties(
-                    mapType = mapType,
-                    isBuildingEnabled = true,
-                    minZoomPreference = 5f,
-                    maxZoomPreference = 20f,
-                    mapStyleOptions = mapStyleOptions
-                ),
+                uiSettings = mapUiSettings,
+                properties = mapProperties,
             ) {
                 // Show marker at selected location
                 selectedLocation?.let { location ->
@@ -313,7 +341,8 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
                         )
 
                         favoritesViewModel.addPanelToFavorite(panel)
-                        confirmationDialogText = "Takflate lagt til."
+                        confirmationDialogText = confirmationPanelAdded
+                        buttonText = confirmButtonText
                         hideAllOnScreenComponents()
 
                         if (navFromFavorites.value) {
@@ -327,7 +356,7 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
                             ) {
                                 favoritesViewModel.recalculateYearlyPower(chosenFav.value)
                             }
-                            navigateBackToFavoritesDialog = true
+                            navigateToFavoritesDialog = true
                         } else {
                             showConfirmationDialog = true
                             showUserInputForCalculationComponent = true
@@ -407,13 +436,15 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
                         )
                         favoritesViewModel.addFavorite(saveFavorite)
                         favoritesViewModel.resetPanelList()
-                        confirmationDialogText = "Favoritt lagret."
-                        showConfirmationDialog = true
+                        confirmationDialogText = confirmationFavoriteSaved
+                        buttonText = confirmationSavedFavoriteButtonText
+                        navigateToFavoritesDialog = true
                         hideAllOnScreenComponents()
                     }
                 )
             }
         }
+
 
         if (showConfirmationDialog) {
             ConfirmationDialog(
@@ -423,10 +454,12 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
                 }
             )
         }
-        if (navigateBackToFavoritesDialog) {
+        if (navigateToFavoritesDialog) {
             GenericAlertDialog(
                 titleText = confirmationDialogText,
-                onDismissRequest = { navigateToFavorites()})
+                onDismissRequest = { navigateToFavorites()},
+                buttonText = buttonText
+            )
         }
 
         if (navFromFavorites.value) {
@@ -435,27 +468,6 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
             cameraPositionState.position =
                 CameraPosition.fromLatLngZoom(coords, 15f)
             showUserInputForCalculationComponent = true
-
         }
     }
-}
-
-@Composable
-fun keyboardVisibility(): State<Boolean> {
-    val keyboardVisibilityState = rememberSaveable { mutableStateOf(false) }
-    val view = LocalView.current
-    DisposableEffect(view) {
-        val onGlobalListener = ViewTreeObserver.OnGlobalLayoutListener {
-            val rect = Rect()
-            view.getWindowVisibleDisplayFrame(rect)
-            val screenHeight = view.rootView.height
-            val keypadHeight = screenHeight - rect.bottom
-            keyboardVisibilityState.value = keypadHeight > screenHeight * 0.15
-        }
-        view.viewTreeObserver.addOnGlobalLayoutListener(onGlobalListener)
-        onDispose {
-            view.viewTreeObserver.removeOnGlobalLayoutListener(onGlobalListener)
-        }
-    }
-    return keyboardVisibilityState
 }

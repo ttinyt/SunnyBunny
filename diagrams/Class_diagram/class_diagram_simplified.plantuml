@@ -1,0 +1,121 @@
+@startuml class_diagram_simplified
+skinparam dpi 300
+skinparam linetype ortho
+top to bottom direction
+
+' Dummy node to anchor Generic Components at the top
+[Dummy] --> [Generic Components]
+hide Dummy
+
+package "Generic Components" {
+  [GenericAlertDialog.kt]
+  [Animation.kt]
+}
+
+package "MapScreen Components" {
+  [SearchFunction.kt]
+  [UseAddress.kt]
+  [ShowSavedMoney.kt]
+  [UserInputForCalculation.kt]
+  [UserInputSlider.kt]
+}
+
+package "MenuScreen Components" {
+  [CustomMediumTopAppBar.kt]
+  [DarkModeItem.kt]
+}
+
+package "Screens" {
+  [MapScreen.kt]
+  [MenuScreen.kt]
+  [FavoritesScreen.kt]
+  [SplashScreen.kt]
+}
+
+package "SubScreens" {
+  [AboutUsScreen.kt]
+  [ElectricitySubsidyScreen.kt]
+}
+
+package "ViewModels" {
+  [MapViewModel.kt]
+  [MenuScreenViewModel.kt]
+  [FavoritesViewModel.kt]
+}
+
+package "Repositories" {
+  [MasterRepository.kt]
+  [ClimateRepository.kt]
+  [MonthlyIrradiationRepository.kt]
+  [EnergyPriceRepository.kt]
+}
+
+package "DataSource" {
+  [ClimateDataSource.kt]
+  [MonthlyIrradiationDataSource.kt]
+  [EnergyPriceDataSource.kt]
+}
+
+[MainActivity.kt]
+package "Navigation Items" {
+  [Navigation.kt]
+  [BottomBar.kt]
+}
+
+' Arrows from DataSource to Repositories
+[ClimateDataSource.kt] o-up-> [ClimateRepository.kt]
+[MonthlyIrradiationDataSource.kt] o-up-> [MonthlyIrradiationRepository.kt]
+[EnergyPriceDataSource.kt] o-up-> [EnergyPriceRepository.kt]
+
+' Arrows from Repositories to MasterRepository
+[ClimateRepository.kt] *-up-> [MasterRepository.kt]
+[MonthlyIrradiationRepository.kt] *-up-> [MasterRepository.kt]
+[EnergyPriceRepository.kt] *-up-> [MasterRepository.kt]
+
+' Arrows from MasterRepository to ViewModels
+[MasterRepository.kt] o-up-> [MapViewModel.kt]
+[MasterRepository.kt] o-up-> [MenuScreenViewModel.kt]
+
+' Arrows from Screens to ViewModels
+[MapScreen.kt] o-down-> [MapViewModel.kt]
+[MapScreen.kt] o-down-> [FavoritesViewModel.kt]
+[MenuScreen.kt] o-down-> [MenuScreenViewModel.kt]
+[FavoritesScreen.kt] o-down-> [FavoritesViewModel.kt]
+
+' Arrows from MapScreen Components to MapScreen
+[SearchFunction.kt] *-down-> [MapScreen.kt]
+[UseAddress.kt] *-down-> [MapScreen.kt]
+[ShowSavedMoney.kt] *-down-> [MapScreen.kt]
+[UserInputForCalculation.kt] *-down-> [MapScreen.kt]
+[UserInputSlider.kt] *-down-> [UserInputForCalculation.kt]
+[GenericAlertDialog.kt] *-down-> [MapScreen.kt]
+[GenericAlertDialog.kt] *-down-> [UserInputForCalculation.kt]
+[Animation.kt] *-down-> [MapScreen.kt]
+
+' Arrows from MenuScreen Components to Screens
+[CustomMediumTopAppBar.kt] *-down-> [MenuScreen.kt]
+[CustomMediumTopAppBar.kt] *-down-> [AboutUsScreen.kt]
+[CustomMediumTopAppBar.kt] *-down-> [ElectricitySubsidyScreen.kt]
+[DarkModeItem.kt] *-down-> [MenuScreen.kt]
+
+' Arrows from SubScreens to MenuScreen
+[AboutUsScreen.kt] *-down-> [MenuScreen.kt]
+[ElectricitySubsidyScreen.kt] *-down-> [MenuScreen.kt]
+
+' Arrows from Navigation Items
+[MainActivity.kt] *-down-> [Navigation.kt]
+[MainActivity.kt] *-down-> [BottomBar.kt]
+[MainActivity.kt] -down-> [MenuScreenViewModel.kt]
+[BottomBar.kt] o-down-> [Navigation.kt]
+[BottomBar.kt] o-down-> [MapScreen.kt]
+[BottomBar.kt] o-down-> [MenuScreen.kt]
+[BottomBar.kt] o-down-> [FavoritesScreen.kt]
+[Navigation.kt] o-down-> [FavoritesViewModel.kt]
+
+' Note about conditional rendering of BottomBar
+note right of [BottomBar.kt]
+  BottomBar is shown on all screens except
+  for SplashScreen
+end note
+
+@enduml

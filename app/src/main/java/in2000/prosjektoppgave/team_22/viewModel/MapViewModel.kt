@@ -48,10 +48,8 @@ class MapViewModel @Inject constructor(
     private val _userLatLng = mutableStateOf(LatLng(0.0,0.0))
     val userLatLng: State<LatLng> = _userLatLng
 
-    // State to remember the elevation
-    private val _elevation = mutableStateOf<Double?>(null)
-    val elevation: State<Double?> = _elevation
-
+    // Elevation variable
+    private var elevation: Double = 0.0
 
     // Initializes the FrostApi if there is internet
     fun initializeIfNeeded() {
@@ -79,15 +77,11 @@ class MapViewModel @Inject constructor(
     }
 
     // Fetch the evaluation of the selected place
-    suspend fun fetchElevation(apiKey: String): Double? {
-        val location = selectedLocation.value?.latLng ?: return null
-
-        val lat = location.latitude
-        val lng = location.longitude
-
-        return getElevation(lat, lng, apiKey)
+    suspend fun fetchElevation(context: Context, latitude: Double, longitude: Double): Double {
+        elevation = getElevation(context, latitude, longitude)
+        Log.d("Elevation Value:", "Elevation Value is $elevation")
+        return elevation
     }
-
 
 
     // Fetch user's current location if permission granted
@@ -174,20 +168,21 @@ class MapViewModel @Inject constructor(
         longitude: Double,
         latitude: Double,
         onResult: (Double) -> Unit
-   ) {
+    ) {
 
-       viewModelScope.launch(Dispatchers.IO) {
-           if (!initialized.value) {
-               initializeIfNeeded()
-               // optionally wait until _initialized flips true, or just proceed
-           }
-    
-           val result = masterRepository.calculateYearlyEnergyProductionAllPanels(
-                   panels = panels, longitude = longitude, latitude = latitude
-               )
-               onResult(result)
-           }
+        viewModelScope.launch(Dispatchers.IO) {
+            if (!initialized.value) {
+                initializeIfNeeded()
+                // optionally wait until _initialized flips true, or just proceed
+            }
+            val grabbingElevation = fetchElevation(context, latitude, longitude)
+
+            val result = masterRepository.calculateYearlyEnergyProductionAllPanels(
+                panels = panels, longitude = longitude, latitude = latitude, elevation = grabbingElevation
+            )
+            onResult(result)
         }
+    }
 
    
 

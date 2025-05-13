@@ -29,6 +29,29 @@
     <string name="how_to_use_4"><![CDATA[<b>3. Himmelretning: </b>Hvilken retning peker taket? Det mest ideelle er stort sett tak som peker sydover.]]></string>
 <!--    For SearchFunction.kt -->
     <string name="search_placeholder_text">Adresse…</string>
+<!--    For SaveFavorite.kt -->
+    <string name="dialog_title_close_without_saving">Er du sikker på at du vil lukke uten å lagre?</string>
+    <string name="dialog_confirm_close_lose_results">Resultatene dine vil gå tapt.</string>
+    <string name="dialog_confirm_close_without_saving">Lukk uten å lagre</string>
+    <string name="residency_type">Type bolig</string>
+    <string name="house">Bolig</string>
+    <string name="secondary_home">Fritidsbolig</string>
+    <string name="save_favorite">Lagre favoritt</string>
+<!--    For MapScreen.kt -->
+    <string name="favorite_is_saved">Favoritt lagret</string>
+    <string name="go_to_favorites">Gå til favoritter</string>
+    <string name="panel_added">Tak lagt til</string>
+<!--    For MenuScreen.kt -->
+    <string name="information">Informasjon</string>
+    <string name="solarpanels">Solceller</string>
+    <string name="the_calculation">Utregningen</string>
+    <string name="about">Om oss</string>
+    <string name="onboarding">Onboarding</string>
+    <string name="dark_mode">Dark mode</string>
+<!--    For ElectricitySubsidyScreen.kt -->
+    <string name="read_more_at_Enova">"Les mer på Enova"</string>
+<!--    For SolarPanelInfoScreen.kt -->
+    <string name="terms_of_use">Bruksvilkår</string>
 <!--    For CalculationInfoScreen.kt -->
     <string name="how_we_calculate_title">Om utregningen</string>
     <string name="how_we_calculate_solarpower_info_title">Hvordan regner vi ut strømproduksjonen og pengene du sparer?</string>
@@ -54,7 +77,11 @@
     <string name="electricity_production_info_body"><![CDATA[Vi summerer den justerte strømproduksjonen for hver måned for å gi deg et estimat på årlig strømproduksjon i kilowattimer (kWh)]]>.</string>
 
     <string name="money_saved_info_title">5. Penger spart</string>
-    <string name="money_saved_info_body"><![CDATA[Basert på gjennomsnittlig strømpris kan du beregne hvor mye du sparer i året.<br/><i>For eksempel: 1 kWh produsert og brukt selv = én kWh du slipper å kjøpe</i>]]></string>
+    <string name="money_saved_info_body"><![CDATA[Basert på gjennomsnittlig strømpris kan du beregne hvor mye du sparer i året.<br/><i>For eksempel: 1 kWh produsert og brukt selv = én kWh du slipper å kjøpe</i>]]></string><!--    For UserInputForCalculation.kt --><!--    For CalculationInfoScreen.kt -->
+<!--    For AboutUsScreen.kt -->
+
+
+
 
 
 
