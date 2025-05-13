@@ -39,6 +39,7 @@
     <string name="save_favorite">Lagre favoritt</string>
 <!--    For MapScreen.kt -->
     <string name="favorite_is_saved">Favoritt lagret</string>
+    <string name="go_to_favorites">Gå til favoritter</string>
     <string name="panel_added">Tak lagt til</string>
 <!--    For MenuScreen.kt -->
     <string name="information">Informasjon</string>

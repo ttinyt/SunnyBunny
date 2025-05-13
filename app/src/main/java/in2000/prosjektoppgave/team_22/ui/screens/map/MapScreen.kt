@@ -102,7 +102,8 @@ fun MapScreen(
 
     var showConfirmationDialog by remember {mutableStateOf(false)}
     var confirmationDialogText by remember{mutableStateOf("")}
-    var navigateBackToFavoritesDialog by remember{mutableStateOf(false)}
+    var buttonText by remember{mutableStateOf("")}
+    var navigateToFavoritesDialog by remember{mutableStateOf(false)}
 
     // Temporary storage for calculation results
     var estimatedPowerProduction by remember { mutableIntStateOf(0) }
@@ -125,7 +126,8 @@ fun MapScreen(
     //confirmation text
     val confirmationPanelAdded = stringResource(R.string.panel_added)
     val confirmationFavoriteSaved= stringResource(R.string.favorite_is_saved)
-
+    val confirmationSavedFavoriteButtonText = stringResource(R.string.go_to_favorites)
+    val confirmButtonText = stringResource(R.string.ok_upper_case)
 
 
     // Permission handling
@@ -340,6 +342,7 @@ fun MapScreen(
 
                         favoritesViewModel.addPanelToFavorite(panel)
                         confirmationDialogText = confirmationPanelAdded
+                        buttonText = confirmButtonText
                         hideAllOnScreenComponents()
 
                         if (navFromFavorites.value) {
@@ -353,7 +356,7 @@ fun MapScreen(
                             ) {
                                 favoritesViewModel.recalculateYearlyPower(chosenFav.value)
                             }
-                            navigateBackToFavoritesDialog = true
+                            navigateToFavoritesDialog = true
                         } else {
                             showConfirmationDialog = true
                             showUserInputForCalculationComponent = true
@@ -434,9 +437,9 @@ fun MapScreen(
                         favoritesViewModel.addFavorite(saveFavorite)
                         favoritesViewModel.resetPanelList()
                         confirmationDialogText = confirmationFavoriteSaved
-                        showConfirmationDialog = true
+                        buttonText = confirmationSavedFavoriteButtonText
+                        navigateToFavoritesDialog = true
                         hideAllOnScreenComponents()
-                        navigateToFavorites()
                     }
                 )
             }
@@ -451,11 +454,11 @@ fun MapScreen(
                 }
             )
         }
-        if (navigateBackToFavoritesDialog) {
+        if (navigateToFavoritesDialog) {
             GenericAlertDialog(
                 titleText = confirmationDialogText,
                 onDismissRequest = { navigateToFavorites()},
-                buttonText = stringResource(R.string.ok_upper_case)
+                buttonText = buttonText
             )
         }
 
