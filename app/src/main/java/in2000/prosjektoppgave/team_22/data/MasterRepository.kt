@@ -38,34 +38,36 @@ class MasterRepository {
         longitude: Double,
         latitude: Double,
         elevation: Double): Double = panels.sumOf { panel ->
-        getYearlyEnergyProduction(
-            latitude  = latitude,
-            longitude = longitude,
-            elevation = elevation,
-            panel = panel
-        )
+            getYearlyEnergyProduction(
+                latitude = latitude,
+                longitude = longitude,
+                elevation = elevation,
+                panel
+            )
     }
 
     private suspend fun getYearlyEnergyProduction(
         latitude: Double,
         longitude: Double,
         elevation: Double,
-        panel: SavedPanel
-    ): Double {
-        val energyCalculationRoof = energyCalculationRepository.yearlyEnergyOutput(
+        panel: SavedPanel,
+        ): Double {
+
+        val monthlyPanelEnergy = energyCalculationRepository.monthlyEnergyOutput(
             latitude,
             longitude,
-            elevation = elevation,
+            elevation,
             startyear = 2018,
             endyear = 2023,
-            selectrad = 1,
             panel.angle,
-            d2g = 1,
             peakPowerWp = 400.0,
             systemEfficiency = 0.85,
             panel.area,
             panel.direction
         )
+
+        val energyCalculationRoof = monthlyPanelEnergy.values.sum()
+
         panel.yearlyPower = energyCalculationRoof
         return energyCalculationRoof
     }
@@ -104,4 +106,20 @@ class MasterRepository {
         priceZone: String,
 
     )*/
+
+//    suspend fun getMonthlyMoneySaved(
+//        priceZone: String,
+//        year: String,
+//        isResidency: Boolean
+//    ): Double {
+//
+//        return energyPriceRepository.monthlyAvgPricesPerYear(
+//            priceZone,
+//            year,
+//            isResidency
+//        )
+//    }
+
+
+
 }

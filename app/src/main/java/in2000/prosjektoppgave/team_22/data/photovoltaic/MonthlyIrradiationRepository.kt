@@ -11,9 +11,7 @@ class MonthlyIrradiationRepository{
         elevation: Double,
         startyear: Int,
         endyear: Int,
-        selectrad: Int,
-        angle: Double, //=slope
-        d2g: Int //diffuse to global irr
+        angle: Double,
     ): List<MonthlyIrradiation> = coroutineScope{
         try {
             dataSource.getMonthlyIrradiation(
@@ -22,9 +20,7 @@ class MonthlyIrradiationRepository{
                 elevation,
                 startyear,
                 endyear,
-                selectrad,
-                angle, //=slope
-                d2g //diffuse to global irr
+                angle
             )
         }
         catch(e: Exception){
@@ -39,10 +35,8 @@ class MonthlyIrradiationRepository{
         elevation: Double,
         startyear: Int,
         endyear: Int,
-        selectrad: Int,
-        angle: Double, //=slope
-        d2g: Int //diffuse to global irr
-    ): Map<Int, Triple<Double, Double, Double?>> = coroutineScope{
+        angle: Double
+    ): Map<Int, Double> = coroutineScope{
         try {
             val data = fetchMonthlyIrradiation(
                 latitude,
@@ -50,9 +44,7 @@ class MonthlyIrradiationRepository{
                 elevation,
                 startyear,
                 endyear,
-                selectrad,
-                angle, //=slope
-                d2g //diffuse to global irr
+                angle
             )
             calculateMonthlyAverages(data)
         } catch (e: Exception) {
@@ -61,19 +53,14 @@ class MonthlyIrradiationRepository{
         }
     }
 
-    private fun calculateMonthlyAverages(data: List<MonthlyIrradiation>): Map<Int, Triple<Double, Double, Double?>> {
-        val monthlySums = mutableMapOf<Int, Triple<Double, Double, Double?>>()
+    private fun calculateMonthlyAverages(data: List<MonthlyIrradiation>): Map<Int, Double> {
+        val monthlySums = mutableMapOf<Int, Double>()
         val monthlyCounts = mutableMapOf<Int, Int>()
 
         for (entry in data) {
             val month = entry.month
-
-            val currentSum = monthlySums[month] ?: Triple(0.0, 0.0, 0.0)
-            val newSum = Triple(
-                currentSum.first + entry.optimallyInclinedIrradiation,
-                currentSum.second + entry.planeIrradiationOnAngle,
-                (currentSum.third ?: 0.0) + (entry.diffuseRatioToGlobalIrradiation)
-            )
+            val currentSum = monthlySums[month] ?: 0.0
+            val newSum = currentSum + entry.planeIrradiationOnAngle
 
             monthlySums[month] = newSum
             monthlyCounts[month] = (monthlyCounts[month] ?: 0) + 1
@@ -81,11 +68,8 @@ class MonthlyIrradiationRepository{
 
         return monthlySums.mapValues { (month, sum) ->
             val count = monthlyCounts[month] ?: 1
-            Triple(
-                "%.3f".format(sum.first / count).toDouble(), // Format to 3 decimals
-                "%.3f".format(sum.second / count).toDouble(),
-                sum.third?.let { "%.3f".format(it / count).toDouble() } // Average Kd, handling null values
-            )
+                "%.3f".format(sum / count).toDouble()
         }
     }
 }
+

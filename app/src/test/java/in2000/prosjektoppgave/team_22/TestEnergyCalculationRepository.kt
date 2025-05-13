@@ -15,14 +15,13 @@ class TestEnergyCalculationRepository {
         MonthlyIrradiationRepository(),
         ClimateRepository()
     )
-
-    companion object {
-        @BeforeClass
-        @JvmStatic
-        fun setup() {
-            ApiInitializer // Initialize once before all tests
-        }
-    }
+//    companion object {
+//        @BeforeClass
+//        @JvmStatic
+//        fun setup() {
+//            ApiInitializer // Initialize once before all tests
+//        }
+//    }
 
     @Test
     fun `test monthlyAverageIrradiationWithLosses with real API responses`() = runBlocking {
@@ -33,9 +32,7 @@ class TestEnergyCalculationRepository {
             elevation = 80.0,
             startyear = 2022,
             endyear =  2023,
-            selectrad = 1,
             angle = 80.0, //=slope
-            d2g = 1,
             azimuth = 0.0
         )
 
@@ -58,14 +55,12 @@ class TestEnergyCalculationRepository {
             elevation = 80.0,
             startyear = 2022,
             endyear =  2023,
-            selectrad = 1,
             angle = 80.0, //=slope
-            d2g = 1,
             azimuth = 0.0
         )
 
         result.forEach { (_, value) ->
-            assertTrue(value.second >= 0.0)
+            assertTrue(value >= 0.0)
         }
 
         println(result)
@@ -78,24 +73,22 @@ class TestEnergyCalculationRepository {
     @Test
     fun `test yearlyEnergyOutput with real API responses`() = runBlocking {
 
-        val result = repository.yearlyEnergyOutput(
+        val result = repository.monthlyEnergyOutput(
             latitude = 69.666,
             longitude = 29.986,
             elevation = 80.0,
             startyear = 2022,
             endyear = 2023,
-            selectrad = 1,
             angle = 80.0, //=slope
-            d2g = 1,
-            peakPowerWp = 400.0,  // Installed effect i Wp
-            systemEfficiency = 1.0, // System efficiency (80-90% typically)
+            peakPowerWp = 400.0,  // Installert effekt i Wp
+            systemEfficiency = 1.0, // Systemeffektivitet (80-90% typisk)
             areal = 42.5,
-            azimuth = 0.0
+            azimuth = 180.0
         )
 
-        assertTrue(result > 0.0)
+        assertTrue(result.values.sum() > 0.0)
+        assertTrue(result.size == 12) //checking if its for 12 months
 
         println(result)
     }
-
 }

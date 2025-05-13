@@ -9,6 +9,7 @@ class TestHvaKosterStrommen {
 
     private val hksRepository = EnergyPriceRepository()
     private val pz = "NO1"
+    private val isResidency = true
 
 
 
@@ -32,30 +33,42 @@ class TestHvaKosterStrommen {
 
     @Test
     fun `test collecting monthly avg`() = runBlocking {
-        val monthly1 = hksRepository.monthAvgPrice(priceZone = pz, month="03", year="2022")
+        val monthly1 = hksRepository.monthAvgPrice(
+            priceZone = pz,
+            month="03",
+            year="2022",
+            isResidency = isResidency
+        )
         println(monthly1)
         assert(!monthly1.isNaN())
         assert(monthly1 > 0)
 
-        val monthly2 = hksRepository.monthAvgPrice(priceZone = pz, month="04", year="2022")
+        val monthly2 = hksRepository.monthAvgPrice(
+            priceZone = pz,
+            month="04",
+            year="2022",
+            isResidency = isResidency
+        )
         println(monthly2)
         assert(!monthly2.isNaN())
         assert(monthly2 > 0)
     }
 
     @Test
-    fun `test collecting yearly avg`() = runBlocking {
-        val yearly = hksRepository.yearAvgPrice(priceZone = pz, year="2022")
-        println(yearly)
-    }
-
-    @Test
     fun `test collecting monthly avg per year`() = runBlocking {
 
-        val monthlyprices = hksRepository.monthlyAvgPricesPerYear(priceZone = pz, year="2022")
+        val monthlyprices = hksRepository.monthlyAvgPricesPerYear(
+            priceZone = pz,
+            year="2022",
+            isResidency = isResidency
+        )
         println(monthlyprices.toString())
 
-        val monthlyprices2 = hksRepository.monthlyAvgPricesPerYear(priceZone = pz, year="2023")
+        val monthlyprices2 = hksRepository.monthlyAvgPricesPerYear(
+            priceZone = pz,
+            year="2023",
+            isResidency = isResidency
+        )
         println(monthlyprices2.toString())
 
     }
