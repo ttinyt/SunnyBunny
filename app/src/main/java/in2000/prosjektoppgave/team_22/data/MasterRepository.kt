@@ -87,20 +87,39 @@ class MasterRepository {
 
     suspend fun getAvgEnergyPrices(
         priceZone: String,
-        year: String
+        year: String,
     ): MonthlyAvgPerYear {
         return energyPriceRepository.monthlyAvgPricesPerYear(
             priceZone,
-            year
+            year,
         )
     }
 
-    suspend fun getYearlyAvgPrice(
+    suspend fun adjustMoneyForMvaAndSupport(
         priceZone: String,
-        prices: MonthlyAvgPerYear
-    ): Double {
-        return energyPriceRepository.yearAvgPrice(priceZone, prices)
+        price: Double,
+        isResidency: Boolean,
+    ) {
+        val adjustedPrice = if (isResidency) {
+            energyPriceRepository.subtractSupportYearly(
+                priceZone,
+                price)
+        } else {
+            energyPriceRepository.addMvaYearly(
+                priceZone,
+                price
+            )
+        }
+        adjustedPrice
     }
+
+//    suspend fun getYearlyAvgPrice(
+//        priceZone: String,
+//        year: String,
+//        prices: MonthlyAvgPerYear
+//    ): Double {
+//        return energyPriceRepository.yearAvgPrice(priceZone, prices)
+//    }
 
     /*suspend fun subtractSupport(
         priceZone: String,
