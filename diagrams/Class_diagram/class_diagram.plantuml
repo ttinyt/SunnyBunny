@@ -1,0 +1,473 @@
+@startuml class_diagram
+skinparam linetype ortho
+top to bottom direction
+
+' Package for all components loaded onto a screen 
+package "MapScreen Components" {
+  class SearchFunction {
+    + SearchFunction(
+        modifier: Modifier,
+        mapViewModel: MapViewModel,
+        cameraPositionState: CameraPositionState,
+        onSearchCompleted: () -> Unit
+    )
+  }
+
+  class UseAddress {
+    + UseAddress(address: String, onCloseComponentClick: () -> Unit, onUseAddressClicked: () -> Unit)
+  }
+
+  class ShowSavedMoney {
+    + ShowSavedMoney(
+        address: String,
+        estimatedPowerProduction: Int,
+        estimatedSavedMoney: Int,
+        onBackClick: () -> Unit,
+        onCloseComponentClick: () -> Unit,
+        onSaveFavoriteClicked: () -> Unit
+    )
+  }
+
+  class UserInputForCalculation {
+    + UserInputForCalculation(
+        initialArea: String,
+        onBackClick: () -> Unit,
+        onCloseComponentClick: () -> Unit,
+        onDrawOnMapClicked: () -> Unit,
+        addRoofButtonClicked: (Double, Double, Double, String) -> Unit,
+        updateBooleanValues: () -> Unit,
+        onCalculateClicked: () -> Unit,
+        panelListCount: Int,
+        navFromFavorites: Boolean
+    )
+  }
+
+  class DrawPolygon {
+    + DrawPolygon(
+        initialPosition: LatLng,
+        onBackClick: () -> Unit,
+        onAreaSelected: (Double) -> Unit
+    )
+  }
+
+
+  class CheckMark {
+    + CheckMark(
+        onCheckMarkClick: () -> Unit,
+        modifier: Modifier
+    )
+  }
+
+  class UserInputSlider {
+    + UserInputSlider(value: Float?, title: String, focusManager: FocusManager, keyboardController: SoftwareKeyboardController?, onValueChange: (Float) -> Unit, initialText: String? = null, maxValue: Float)
+  }
+}
+
+' Package for all MenuScreen components
+package "MenuScreen Components" {
+  class CustomMediumTopAppBar {
+    + CustomMediumTopAppBar(
+        title: String, 
+        navController: NavController, 
+        desiredLocation: String, 
+        hasBackButton: Boolean
+    )
+  }
+  class BulletPoint {
+    + BulletPoint(text: AnnotatedString)
+  }
+
+  class DarkModeItem {
+    + DarkModeItem(
+        isDarkMode: Boolean,
+        onDarkModeToggle: (Boolean) -> Unit,
+        textColor: Color,
+        iconColor: Color
+    )
+  }
+
+  class ExpandableElement {
+    + ExpandableElement(question: String, answer: String)
+  }
+
+  class OpenEnovaLink {
+    + OpenEnovaLink()
+  }
+
+  class SectionText {
+    + SectionText(text: AnnotatedString)
+  }
+
+  class SettingsItem {
+    + SettingsItem(
+        icon: ImageVector,
+        text: String,
+        iconColor: Color,
+        textColor: Color,
+        onClick: () -> Unit
+    )
+  }
+}
+
+' Package for all Screens
+package "Screens" {
+  class MapScreen {
+    + MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, navigateToFavorites: () -> Unit)
+    - hideAllOnScreenComponents()
+    - keyboardVisibility(): State<Boolean>
+    + SaveFavorite(address: String, onBackClick:() -> Unit, onCloseComponentClick:() ->Unit, onSaveFavouriteWithPropertyTypeClicked: (Boolean, String) -> Unit)
+    + SavedPanel(id: String, name: String, area: Double, angle: Double, direction: Double, yearlyPower: Double)
+  }
+
+  class MenuScreen {
+    + MenuScreen(modifier: Modifier, navController: NavController)
+  }
+
+  class OnBoardingScreen {
+    + OnBoardingScreen(navController: NavController)
+  }
+
+  class FavoritesScreen {
+    + FavoritesScreen(modifier: Modifier, navController: NavController, roomViewModel: FavoritesViewModel)
+  }
+  
+  class EditRoofsScreen {
+    + EditRoofsScreen(modifier: Modifier, navController: NavController, viewModel: FavoritesViewModel)
+  }
+}
+
+' Package for all FavoritesScreen components
+package "FavoritesScreen Components" {
+  class WhatCanPowerBeUsedForAlert {
+    + WhatCanPowerBeUsedForAlert(powerGenerated: Double, onDismissRequest: () -> Unit)
+  }
+  ' class EditableTextField {
+  '   + EditableTextField(value: String, onDone: (String) -> Unit, focusManager: FocusManager)
+  ' }
+  class FavoriteButton {
+    + FavoriteButton(onClick: () -> Unit, buttonText: String, color: Color, icon: ImageVector, description: String)
+  }
+  class FavoriteDropdownMenu {
+    + FavoriteDropdownMenu(value: String, onClick: (SavedFavorite) -> Unit, itemList: List<SavedFavorite>)
+  }
+  class RoofInfo {
+    + RoofInfo(panel: SavedPanel, onDelete: () -> Unit, onEdit: () -> Unit)
+  }
+  class SquareButton {
+    + SquareButton(icon: ImageVector, backgroundColor: Color, description: String, onClick: () -> Unit)
+  }
+  class FavoriteInfo {
+    + FavoriteInfo(topText: String, bottomText: String)
+  }
+}
+
+' Package for all MenuScreen SubScreens
+package "MenuScreen SubScreens" {
+  class AboutUsScreen {
+    + AboutUsScreen(modifier: Modifier, navController: NavController)
+  }
+
+  class CalculationInfoScreen {
+    + CalculationInfoScreen(modifier: Modifier, navController: NavController)
+  }
+
+  class ElectricitySubsidyScreen {
+    + ElectricitySubsidyScreen(modifier: Modifier, navController: NavController)
+  }
+
+  class SolarPanelInfoScreen {
+    + SolarPanelInfoScreen(modifier: Modifier, navController: NavController)
+  }
+
+  class SplashScreen {
+    + SplashScreen(navController: NavHostController)
+  }
+}
+
+' Package for generic components
+package "Generic Components" {
+  class GenericAlertDialog {
+    + GenericAlertDialog(titleText: String, buttonText: String = "OK", onDismissRequest: () -> Unit)
+  }
+  class HowToUseAlert {
+    + HowToUseAlert(onDismissRequest: () -> Unit)
+  }
+  class Animation {
+    + Animation(borderColor: Color = BorderColor)
+  }
+  class ConfirmationDialog {
+    + ConfirmationDialog(text: String, containerColor: Color = MaterialTheme.colorScheme.primary, onDismissRequest: () -> Unit)
+  }
+  class DeleteDialog {
+    + DeleteDialog(onDismissRequest: () -> Unit, onConfirmation: () -> Unit, dialogTitle: String, dialogText: String, confirmButtonText: String, containerColor: Color = MaterialTheme.colorScheme.primary)
+  }
+}
+
+' Package for all ViewModels
+package "ViewModels" {
+  class MapViewModel {
+    - fusedLocationClient: FusedLocationProviderClient
+    - context: Context
+    - masterRepository: MasterRepository
+    - geocoder: Geocoder
+    - _selectedLocation: mutableStateOf<LocationData?>
+    - _permissionRequest: mutableStateOf<Boolean>
+    - _initialized: mutableStateOf<Boolean>
+    - _userLatLng: mutableStateOf<LatLng>
+    - _elevation: mutableStateOf<Double?>
+    + initializeIfNeeded()
+    + checkLocationPermission()
+    + fetchElevation(apiKey: String): Double?
+    + fetchUserLocation()
+    + selectLocation(selectedPlace: String)
+    + updateSelectedLocation(latLng: LatLng)
+    + zoomToRememberedLocation(cameraPositionState: CameraPositionState)
+    + calculateYearlyEnergyProductionAllPanels(panels: MutableList<SavedPanel>, longitude: Double, latitude: Double, onResult: (Double) -> Unit)
+    + getYearlyAvgPrice(priceZone: String, year: String, onResult: (Double) -> Unit)
+    + getPowerZone(latitude: Double, longitude: Double): String
+  }
+
+  class MenuScreenViewModel {
+    - settingsScreenRepository: MenuScreenRepository
+    + isDarkTheme: StateFlow<Boolean>
+    + toggleDarkMode()
+  }
+
+  class FavoritesViewModel {
+    - repository: FavoriteRepository
+    - _allFavorites: MutableStateFlow<List<SavedFavorite>>
+    - allFavorites: StateFlow<List<SavedFavorite>>
+    - _chosenFavorite: MutableStateFlow<SavedFavorite>
+    - chosenFavorite: StateFlow<SavedFavorite>
+    - _savedPanelList: MutableStateFlow<MutableList<SavedPanel>>
+    - savedPanelList: StateFlow<MutableList<SavedPanel>>
+    - _chosenRoof: MutableStateFlow<SavedPanel>
+    - chosenRoof: StateFlow<SavedPanel>
+    - _navigatedFromFavorites: MutableStateFlow<Boolean>
+    - navFromFavorites: StateFlow<Boolean>
+    - _waitingForRecalculation: MutableStateFlow<Boolean>
+    - waitingForRecalculation: StateFlow<Boolean>
+    + setNavFlag(bool: Boolean)
+    + setWaitingFlag(bool: Boolean)
+    + recalculateYearlyPower(favorite: SavedFavorite)
+    + addPanelToFavorite(panel: SavedPanel)
+    + removePanelFromFavorite(panel: SavedPanel)
+    + resetPanelList()
+    + selectRoof(panel: SavedPanel)
+    + selectFavorite(favorite: SavedFavorite)
+    + getAllAddresses()
+    + addFavorite(favorite: SavedFavorite)
+    + deleteFavorite(favorite: SavedFavorite)
+    + editFavorite(favorite: SavedFavorite)
+    + getFavoritesCount(): Int
+  }
+
+  class OnboardingViewModel {
+      - onboardingRepository: OnboardingRepository
+      + setOnboardingCompleted()
+  }
+}
+
+' Package for all repositories
+package "Repositories" {
+  class MasterRepository {
+    - climateRepository: ClimateRepository
+    - monthlyIrradiationRepository: MonthlyIrradiationRepository
+    - energyCalculationRepository: EnergyCalculationRepository
+    - energyPriceRepository: EnergyPriceRepository
+    - powerZoneLocator: PowerZoneLocator
+    + initializeFrostApi()
+    + getPowerZone(latitude: Double, longitude: Double) : String
+    + calculateYearlyEnergyProductionAllPanels(panels: MutableList<SavedPanel>, longitude: Double, latitude: Double) : Double
+    - getYearlyEnergyProduction(latitude: Double, longitude: Double, panel: SavedPanel) : Double
+    + getAvgEnergyPrice(priceZone: String, year: String) : Double
+  }
+
+  class ClimateRepository {
+    - weatherDataFrost: WeatherDataFrost
+    + getDataFromFrostDataSource(latitude: Double, longitude: Double)
+    + fetchWeatherDataFromFrostRepository() : WeatherDataFrost
+  }
+
+  class EnergyPriceRepository {
+    - mva: Double
+    - supportThreshold: Double
+    - supportThresholdMVA: Double
+    - supportPercentage: Double
+    + dayAvgPrice(priceZone: String, day: String, month: String, year: String) : Double
+    + monthAvgPrice(priceZone: String, month: String, year: String) : Double
+    + monthlyAvgPricesPerYear(priceZone: String, year: String) : MonthlyAvgPerYear
+    + yearAvgPrice(priceZone: String, year: String) : Double
+ + addMva(priceZone: String, prices: List<EnergyPriceHour>): List<EnergyPriceHour>
+    + subtractSupport(priceZone: String, prices: List<EnergyPriceHour>): List<EnergyPriceHour>
+  }
+  
+
+  class EnergyCalculationRepository {
+    - monthlyIrradiationRepository: MonthlyIrradiationRepository
+    - climateRepository: ClimateRepository
+    + yearlyEnergyOutput(latitude: Double, longitude: Double, elevation: Double, startyear: Int, endyear: Int, selectrad: Int, angle: Double, d2g: Int, peakPowerWp: Double, systemEfficiency: Double, areal: Double, azimuth: Double) : Double
+    + monthlyAverageIrradiationWithLosses(latitude: Double, longitude: Double, elevation: Double, startyear: Int, endyear: Int, selectrad: Int, angle: Double, d2g: Int, azimuth: Double) : Map<Int, Triple<Double, Double, Double?>>
+    + toMonthMap(monthlyData: Any?) : Map<Int, Double?>
+  }
+  
+
+  class MonthlyIrradiationRepository {
+    - dataSource: MonthlyIrradiationDataSource
+    + fetchMonthlyIrradiation(latitude: Double, longitude: Double, elevation: Double, startyear: Int, endyear: Int, selectrad: Int, angle: Double, d2g: Int) : List<MonthlyIrradiation>
+    + monthlyAverageIrradiation(latitude: Double, longitude: Double, elevation: Double, startyear: Int, endyear: Int, selectrad: Int, angle: Double, d2g: Int) : Map<Int, Triple<Double, Double, Double?>>
+    - calculateMonthlyAverages(data: List<MonthlyIrradiation>): Map<Int, Triple<Double, Double, Double?>>
+  }
+
+  class PVcalcRepository {
+    - dataSource: PVcalcDataSource
+    + calculatePVsystemOutput(latitude: Double, longitude: Double, elevation: Double, peakpower: Double, mountingplace: String, loss: Double, angle: Double, aspect: Double, optimalinclination: Int, optimalangles: Int) : PVcalcResponse?
+  }
+  
+
+}
+
+package "DataSource" {
+  class ClimateDataSource {
+    + fetchAllStationIds(elementID: String): List<String>
+    + fetchMetStations(latitude: Double, longitude: Double): List<String>
+    + fetchMonthlyData<T>(relevantStationIds: List<String>, interval: String, element: String, constructor: (Map<String, Double>) -> T): T
+    + fetchMeanAirTemperatureMonthly(relevantStationIds: List<String>, interval: String): MeanAirTemperatureMonthly
+    + fetchMeanCloudAreaFractionMonthly(relevantStationIds: List<String>, interval: String): MeanCloudAreaFractionMonthly
+    + fetchMeanSnowThicknessMonthly(relevantStationIds: List<String>, interval: String): MeanSurfaceSnowThicknessMonthly
+    + fetchClimateDataFromFrostAPI(latitude: Double, longitude: Double): WeatherDataFrost
+    + getYearInterval(amountOfYears: Int): String
+  }
+  
+
+  class EnergyPriceDataSource {
+    - ktorclient: HttpClient
+    + getPriceResponse(priceZone: String, day: String, month: String, year: String) : DailyEnergyPrices
+  }
+  
+
+  class MonthlyIrradiationDataSource {
+    + getMonthlyIrradiation(latitude: Double, longitude: Double, elevation: Double, startyear: Int, endyear: Int, selectrad: Int, angle: Double, d2g: Int) : List<MonthlyIrradiation>
+  }
+  MonthlyIrradiationDataSource -up-> MonthlyIrradiationRepository
+
+  class PVcalcDataSource {
+    + getOutputFromPVsystem(latitude: Double, longitude: Double, elevation: Double, peakpower: Double, mountingplace: String, loss: Double, angle: Double, aspect: Double, optimalinclination: Int, optimalangles: Int) : PVcalcResponse?
+  }
+}
+
+' Main Activity
+class MainActivity {
+  + onCreate(savedInstanceState: Bundle)
+  + Set up Scaffold with BottomBar and Navigation
+}
+
+' Package for Navigation
+package "Navigation Items" {
+  class Navigation {
+      + Navigation(
+          navController: NavHostController,
+          modifier: Modifier,
+          startDestination: String
+      )
+  }
+  class BottomBar {
+    + BottomBar(navController: NavHostController)
+  }
+}
+
+' Arrows from DataSources to Repositories
+ClimateDataSource -up-> ClimateRepository
+EnergyPriceDataSource -up-> EnergyPriceRepository
+PVcalcDataSource -up-> PVcalcRepository 
+
+' Arrows from Repositories to MasterRepo
+ClimateRepository -up-> MasterRepository
+EnergyPriceRepository -up-> MasterRepository
+EnergyCalculationRepository -up-> MasterRepository
+MonthlyIrradiationRepository -up-> MasterRepository
+PVcalcRepository -up-> MasterRepository
+
+' Arrows from MasterRepo to ViewModels.
+MasterRepository -up-> MapViewModel
+MasterRepository -up-> MenuScreenViewModel
+
+' Arrows from screens to ViewModels
+MapScreen -down-> MapViewModel
+MenuScreen -down-> MenuScreenViewModel
+
+' Arrows from MapScreen components to MapScreen
+SearchFunction -> MapScreen
+UseAddress -> MapScreen
+ShowSavedMoney -> MapScreen
+UserInputForCalculation -> MapScreen
+DrawPolygon -> MapScreen
+CheckMark -> MapScreen
+GenericAlertDialog -> MapScreen
+
+Animation -> MapScreen
+GenericAlertDialog -> UserInputForCalculation
+HowToUseAlert -> UserInputForCalculation
+UserInputSlider -> UserInputForCalculation
+
+' Arrows from MenuScreen Subscreens to MenuScreen
+AboutUsScreen -down-> MenuScreen
+ElectricitySubsidyScreen -down-> MenuScreen
+CalculationInfoScreen -down-> MenuScreen
+SolarPanelInfoScreen -down-> MenuScreen
+
+' Arrows from MenuScreen components to screens
+CustomMediumTopAppBar -down-> AboutUsScreen
+CustomMediumTopAppBar -down-> MenuScreen
+CustomMediumTopAppBar -down-> ElectricitySubsidyScreen
+CustomMediumTopAppBar -down-> CalculationInfoScreen
+CustomMediumTopAppBar -down-> SolarPanelInfoScreen
+
+SectionText -down-> CalculationInfoScreen
+BulletPoint -down-> CalculationInfoScreen
+
+OpenEnovaLink -down-> ElectricitySubsidyScreen
+
+ExpandableElement -down-> ElectricitySubsidyScreen
+ExpandableElement -down-> SolarPanelInfoScreen
+
+DarkModeItem -down-> MenuScreen
+SettingsItem -down-> MenuScreen
+
+' Arrows from components to FavoritesScreen
+WhatCanPowerBeUsedForAlert -down-> FavoritesScreen
+FavoriteButton -down-> FavoritesScreen
+FavoriteInfo -down-> FavoritesScreen
+FavoriteDropdownMenu -down-> FavoritesScreen
+RoofInfo -down-> EditRoofsScreen
+
+DeleteDialog -> EditRoofsScreen
+ConfirmationDialog -> EditRoofsScreen
+Animation -> FavoritesScreen
+SquareButton -> RoofInfo
+
+' Arrows from MainActivity and navigational flow
+MainActivity -left-> Navigation
+MainActivity -left-> BottomBar
+MainActivity -left-> MenuScreenViewModel 
+note on link
+  Used for dark theme switching
+end note
+    ' This arrow is used for switching between light/dark theme
+
+' Because of direct injection
+' Navigation -> FavoritesViewModel
+
+BottomBar -right-> Navigation
+BottomBar -right-> MapScreen
+BottomBar -right-> MenuScreen
+BottomBar -right-> FavoritesScreen
+
+' Note om betinget rendring av BottomBar
+note right of BottomBar
+  BottomBar is shown on all screens except
+  for SplashScreen and OnBoardingScreen
+end note
+
+
+@enduml
