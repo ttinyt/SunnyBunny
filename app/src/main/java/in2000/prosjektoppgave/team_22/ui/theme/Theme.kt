@@ -71,7 +71,6 @@ private val DarkColorScheme = darkColorScheme(
     surfaceBright = Warning,
     error = ErrorDark
     )
-// Egne farger fra Figma
 
 // Colors matching design in Figma
 private val LightColorScheme = lightColorScheme(

@@ -31,7 +31,7 @@ class FavoritesViewModel @Inject constructor (
     private val _chosenRoof = MutableStateFlow(SavedPanel())
     val chosenRoof = _chosenRoof.asStateFlow()
 
-    //for å legge til tak
+    //to add another roof
     private val _navigatedFromFavorites = MutableStateFlow(false)
     val navFromFavorites = _navigatedFromFavorites.asStateFlow()
 

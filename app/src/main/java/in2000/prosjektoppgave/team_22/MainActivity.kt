@@ -47,7 +47,6 @@ class MainActivity : ComponentActivity() {
                 val currentRoute = navBackStackEntry?.destination?.route
 
                 Scaffold(modifier = Modifier.fillMaxSize(),
-                    //bottomBar = { BottomBar(navController) }
                     bottomBar = {
                         if (currentRoute != "OnBoardingScreen" && currentRoute != "Splash"){
                             BottomBar(navController)
