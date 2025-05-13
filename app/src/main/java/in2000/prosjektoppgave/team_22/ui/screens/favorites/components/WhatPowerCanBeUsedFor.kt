@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -39,21 +40,26 @@ data class AnimationItem(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WhatCanPowerBeUsedForAlert(powerGenerated: Double, onDismissRequest: () -> Unit) {
+
+    val textToasterPower = stringResource(R.string.toaster_power, (powerGenerated / 0.1).toInt())
+    val textLaundryPower = stringResource(R.string.washing_machine_power, (powerGenerated / 1).toInt())
+    val textTVpower = stringResource(R.string.watch_tv_power, (powerGenerated / 0.3).toInt())
+
     // List of animation items
     val animationItems = listOf(
         AnimationItem(
             resourceId = R.raw.toaster,
-            text = { power -> "Du kan riste ${(power / 0.1).toInt()} skiver med brød. \n (0.1 kWh/skive)" },
+            text = { power -> textToasterPower },
             animationOnLeft = true
         ),
         AnimationItem(
             resourceId = R.raw.washing_machine,
-            text = { power -> "Du kan utføre ${(power / 1).toInt()} klesvasker på 60C. \n (1 kWh/vask)" },
+            text = { power -> textLaundryPower },
             animationOnLeft = false
         ),
         AnimationItem(
             resourceId = R.raw.watch_tv,
-            text = { power -> "Du kan se på ${(power / 0.3).toInt()} timer tv. \n (0.3 kWh/time)" },
+            text = { power -> textTVpower },
             animationOnLeft = true
         )
     )

@@ -129,12 +129,19 @@
 <!--    For EditRoofsScreen.kt -->
     <string name="rename_success">Byttet navn på favoritt.</string>
     <string name="rename_error">Favoritt må ha et navn.</string>
-    <string name="edit_roofs">Rediger Tak</string>
+    <string name="edit_roof">Rediger Tak</string>
     <string name="no_roofs">Denne favoritten har ingen lagrede tak.</string>
     <string name="delete_roof_dialog_text">Er du sikker på at du vil slette denne takoverflaten?</string>
     <string name="roof_deleted">Takoverflate slettet.</string>
+<!--    WhatPowerCanBeUsedFor.kt -->
+    <string name="toaster_power">Du kan riste %1$d skiver med brød.\n(0.1 kWh/skive)</string>
+    <string name="washing_machine_power">Du kan utføre %1$d klesvasker på 60C.\n(1 kWh/vask)</string>
+    <string name="watch_tv_power">Du kan se på %1$d timer tv.\n(0.3 kWh/time)</string>
+<!--    RoofInfo.kt -->
+    <string name="delete_roof">Slett Tak</string>
+    <string name="kwh_per_year">%1$d kWh</string>
+    <string name="area_m2">Areal: %1$d m²</string>
+    <string name="angle_deg">Vinkel: %1$d°</string>
+    <string name="direction_deg">Retning: %1$d°</string>
 
 </resources>
-
-
-<!--stringResource(R.string.s) -->
