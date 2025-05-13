@@ -15,7 +15,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import in2000.prosjektoppgave.team_22.R
 import kotlinx.coroutines.delay
 
 @Composable
@@ -48,7 +50,7 @@ fun NoInternetBanner() {
             .padding(8.dp)
     ) {
         Text(
-            text = "No Internet Connection",
+            text = stringResource(R.string.no_internet_connection),
             color = Color.White
         )
     }
