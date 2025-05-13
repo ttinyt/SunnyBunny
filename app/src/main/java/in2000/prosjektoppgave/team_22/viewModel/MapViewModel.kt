@@ -205,7 +205,7 @@ class MapViewModel @Inject constructor(
                 initializeIfNeeded()
                 // optionally wait until _initialized flips true, or just proceed
             }
-            val result = masterRepository.getAvgEnergyPrice(
+            val result = masterRepository.getMonthlyAvgPrice(
                 priceZone = priceZone,
                 year = year
             )

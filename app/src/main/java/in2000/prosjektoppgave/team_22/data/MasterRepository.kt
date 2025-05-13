@@ -11,7 +11,8 @@ import timber.log.Timber
 class MasterRepository {
     private val climateRepository = ClimateRepository()
     private val monthlyIrradiationRepository = MonthlyIrradiationRepository()
-    private val energyCalculationRepository = EnergyCalculationRepository(monthlyIrradiationRepository, climateRepository)
+    private val energyCalculationRepository =
+        EnergyCalculationRepository(monthlyIrradiationRepository, climateRepository)
     private val energyPriceRepository = EnergyPriceRepository()
     private val powerZoneLocator = PowerZoneLocator()
 
@@ -36,43 +37,90 @@ class MasterRepository {
         panels: MutableList<SavedPanel>,
         longitude: Double,
         latitude: Double): Double = panels.sumOf { panel ->
-        getYearlyEnergyProduction(
+        calculateMonthlyEnergyAndPriceAllPanels(
+            panel = panel,
             latitude  = latitude,
             longitude = longitude,
-            panel = panel
+            isResidency = true
         )
     }
 
-    private suspend fun getYearlyEnergyProduction(
-        latitude: Double,
+    suspend fun calculateMonthlyEnergyAndPriceAllPanels(
+        panels: List<SavedPanel>,
         longitude: Double,
-        //elevation: Double,
-        panel: SavedPanel
-    ): Double {
-        val energyCalculationRoof = energyCalculationRepository.yearlyEnergyOutput(
-            latitude,
-            longitude,
-            elevation = 80.0,
-            startyear = 2018,
-            endyear = 2023,
-            panel.angle,
-            peakPowerWp = 400.0,
-            systemEfficiency = 0.85,
-            panel.area,
-            panel.direction
-        )
-        panel.yearlyPower = energyCalculationRoof
-        return energyCalculationRoof
+        latitude: Double,
+        isResidency: Boolean
+    ): Pair<Map<Int, Double>, Map<Int, Double>> {
+        val powerZone = getPowerZone(latitude, longitude)
+        val totalMonthlyEnergy = mutableMapOf<Int, Double>()
+        val totalMonthlyPrice = mutableMapOf<Int, Double>()
+
+        panels.forEach { panel ->
+            val monthlyEnergy = energyCalculationRepository.monthlyEnergyOutput(
+                latitude = latitude,
+                longitude = longitude,
+                elevation = 80.0,
+                startyear = 2008,
+                endyear = 2023,
+                angle = panel.angle,
+                peakPowerWp = 400.0,
+                systemEfficiency = 0.85,
+                areal = panel.area,
+                azimuth = panel.direction
+            )
+
+            val monthlyPrice = energyPriceRepository.monthlyAvgPricesPerYear(
+                powerZone,
+                year= "2025",
+                isResidency
+            )
+
+            monthlyEnergy.forEach { (month, energy) ->
+                val pricePerKWh = when (month) {
+                    in 1..12 -> monthlyPrice(month)
+                    else -> 0.0
+                }
+                totalMonthlyEnergy[month] = (totalMonthlyEnergy[month] ?: 0.0) + energy
+                totalMonthlyPrice[month] =
+                    (totalMonthlyPrice[month] ?: 0.0) + (energy * pricePerKWh)
+            }
+        }
+
+        return Pair(totalMonthlyEnergy, totalMonthlyPrice)
     }
 
-
-    suspend fun getAvgEnergyPrice(
-        priceZone: String,
-        year: String
-    ): Double {
-        return energyPriceRepository.yearAvgPrice(
-            priceZone,
-            year
-        )
-    }
 }
+
+//    private suspend fun getYearlyEnergyProduction(
+//        latitude: Double,
+//        longitude: Double,
+//        //elevation: Double,
+//        panel: SavedPanel
+//    ): Double {
+//        val energyCalculationRoof = energyCalculationRepository.monthlyEnergyOutput(
+//            latitude,
+//            longitude,
+//            elevation = 80.0,
+//            startyear = 2018,
+//            endyear = 2023,
+//            panel.angle,
+//            peakPowerWp = 400.0,
+//            systemEfficiency = 0.85,
+//            panel.area,
+//            panel.direction
+//        )
+//        panel.yearlyPower = energyCalculationRoof.values.sum()
+//        return panel.yearlyPower
+//    }
+//
+//
+//    suspend fun getMonthlyAvgPrice(
+//        priceZone: String,
+//        year: String
+//    ): Double {
+//        return energyPriceRepository.monthlyAvgPricesPerYear(
+//            priceZone,
+//            year
+//        )
+//    }
+
