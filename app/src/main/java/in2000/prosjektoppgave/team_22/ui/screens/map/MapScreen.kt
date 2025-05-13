@@ -3,6 +3,7 @@ package in2000.prosjektoppgave.team_22.ui.screens.map
 import android.Manifest
 import android.annotation.SuppressLint
 import android.graphics.Rect
+import android.util.Log
 import android.view.ViewTreeObserver
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -60,6 +62,8 @@ import in2000.prosjektoppgave.team_22.utils.ManifestUtils.getApiKeyFromManifest
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 @SuppressLint("DefaultLocale")
@@ -89,6 +93,7 @@ fun MapScreen(
     // Last map location
     val lastMapLocation = mapDataStore.getLastMapPosition.collectAsState("").value
 
+
     // State for selecting map type. NORMAL // SATELLITE // HYBRID
     val mapType by remember { mutableStateOf(MapType.NORMAL) }
 
@@ -104,15 +109,15 @@ fun MapScreen(
     var navigateBackToFavoritesDialog by remember{mutableStateOf(false)}
 
     // Temporary storage for calculation results
-    var estimatedPowerProduction by remember { mutableIntStateOf(0) }
-    var estimatedSavedMoney by remember { mutableIntStateOf(0) }
+    var estimatedPowerProduction by remember { mutableIntStateOf(-1) }
+    var estimatedSavedMoney by remember { mutableIntStateOf(-1) }
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
     var avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }
 
     // State for checking if map is currently clicked
     var mapClicked by remember {
-        estimatedPowerProduction = 0
-        estimatedSavedMoney = 0
+        estimatedPowerProduction = -1
+        estimatedSavedMoney = -1
         mutableStateOf(false)
     }
 
@@ -150,6 +155,14 @@ fun MapScreen(
     LaunchedEffect(permissionRequest) {
         if (permissionRequest) {
             permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+        }
+    }
+
+    LaunchedEffect(navFromFavorites.value) {
+        if (navFromFavorites.value) {
+            mapDataStore.setLastMapPosition("${chosenFav.value.latitude}|${chosenFav.value.longitude}")
+            showUserInputForCalculationComponent = true
+            //mapViewModel.updateSelectedLocation(coords)
         }
     }
 
@@ -200,6 +213,7 @@ fun MapScreen(
                 modifier = Modifier.fillMaxSize(),
                 cameraPositionState = cameraPositionState,
                 onMapLoaded = {
+
                     if (lastMapLocation != "" && lastMapLocation != "N/A") {
                         val split = lastMapLocation.split("|")
                         mapViewModel.updateSelectedLocation(latLng = LatLng(split[0].toDouble(), split[1].toDouble()))
@@ -379,7 +393,7 @@ fun MapScreen(
 
         // Show calculation results.
         if (showSavedMoneyComponent) {
-            if (estimatedSavedMoney == 0) {
+            if (estimatedSavedMoney < 0) {
                 Animation()
             } else {
                 selectedLocation?.let {
@@ -447,15 +461,7 @@ fun MapScreen(
             GenericAlertDialog(
                 titleText = confirmationDialogText,
                 onDismissRequest = { navigateToFavorites()})
-        }
+            }
 
-        if (navFromFavorites.value) {
-            val coords = LatLng(chosenFav.value.latitude, chosenFav.value.longitude)
-            mapViewModel.updateSelectedLocation(coords)
-            cameraPositionState.position =
-                CameraPosition.fromLatLngZoom(coords, 15f)
-            showUserInputForCalculationComponent = true
-
-        }
     }
 }
