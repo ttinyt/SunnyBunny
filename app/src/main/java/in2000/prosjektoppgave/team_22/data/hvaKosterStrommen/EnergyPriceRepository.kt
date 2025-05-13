@@ -30,7 +30,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
 
     // gets average monthly price in NOK/kWh
     @SuppressLint("DefaultLocale")
-    suspend fun monthAvgPrice(priceZone: String, month: String, year: String, isResidency: Boolean) : Double {
+    suspend fun monthAvgPrice(priceZone: String, month: String, year: String) : Double {
 
         val calendar = Calendar.getInstance()
         calendar.set(Calendar.YEAR, year.toInt())
@@ -44,24 +44,11 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             while (calendar.get(Calendar.MONTH) == month.toInt()-1) {
 
                 val result = async(Dispatchers.IO) {
-                    val dailyPrice = dayAvgPrice(
+                    dayAvgPrice(
                         priceZone = priceZone,
                         day = String.format("%02d", calendar.get(Calendar.DAY_OF_MONTH)),
                         month = month, year = year
                     )
-
-                    val adjustedPrice = if (isResidency) {
-                        subtractSupport(
-                            priceZone,
-                            listOf(EnergyPriceHour(nokPerKWh = dailyPrice))
-                        ).first().nokPerKWh
-                    } else {
-                        addMva(
-                            priceZone,
-                            listOf(EnergyPriceHour(nokPerKWh = dailyPrice))
-                        ).first().nokPerKWh
-                    }
-                    adjustedPrice
                 }
                 calendar.add(Calendar.DAY_OF_MONTH, 4) // from every 4th day for performance
                 dayCount++
@@ -74,11 +61,12 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         val sum = final.filterNot { it.isNaN() }.sum()
 
         return sum/dayCount
+
     }
 
     // gets average monthly price in NOK/kWh throghout a year
     @SuppressLint("DefaultLocale")
-    suspend fun monthlyAvgPricesPerYear(priceZone: String, year: String, isResidency: Boolean) : MonthlyAvgPerYear {
+    suspend fun monthlyAvgPricesPerYear(priceZone: String, year: String) : MonthlyAvgPerYear {
 
         val calendar = Calendar.getInstance()
         calendar.set(Calendar.YEAR, year.toInt())
@@ -91,8 +79,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             monthlyAverages.add(monthAvgPrice(
                 priceZone = priceZone,
                 month= String.format("%02d", calendar.get(Calendar.MONTH)+1),
-                year=year,
-                isResidency = isResidency
+                year=year
             ))
             calendar.add(Calendar.MONTH, 1)
         }
@@ -116,7 +103,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
     // gets average yearly price in NOK/kWh
     suspend fun yearAvgPrice(priceZone: String, year: String) : Double {
 
-        val yearValues = monthlyAvgPricesPerYear(priceZone = priceZone, year= year)
+        val yearValues = monthlyAvgPricesPerYear(priceZone = priceZone, year = year)
         val sum = yearValues.toList().fold(0.0) { sum, item ->
             sum + item
         }
@@ -125,47 +112,43 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
     }
 
     // adds MVA to the price, if priceZone is not NO4
-    fun addMva(priceZone: String, prices: List<EnergyPriceHour>): List<EnergyPriceHour> {
-
-        return if (priceZone != "NO4") {
-            prices.map {
-                it.copy(nokPerKWh = it.nokPerKWh * mva) // use copy to preserve immutability
-            }
-        } else{
-            prices
-        }
-    }
+//    fun addMva(priceZone: String, prices: List<EnergyPriceHour>): List<EnergyPriceHour> {
+//
+//        return if (priceZone != "NO4") {
+//            prices.map {
+//                it.copy(nokPerKWh = it.nokPerKWh * mva) // use copy to preserve immutability
+//            }
+//        } else{
+//            prices
+//        }
+//    }
 
     fun addMvaYearly(priceZone: String, price: Double): Double {
         return if (priceZone != "NO4") {
-            price * mva // use copy to preserve immutability
+            price * mva
         } else {
             price
         }
 
     }
 
-
-
-
     // Support only subtracted if plot is a residence
-    fun subtractSupportMonthly(priceZone: String, prices: List<EnergyPriceHour>)
-    : List<EnergyPriceHour> {
+//    fun subtractSupportMonthly(priceZone: String, prices: List<EnergyPriceHour>)
+//    : List<EnergyPriceHour> {
+//
+//        val threshold: Double = if (priceZone == "NO4") supportThreshold else supportThresholdMVA
+//
+//        return prices.map { price ->
+//            if (price.nokPerKWh > threshold) {
+//                val support = (price.nokPerKWh - threshold) * supportPercentage
+//                price.copy(nokPerKWh = price.nokPerKWh - support)
+//            } else {
+//                price
+//            }
+//        }
+//    }
 
-        val threshold: Double = if (priceZone == "NO4") supportThreshold else supportThresholdMVA
-
-        return prices.map { price ->
-            if (price.nokPerKWh > threshold) {
-                val support = (price.nokPerKWh - threshold) * supportPercentage
-                price.copy(nokPerKWh = price.nokPerKWh - support)
-            } else {
-                price
-            }
-        }
-    }
-
-    fun subtractSupportYearly(priceZone: String, price: Double)
-            : Double {
+    fun subtractSupportYearly(priceZone: String, price: Double): Double {
 
         val threshold: Double = if (priceZone == "NO4") supportThreshold else supportThresholdMVA
 
