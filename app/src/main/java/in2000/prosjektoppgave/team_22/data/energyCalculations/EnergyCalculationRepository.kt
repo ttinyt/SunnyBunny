@@ -12,32 +12,30 @@ class EnergyCalculationRepository(
     private val monthlyIrradiationRepository: MonthlyIrradiationRepository,
     private val climateRepository: ClimateRepository
 ) {
-    suspend fun yearlyEnergyOutput(
+    suspend fun monthlyEnergyOutput(
         latitude: Double,
         longitude: Double,
         elevation: Double,
         startyear: Int,
         endyear: Int,
         angle: Double,
-        peakPowerWp: Double,  // Installert effekt i Wp
-        systemEfficiency: Double, // Systemeffektivitet (80-90% typisk)
+        peakPowerWp: Double,  // Installed power in Wp
+        systemEfficiency: Double, // System efficiency (typically 80-90%)
         areal: Double,
         azimuth: Double
-    ): Double = coroutineScope {
+    ): Map<Int, Double> = coroutineScope {
         try {
             val peakPowerkWp = peakPowerWp / 1000
             val monthlyData = monthlyAverageIrradiationWithLosses(
                 latitude, longitude, elevation, startyear, endyear, angle, azimuth
             )
-            val annualEnergy = monthlyData.values
-                .map { it.coerceAtLeast(0.0) }
-                .sumOf { peakPowerkWp * it * areal * systemEfficiency }
-
-            String.format(Locale.US, "%.3f", annualEnergy).toDouble()
-
+            monthlyData.mapValues { (_, irradiation) ->
+                val adjustedIrradiation = irradiation.coerceAtLeast(0.0)
+                String.format(Locale.US, "%.3f", peakPowerkWp * adjustedIrradiation * areal * systemEfficiency).toDouble()
+            }
         } catch (e: Exception) {
-            println("Error fetching yearly energy output: ${e.message}")
-            0.0
+            println("Error fetching monthly energy output: ${e.message}")
+            emptyMap()
         }
     }
 

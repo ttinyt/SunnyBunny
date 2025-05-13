@@ -64,7 +64,7 @@ class TestEnergyCalculationRepository {
     @Test
     fun `test yearlyEnergyOutput with real API responses`() = runBlocking {
 
-        val result = repository.yearlyEnergyOutput(
+        val result = repository.monthlyEnergyOutput(
             latitude = 69.666,
             longitude = 29.986,
             elevation = 80.0,
