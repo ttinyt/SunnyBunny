@@ -20,6 +20,7 @@ import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.MonthlyAvgPerYear
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.getElevation
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -52,8 +53,20 @@ class MapViewModel @Inject constructor(
     private val _userLatLng = mutableStateOf(LatLng(0.0,0.0))
     val userLatLng: State<LatLng> = _userLatLng
 
+
+    private val _monthlyPowerPrices = MutableStateFlow(MonthlyAvgPerYear())
+    private val monthlyPowerPrices = _monthlyPowerPrices.asStateFlow()
+
+    private val _yearlyPowerProduction = MutableStateFlow(-1.0)
+    val yearlyPowerProduction = _yearlyPowerProduction.asStateFlow()
+
+    private val _yearlyMoneySaving = MutableStateFlow(-1.0)
+    val yearlyMoneySaving = _yearlyMoneySaving.asStateFlow()
+
     // Elevation variable
     private var elevation: Double = 0.0
+
+
 
     // Initializes the FrostApi if there is internet
     fun initializeIfNeeded() {
@@ -166,6 +179,53 @@ class MapViewModel @Inject constructor(
         }
     }
 
+    fun resetCalculateValues() {
+        _yearlyMoneySaving.value = -1.0
+        _yearlyPowerProduction.value = -1.0
+    }
+
+    fun calculateValues(
+        latitude: Double,
+        longitude: Double,
+        panels: MutableList<SavedPanel>,
+        onResult: (Double) -> Unit
+    ) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val priceZone = getPowerZone(
+                latitude = latitude,
+                longitude = longitude,
+            )
+            val monthlyAvg= async { masterRepository.getAvgEnergyPrices(
+                priceZone = priceZone,
+                year = "2024"
+            ) }
+            val yearlyProduction = async {
+                val grabbingElevation = fetchElevation(context, latitude, longitude)
+
+                masterRepository.calculateYearlyEnergyProductionAllPanels(
+                    panels = panels, longitude = longitude, latitude = latitude, elevation = grabbingElevation
+                )
+            }
+
+            val monthlyAvgPrices = monthlyAvg.await()
+            Log.i("TESTINGHKS", monthlyAvgPrices.toString())
+            val avgYearlyPrice = masterRepository.getYearlyAvgPrice(priceZone, monthlyAvgPrices)
+            Log.i("TESTINGHKS", avgYearlyPrice.toString())
+            val estimatedProduction = yearlyProduction.await()
+            Log.i("TESTINGHKS", estimatedProduction.toString())
+            val estimatedEarnings = estimatedProduction*avgYearlyPrice
+            Log.i("TESTINGHKS", estimatedEarnings.toString())
+
+            _yearlyMoneySaving.value = estimatedEarnings
+            _yearlyPowerProduction.value = estimatedProduction
+            onResult(avgYearlyPrice)
+
+        }
+
+
+
+    }
+
     // Calculate yearly energy production for solar panels
     fun calculateYearlyEnergyProductionAllPanels(
         panels: MutableList<SavedPanel>,
@@ -187,9 +247,6 @@ class MapViewModel @Inject constructor(
             onResult(result)
         }
     }
-
-    private val _monthlyPowerPrices = MutableStateFlow(MonthlyAvgPerYear())
-    private val monthlyPowerPrices = _monthlyPowerPrices.asStateFlow()
 
     fun getMonthlyAvgPrices(
         priceZone: String,
