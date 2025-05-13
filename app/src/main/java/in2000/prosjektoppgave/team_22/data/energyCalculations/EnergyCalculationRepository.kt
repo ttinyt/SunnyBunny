@@ -67,6 +67,7 @@ class EnergyCalculationRepository(
                 tempMap,
                 cloudMap,
                 snowMap,
+                angle,
                 azimuth
             )
         } catch (e: Exception) {
