@@ -16,15 +16,27 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.focus.FocusManager
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 
 @Composable
-fun RoofInfo(panel: SavedPanel, onDelete: () -> Unit, onEdit: () -> Unit) {
+fun RoofInfo(
+    panel: SavedPanel,
+    onDelete: () -> Unit,
+    onEdit: (String) -> Unit,
+    focusManager: FocusManager,
+) {
+    var isEditable by remember { mutableStateOf(false) }
+
     Column(
         modifier = Modifier
             .fillMaxWidth(0.9F)
@@ -40,33 +52,46 @@ fun RoofInfo(panel: SavedPanel, onDelete: () -> Unit, onEdit: () -> Unit) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
 
-            Text(panel.name,
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(start = 12.dp),
-                fontSize = 22.sp)
-
-            //Buttons
-            Row (
-                modifier = Modifier.padding(3.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-
-            ) {
-                //edit button
-                SquareButton(
-                    icon = Icons.Outlined.Edit,
-                    backgroundColor = MaterialTheme.colorScheme.secondary,
-                    description = "Rediger Tak",
-                    onClick = {})
+        EditableTextField(
+            value = panel.name,
+            focusManager  = focusManager,
+            fontsize = 22.sp,
+            hasIcon = false,
+            isEditable = isEditable,
+            onDone = { name ->
+                isEditable = false
+                onEdit(name)
+            },
+            textAlign = TextAlign.Left,
+            clickable = false,
+            onFocusLoss = {isEditable = false}
+        )
 
 
-                //delete button
-                SquareButton(
-                    icon = Icons.Outlined.Delete,
-                    backgroundColor = MaterialTheme.colorScheme.error,
-                    description = "Slett Tak",
-                    onClick = { onDelete() })
+        //Buttons
+        Row (
+            modifier = Modifier.padding(3.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+
+        ) {
+            //edit button
+            SquareButton(
+                icon = Icons.Outlined.Edit,
+                backgroundColor = MaterialTheme.colorScheme.secondary,
+                description = "Rediger Tak",
+                onClick = {
+                    isEditable = true
+
+                })
+
+
+            //delete button
+            SquareButton(
+                icon = Icons.Outlined.Delete,
+                backgroundColor = MaterialTheme.colorScheme.error,
+                description = "Slett Tak",
+                onClick = { onDelete() })
             }
         }
         Spacer(Modifier.padding(8.dp))

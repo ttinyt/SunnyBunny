@@ -83,8 +83,6 @@ fun EditRoofsScreen(
     var savedFavoriteName by remember { mutableStateOf(chosenFavorite.value.savedName) }
 
     val focusManager = LocalFocusManager.current // Needed for clearing focus
-    val keyboardController = LocalSoftwareKeyboardController.current // Needed for hiding keyboard
-    val focusRequester = remember { FocusRequester() }
 
     LazyColumn(
         modifier = modifier
@@ -96,6 +94,7 @@ fun EditRoofsScreen(
             ) {
                 focusManager.clearFocus()
                 savedFavoriteName = chosenFavorite.value.savedName
+
             },
         horizontalAlignment = Alignment.CenterHorizontally,
 
@@ -117,6 +116,7 @@ fun EditRoofsScreen(
         }
 
         item  {
+
             EditableTextField(
                 value = savedFavoriteName,
 
@@ -133,8 +133,10 @@ fun EditRoofsScreen(
                         savedFavoriteName = chosenFavorite.value.savedName
                     }
                 },
-            focusManager = focusManager
-        )
+                focusManager = focusManager
+            )
+
+
         }
         item {
             Spacer(Modifier.padding(16.dp))
@@ -156,7 +158,11 @@ fun EditRoofsScreen(
                         onDelete = {
                             viewModel.selectRoof(it)
                             openDeleteDialog.value = true},
-                        onEdit = {})
+                        onEdit = { name ->
+                            it.name = name
+                        },
+                        focusManager = focusManager
+                    )
 
                     Spacer(Modifier.padding(8.dp))
                 }
