@@ -37,6 +37,12 @@
     <string name="house">Bolig</string>
     <string name="secondary_home">Fritidsbolig</string>
     <string name="save_favorite">Lagre favoritt</string>
+<!--    For MapScreen.kt -->
+    <string name="favorite_is_saved">Favoritt lagret</string>
+    <string name="panel_added">Tak lagt til</string>
+<!--    For MenuScreen.kt -->
+
+
 <!--    For CalculationInfoScreen.kt -->
     <string name="how_we_calculate_title">Om utregningen</string>
     <string name="how_we_calculate_solarpower_info_title">Hvordan regner vi ut strømproduksjonen og pengene du sparer?</string>
@@ -62,9 +68,9 @@
     <string name="electricity_production_info_body"><![CDATA[Vi summerer den justerte strømproduksjonen for hver måned for å gi deg et estimat på årlig strømproduksjon i kilowattimer (kWh)]]>.</string>
 
     <string name="money_saved_info_title">5. Penger spart</string>
-    <string name="money_saved_info_body"><![CDATA[Basert på gjennomsnittlig strømpris kan du beregne hvor mye du sparer i året.<br/><i>For eksempel: 1 kWh produsert og brukt selv = én kWh du slipper å kjøpe</i>]]></string><!--    For UserInputForCalculation.kt -->
-<!--    For MapScreen.kt -->
-    <string name="favorite_is_saved">Favoritt lagret</string>
+    <string name="money_saved_info_body"><![CDATA[Basert på gjennomsnittlig strømpris kan du beregne hvor mye du sparer i året.<br/><i>For eksempel: 1 kWh produsert og brukt selv = én kWh du slipper å kjøpe</i>]]></string><!--    For UserInputForCalculation.kt --><!--    For CalculationInfoScreen.kt -->
+
+
 
 
 

@@ -110,6 +110,11 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
     val navFromFavorites = favoritesViewModel.navFromFavorites.collectAsState()
     val chosenFav = favoritesViewModel.chosenFavorite.collectAsState()
 
+    //confirmation text
+    val confirmationPanelAdded = stringResource(R.string.panel_added)
+    val confirmationFavoriteSaved= stringResource(R.string.favorite_is_saved)
+
+
 
     // Permission handling
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -314,7 +319,7 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
                         )
 
                         favoritesViewModel.addPanelToFavorite(panel)
-                        confirmationDialogText = "Takflate lagt til."
+                        confirmationDialogText = confirmationPanelAdded
                         hideAllOnScreenComponents()
 
                         if (navFromFavorites.value) {
@@ -408,7 +413,7 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
                         )
                         favoritesViewModel.addFavorite(saveFavorite)
                         favoritesViewModel.resetPanelList()
-                        confirmationDialogText = stringResource(R.string.favorite_is_saved)
+                        confirmationDialogText = confirmationFavoriteSaved
                         showConfirmationDialog = true
                         hideAllOnScreenComponents()
                         navigateToFavorites()
@@ -440,7 +445,6 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
             cameraPositionState.position =
                 CameraPosition.fromLatLngZoom(coords, 15f)
             showUserInputForCalculationComponent = true
-
         }
     }
 }
