@@ -100,6 +100,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         )
     }
 
+    /*
     // gets average yearly price in NOK/kWh
     suspend fun yearAvgPrice(priceZone: String, year: String) : Double {
 
@@ -107,12 +108,20 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         val sum = yearValues.toList().fold(0.0) { sum, item ->
             sum + item
         }
+        return sum/12
+    }
+    */
+    suspend fun yearAvgPrice(priceZone: String, yearValues: MonthlyAvgPerYear) : Double {
 
+        //val yearValues = monthlyAvgPricesPerYear(priceZone = priceZone, year= year)
+        val sum = yearValues.toList().fold(0.0) { sum, item ->
+            sum + item
+        }
         return sum/12
     }
 
     // adds MVA to the price, if priceZone is not NO4
-    fun addMva(priceZone: String, prices: List<EnergyPriceHour>): List<EnergyPriceHour> {
+    fun addMvaMonthly(priceZone: String, prices: List<EnergyPriceHour>): List<EnergyPriceHour> {
 
         return if (priceZone != "NO4") {
             prices.map {
@@ -123,8 +132,20 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         }
     }
 
+    fun addMvaYearly(priceZone: String, price: Double): Double {
+        return if (priceZone != "NO4") {
+            price * mva // use copy to preserve immutability
+        } else {
+            price
+        }
+
+    }
+
+
+
+
     // Support only subtracted if plot is a residence
-    fun subtractSupport(priceZone: String, prices: List<EnergyPriceHour>)
+    fun subtractSupportMonthly(priceZone: String, prices: List<EnergyPriceHour>)
     : List<EnergyPriceHour> {
 
         val threshold: Double = if (priceZone == "NO4") supportThreshold else supportThresholdMVA
@@ -136,6 +157,18 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             } else {
                 price
             }
+        }
+    }
+
+    fun subtractSupportYearly(priceZone: String, price: Double)
+            : Double {
+
+        val threshold: Double = if (priceZone == "NO4") supportThreshold else supportThresholdMVA
+
+        return if (price > threshold ) {
+            (price - threshold)*supportPercentage
+        } else {
+            price
         }
     }
 }

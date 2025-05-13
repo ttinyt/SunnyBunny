@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import in2000.prosjektoppgave.team_22.data.room.FavoriteDAO
 import in2000.prosjektoppgave.team_22.data.room.AppDatabase
-import in2000.prosjektoppgave.team_22.data.room.ConvertSavedPanel
+import in2000.prosjektoppgave.team_22.data.room.AppTypeConverters
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import kotlinx.coroutines.runBlocking
@@ -18,7 +18,7 @@ import org.robolectric.RobolectricTestRunner
 @RunWith(RobolectricTestRunner::class)
 class TestRoomDatabase {
 
-    private val converter = ConvertSavedPanel()
+    private val converter = AppTypeConverters()
 
     private val panelliste : MutableList<SavedPanel>  = mutableListOf(
         SavedPanel(id = "1", area = 5.0, angle = 0.0, direction = 24.0),
