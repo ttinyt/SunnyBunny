@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.SoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -64,18 +65,21 @@ fun UserInputSlider(
     var directionText by remember { mutableStateOf(initialText) }
 
     // Updates directionText based on direction
-    val directionForText = direction ?: 0f
-    when (directionForText) {
-        in 0.0..44.9, in 315.0..359.9 -> directionText = stringResource(R.string.north)
-        in 45.0..134.9 -> directionText = stringResource(R.string.east)
-        in 135.0..224.9 -> directionText = stringResource(R.string.south)
-        in 225.0..314.9 -> directionText = stringResource(R.string.west)
+    directionText?.let {
+        val directionForText = direction ?: 0f
+        when (directionForText) {
+            in 0.0..44.9, in 315.0..359.9 -> directionText = stringResource(R.string.north)
+            in 45.0..134.9 -> directionText = stringResource(R.string.east)
+            in 135.0..224.9 -> directionText = stringResource(R.string.south)
+            in 225.0..314.9 -> directionText = stringResource(R.string.west)
+        }
     }
 
     Text(
         title, // stringResource(R.string.sky_direction),
         fontSize = fontsize,
         color = MaterialTheme.colorScheme.onBackground,
+        fontWeight = FontWeight.Medium,
         lineHeight = 12.sp,
         modifier = Modifier.padding(top = 20.dp, bottom = 8.dp)
     )
@@ -108,11 +112,12 @@ fun UserInputSlider(
             )
         )
         Column(
-            modifier = Modifier.height(60.dp)
+            modifier = Modifier.height(60.dp),
+            verticalArrangement = Arrangement.Center
         ) {
             Box(
                 modifier = Modifier
-                    .weight(1f)
+                    .height(30.dp)
                     .width(40.dp)
                     .border(BorderStroke(1.dp, Tertiary), shape = RoundedCornerShape(4.dp))
                     .clickable {
@@ -154,7 +159,7 @@ fun UserInputSlider(
             directionText?.let {
                 Box(
                     modifier = Modifier
-                        .weight(1f)
+                        .height(30.dp)
                         .width(40.dp)
                         .fillMaxHeight(),
                     contentAlignment = Alignment.Center
