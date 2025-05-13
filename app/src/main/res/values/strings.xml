@@ -4,7 +4,7 @@
     <string name="cancel">Avbryt</string>
     <string name="delete">Slett</string>
     <string name="edit">Rediger</string>
-    <!--    For UserInputForCalculation.kt -->
+<!--    For UserInputForCalculation.kt -->
     <string name="warning_no_area">Du må skrive inn areal på takflate før du kan gå videre</string>
     <string name="name_of_roof_text">Navn på tak</string>
     <string name="area">Areal</string>
@@ -26,6 +26,7 @@
     <string name="remove_all_points">Fjern alle</string>
     <string name="use_area">Bruk areal</string>
 <!--    For AltertDialog.kt -->
+    <string name="how_to_use">Hvordan bruke?</string>
     <string name="how_to_use_1"><![CDATA[Legg til informasjon om én takflate der du ønsker å installere panel.<br/>Dersom du ønsker å legge til flere takflater på samme tomt, bruk "+ Takflate"-knappen etter at du har lagt til en takflate.]]></string>
     <string name="how_to_use_2"><![CDATA[<b>1. Areal: </b>Skriv inn arealet på takflaten. Er du usikker kan du trykke "Tegn i kart".]]></string>
     <string name="how_to_use_3"><![CDATA[<b>2. Takvinkel: </b>Vanlig takvinkel er 22°. Er taket flatt setter du verdien 0°.]]></string>
@@ -126,7 +127,12 @@
     <string name="used_for">Kan brukes til</string>
     <string name="expected_annual_power">Forventet årlig strøm</string>
 <!--    For EditRoofsScreen.kt -->
-
+    <string name="rename_success">Byttet navn på favoritt.</string>
+    <string name="rename_error">Favoritt må ha et navn.</string>
+    <string name="edit_roofs">Rediger Tak</string>
+    <string name="no_roofs">Denne favoritten har ingen lagrede tak.</string>
+    <string name="delete_roof_dialog_text">Er du sikker på at du vil slette denne takoverflaten?</string>
+    <string name="roof_deleted">Takoverflate slettet.</string>
 
 </resources>
 
