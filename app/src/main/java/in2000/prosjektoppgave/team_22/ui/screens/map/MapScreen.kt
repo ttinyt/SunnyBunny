@@ -2,17 +2,13 @@ package in2000.prosjektoppgave.team_22.ui.screens.map
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.graphics.Rect
-import android.view.ViewTreeObserver
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
@@ -20,7 +16,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,7 +24,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MapStyleOptions
@@ -90,6 +84,7 @@ fun MapScreen(
     // Last map location
     val lastMapLocation = mapDataStore.getLastMapPosition.collectAsState("").value
 
+
     // State for selecting map type. NORMAL // SATELLITE // HYBRID
     val mapType by remember { mutableStateOf(MapType.NORMAL) }
 
@@ -106,15 +101,15 @@ fun MapScreen(
     var navigateToFavoritesDialog by remember{mutableStateOf(false)}
 
     // Temporary storage for calculation results
-    var estimatedPowerProduction by remember { mutableIntStateOf(0) }
-    var estimatedSavedMoney by remember { mutableIntStateOf(0) }
+    var estimatedPowerProduction by remember { mutableIntStateOf(-1) }
+    var estimatedSavedMoney by remember { mutableIntStateOf(-1) }
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
     var avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }
 
     // State for checking if map is currently clicked
     var mapClicked by remember {
-        estimatedPowerProduction = 0
-        estimatedSavedMoney = 0
+        estimatedPowerProduction = -1
+        estimatedSavedMoney = -1
         mutableStateOf(false)
     }
 
@@ -158,6 +153,13 @@ fun MapScreen(
     LaunchedEffect(permissionRequest) {
         if (permissionRequest) {
             permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+        }
+    }
+
+    LaunchedEffect(navFromFavorites.value) {
+        if (navFromFavorites.value) {
+            mapDataStore.setLastMapPosition("${chosenFav.value.latitude}|${chosenFav.value.longitude}")
+            showUserInputForCalculationComponent = true
         }
     }
 
@@ -388,7 +390,7 @@ fun MapScreen(
 
         // Show calculation results.
         if (showSavedMoneyComponent) {
-            if (estimatedSavedMoney == 0) {
+            if (estimatedSavedMoney < 0) {
                 Animation()
             } else {
                 selectedLocation?.let {
@@ -462,12 +464,5 @@ fun MapScreen(
             )
         }
 
-        if (navFromFavorites.value) {
-            val coords = LatLng(chosenFav.value.latitude, chosenFav.value.longitude)
-            mapViewModel.updateSelectedLocation(coords)
-            cameraPositionState.position =
-                CameraPosition.fromLatLngZoom(coords, 15f)
-            showUserInputForCalculationComponent = true
-        }
     }
 }
