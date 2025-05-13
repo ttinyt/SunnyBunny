@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined._360
 import androidx.compose.material.icons.outlined.AcUnit
@@ -22,17 +21,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.fromHtml
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import androidx.navigation.compose.rememberNavController
 import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.BulletPoint
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.CustomMediumTopAppBar
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.SectionText
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.SectionTextRow
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.SectionTitle
-import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -48,23 +44,22 @@ fun CalculationInfoScreen(modifier: Modifier, navController: NavController) {
         CustomMediumTopAppBar(
             stringResource(R.string.how_we_calculate_title),
             navController,"MenuScreen", true
+
         )
+        Spacer(modifier = Modifier.padding(12.dp))
+
         LazyColumn(
             modifier = Modifier
-                .fillMaxWidth(0.9f)
-                .background(
-                    MaterialTheme.colorScheme.primary,
-                    shape = RoundedCornerShape(size = 16.dp)
-                )
-                .padding(20.dp),
+                .fillMaxSize()
+                .padding(horizontal = 30.dp)
+            ,
             verticalArrangement = Arrangement.SpaceEvenly,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             item {
                 Column(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
+                        .fillMaxWidth(),
                     horizontalAlignment = Alignment.Start,
                     verticalArrangement = Arrangement.SpaceEvenly
                 ) {

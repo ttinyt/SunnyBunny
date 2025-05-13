@@ -25,11 +25,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
@@ -48,18 +48,18 @@ fun OnBoardingScreen (navController: NavController, onboardingViewModel: Onboard
     val onBoardingPages = listOf(
         OnBoardingPage(
             animation = R.raw.onboarding1,
-            header = "Velg adresse",
-            text = "Velg adressen du ønsker å installere solcellepanel på"
+            header = stringResource(R.string.onboarding_choose_address),
+            text = stringResource(R.string.onboarding_choose_address_text)
         ),
         OnBoardingPage(
             animation = R.raw.onboarding2,
-            header = "Tast inn informasjon",
-            text = "For å beregne hvor mye strøm du produserer og penger du kan spare trenger vi areal, vinkel og himmelretning"
+            header = stringResource(R.string.onboarding_put_in_information),
+            text = stringResource(R.string.onboarding_information_we_need)
         ),
         OnBoardingPage(
             animation = R.raw.onboarding3,
-            header = "Så mye sparer du",
-            text = "Dermed beregner vi hvor mye strøm du kan produsere og hvor mye penger du kan spare ved å installere solcellepanel"
+            header = stringResource(R.string.onboarding_you_save_this_much),
+            text = stringResource(R.string.onboarding_then_we_calculate)
         )
     )
 
@@ -83,7 +83,7 @@ fun OnBoardingScreen (navController: NavController, onboardingViewModel: Onboard
             //If the user wants to skip the onboarding the user is taken
             //directly to mapscreen.
             Text(
-                text = "Hopp over",
+                text = stringResource(R.string.skip_onboarding),
                 color = MaterialTheme.colorScheme.tertiary,
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontSize = 18.sp,
@@ -145,7 +145,8 @@ fun OnBoardingScreen (navController: NavController, onboardingViewModel: Onboard
 
             val coroutineScope = rememberCoroutineScope()
             Text(
-                text = if (pagerState.currentPage == pagerState.pageCount -1) "Ferdig" else "Neste",
+                text = if (pagerState.currentPage == pagerState.pageCount -1)
+                    stringResource(R.string.done) else stringResource(R.string.next),
                 color = MaterialTheme.colorScheme.tertiary,
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontSize = 20.sp

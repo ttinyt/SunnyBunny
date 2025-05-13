@@ -12,8 +12,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.CustomMediumTopAppBar
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.ExpandableElement
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.OpenEnovaLink
@@ -23,19 +25,9 @@ fun ElectricitySubsidyScreen (modifier: Modifier,navController: NavController){
 
     //The list with questions answered - taken from Enova.no
     val questions = listOf(
-        "Kan jeg få støtte?" to "Enovatilskuddet gir støtte til private" +
-                " husholdninger som gjennomfører klimatiltak. Dette gjelder både hjemmet ditt og fritidsboligen din. Målet" +
-                " med ordningen er å gi privatpersoner et intivativ til å gjennomføre smarte klimatiltak.\n" +
-                "\nDu kan få penger tilbake for installasjon av solcelleanlegg, vindmøller eller" +
-                "vannkraftverk i Norge, innen 12 måneder. Arbeidet må utføres av et registrert firma, med" +
-                " riktig dokumentasjon. Støtte er også tilgjengelig for el-produksjon ved nybygging som tilvalg",
-        "Hva får jeg i støtte?" to "Du kan få inntil 32.500 kroner i støtte når du begynner å produsere din egen" +
-                " elektrisitet. Selve installasjonen av anlegget gir deg 7.500 kroner i støtte. Resten av støtten" +
-                " avhenger av hvor stor kapasitet anlegget har. Du får 1250 kroner per kWp installert effekt," +
-                " opptil 20 kW. ",
-        "Hvordan får jeg støtte" to "Når solcelle-anlegget er installert og betalt, registrerer du kostnadene hos Enova. " +
-                "Legg ved alle relevante fakturaer som dokumantasjon. Dette må gjøres innen 12 måneder etter anlegget er innkjøpt" +
-                " og montert. "
+        stringResource(R.string.support_question_title) to stringResource(R.string.support_question_body),
+        stringResource(R.string.support_amount_title) to stringResource(R.string.support_amount_body),
+        stringResource(R.string.support_how_title) to stringResource(R.string.support_how_body)
     )
 
     //The screen itself
@@ -45,7 +37,7 @@ fun ElectricitySubsidyScreen (modifier: Modifier,navController: NavController){
             .background(color = MaterialTheme.colorScheme.primary),
         horizontalAlignment = Alignment.CenterHorizontally
     ){
-        CustomMediumTopAppBar("Om strømstøtte", navController, "MenuScreen", true)
+        CustomMediumTopAppBar(stringResource(R.string.about_electricy_subsidy), navController, "MenuScreen", true)
 
         Spacer(modifier = Modifier.padding(12.dp))
 

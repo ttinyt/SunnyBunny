@@ -13,8 +13,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.CustomMediumTopAppBar
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.ExpandableElement
 
@@ -23,21 +25,12 @@ fun SolarPanelInfoScreen (modifier: Modifier, navController: NavController) {
 
     //The list with questions answered - taken from Enova.no
     val questions = listOf(
-        "Hva koster det?" to "Solcellerpaneler koster typisk mellom 2000 og 4000 kroner per kvadratmeter. I tillegg kommer installasjon. " +
-                "For nøyaktige pristilbud lønner det seg å kontakte flere ulike tilbydere.",
-
-        "Lønner det seg?" to "Det er vanskelig å si om et solcelleanlegg til lønne seg eller ikke." +
-                "Typisk ser man at man kan tjene inn det man har brukt på anlegget i løpet av 15-20 år.",
-
-        "Kan jeg selg strøm?" to "Ja, du kan selge overskuddsstrøm. " +
-                "Typisk vil strømmen som er til overs automatisk selges til din strømleverandør " +
-                "og dette trekkes fra på neste strømregning. Dette kan avtales med din strømleverandør.",
-
-        "Solceller om vinteren" to "Solceller vil ikke nødvendigvis fungere like godt om vinteren som om sommeren.",
-
-        "Solceller og miljø" to "Solceller er en ren energikilde som ikke produserer noen utslipp.",
-
-        "Solkonto" to "Opprett solkonto hos din strømleverandør"
+        stringResource(R.string.cost_title) to stringResource(R.string.cost_body),
+        stringResource(R.string.is_it_worth_it_title) to stringResource(R.string.is_it_worth_it_body),
+        stringResource(R.string.can_i_sell_power_title) to stringResource(R.string.can_i_sell_power_body),
+        stringResource(R.string.solarpanel_in_winter_title) to stringResource(R.string.solarpanel_in_winter_body),
+        stringResource(R.string.environment_solar_title) to stringResource(R.string.environment_solar_body),
+        stringResource(R.string.solkonto_title) to stringResource(R.string.solkonto_body)
     )
 
     Column(
@@ -46,11 +39,11 @@ fun SolarPanelInfoScreen (modifier: Modifier, navController: NavController) {
             .background(color = MaterialTheme.colorScheme.primary),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        CustomMediumTopAppBar("Om solceller", navController, "MenuScreen", true)
+        CustomMediumTopAppBar(stringResource(R.string.solar_panel_info_title), navController, "MenuScreen", true)
 
         Spacer(modifier = Modifier.padding(12.dp))
 
-        // 🔽 Make only the list scrollable
+        // Make only the list scrollable
         LazyColumn(
             modifier = Modifier
                 .padding(horizontal = 24.dp)

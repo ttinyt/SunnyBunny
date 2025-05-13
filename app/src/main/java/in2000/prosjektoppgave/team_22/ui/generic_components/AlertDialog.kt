@@ -94,7 +94,7 @@ fun HowToUseAlert(onDismissRequest: () -> Unit) {
             ) {
                 // Title
                 Text(
-                    text = "Hvordan bruke?",
+                    text = stringResource(R.string.how_to_use),
                     style = MaterialTheme.typography.headlineSmall,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(bottom = 16.dp)

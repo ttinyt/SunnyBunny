@@ -1,6 +1,9 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">team_22</string>
     <string name="ok_upper_case">OK</string>
+    <string name="cancel">Avbryt</string>
+    <string name="delete">Slett</string>
+    <string name="edit">Rediger</string>
 <!--    For UserInputForCalculation.kt -->
     <string name="warning_no_area">Du må skrive inn areal på takflate før du kan gå videre</string>
     <string name="name_of_roof_text">Navn på tak</string>
@@ -23,6 +26,7 @@
     <string name="remove_all_points">Fjern alle</string>
     <string name="use_area">Bruk areal</string>
 <!--    For AltertDialog.kt -->
+    <string name="how_to_use">Hvordan bruke?</string>
     <string name="how_to_use_1"><![CDATA[Legg til informasjon om én takflate der du ønsker å installere panel.<br/>Dersom du ønsker å legge til flere takflater på samme tomt, bruk "+ Takflate"-knappen etter at du har lagt til en takflate.]]></string>
     <string name="how_to_use_2"><![CDATA[<b>1. Areal: </b>Skriv inn arealet på takflaten. Er du usikker kan du trykke "Tegn i kart".]]></string>
     <string name="how_to_use_3"><![CDATA[<b>2. Takvinkel: </b>Vanlig takvinkel er 22°. Er taket flatt setter du verdien 0°.]]></string>
@@ -43,16 +47,36 @@
     <string name="panel_added">Tak lagt til</string>
 <!--    For MenuScreen.kt -->
     <string name="information">Informasjon</string>
+    <string name="about_electricy_subsidy">Om strømstøtte</string>
     <string name="solarpanels">Solceller</string>
     <string name="the_calculation">Utregningen</string>
-    <string name="about">Om oss</string>
+    <string name="about_us">Om oss</string>
     <string name="onboarding">Onboarding</string>
     <string name="dark_mode">Dark mode</string>
 <!--    For ElectricitySubsidyScreen.kt -->
     <string name="read_more_at_Enova">"Les mer på Enova"</string>
-<!--    For SolarPanelInfoScreen.kt -->
-    <string name="terms_of_use">Bruksvilkår</string>
-<!--    For CalculationInfoScreen.kt -->
+    <string name="support_question_title">Kan jeg få støtte?</string>
+    <string name="support_question_body">Enovatilskuddet gir støtte til private husholdninger som gjennomfører klimatiltak. Dette gjelder både hjemmet ditt og fritidsboligen din. Målet med ordningen er å gi privatpersoner et intivativ til å gjennomføre smarte klimatiltak.
+        <br/>Du kan få penger tilbake for installasjon av solcelleanlegg, vindmøller eller vannkraftverk i Norge, innen 12 måneder. Arbeidet må utføres av et registrert firma, med riktig dokumentasjon. Støtte er også tilgjengelig for el-produksjon ved nybygging som tilvalg.</string>
+    <string name="support_amount_title">Hva får jeg i støtte?</string>
+    <string name="support_amount_body">Du kan få inntil 32.500 kroner i støtte når du begynner å produsere din egen elektrisitet. Selve installasjonen av anlegget gir deg 7.500 kroner i støtte. Resten av støtten avhenger av hvor stor kapasitet anlegget har. Du får 1250 kroner per kWp installert effekt, opptil 20 kW.</string>
+    <string name="support_how_title">Hvordan får jeg støtte?</string>
+    <string name="support_how_body">Når solcelle-anlegget er installert og betalt, registrerer du kostnadene hos Enova. Legg ved alle relevante fakturaer som dokumentasjon. Dette må gjøres innen 12 måneder etter anlegget er innkjøpt og montert.</string>
+    <!--    For SolarPanelInfoScreen.kt -->
+    <string name="solar_panel_info_title">Om solceller</string>
+    <string name="cost_title">Hva koster det?</string>
+    <string name="cost_body">Solcellerpaneler koster typisk mellom 2000 og 4000 kroner per kvadratmeter. I tillegg kommer installasjon. For nøyaktige pristilbud lønner det seg å kontakte flere ulike tilbydere.</string>
+    <string name="is_it_worth_it_title">Lønner det seg?</string>
+    <string name="is_it_worth_it_body">Det er vanskelig å si om et solcelleanlegg til lønne seg eller ikke. Typisk ser man at man kan tjene inn det man har brukt på anlegget i løpet av 15–20 år.</string>
+    <string name="can_i_sell_power_title">Kan jeg selge strøm?</string>
+    <string name="can_i_sell_power_body">Ja, du kan selge overskuddsstrøm. Typisk vil strømmen som er til overs automatisk selges til din strømleverandør og dette trekkes fra på neste strømregning. Dette kan avtales med din strømleverandør.</string>
+    <string name="solarpanel_in_winter_title">Solceller om vinteren</string>
+    <string name="solarpanel_in_winter_body">Solceller vil ikke nødvendigvis fungere like godt om vinteren som om sommeren.</string>
+    <string name="environment_solar_title">Solceller og miljø</string>
+    <string name="environment_solar_body">Solceller er en ren energikilde som ikke produserer noen utslipp.</string>
+    <string name="solkonto_title">Solkonto</string>
+    <string name="solkonto_body">Opprett solkonto hos din strømleverandør.</string>
+    <!--    For CalculationInfoScreen.kt -->
     <string name="how_we_calculate_title">Om utregningen</string>
     <string name="how_we_calculate_solarpower_info_title">Hvordan regner vi ut strømproduksjonen og pengene du sparer?</string>
     <string name="calculate_intro"><![CDATA[For å beregne hvor mye strøm solcellepanelet ditt kan produsere og hvor mye du potensielt sparer, henter vi inn værforholdene og solinnstrålingen på adressen din.<br/>Slik brukes de for å gi et reaslistisk estimat:]]></string>
@@ -79,10 +103,38 @@
     <string name="money_saved_info_title">5. Penger spart</string>
     <string name="money_saved_info_body"><![CDATA[Basert på gjennomsnittlig strømpris kan du beregne hvor mye du sparer i året.<br/><i>For eksempel: 1 kWh produsert og brukt selv = én kWh du slipper å kjøpe</i>]]></string><!--    For UserInputForCalculation.kt --><!--    For CalculationInfoScreen.kt -->
 <!--    For AboutUsScreen.kt -->
-
-
-
-
-
+    <string name="about_us_text">Vi er en gruppe studenter ved Institutt for informatikk ved Universitetet i Oslo. Denne appen er laget i forbindelse med kurset IN2000 - Software Engineering. Denne appen lar brukeren regne ut hvor mye energi og penger man sparer ved å installere solcellepaneler på hjem eller fritidsbolig. Appen er laget i samråd med erfarne brukere av solcellepaneler.</string>
+<!--    For OnboardingScreen.kt -->
+    <string name="onboarding_choose_address">Velg adresse</string>
+    <string name="onboarding_choose_address_text">Velg adressen du ønsker å installere solcellepanel på</string>
+    <string name="onboarding_put_in_information" tools:ignore="Typos">Tast inn informasjon</string>
+    <string name="onboarding_information_we_need">For å beregne hvor mye strøm du produserer og penger du kan spare trenger vi areal, vinkel og himmelretning</string>
+    <string name="onboarding_you_save_this_much">Så mye sparer du</string>
+    <string name="onboarding_then_we_calculate">Dermed beregner vi hvor mye strøm du kan produsere og hvor mye penger du kan spare ved å installere solcellepanel</string>
+    <string name="skip_onboarding">Hopp over</string>
+    <string name="done">Ferdig</string>
+    <string name="next">Neste</string>
+<!--    For ShowSavedMoney.kt -->
+    <string name="expected_annual_production">Forventet årlig produksjon</string>
+    <string name="expected_annual_savings">Forventet årlig sparing</string>
+<!--    For CheckInternet.kt -->
+    <string name="no_internet_connection">No Internet Connection</string>
+<!--    For FavoritesScreen.kt -->
+    <string name="delete_favorite">Slett favoritt</string>
+    <string name="delete_favorite_message">Er du sikker på at du vil slette denne favoritten?</string>
+    <string name="favorite_deleted">Favoritt slettet.</string>
+    <string name="no_favorites_message">Du har ingen lagrede favoritter.</string>
+    <string name="used_for">Kan brukes til</string>
+    <string name="expected_annual_power">Forventet årlig strøm</string>
+<!--    For EditRoofsScreen.kt -->
+    <string name="rename_success">Byttet navn på favoritt.</string>
+    <string name="rename_error">Favoritt må ha et navn.</string>
+    <string name="edit_roofs">Rediger Tak</string>
+    <string name="no_roofs">Denne favoritten har ingen lagrede tak.</string>
+    <string name="delete_roof_dialog_text">Er du sikker på at du vil slette denne takoverflaten?</string>
+    <string name="roof_deleted">Takoverflate slettet.</string>
 
 </resources>
+
+
+<!--stringResource(R.string.s) -->

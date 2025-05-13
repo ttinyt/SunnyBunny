@@ -20,9 +20,11 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.CustomMediumTopAppBar
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.DarkModeItem
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.SettingsItem
@@ -43,7 +45,7 @@ fun MenuScreen (modifier: Modifier, navController: NavController) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             //Top bar - "Innstillinger"
-            CustomMediumTopAppBar("Informasjon", navController, "", false)
+            CustomMediumTopAppBar(stringResource(R.string.information), navController, "", false)
 
             Spacer(modifier = Modifier.height(12.dp))
 
@@ -55,7 +57,7 @@ fun MenuScreen (modifier: Modifier, navController: NavController) {
             ) {
 
                 item { SettingsItem(
-                    Icons.Outlined.Info, "Strømstøtte",
+                    Icons.Outlined.Info, stringResource(R.string.about_electricy_subsidy),
                     onClick = { navController.navigate("ElectricitySubsidyScreen")}
                     )
                 }
@@ -63,7 +65,7 @@ fun MenuScreen (modifier: Modifier, navController: NavController) {
                 item { MenuDivider() }
 
                 item { SettingsItem(
-                    Icons.Outlined.SolarPower, "Solceller",
+                    Icons.Outlined.SolarPower, stringResource(R.string.solarpanels),
                     onClick = { navController.navigate("SolarPanelInfoScreen")}
                     )
                 }
@@ -71,7 +73,7 @@ fun MenuScreen (modifier: Modifier, navController: NavController) {
                 item { MenuDivider() }
 
                 item { SettingsItem(
-                    Icons.Outlined.Calculate, "Utregningen",
+                    Icons.Outlined.Calculate, stringResource(R.string.the_calculation),
                     onClick = {navController.navigate("CalculationInfoScreen")}
                     )
                 }
@@ -79,14 +81,14 @@ fun MenuScreen (modifier: Modifier, navController: NavController) {
                 item { MenuDivider() }
 
                 item { SettingsItem(
-                    Icons.Outlined.Info, "Om oss",
+                    Icons.Outlined.Info, stringResource(R.string.about_us),
                     onClick = { navController.navigate("AboutUsScreen")}
                     )
                 }
                 item { MenuDivider() }
 
                 item { SettingsItem(
-                    Icons.Outlined.FormatListNumbered, "Onboarding",
+                    Icons.Outlined.FormatListNumbered, stringResource(R.string.onboarding),
                     onClick = {navController.navigate("OnBoardingScreen")}
                     )
                 }
