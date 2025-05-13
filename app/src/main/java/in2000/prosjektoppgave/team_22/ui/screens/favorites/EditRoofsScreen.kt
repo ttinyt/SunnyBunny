@@ -60,6 +60,7 @@ import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.generic_components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.generic_components.DeleteDialog
+import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.EditableTextField
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.RoofInfo
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 
@@ -116,65 +117,24 @@ fun EditRoofsScreen(
         }
 
         item  {
-            Row (
-                modifier = Modifier.fillMaxWidth(0.7F)
-                    .clickable(
-                    indication = null,
-                    interactionSource = remember { MutableInteractionSource() }
-                ) {
-                    focusManager.clearFocus()
-                    savedFavoriteName = chosenFavorite.value.savedName
-                },
-                horizontalArrangement = Arrangement.Center,
+            EditableTextField(
+                value = savedFavoriteName,
 
-            ){
-                BasicTextField(
-                    value = savedFavoriteName,
-                    onValueChange = { savedFavoriteName = it },
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = {
-
-                        if (savedFavoriteName.isNotEmpty()) {
-                            dialogText.value = "Byttet navn på favoritt."
-                            openConfirmationDialog.value = true
-                            chosenFavorite.value.savedName = savedFavoriteName
-                            viewModel.editFavorite(chosenFavorite.value)
-                        } else {
-                            dialogText.value = "Favoritt må ha et navn."
-                            openConfirmationDialog.value = true
-                            savedFavoriteName = chosenFavorite.value.savedName
-                        }
-                        focusManager.clearFocus()
-                        keyboardController?.hide()}
-                    ),
-                    textStyle = TextStyle(
-                        lineHeight = 22.sp,
-                        textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.tertiary,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 28.sp
-                    ),
-                    singleLine = true,
-                    modifier = Modifier
-                        .padding(8.dp)
-                        .fillMaxWidth(0.9f)
-                        .focusRequester(focusRequester),
-
-                    )
-
-                IconButton(
-                    onClick = {
-                        focusRequester.requestFocus()
-                        keyboardController?.show()
+                onDone = { name ->
+                    if (name.isNotEmpty()) {
+                        savedFavoriteName = name
+                        dialogText.value = "Byttet navn på favoritt."
+                        openConfirmationDialog.value = true
+                        chosenFavorite.value.savedName = savedFavoriteName
+                        viewModel.editFavorite(chosenFavorite.value)
+                    } else {
+                        dialogText.value = "Favoritt må ha et navn."
+                        openConfirmationDialog.value = true
+                        savedFavoriteName = chosenFavorite.value.savedName
                     }
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Edit,
-                        contentDescription = "Edit Icon",
-                        tint = MaterialTheme.colorScheme.onBackground
-                    )
-                }
-            }
+                },
+            focusManager = focusManager
+        )
         }
         item {
             Spacer(Modifier.padding(16.dp))
