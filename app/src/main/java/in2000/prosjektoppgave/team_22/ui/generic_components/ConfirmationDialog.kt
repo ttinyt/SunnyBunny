@@ -35,6 +35,7 @@ fun ConfirmationDialog(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(16.dp)),
+            shape = RoundedCornerShape(16.dp),
             tonalElevation = AlertDialogDefaults.TonalElevation
         ) {
             Card(
