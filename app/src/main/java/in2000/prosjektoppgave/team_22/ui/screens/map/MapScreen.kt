@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.android.gms.maps.model.CameraPosition
@@ -407,13 +408,15 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
                         )
                         favoritesViewModel.addFavorite(saveFavorite)
                         favoritesViewModel.resetPanelList()
-                        confirmationDialogText = "Favoritt lagret."
+                        confirmationDialogText = stringResource(R.string.favorite_is_saved)
                         showConfirmationDialog = true
                         hideAllOnScreenComponents()
+                        navigateToFavorites()
                     }
                 )
             }
         }
+
 
         if (showConfirmationDialog) {
             ConfirmationDialog(
@@ -426,7 +429,9 @@ fun MapScreen(modifier: Modifier, favoritesViewModel: FavoritesViewModel, naviga
         if (navigateBackToFavoritesDialog) {
             GenericAlertDialog(
                 titleText = confirmationDialogText,
-                onDismissRequest = { navigateToFavorites()})
+                onDismissRequest = { navigateToFavorites()},
+                buttonText = stringResource(R.string.ok_upper_case)
+            )
         }
 
         if (navFromFavorites.value) {
