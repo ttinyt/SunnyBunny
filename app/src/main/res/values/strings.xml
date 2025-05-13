@@ -51,7 +51,15 @@
     <string name="dark_mode">Dark mode</string>
 <!--    For ElectricitySubsidyScreen.kt -->
     <string name="read_more_at_Enova">"Les mer på Enova"</string>
-<!--    For SolarPanelInfoScreen.kt -->
+    <string name="support_question_title">Kan jeg få støtte?</string>
+    <string name="support_question_body">Enovatilskuddet gir støtte til private husholdninger som gjennomfører klimatiltak. Dette gjelder både hjemmet ditt og fritidsboligen din. Målet med ordningen er å gi privatpersoner et intivativ til å gjennomføre smarte klimatiltak.
+        <br/>Du kan få penger tilbake for installasjon av solcelleanlegg, vindmøller eller vannkraftverk i Norge, innen 12 måneder. Arbeidet må utføres av et registrert firma, med riktig dokumentasjon. Støtte er også tilgjengelig for el-produksjon ved nybygging som tilvalg.</string>
+    <string name="support_amount_title">Hva får jeg i støtte?</string>
+    <string name="support_amount_body">Du kan få inntil 32.500 kroner i støtte når du begynner å produsere din egen elektrisitet. Selve installasjonen av anlegget gir deg 7.500 kroner i støtte. Resten av støtten avhenger av hvor stor kapasitet anlegget har. Du får 1250 kroner per kWp installert effekt, opptil 20 kW.</string>
+    <string name="support_how_title">Hvordan får jeg støtte?</string>
+    <string name="support_how_body">Når solcelle-anlegget er installert og betalt, registrerer du kostnadene hos Enova. Legg ved alle relevante fakturaer som dokumentasjon. Dette må gjøres innen 12 måneder etter anlegget er innkjøpt og montert.</string>
+
+    <!--    For SolarPanelInfoScreen.kt -->
     <string name="terms_of_use">Bruksvilkår</string>
 
 
