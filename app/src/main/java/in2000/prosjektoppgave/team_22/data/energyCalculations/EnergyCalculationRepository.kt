@@ -22,7 +22,7 @@ class EnergyCalculationRepository(
         angle: Double,
         d2g: Int, // diffuse to global irr
         peakPowerWp: Double,  // Installed effect in Wp
-        systemEfficiency: Double, // System efficiency (80-90% typicallyk)
+        systemEfficiency: Double, // System efficiency (80-90% typically)
         areal: Double,
         azimuth: Double
     ): Double = coroutineScope {
