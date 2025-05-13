@@ -41,8 +41,16 @@
     <string name="favorite_is_saved">Favoritt lagret</string>
     <string name="panel_added">Tak lagt til</string>
 <!--    For MenuScreen.kt -->
-
-
+    <string name="information">Informasjon</string>
+    <string name="solarpanels">Solceller</string>
+    <string name="the_calculation">Utregningen</string>
+    <string name="about">Om oss</string>
+    <string name="onboarding">Onboarding</string>
+    <string name="dark_mode">Dark mode</string>
+<!--    For ElectricitySubsidyScreen.kt -->
+    <string name="read_more_at_Enova">"Les mer på Enova"</string>
+<!--    For SolarPanelInfoScreen.kt -->
+    <string name="terms_of_use">Bruksvilkår</string>
 <!--    For CalculationInfoScreen.kt -->
     <string name="how_we_calculate_title">Om utregningen</string>
     <string name="how_we_calculate_solarpower_info_title">Hvordan regner vi ut strømproduksjonen og pengene du sparer?</string>
@@ -69,6 +77,7 @@
 
     <string name="money_saved_info_title">5. Penger spart</string>
     <string name="money_saved_info_body"><![CDATA[Basert på gjennomsnittlig strømpris kan du beregne hvor mye du sparer i året.<br/><i>For eksempel: 1 kWh produsert og brukt selv = én kWh du slipper å kjøpe</i>]]></string><!--    For UserInputForCalculation.kt --><!--    For CalculationInfoScreen.kt -->
+<!--    For AboutUsScreen.kt -->
 
 
 
