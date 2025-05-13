@@ -11,8 +11,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.screens.menu.components.CustomMediumTopAppBar
 
 @Composable
@@ -26,7 +28,7 @@ fun AboutUsScreen(modifier: Modifier, navController: NavController) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         //The headline
-        CustomMediumTopAppBar("Om oss", navController, "MenuScreen", true)
+        CustomMediumTopAppBar(stringResource(R.string.about_us), navController, "MenuScreen", true)
 
         //The Info itself
         Column(
@@ -39,11 +41,7 @@ fun AboutUsScreen(modifier: Modifier, navController: NavController) {
                 .padding(20.dp)
         ) {
             Text(
-                text = "Vi er en gruppe studenter ved Institutt for informatikk ved Universitetet i Oslo. " +
-                        "Denne appen er laget i forbindelse med kurset IN2000 - Software Engineering. Denne appen" +
-                        " lar brukeren regne ut hvor mye energi og penger man sparer ved å " +
-                        "installere solcellepaneler på hjem eller fritidsbolig. Appen " +
-                        "er laget i samråd med erfarne brukere av solcellepaneler. ",
+                text = stringResource(R.string.about_us_text),
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.padding(16.dp)
             )
