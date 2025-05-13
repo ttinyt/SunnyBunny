@@ -21,8 +21,8 @@ class EnergyCalculationRepository(
         selectrad: Int, // radiation for selected inclination angle
         angle: Double,
         d2g: Int, // diffuse to global irr
-        peakPowerWp: Double,  // Installert effekt i Wp
-        systemEfficiency: Double, // Systemeffektivitet (80-90% typisk)
+        peakPowerWp: Double,  // Installed effect in Wp
+        systemEfficiency: Double, // System efficiency (80-90% typically)
         areal: Double,
         azimuth: Double
     ): Double = coroutineScope {

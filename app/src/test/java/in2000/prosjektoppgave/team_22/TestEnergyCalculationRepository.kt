@@ -15,13 +15,6 @@ class TestEnergyCalculationRepository {
         MonthlyIrradiationRepository(),
         ClimateRepository()
     )
-    companion object {
-        @BeforeClass
-        @JvmStatic
-        fun setup() {
-            ApiInitializer // Initialize once before all tests
-        }
-    }
 
     companion object {
         @BeforeClass
@@ -94,8 +87,8 @@ class TestEnergyCalculationRepository {
             selectrad = 1,
             angle = 80.0, //=slope
             d2g = 1,
-            peakPowerWp = 400.0,  // Installert effekt i Wp
-            systemEfficiency = 1.0, // Systemeffektivitet (80-90% typisk)
+            peakPowerWp = 400.0,  // Installed effect i Wp
+            systemEfficiency = 1.0, // System efficiency (80-90% typically)
             areal = 42.5,
             azimuth = 0.0
         )
