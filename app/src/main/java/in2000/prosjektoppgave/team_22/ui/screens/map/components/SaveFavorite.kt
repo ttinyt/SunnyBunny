@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -60,6 +61,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.generic_components.DeleteDialog
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 
@@ -104,9 +106,9 @@ fun SaveFavorite(
                 showCloseConfirmationDialog = false
                 onCloseComponentClick()
             },
-            dialogTitle = "Er du sikker på at du vil lukke uten å lagre?",
-            dialogText = "Resultatene dine vil gå tapt.",
-            confirmButtonText = "Lukk uten å lagre",
+            dialogTitle = stringResource(R.string.dialog_title_close_without_saving),
+            dialogText = stringResource(R.string.dialog_confirm_close_lose_results),
+            confirmButtonText = stringResource(R.string.dialog_confirm_close_without_saving),
             containerColor = dialogColor
         )
     }
@@ -227,7 +229,7 @@ fun SaveFavorite(
             }
 
             Text(
-                text = "Type bolig",
+                text = stringResource(R.string.residency_type),
                 style = TextStyle(
                     fontSize = fontsize,
                     lineHeight = 20.sp,
@@ -245,7 +247,7 @@ fun SaveFavorite(
                     RadioButtonRow(
                         icon = Icons.Outlined.House,
                         contentDescription = "House",
-                        label = "Bolig",
+                        label = stringResource(R.string.house),
                         isSelected = isResidency,
                         onClick = { isResidency = true }
                     )
@@ -253,7 +255,7 @@ fun SaveFavorite(
                     RadioButtonRow(
                         icon = Icons.Outlined.Forest,
                         contentDescription = "Trees",
-                        label = "Fritidsbolig",
+                        label = stringResource(R.string.secondary_home),
                         isSelected = !isResidency,
                         onClick = { isResidency = false }
                     )
@@ -278,7 +280,7 @@ fun SaveFavorite(
                             horizontalArrangement = Arrangement.Center
                         ) {
                             Text(
-                                text = "Lagre favoritt  ",
+                                text = stringResource(R.string.save_favorite),
                                 style = TextStyle(
                                     fontSize = 16.sp,
                                     lineHeight = 24.sp,
