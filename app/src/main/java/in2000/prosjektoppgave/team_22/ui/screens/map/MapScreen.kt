@@ -55,6 +55,7 @@ import in2000.prosjektoppgave.team_22.ui.screens.map.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.UseAddress
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.UserInputForCalculation
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.checkInternet
+import in2000.prosjektoppgave.team_22.ui.screens.map.components.keyboardVisibility
 import in2000.prosjektoppgave.team_22.utils.ManifestUtils.getApiKeyFromManifest
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
@@ -457,24 +458,4 @@ fun MapScreen(
 
         }
     }
-}
-
-@Composable
-fun keyboardVisibility(): State<Boolean> {
-    val keyboardVisibilityState = rememberSaveable { mutableStateOf(false) }
-    val view = LocalView.current
-    DisposableEffect(view) {
-        val onGlobalListener = ViewTreeObserver.OnGlobalLayoutListener {
-            val rect = Rect()
-            view.getWindowVisibleDisplayFrame(rect)
-            val screenHeight = view.rootView.height
-            val keypadHeight = screenHeight - rect.bottom
-            keyboardVisibilityState.value = keypadHeight > screenHeight * 0.15
-        }
-        view.viewTreeObserver.addOnGlobalLayoutListener(onGlobalListener)
-        onDispose {
-            view.viewTreeObserver.removeOnGlobalLayoutListener(onGlobalListener)
-        }
-    }
-    return keyboardVisibilityState
 }
