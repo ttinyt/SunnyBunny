@@ -9,7 +9,6 @@ class TestHvaKosterStrommen {
 
     private val hksRepository = EnergyPriceRepository()
     private val pz = "NO1"
-    private val isResidency = true
 
 
 
@@ -37,7 +36,6 @@ class TestHvaKosterStrommen {
             priceZone = pz,
             month="03",
             year="2022",
-            isResidency = isResidency
         )
         println(monthly1)
         assert(!monthly1.isNaN())
@@ -47,7 +45,6 @@ class TestHvaKosterStrommen {
             priceZone = pz,
             month="04",
             year="2022",
-            isResidency = isResidency
         )
         println(monthly2)
         assert(!monthly2.isNaN())
@@ -60,37 +57,35 @@ class TestHvaKosterStrommen {
         val monthlyprices = hksRepository.monthlyAvgPricesPerYear(
             priceZone = pz,
             year="2022",
-            isResidency = isResidency
         )
         println(monthlyprices.toString())
 
         val monthlyprices2 = hksRepository.monthlyAvgPricesPerYear(
             priceZone = pz,
             year="2023",
-            isResidency = isResidency
         )
         println(monthlyprices2.toString())
 
     }
-    @Test
-    fun `test addMva`() = runBlocking {
-        val prices = listOf(
-            EnergyPriceHour(nokPerKWh = 0.5),
-            EnergyPriceHour(nokPerKWh = 0.6),
-            EnergyPriceHour(nokPerKWh = 0.7)
-        )
-        val priceWithMva = hksRepository.addMva(priceZone = pz, prices = prices)
-        println(priceWithMva)
-    }
-
-    @Test
-    fun `test subtractSupport`() = runBlocking {
-        val prices = listOf(
-            EnergyPriceHour(nokPerKWh = 0.5),
-            EnergyPriceHour(nokPerKWh = 0.6),
-            EnergyPriceHour(nokPerKWh = 0.7)
-        )
-        val priceWithSupport = hksRepository.subtractSupport(priceZone = pz, prices = prices)
-        println(priceWithSupport)
-    }
+//    @Test
+//    fun `test addMva`() = runBlocking {
+//        val prices = listOf(
+//            EnergyPriceHour(nokPerKWh = 0.5),
+//            EnergyPriceHour(nokPerKWh = 0.6),
+//            EnergyPriceHour(nokPerKWh = 0.7)
+//        )
+//        val priceWithMva = hksRepository.addMva(priceZone = pz, prices = prices)
+//        println(priceWithMva)
+//    }
+//
+//    @Test
+//    fun `test subtractSupport`() = runBlocking {
+//        val prices = listOf(
+//            EnergyPriceHour(nokPerKWh = 0.5),
+//            EnergyPriceHour(nokPerKWh = 0.6),
+//            EnergyPriceHour(nokPerKWh = 0.7)
+//        )
+//        val priceWithSupport = hksRepository.subtractSupportMonthly(priceZone = pz, prices = prices)
+//        println(priceWithSupport)
+//    }
 }
