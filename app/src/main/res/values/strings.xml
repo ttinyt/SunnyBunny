@@ -43,9 +43,10 @@
     <string name="panel_added">Tak lagt til</string>
 <!--    For MenuScreen.kt -->
     <string name="information">Informasjon</string>
+    <string name="about_electricy_subsidy">Om strømstøtte</string>
     <string name="solarpanels">Solceller</string>
     <string name="the_calculation">Utregningen</string>
-    <string name="about">Om oss</string>
+    <string name="about_us">Om oss</string>
     <string name="onboarding">Onboarding</string>
     <string name="dark_mode">Dark mode</string>
 <!--    For ElectricitySubsidyScreen.kt -->
