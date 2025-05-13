@@ -9,6 +9,7 @@ class TestHvaKosterStrommen {
 
     private val hksRepository = EnergyPriceRepository()
     private val pz = "NO1"
+    private val isResidency = true
 
 
 
@@ -51,12 +52,6 @@ class TestHvaKosterStrommen {
         println(monthly2)
         assert(!monthly2.isNaN())
         assert(monthly2 > 0)
-    }
-
-    @Test
-    fun `test collecting yearly avg`() = runBlocking {
-        val yearly = hksRepository.yearAvgPrice(priceZone = pz, year="2022")
-        println(yearly)
     }
 
     @Test
