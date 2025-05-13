@@ -23,9 +23,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 
 @Composable
@@ -79,7 +81,7 @@ fun RoofInfo(
             SquareButton(
                 icon = Icons.Outlined.Edit,
                 backgroundColor = MaterialTheme.colorScheme.secondary,
-                description = "Rediger Tak",
+                description = stringResource(R.string.edit_roof),
                 onClick = {
                     isEditable = true
 
@@ -90,32 +92,32 @@ fun RoofInfo(
             SquareButton(
                 icon = Icons.Outlined.Delete,
                 backgroundColor = MaterialTheme.colorScheme.error,
-                description = "Slett Tak",
+                description = stringResource(R.string.delete_roof),
                 onClick = { onDelete() })
             }
         }
         Spacer(Modifier.padding(8.dp))
 
-        Text("${panel.yearlyPower.toInt()} kWh",
+        Text(stringResource(R.string.kwh_per_year, panel.yearlyPower.toInt()),
             modifier = Modifier
                 .padding(start = 12.dp),
             fontSize = 16.sp
         )
         Spacer(Modifier.padding(2.dp))
 
-        Text("Areal: ${panel.area.toInt()} m²",
+        Text(stringResource(R.string.area_m2, panel.area.toInt()),
             modifier = Modifier
                 .padding(start = 12.dp),
             fontSize = 16.sp
         )
         Spacer(Modifier.padding(2.dp))
-        Text( "Vinkel: ${panel.angle.toInt()}°",
+        Text(stringResource(R.string.angle_deg, panel.angle.toInt()),
             modifier = Modifier
                 .padding(start = 12.dp),
             fontSize = 16.sp
         )
         Spacer(Modifier.padding(2.dp))
-        Text("Retning: ${panel.direction.toInt()}°",
+        Text(stringResource(R.string.direction_deg, panel.direction.toInt()),
             modifier = Modifier
                 .padding(start = 12.dp),
             fontSize = 16.sp
