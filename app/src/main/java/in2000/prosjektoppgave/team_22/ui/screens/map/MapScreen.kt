@@ -199,7 +199,7 @@ fun MapScreen(
                 modifier = Modifier.fillMaxSize(),
                 cameraPositionState = cameraPositionState,
                 onMapLoaded = {
-                    if (lastMapLocation != "") {
+                    if (lastMapLocation != "" && lastMapLocation != "N/A") {
                         val split = lastMapLocation.split("|")
                         mapViewModel.updateSelectedLocation(latLng = LatLng(split[0].toDouble(), split[1].toDouble()))
                     }
