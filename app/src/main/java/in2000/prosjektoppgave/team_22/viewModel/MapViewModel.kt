@@ -191,13 +191,11 @@ class MapViewModel @Inject constructor(
     private val _monthlyPowerPrices = MutableStateFlow(MonthlyAvgPerYear())
     private val monthlyPowerPrices = _monthlyPowerPrices.asStateFlow()
 
-    // Get average energy price for given parameters
-    fun getYearlyAvgPrice(
+    fun getMonthlyAvgPrices(
         priceZone: String,
         year: String,
-        onResult: (Double) -> Unit
+        onResult: (MonthlyAvgPerYear) -> Unit
     ) {
-        Log.d("PowerZone", "PowerZone is $priceZone")
         viewModelScope.launch(Dispatchers.IO) {
             if (!initialized.value) {
                 initializeIfNeeded()
@@ -207,7 +205,19 @@ class MapViewModel @Inject constructor(
                 priceZone = priceZone,
                 year = year
             )
-            val result = masterRepository.getYearlyAvgPrice(priceZone, _monthlyPowerPrices.value)
+            onResult(_monthlyPowerPrices.value)
+        }
+
+    }
+    // Get average energy price for given parameters
+    fun getYearlyAvgPrice(
+        priceZone: String,
+        monthlyValues: MonthlyAvgPerYear,
+        onResult: (Double) -> Unit
+    ) {
+        Log.d("PowerZone", "PowerZone is $priceZone")
+        viewModelScope.launch(Dispatchers.IO) {
+            val result = masterRepository.getYearlyAvgPrice(priceZone, monthlyValues)
             onResult(result)
         }
     }
