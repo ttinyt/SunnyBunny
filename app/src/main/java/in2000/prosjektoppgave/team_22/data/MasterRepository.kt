@@ -4,6 +4,7 @@ import in2000.prosjektoppgave.team_22.data.energyCalculations.EnergyCalculationR
 import in2000.prosjektoppgave.team_22.data.frost.ApiInitializer
 import in2000.prosjektoppgave.team_22.data.frost.ClimateRepository
 import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.EnergyPriceRepository
+import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.MonthlyAvgPerYear
 import in2000.prosjektoppgave.team_22.data.photovoltaic.MonthlyIrradiationRepository
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import timber.log.Timber
@@ -69,7 +70,7 @@ class MasterRepository {
         return energyCalculationRoof
     }
 
-
+/*
     suspend fun getAvgEnergyPrice(
         priceZone: String,
         year: String
@@ -79,4 +80,28 @@ class MasterRepository {
             year
         )
     }
+
+ */
+
+    suspend fun getAvgEnergyPrices(
+        priceZone: String,
+        year: String
+    ): MonthlyAvgPerYear {
+        return energyPriceRepository.monthlyAvgPricesPerYear(
+            priceZone,
+            year
+        )
+    }
+
+    suspend fun getYearlyAvgPrice(
+        priceZone: String,
+        prices: MonthlyAvgPerYear
+    ): Double {
+        return energyPriceRepository.yearAvgPrice(priceZone, prices)
+    }
+
+    /*suspend fun subtractSupport(
+        priceZone: String,
+
+    )*/
 }
