@@ -282,7 +282,7 @@ fun SaveFavorite(
                             Text(
                                 text = stringResource(R.string.save_favorite),
                                 style = TextStyle(
-                                    fontSize = 16.sp,
+                                    fontSize = smallerFontsize,
                                     lineHeight = 24.sp,
                                     fontWeight = FontWeight(500),
                                     color = MaterialTheme.colorScheme.onBackground,
