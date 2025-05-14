@@ -344,7 +344,7 @@ fun MapScreen(
                     },
                     updateBooleanValues = {
                         hideAllOnScreenComponents()
-                        showSavedMoneyComponent = true
+                        showSaveFavouriteComponent = true
                     },
                     onCalculateClicked = {
                         energyCalculationViewModel.resetCalculateValues()
@@ -356,7 +356,7 @@ fun MapScreen(
 
                         if (yearlySavings >= 0 && yearlyProduction >= 0) {
                             hideAllOnScreenComponents()
-                            showSavedMoneyComponent = true
+                            showSaveFavouriteComponent = true
                             keyboardController?.hide()
                         }
                     },
@@ -410,31 +410,6 @@ fun MapScreen(
                 )
             }
         }
-
-        // Show calculation results.
-        if (showSavedMoneyComponent) {
-            if (yearlySavings < 0) {
-                Animation()
-            } else {
-                selectedLocation?.let {
-                    ShowSavedMoney(
-                        address = it.address,
-                        estimatedPowerProduction = yearlyProduction.toInt(), //estimatedPowerProduction,
-                        estimatedSavedMoney = yearlySavings.toInt(), //estimatedSavedMoney,
-                        onBackClick = {
-                            hideAllOnScreenComponents()
-                            showUserInputForCalculationComponent = true
-                        },
-                        onCloseComponentClick = { hideAllOnScreenComponents() },
-                        onSaveFavoriteClicked = {
-                            hideAllOnScreenComponents()
-                            showSaveFavouriteComponent = true
-                        },
-                    )
-                }
-            }
-        }
-
         // Show save favorite dialog.
         if (showSaveFavouriteComponent) {
             selectedLocation?.let {
@@ -442,7 +417,7 @@ fun MapScreen(
                     address = it.address,
                     onBackClick = {
                         hideAllOnScreenComponents()
-                        showSavedMoneyComponent = true
+                        showUserInputForCalculationComponent = true
                     },
                     onCloseComponentClick = {
                         hideAllOnScreenComponents()
@@ -476,12 +451,41 @@ fun MapScreen(
 
                         confirmationDialogText = confirmationFavoriteSaved
                         buttonText = confirmationSavedFavoriteButtonText
-                        navigateToFavoritesDialog = true
+
+                        //navigateToFavoritesDialog = true
                         hideAllOnScreenComponents()
+                        showSavedMoneyComponent = true
                     }
                 )
             }
         }
+
+        // Show calculation results.
+        if (showSavedMoneyComponent) {
+            if (yearlySavings < 0) {
+                Animation()
+            } else {
+                selectedLocation?.let {
+                    ShowSavedMoney(
+                        address = it.address,
+                        estimatedPowerProduction = yearlyProduction.toInt(), //estimatedPowerProduction,
+                        estimatedSavedMoney = yearlySavings.toInt(), //estimatedSavedMoney,
+                        onBackClick = {
+                            hideAllOnScreenComponents()
+                            showSaveFavouriteComponent = true
+                        },
+                        onCloseComponentClick = { hideAllOnScreenComponents() },
+                        onSaveFavoriteClicked = {
+                            hideAllOnScreenComponents()
+                            navigateToFavoritesDialog = true
+                        },
+                    )
+                }
+            }
+        }
+
+
+
 
 
         if (showConfirmationDialog) {
