@@ -27,6 +27,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
+import kotlin.math.*
 
 @HiltViewModel
 class MapViewModel @Inject constructor(
@@ -85,11 +86,7 @@ class MapViewModel @Inject constructor(
     // Check and handle location permission status
     fun checkLocationPermission() {
         viewModelScope.launch(Dispatchers.IO) {
-            if (hasLocationPermission()) {
-                fetchUserLocation()
-            } else {
-                _permissionRequest.value = true
-            }
+            _permissionRequest.value = !hasLocationPermission()
         }
     }
 
@@ -98,6 +95,21 @@ class MapViewModel @Inject constructor(
         elevation = getElevation(context, latitude, longitude)
         Log.d("Elevation Value:", "Elevation Value is $elevation")
         return elevation
+    }
+
+    // Haversine formula to calculate distance between two LatLng points in meters
+    fun distanceCalculator(start: LatLng, end: LatLng): Double {
+        val earthRadius = 6371000.0 // meters
+        val dLat = Math.toRadians(end.latitude - start.latitude)
+        val dLng = Math.toRadians(end.longitude - start.longitude)
+
+        val a = sin(dLat / 2).pow(2.0) +
+                cos(Math.toRadians(start.latitude)) *
+                cos(Math.toRadians(end.latitude)) *
+                sin(dLng / 2).pow(2.0)
+
+        val c = 2 * atan2(sqrt(a), sqrt(1 - a))
+        return earthRadius * c
     }
 
 
