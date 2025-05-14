@@ -57,25 +57,24 @@
     <string name="read_more_at_Enova">"Les mer på Enova"</string>
     <string name="support_question_title">Kan jeg få støtte?</string>
     <string name="support_question_body">Enovatilskuddet gir støtte til private husholdninger som gjennomfører klimatiltak. Dette gjelder både hjemmet ditt og fritidsboligen din. Målet med ordningen er å gi privatpersoner et intivativ til å gjennomføre smarte klimatiltak.
-        <br/>Du kan få penger tilbake for installasjon av solcelleanlegg, vindmøller eller vannkraftverk i Norge, innen 12 måneder. Arbeidet må utføres av et registrert firma, med riktig dokumentasjon. Støtte er også tilgjengelig for el-produksjon ved nybygging som tilvalg.</string>
+        <br/>\n\nDu kan få penger tilbake for installasjon av solcelleanlegg, vindmøller eller vannkraftverk i Norge, innen 12 måneder. Arbeidet må utføres av et registrert firma, med riktig dokumentasjon. Støtte er også tilgjengelig for el-produksjon ved nybygging som tilvalg.</string>
     <string name="support_amount_title">Hva får jeg i støtte?</string>
     <string name="support_amount_body">Du kan få inntil 32.500 kroner i støtte når du begynner å produsere din egen elektrisitet. Selve installasjonen av anlegget gir deg 7.500 kroner i støtte. Resten av støtten avhenger av hvor stor kapasitet anlegget har. Du får 1250 kroner per kWp installert effekt, opptil 20 kW.</string>
     <string name="support_how_title">Hvordan får jeg støtte?</string>
     <string name="support_how_body">Når solcelle-anlegget er installert og betalt, registrerer du kostnadene hos Enova. Legg ved alle relevante fakturaer som dokumentasjon. Dette må gjøres innen 12 måneder etter anlegget er innkjøpt og montert.</string>
     <!--    For SolarPanelInfoScreen.kt -->
-    <string name="solar_panel_info_title">Om solceller</string>
+    <string name="solar_panel_info_title">Solceller</string>
     <string name="cost_title">Hva koster det?</string>
     <string name="cost_body">Solcellerpaneler koster typisk mellom 2000 og 4000 kroner per kvadratmeter. I tillegg kommer installasjon. For nøyaktige pristilbud lønner det seg å kontakte flere ulike tilbydere.</string>
     <string name="is_it_worth_it_title">Lønner det seg?</string>
-    <string name="is_it_worth_it_body">Det er vanskelig å si om et solcelleanlegg til lønne seg eller ikke. Typisk ser man at man kan tjene inn det man har brukt på anlegget i løpet av 15–20 år.</string>
+    <string name="is_it_worth_it_body">Det er vanskelig å si om et solcelleanlegg vil lønne seg eller ikke. Ingen kan spå fremtidens strømpriser. Typisk ser man at man kan tjene inn det man har brukt på anlegget i løpet av 15–20 år.</string>
     <string name="can_i_sell_power_title">Kan jeg selge strøm?</string>
-    <string name="can_i_sell_power_body">Ja, du kan selge overskuddsstrøm. Typisk vil strømmen som er til overs automatisk selges til din strømleverandør og dette trekkes fra på neste strømregning. Dette kan avtales med din strømleverandør.</string>
+    <string name="can_i_sell_power_body">Ja, du kan selge overskuddsstrøm. Typisk vil strømmen som er til overs automatisk selges til din strømleverandør og dette trekkes fra på neste strømregning. Dette kan avtales med din strømleverandør.\n\nNoen strømleverandører tilbyr også \"solkonto\". Dette lar deg lagre opptil en viss mengde overskuddstrøm som du kan velge om du vil selge, eller bruke, når du selv ønsker.</string>
     <string name="solarpanel_in_winter_title">Solceller om vinteren</string>
-    <string name="solarpanel_in_winter_body">Solceller vil ikke nødvendigvis fungere like godt om vinteren som om sommeren.</string>
+    <string name="solarpanel_in_winter_body">Solcellene vil som regel produsere vesentlig mindre strøm om vinteren. Fraværet av lys, og snø som legger seg på panelene, hindrer produksjon. Dersom snøen ikke sklir av panelene av seg selv, kan du forsøke å fjerne snø på egenhånd om det er forsvarlig.\n\nEr panelene fri for snø kan de faktisk yte bedre enn om sommeren. Solcellene yter best ved temperatur på -5 grader, og lys som reflekteres av snøen rundt kan øke produksjonen. Det største problemet med solceller på vinteren, er mangelen på lys.</string>
     <string name="environment_solar_title">Solceller og miljø</string>
-    <string name="environment_solar_body">Solceller er en ren energikilde som ikke produserer noen utslipp.</string>
-    <string name="solkonto_title">Solkonto</string>
-    <string name="solkonto_body">Opprett solkonto hos din strømleverandør.</string>
+    <string name="environment_solar_body" tools:ignore="TypographyDashes">Solceller er en ren energikilde som ikke produserer noen utslipp, og kan erstatte annen, ikke-fornybar energi. Det er imidlertid noe utslipp knyttet til produksjon av panelene. Forskning viser imidlertid at denne \"miljøkostnaden\" vil være betalt tilbake gjennom strømproduksjon i løpet av 1-3 år. Dersom solcellene har en levetid på 20-30 år vil miljøeffekten altså være veldig positiv.</string>
+
     <!--    For CalculationInfoScreen.kt -->
     <string name="how_we_calculate_title">Om utregningen</string>
     <string name="how_we_calculate_solarpower_info_title">Hvordan regner vi ut strømproduksjonen og pengene du sparer?</string>
@@ -101,7 +100,7 @@
     <string name="electricity_production_info_body"><![CDATA[Vi summerer den justerte strømproduksjonen for hver måned for å gi deg et estimat på årlig strømproduksjon i kilowattimer (kWh)]]>.</string>
 
     <string name="money_saved_info_title">5. Penger spart</string>
-    <string name="money_saved_info_body"><![CDATA[Basert på gjennomsnittlig strømpris kan du beregne hvor mye du sparer i året.<br/><i>For eksempel: 1 kWh produsert og brukt selv = én kWh du slipper å kjøpe</i>]]></string><!--    For UserInputForCalculation.kt --><!--    For CalculationInfoScreen.kt -->
+    <string name="money_saved_info_body"><![CDATA[Gjennomsnittlige strømprisen og om du har strømstøtte sjekker vi på adressen din. Basert på denne gjennomsnittlige strømprisen og strømmproduksjonen den måneden, kan vi beregne hvor mye du sparer i året.<br/><i>For eksempel: 1 kWh produsert og brukt selv = én kWh du slipper å kjøpe</i>]]></string>
 <!--    For AboutUsScreen.kt -->
     <string name="about_us_text">Vi er en gruppe studenter ved Institutt for informatikk ved Universitetet i Oslo. Denne appen er laget i forbindelse med kurset IN2000 - Software Engineering. Denne appen lar brukeren regne ut hvor mye energi og penger man sparer ved å installere solcellepaneler på hjem eller fritidsbolig. Appen er laget i samråd med erfarne brukere av solcellepaneler.</string>
 <!--    For OnboardingScreen.kt -->
