@@ -39,7 +39,7 @@ object LossCalculations {
     }
 
     // Calculates azimuth loss adjusted by tilt
-    fun calculateAzimuthLoss(azimuth: Double, tilt: Double): Double {
+    private fun calculateAzimuthLoss(azimuth: Double, tilt: Double): Double {
         val optimalAzimuth = 180.0 // South-facing (180°) is optimal
         val deviation = abs(azimuth - optimalAzimuth)  // Difference from South
 
