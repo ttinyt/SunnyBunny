@@ -44,20 +44,27 @@ class MasterRepository {
                 elevation = elevation,
                 panel
             )
+
     }
 
     private suspend fun getYearlyEnergyProduction(
+        monthlyEnergy: Map<Int, Double>
+    ): Double {
+        return monthlyEnergy.values.sum()
+    }
+
+
+    private suspend fun getMonthlyEnergyProduction(
         latitude: Double,
         longitude: Double,
         elevation: Double,
         panel: SavedPanel,
-        ): Double {
-
+        ): Map<Int, Double> {
         val monthlyPanelEnergy = energyCalculationRepository.monthlyEnergyOutput(
             latitude,
             longitude,
             elevation,
-            startyear = 2018,
+            startyear = 2008,
             endyear = 2023,
             panel.angle,
             peakPowerWp = 400.0,
@@ -65,11 +72,34 @@ class MasterRepository {
             panel.area,
             panel.direction
         )
+        panel.yearlyPower =  monthlyPanelEnergy.values.sum()
+        return monthlyPanelEnergy
+    }
 
-        val energyCalculationRoof = monthlyPanelEnergy.values.sum()
+    private suspend fun getYearlyMoneySaved(
+        panel: SavedPanel,
+        priceZone: String,
+        monthlyPanelEnergy: Map<Int, Double>,
+    ):  {
 
-        panel.yearlyPower = energyCalculationRoof
-        return energyCalculationRoof
+        // Multiply energy output by price for each month
+        return monthlyPanelEnergy.mapValues { (month, energy) ->
+            energy * when (month) {
+                1 -> monthlyAvgPrices.jan
+                2 -> monthlyAvgPrices.feb
+                3 -> monthlyAvgPrices.mar
+                4 -> monthlyAvgPrices.apr
+                5 -> monthlyAvgPrices.may
+                6 -> monthlyAvgPrices.jun
+                7 -> monthlyAvgPrices.jul
+                8 -> monthlyAvgPrices.aug
+                9 -> monthlyAvgPrices.sep
+                10 -> monthlyAvgPrices.oct
+                11 -> monthlyAvgPrices.nov
+                12 -> monthlyAvgPrices.dec
+                else -> 0.0
+            }
+        }
     }
 
 /*
@@ -82,7 +112,6 @@ class MasterRepository {
             year
         )
     }
-
  */
 
     suspend fun getAvgEnergyPrices(
@@ -95,22 +124,19 @@ class MasterRepository {
         )
     }
 
-    suspend fun adjustMoneyForMvaAndSupport(
+    suspend fun adjustMoneyForSupport(
         priceZone: String,
         price: Double,
         isResidency: Boolean,
-    ) {
-        val adjustedPrice = if (isResidency) {
+    ):Double {
+        return if (isResidency) {
             energyPriceRepository.subtractSupportYearly(
-                priceZone,
-                price)
-        } else {
-            energyPriceRepository.addMvaYearly(
                 priceZone,
                 price
             )
+        } else {
+            price
         }
-        adjustedPrice
     }
 
 //    suspend fun getYearlyAvgPrice(
@@ -138,7 +164,5 @@ class MasterRepository {
 //            isResidency
 //        )
 //    }
-
-
 
 }
