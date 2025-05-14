@@ -31,7 +31,7 @@ fun BottomBar(navController: NavHostController) {
     )
 
     // Remember the current selected index (optional: use navController.currentBackStackEntry)
-    var selectedItemIndex by remember { mutableIntStateOf(1) }
+    var selectedItemIndex by remember { mutableIntStateOf(3) } // Set to three
     var lastSelectedItemIndex by remember { mutableIntStateOf(-1)} // Last visited
 
     NavigationBar(
