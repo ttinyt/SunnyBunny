@@ -76,13 +76,13 @@ class FavoritesViewModel @Inject constructor (
         }
     }
 
-    fun removePanelFromFavorite(panel: SavedPanel) {
+    fun removePanelFromFavorite(panel: SavedPanel, onResult: (SavedFavorite) -> Unit) {
         val updatedPanels = _chosenFavorite.value.panels.toMutableList().apply {
             remove(panel)
         }
         _chosenFavorite.value = _chosenFavorite.value.copy(panels = updatedPanels)
-        //recalculateYearlyPower(_chosenFavorite.value)
         getAllAddresses()
+        onResult(_chosenFavorite.value)
     }
 
     //for new address

@@ -83,7 +83,7 @@ fun FavoritesScreen(
     }
 
     //Screen
-    if (allFavorites.value.isNotEmpty() && !waitingForRecalculation.value ) {
+    if (allFavorites.value.isNotEmpty() && !isLoadingValues.value ) { // !waitingForRecalculation.value
         LazyColumn(
             modifier = modifier
                 .fillMaxSize()

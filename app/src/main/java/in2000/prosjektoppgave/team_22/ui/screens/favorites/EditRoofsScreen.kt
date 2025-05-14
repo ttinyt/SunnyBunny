@@ -211,9 +211,11 @@ fun EditRoofsScreen(
             onDismissRequest = {openDeleteDialog.value = false},
             onConfirmation = {
 
-                viewModel.removePanelFromFavorite(chosenRoof.value)
-                calculationViewModel.updateCalculation(chosenFavorite.value) {
-
+                viewModel.setLoadingState(true)
+                viewModel.removePanelFromFavorite(chosenRoof.value) { updatedFavorite ->
+                    calculationViewModel.updateCalculation(updatedFavorite) { recalculatedFavorite ->
+                        viewModel.editFavorite(recalculatedFavorite)
+                    }
                 }
 
                 openDeleteDialog.value = false

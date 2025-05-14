@@ -122,6 +122,7 @@ class MasterRepository {
         )
     }
 
+    /*
     suspend fun adjustMoneyForSupport(
         priceZone: String,
         price: Double
@@ -130,5 +131,12 @@ class MasterRepository {
             priceZone,
             price
         )
+    } */
+
+    fun monthlySupport(
+        powerZone: String,
+        prices: MonthlyAvgPerYear
+    ) : MonthlyAvgPerYear {
+        return energyPriceRepository.subtractSupportMonthly(powerZone, prices)
     }
 }

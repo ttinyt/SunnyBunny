@@ -340,18 +340,10 @@ fun MapScreen(
                             //energyCalculationViewModel.setWaitingFlag(true)
                             favoritesViewModel.setLoadingState(true)
                             favoritesViewModel.setNavFlag(false)
-                            energyCalculationViewModel.updateCalculation(chosenFav) {
-                                favoritesViewModel.editFavorite(chosenFav)
+                            energyCalculationViewModel.updateCalculation(chosenFav) { recalculatedFavorite ->
+                                favoritesViewModel.editFavorite(recalculatedFavorite)
                             }
 
-
-                            /* mapViewModel.calculateYearlyEnergyProductionAllPanels(
-                                panels = savedPanelList,
-                                longitude = it.latLng.longitude,
-                                latitude = it.latLng.latitude
-                            ) {
-
-                            } */
                             navigateToFavoritesDialog = true
                         } else {
                             showConfirmationDialog = true
@@ -419,7 +411,9 @@ fun MapScreen(
                         hideAllOnScreenComponents()
                     },
                     onSaveFavouriteWithPropertyTypeClicked = { isResidency, favoriteName ->
-                        if (isResidency) energyCalculationViewModel.adju
+                        val price = if (isResidency) {
+                            energyCalculationViewModel.addMonthlySupport(prices = monthlyPowerPrices)
+                        } else monthlyPowerPrices
 
                         val saveFavorite = SavedFavorite(
                             savedName = favoriteName,
@@ -430,12 +424,19 @@ fun MapScreen(
                             powerGenerated = yearlyProduction, //estimatedPowerProduction.toDouble(),
                             moneySaved = yearlySavings, // estimatedSavedMoney.toDouble(),
                             panels = savedPanelList,
-                            monthlyAvgPrices = monthlyPowerPrices,
+                            monthlyAvgPrices = price,
                             yearlyAvgPowerPrice = avgYearlyPrice
                         )
                         Log.i("TESTINGHKS", saveFavorite.toString())
                         favoritesViewModel.addFavorite(saveFavorite)
                         favoritesViewModel.resetPanelList()
+
+                        //updates to add support to calculations
+                        favoritesViewModel.setLoadingState(true)
+                        energyCalculationViewModel.updateCalculation(chosenFav) { recalculatedFavorite ->
+                            favoritesViewModel.editFavorite(recalculatedFavorite)
+                        }
+
                         confirmationDialogText = confirmationFavoriteSaved
                         buttonText = confirmationSavedFavoriteButtonText
                         navigateToFavoritesDialog = true
