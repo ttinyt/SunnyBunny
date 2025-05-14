@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MapStyleOptions
@@ -61,19 +62,16 @@ import kotlinx.coroutines.launch
 @Composable
 fun MapScreen(
     modifier: Modifier,
-    mapViewModel: MapViewModel,
     favoritesViewModel: FavoritesViewModel,
-    sharedViewModel: MenuScreenViewModel,
     navigateToFavorites: () -> Unit,
     mapDataStore: MapDataStore
     ) {
     val context = LocalContext.current
-    val googleKey = getApiKeyFromManifest(context).toString()
     val scope = rememberCoroutineScope()
 
     // ViewModels
-//    val mapViewModel: MapViewModel = hiltViewModel()
-//    val sharedViewModel: MenuScreenViewModel = hiltViewModel()
+    val mapViewModel: MapViewModel = hiltViewModel()
+    val sharedViewModel: MenuScreenViewModel = hiltViewModel()
 
     val cameraPositionState = rememberCameraPositionState()
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -83,7 +81,6 @@ fun MapScreen(
 
     // Last map location
     val lastMapLocation = mapDataStore.getLastMapPosition.collectAsState("").value
-
 
     // State for selecting map type. NORMAL // SATELLITE // HYBRID
     val mapType by remember { mutableStateOf(MapType.NORMAL) }
