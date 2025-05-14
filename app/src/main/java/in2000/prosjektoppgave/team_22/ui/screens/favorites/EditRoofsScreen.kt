@@ -105,7 +105,6 @@ fun EditRoofsScreen(
 
             EditableTextField(
                 value = savedFavoriteName,
-
                 onDone = { name ->
                     if (name.isNotEmpty()) {
                         savedFavoriteName = name

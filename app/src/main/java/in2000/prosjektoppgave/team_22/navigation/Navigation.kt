@@ -1,4 +1,4 @@
-package in2000.prosjektoppgave.team_22
+package in2000.prosjektoppgave.team_22.navigation
 
 import android.annotation.SuppressLint
 import androidx.compose.runtime.Composable
@@ -21,9 +21,6 @@ import in2000.prosjektoppgave.team_22.ui.screens.menu.ElectricitySubsidyScreen
 import in2000.prosjektoppgave.team_22.ui.screens.menu.MenuScreen
 import in2000.prosjektoppgave.team_22.ui.screens.menu.SolarPanelInfoScreen
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
-import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
-import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
-import in2000.prosjektoppgave.team_22.viewModel.OnboardingViewModel
 
 @SuppressLint("SuspiciousIndentation")
 @Composable
@@ -37,11 +34,7 @@ fun Navigation(
         "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
     }
 
-    //Initiate ViewModels once
-    val mapViewModel: MapViewModel = hiltViewModel(viewModelStoreOwner)
     val favoritesViewModel: FavoritesViewModel = hiltViewModel(viewModelStoreOwner)
-    val onboardingViewModel: OnboardingViewModel = hiltViewModel(viewModelStoreOwner)
-    val menuScreenViewModel: MenuScreenViewModel = hiltViewModel(viewModelStoreOwner)
 
     // Load last map position
     val context = LocalContext.current
@@ -55,14 +48,12 @@ fun Navigation(
             SplashScreen(navController)
         }
         composable("OnBoardingScreen"){
-            OnBoardingScreen(navController, onboardingViewModel)
+            OnBoardingScreen(navController)
         }
         composable("MapScreen") {
             MapScreen(
                 modifier = modifier,
                 favoritesViewModel = favoritesViewModel,
-                mapViewModel = mapViewModel,
-                sharedViewModel = menuScreenViewModel,
                 navigateToFavorites = {navController.navigate("FavoritesScreen")},
                 mapDataStore = mapDataStore
             )

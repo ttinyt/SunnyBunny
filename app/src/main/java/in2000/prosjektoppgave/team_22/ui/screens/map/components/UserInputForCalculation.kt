@@ -47,6 +47,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
@@ -134,7 +135,7 @@ fun UserInputForCalculation(
     ) {
         Column(
             Modifier
-                .heightIn(min = 450.dp, max = 650.dp)
+                .heightIn(min = 500.dp, max = 650.dp)
                 .widthIn(max = 400.dp)
                 .fillMaxHeight(0.9f)
                 .clickable(
@@ -188,6 +189,7 @@ fun UserInputForCalculation(
                 ) {
                     BasicTextField(
                         value = roofName,
+                        cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
                         onValueChange = { roofName = it },
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                         keyboardActions = KeyboardActions(onDone = {
@@ -250,6 +252,7 @@ fun UserInputForCalculation(
                 {
                     BasicTextField(
                         value = if (area != "") "$area m²" else "",
+                        cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
                         onValueChange = { newArea ->
                             val cleanedArea = newArea.replace("m²", "")
                             area = cleanedArea
@@ -277,7 +280,7 @@ fun UserInputForCalculation(
                     )
                 }
 
-                Spacer(Modifier.weight(0.2f))
+                Spacer(Modifier.weight(0.1f))
 
                 // Button for drawing polygon on map
                 Button(
@@ -338,7 +341,7 @@ fun UserInputForCalculation(
             )
 
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(6.dp))
 
             // Row for bottom buttons
             Row(

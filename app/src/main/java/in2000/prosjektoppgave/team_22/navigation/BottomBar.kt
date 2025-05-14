@@ -1,4 +1,4 @@
-package in2000.prosjektoppgave.team_22.ui.generic_components
+package in2000.prosjektoppgave.team_22.navigation
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
@@ -31,7 +31,8 @@ fun BottomBar(navController: NavHostController) {
     )
 
     // Remember the current selected index (optional: use navController.currentBackStackEntry)
-    var selectedItemIndex by remember { mutableIntStateOf(0) }
+    var selectedItemIndex by remember { mutableIntStateOf(1) }
+    var lastSelectedItemIndex by remember { mutableIntStateOf(-1)} // Last visited
 
     NavigationBar(
         containerColor = MaterialTheme.colorScheme.primary,
@@ -47,11 +48,14 @@ fun BottomBar(navController: NavHostController) {
             NavigationBarItem(
                 selected = selectedItemIndex == index,
                 onClick = {
-                    selectedItemIndex = index
-                    navController.navigate(item.route) {
-                        popUpTo(navController.graph.startDestinationId) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
+                    if (selectedItemIndex != index) {
+                        selectedItemIndex = index
+                        navController.navigate(item.route) {
+                            popUpTo(navController.graph.startDestinationId) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                        lastSelectedItemIndex = selectedItemIndex // Updates last index.
                     }
                 },
                 icon = { Icon(imageVector = item.icon, contentDescription = item.label) },
