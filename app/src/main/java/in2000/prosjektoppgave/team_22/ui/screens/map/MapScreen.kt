@@ -72,7 +72,6 @@ fun MapScreen(
     val mapViewModel: MapViewModel = hiltViewModel()
     val sharedViewModel: MenuScreenViewModel = hiltViewModel()
 
-    val cameraPositionState = rememberCameraPositionState()
     val keyboardController = LocalSoftwareKeyboardController.current
     val isKeyboardVisible by keyboardVisibility()
     val selectedLocation by mapViewModel.selectedLocation
@@ -83,7 +82,11 @@ fun MapScreen(
     // 1) One-time flag
     var loadedInitialPosition by remember { mutableStateOf(false) }
     var checkIfCameraMovementIsDone by remember { mutableStateOf(false)}
+    val defaultPosition = LatLng(64.4720, 8.4689)
 
+    val cameraPositionState = rememberCameraPositionState {
+        position = CameraPosition.fromLatLngZoom(defaultPosition, 3f) // Zoom 5 = country level
+    }
     // State for selecting map type. NORMAL // SATELLITE // HYBRID
     val mapType by remember { mutableStateOf(MapType.NORMAL) }
 
@@ -162,24 +165,22 @@ fun MapScreen(
 
             // Duration settings
             val totalDuration = when {
-                distance < 100 -> 600L
-                distance < 500 -> 1000L
-                distance < 1000 -> 1400L
-                else -> 1800L
+                distance < 4000 -> 600L
+                distance < 20000 -> 1400L
+                distance < 30000 -> 1800L
+                distance < 60000 -> 2500L
+                else -> 4000L
             }
-            var stepDuration = totalDuration / 2
 
-            if (totalDuration <= 1000) {
-            stepDuration = totalDuration / 2
-                }
-            if (totalDuration > 1000) {
-                stepDuration = totalDuration / 3
-            }
-            val zoomInLevel = 15f
+            val stepDuration =
+                if (totalDuration <= 1000)
+                    { totalDuration / 2 }
+                else
+                    { totalDuration / 3 }
 
-            // Zoom back to the original zoom level
+            // Zoom into the selected location
             cameraPositionState.animate(
-                update = CameraUpdateFactory.newLatLngZoom(newLocation.latLng, zoomInLevel), // Return to the current zoom level
+                update = CameraUpdateFactory.newLatLngZoom(newLocation.latLng, 15f), // Return to the current zoom level
                 durationMs = stepDuration.toInt()
             )
         }
