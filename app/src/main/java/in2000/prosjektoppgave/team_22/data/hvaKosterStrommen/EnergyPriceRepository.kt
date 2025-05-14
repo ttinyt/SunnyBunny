@@ -120,20 +120,20 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
     }
 
     // Support only subtracted if plot is a residence
-    fun subtractSupportMonthly(priceZone: String, prices: List<MonthlyAvgPerYear>)
-    : List<MonthlyAvgPerYear> {
-
-        val threshold: Double = if (priceZone == "NO4") supportThreshold else supportThresholdMVA
-
-        return  { price ->
-            if (price > threshold) {
-                val support = (price - threshold) * supportPercentage
-                price.copy(price - support)
-            } else {
-                price
-            }
-        }
-    }
+//    fun subtractSupportMonthly(priceZone: String, prices: List<MonthlyAvgPerYear>)
+//    : List<MonthlyAvgPerYear> {
+//
+//        val threshold: Double = if (priceZone == "NO4") supportThreshold else supportThresholdMVA
+//
+//        return  { price ->
+//            if (price > threshold) {
+//                val support = (price - threshold) * supportPercentage
+//                price.copy(price - support)
+//            } else {
+//                price
+//            }
+//        }
+//    }
 
 
     fun subtractSupportYearly(priceZone: String, price: Double): Double {
