@@ -17,7 +17,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.google.android.libraries.places.api.Places
 import dagger.hilt.android.AndroidEntryPoint
-import in2000.prosjektoppgave.team_22.ui.generic_components.BottomBar
+import in2000.prosjektoppgave.team_22.navigation.Navigation
+import in2000.prosjektoppgave.team_22.navigation.BottomBar
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 import in2000.prosjektoppgave.team_22.utils.ManifestUtils
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
