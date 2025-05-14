@@ -80,6 +80,7 @@ class MasterRepository {
             panel.area,
             panel.direction
         )
+        panel.monthlyProduction = monthlyPanelEnergy
         panel.yearlyPower =  monthlyPanelEnergy.values.sum()
         return monthlyPanelEnergy
     }

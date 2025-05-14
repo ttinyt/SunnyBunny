@@ -27,6 +27,9 @@ class FavoritesViewModel @Inject constructor (
     private val _savedPanelList = MutableStateFlow<MutableList<SavedPanel>>(mutableListOf())
     val savedPanelList = _savedPanelList.asStateFlow()
 
+    private val _isLoadingValues = MutableStateFlow(false)
+    val isLoadingValues = _isLoadingValues.asStateFlow()
+
     //for EditRoofScreen
     private val _chosenRoof = MutableStateFlow(SavedPanel())
     val chosenRoof = _chosenRoof.asStateFlow()
@@ -35,8 +38,6 @@ class FavoritesViewModel @Inject constructor (
     private val _navigatedFromFavorites = MutableStateFlow(false)
     val navFromFavorites = _navigatedFromFavorites.asStateFlow()
 
-    private val _waitingForRecalculation = MutableStateFlow(false)
-    val waitingForRecalculation = _waitingForRecalculation.asStateFlow()
 
     init {
         viewModelScope.launch {
@@ -44,23 +45,28 @@ class FavoritesViewModel @Inject constructor (
         }
     }
 
+    fun setLoadingState(bool: Boolean) {
+        _isLoadingValues.value = bool
+    }
+
     fun setNavFlag(bool: Boolean) {
         _navigatedFromFavorites.value = bool
     }
 
-    fun setWaitingFlag(bool: Boolean) {
-        _waitingForRecalculation.value = bool
-    }
 
+    /*
     fun recalculateYearlyPower(favorite: SavedFavorite) {
         _waitingForRecalculation.value = true
         viewModelScope.launch {
-            favorite.powerGenerated = favorite.panels.sumOf {it.yearlyPower}
-            favorite.moneySaved = favorite.powerGenerated*favorite.yearlyAvgPowerPrice
+            //favorite.powerGenerated = favorite.panels.sumOf {it.yearlyPower}
+            //favorite.moneySaved = favorite.powerGenerated*favorite.yearlyAvgPowerPrice
+
+
             editFavorite(favorite)
             _waitingForRecalculation.value = false
         }
     }
+    */
 
     fun addPanelToFavorite(panel: SavedPanel) {
         _savedPanelList.value.add(panel)
@@ -75,7 +81,7 @@ class FavoritesViewModel @Inject constructor (
             remove(panel)
         }
         _chosenFavorite.value = _chosenFavorite.value.copy(panels = updatedPanels)
-        recalculateYearlyPower(_chosenFavorite.value)
+        //recalculateYearlyPower(_chosenFavorite.value)
         getAllAddresses()
     }
 
@@ -126,6 +132,7 @@ class FavoritesViewModel @Inject constructor (
         viewModelScope.launch {
             repository.updateAddress(favorite)
             getAllAddresses()
+            _isLoadingValues.value = false
         }
     }
 

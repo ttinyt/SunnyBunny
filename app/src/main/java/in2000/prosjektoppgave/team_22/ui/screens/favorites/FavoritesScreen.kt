@@ -41,6 +41,7 @@ import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.FavoriteBu
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.FavoriteDropdownMenu
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.FavoriteInfo
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.WhatCanPowerBeUsedForAlert
+import in2000.prosjektoppgave.team_22.viewModel.EnergyCalculationViewModel
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -49,7 +50,8 @@ import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 fun FavoritesScreen(
     modifier: Modifier,
     navController: NavController,
-    roomViewModel: FavoritesViewModel = hiltViewModel()
+    roomViewModel: FavoritesViewModel = hiltViewModel(),
+    calculationViewModel: EnergyCalculationViewModel = hiltViewModel()
 ) {
     roomViewModel.getAllAddresses()
 
@@ -59,7 +61,10 @@ fun FavoritesScreen(
 
     val chosenFavorite = roomViewModel.chosenFavorite.collectAsState()
     val allFavorites = roomViewModel.allFavorites.collectAsState()
-    val waitingForRecalculation = roomViewModel.waitingForRecalculation.collectAsState()
+
+    val waitingForRecalculation = calculationViewModel.waitingForRecalculation.collectAsState()
+    val isLoadingValues = roomViewModel.isLoadingValues.collectAsState()
+
 
 
     // Logic for showing "What can power be used for" alert
@@ -98,7 +103,7 @@ fun FavoritesScreen(
 
             item {
                 Text(
-                    "${chosenFavorite.value.address}\n${chosenFavorite.value.postcode}, ${chosenFavorite.value.city}",
+                    "${chosenFavorite.value.address}",
                     color = Color.Gray,
                     textAlign = TextAlign.Center
                 )
@@ -167,8 +172,8 @@ fun FavoritesScreen(
 
         }
 
-    } else if (waitingForRecalculation.value) {
-        Animation(borderColor = MaterialTheme.colorScheme.background)
+    } else if (isLoadingValues.value) { // waitingForRecalculation.value
+            Animation(borderColor = MaterialTheme.colorScheme.background)
     } else{
         Column(
             modifier = modifier

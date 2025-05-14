@@ -2,6 +2,7 @@ package in2000.prosjektoppgave.team_22.ui.screens.map
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
@@ -51,6 +52,7 @@ import in2000.prosjektoppgave.team_22.ui.screens.map.components.UseAddress
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.UserInputForCalculation
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.checkInternet
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.keyboardVisibility
+import in2000.prosjektoppgave.team_22.viewModel.EnergyCalculationViewModel
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
@@ -70,6 +72,7 @@ fun MapScreen(
     // ViewModels
     val mapViewModel: MapViewModel = hiltViewModel()
     val sharedViewModel: MenuScreenViewModel = hiltViewModel()
+    val energyCalculationViewModel: EnergyCalculationViewModel = hiltViewModel()
 
     val cameraPositionState = rememberCameraPositionState()
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -96,9 +99,10 @@ fun MapScreen(
     var navigateToFavoritesDialog by remember{mutableStateOf(false)}
 
     // Temporary storage for calculation results
-    val yearlySavings by mapViewModel.yearlyMoneySaving.collectAsState()
-    val yearlyProduction by mapViewModel.yearlyPowerProduction.collectAsState()
-    val monthlyPowerPrices by mapViewModel.monthlyPowerPrices.collectAsState()
+    val yearlySavings by energyCalculationViewModel.yearlyMoneySaving.collectAsState()
+    val yearlyProduction by energyCalculationViewModel.yearlyPowerProduction.collectAsState()
+    val monthlyPowerPrices by energyCalculationViewModel.monthlyPowerPrices.collectAsState()
+    //val isLoadingValues by favoritesViewModel.isLoadingValues.collectAsState()
 
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
     var avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }
@@ -306,14 +310,12 @@ fun MapScreen(
                         showSavedMoneyComponent = true
                     },
                     onCalculateClicked = {
-                        mapViewModel.resetCalculateValues()
-                        mapViewModel.calculateValues(
+                        energyCalculationViewModel.resetCalculateValues()
+                        energyCalculationViewModel.calculateValues(
                             latitude = it.latLng.latitude,
                             longitude = it.latLng.longitude,
                             panels = savedPanelList
-                        ) { yearlyAvg ->
-                            avgYearlyPrice = yearlyAvg
-                        }
+                        )
 
                         if (yearlySavings >= 0 && yearlyProduction >= 0) {
                             hideAllOnScreenComponents()
@@ -328,25 +330,28 @@ fun MapScreen(
                             area = area,
                             angle = angle,
                             direction = azimuth,
-                            yearlyPower = 0.0//energyPrice
                         )
-
                         favoritesViewModel.addPanelToFavorite(panel)
                         confirmationDialogText = confirmationPanelAdded
                         buttonText = confirmButtonText
                         hideAllOnScreenComponents()
 
                         if (navFromFavorites) {
-                            favoritesViewModel.setWaitingFlag(true)
+                            //energyCalculationViewModel.setWaitingFlag(true)
+                            favoritesViewModel.setLoadingState(true)
                             favoritesViewModel.setNavFlag(false)
+                            energyCalculationViewModel.updateCalculation(chosenFav) {
+                                favoritesViewModel.editFavorite(chosenFav)
+                            }
 
-                            mapViewModel.calculateYearlyEnergyProductionAllPanels(
+
+                            /* mapViewModel.calculateYearlyEnergyProductionAllPanels(
                                 panels = savedPanelList,
                                 longitude = it.latLng.longitude,
                                 latitude = it.latLng.latitude
                             ) {
-                                favoritesViewModel.recalculateYearlyPower(chosenFav)
-                            }
+
+                            } */
                             navigateToFavoritesDialog = true
                         } else {
                             showConfirmationDialog = true
@@ -414,6 +419,8 @@ fun MapScreen(
                         hideAllOnScreenComponents()
                     },
                     onSaveFavouriteWithPropertyTypeClicked = { isResidency, favoriteName ->
+                        if (isResidency) energyCalculationViewModel.adju
+
                         val saveFavorite = SavedFavorite(
                             savedName = favoriteName,
                             address = it.address,
@@ -426,6 +433,7 @@ fun MapScreen(
                             monthlyAvgPrices = monthlyPowerPrices,
                             yearlyAvgPowerPrice = avgYearlyPrice
                         )
+                        Log.i("TESTINGHKS", saveFavorite.toString())
                         favoritesViewModel.addFavorite(saveFavorite)
                         favoritesViewModel.resetPanelList()
                         confirmationDialogText = confirmationFavoriteSaved

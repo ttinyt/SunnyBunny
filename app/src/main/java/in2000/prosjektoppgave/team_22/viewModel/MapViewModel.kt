@@ -54,17 +54,8 @@ class MapViewModel @Inject constructor(
     val userLatLng: State<LatLng> = _userLatLng
 
 
-    private val _monthlyPowerPrices = MutableStateFlow(MonthlyAvgPerYear())
-    val monthlyPowerPrices = _monthlyPowerPrices.asStateFlow()
-
-    private val _yearlyPowerProduction = MutableStateFlow(-1.0)
-    val yearlyPowerProduction = _yearlyPowerProduction.asStateFlow()
-
-    private val _yearlyMoneySaving = MutableStateFlow(-1.0)
-    val yearlyMoneySaving = _yearlyMoneySaving.asStateFlow()
-
     // Elevation variable
-    private var elevation: Double = 0.0
+    //private var elevation: Double = 0.0
 
 
 
@@ -94,12 +85,6 @@ class MapViewModel @Inject constructor(
     }
 
     // Fetch the evaluation of the selected place
-    suspend fun fetchElevation(context: Context, latitude: Double, longitude: Double): Double {
-        elevation = getElevation(context, latitude, longitude)
-        Log.d("Elevation Value:", "Elevation Value is $elevation")
-        return elevation
-    }
-
 
     // Fetch user's current location if permission granted
     fun fetchUserLocation() {
@@ -177,102 +162,6 @@ class MapViewModel @Inject constructor(
             Timber.tag("zoomToRememberedLocation").d("Zooms in at ${cameraPositionState.position}")
             cameraPositionState.position = CameraPosition.fromLatLngZoom(rememberedLocation.latLng, 15f)
         }
-    }
-
-    //resets fields used for calculation
-    fun resetCalculateValues() {
-        _yearlyMoneySaving.value = -1.0
-        _yearlyPowerProduction.value = -1.0
-    }
-
-    //does calculation when adding a new favorite
-    fun calculateValues(
-        latitude: Double,
-        longitude: Double,
-        panels: MutableList<SavedPanel>,
-        onResult: (Double) -> Unit
-    ) {
-        viewModelScope.launch(Dispatchers.IO) {
-            //gets priceZone from defined areas
-            val priceZone = getPowerZone(
-                latitude = latitude,
-                longitude = longitude,
-            )
-            //gets deferred monthly average energy prices
-            val monthlyAvg= async { masterRepository.getAvgEnergyPrices(
-                priceZone = priceZone,
-                year = "2024"
-            ) }
-
-            //gets deferred monthly average energy production
-            val yearlyProduction = async {
-                val grabbingElevation = fetchElevation(context, latitude, longitude)
-                masterRepository.calculateYearlyEnergyProductionAllPanels(
-                    panels = panels, longitude = longitude, latitude = latitude, elevation = grabbingElevation
-                )
-            }
-
-            val monthlyAvgPrices = monthlyAvg.await()
-            val avgYearlyPrice = masterRepository.getYearlyAvgPrice(priceZone, monthlyAvgPrices)
-            val estimatedProduction = yearlyProduction.await()
-            val estimatedEarnings = estimatedProduction*avgYearlyPrice
-
-            _monthlyPowerPrices.value = monthlyAvgPrices
-            _yearlyMoneySaving.value = estimatedEarnings
-            _yearlyPowerProduction.value = estimatedProduction
-            onResult(avgYearlyPrice)
-
-        }
-
-    }
-
-    // Calculate yearly energy production for solar panels
-    fun calculateYearlyEnergyProductionAllPanels(
-        panels: MutableList<SavedPanel>,
-        longitude: Double,
-        latitude: Double,
-        onResult: (Double) -> Unit
-    ) {
-
-        viewModelScope.launch(Dispatchers.IO) {
-            if (!initialized.value) {
-                initializeIfNeeded()
-                // optionally wait until _initialized flips true, or just proceed
-            }
-            val grabbingElevation = fetchElevation(context, latitude, longitude)
-
-            val result = masterRepository.calculateYearlyEnergyProductionAllPanels(
-                panels = panels, longitude = longitude, latitude = latitude, elevation = grabbingElevation
-            )
-            onResult(result)
-        }
-    }
-
-
-
-    /*
-     fun getMonthlyAvgPrices(
-         priceZone: String,
-         year: String,
-         onResult: (MonthlyAvgPerYear) -> Unit
-     ) {
-         viewModelScope.launch(Dispatchers.IO) {
-             if (!initialized.value) {
-                 initializeIfNeeded()
-                 // optionally wait until _initialized flips true, or just proceed
-             }
-             _monthlyPowerPrices.value = masterRepository.getAvgEnergyPrices(
-                 priceZone = priceZone,
-                 year = year
-             )
-             onResult(_monthlyPowerPrices.value)
-         }
-     }
-     */
-
-    // Function that returns powerzone of a given location as a String. Ex "N01".
-    fun getPowerZone(latitude: Double, longitude: Double): String {
-        return masterRepository.getPowerZone(latitude, longitude)
     }
 }
 
