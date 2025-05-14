@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -67,7 +68,8 @@ fun FavoriteDropdownMenu(
                 horizontalArrangement = Arrangement.Center
             ) {
                 BasicTextField(
-                    state = TextFieldState(value), // chosenFavorite.value.savedName
+                    state = TextFieldState(value),
+                    cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
                     modifier = Modifier
                         .fillMaxWidth(0.9f)
                         .padding(end = 2.dp)
@@ -76,7 +78,6 @@ fun FavoriteDropdownMenu(
                             type = MenuAnchorType.PrimaryNotEditable,
                             enabled = true
                         ),
-
                     textStyle = TextStyle(
                         fontSize = 28.sp,
                         fontWeight = FontWeight.Bold,
