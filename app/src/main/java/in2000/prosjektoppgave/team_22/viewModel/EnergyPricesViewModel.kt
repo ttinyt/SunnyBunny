@@ -169,7 +169,7 @@ class EnergyCalculationViewModel @Inject constructor(
 
 
     fun addMonthlySupport(
-        powerZone: String = "",
+        priceZone: String = "",
         prices: MonthlyAvgPerYear
     ) : MonthlyAvgPerYear {
        return masterRepository.monthlySupport(priceZone, prices)
