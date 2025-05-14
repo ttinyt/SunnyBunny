@@ -248,25 +248,27 @@ class MapViewModel @Inject constructor(
         }
     }
 
+
+
     /*
-    fun getMonthlyAvgPrices(
-        priceZone: String,
-        year: String,
-        onResult: (MonthlyAvgPerYear) -> Unit
-    ) {
-        viewModelScope.launch(Dispatchers.IO) {
-            if (!initialized.value) {
-                initializeIfNeeded()
-                // optionally wait until _initialized flips true, or just proceed
-            }
-            _monthlyPowerPrices.value = masterRepository.getAvgEnergyPrices(
-                priceZone = priceZone,
-                year = year
-            )
-            onResult(_monthlyPowerPrices.value)
-        }
-    }
-    */
+     fun getMonthlyAvgPrices(
+         priceZone: String,
+         year: String,
+         onResult: (MonthlyAvgPerYear) -> Unit
+     ) {
+         viewModelScope.launch(Dispatchers.IO) {
+             if (!initialized.value) {
+                 initializeIfNeeded()
+                 // optionally wait until _initialized flips true, or just proceed
+             }
+             _monthlyPowerPrices.value = masterRepository.getAvgEnergyPrices(
+                 priceZone = priceZone,
+                 year = year
+             )
+             onResult(_monthlyPowerPrices.value)
+         }
+     }
+     */
 
     // Function that returns powerzone of a given location as a String. Ex "N01".
     fun getPowerZone(latitude: Double, longitude: Double): String {
