@@ -50,19 +50,16 @@ class MasterRepository {
                     )
                 )
             }
-
             return list.flatMap { it.entries }
                 .groupBy({ it.key }, { it.value })
                 .mapValues { it.value.sum() }
     }
 
-
-    private suspend fun getYearlyEnergyProduction(
+    fun getYearlyEnergyProduction(
         monthlyEnergy: Map<Int, Double>
-    ): Double {
+        ): Double {
         return monthlyEnergy.values.sum()
     }
-
 
     private suspend fun getMonthlyEnergyProduction(
         latitude: Double,
@@ -87,45 +84,33 @@ class MasterRepository {
         return monthlyPanelEnergy
     }
 
-//
-//private suspend fun getYearlyMoneySaved(
-//    panel: SavedPanel,
-//    priceZone: String,
-//    monthlyPanelEnergy: Map<Int, Double>,
-//):  {
-//
-//    // Multiply energy output by price for each month
-//    return monthlyPanelEnergy.mapValues { (month, energy) ->
-//        energy * when (month) {
-//            1 -> monthlyAvgPrices.jan
-//            2 -> monthlyAvgPrices.feb
-//            3 -> monthlyAvgPrices.mar
-//            4 -> monthlyAvgPrices.apr
-//            5 -> monthlyAvgPrices.may
-//            6 -> monthlyAvgPrices.jun
-//            7 -> monthlyAvgPrices.jul
-//            8 -> monthlyAvgPrices.aug
-//            9 -> monthlyAvgPrices.sep
-//            10 -> monthlyAvgPrices.oct
-//            11 -> monthlyAvgPrices.nov
-//            12 -> monthlyAvgPrices.dec
-//            else -> 0.0
-//        }
-//    }
-//}
-
-/*
-    suspend fun getAvgEnergyPrice(
-        priceZone: String,
-        year: String
+    fun getYearlyMoneySaved(
+        monthlyAvgPrices: MonthlyAvgPerYear,
+        monthlyPanelEnergy: Map<Int, Double>,
     ): Double {
-        return energyPriceRepository.yearAvgPrice(
-            priceZone,
-            year
-        )
+        // Multiply energy output by price for each month
+        val monthlyMoneySaved = monthlyPanelEnergy.mapValues { (month, energy) ->
+            energy * when (month) {
+                1 -> monthlyAvgPrices.jan
+                2 -> monthlyAvgPrices.feb
+                3 -> monthlyAvgPrices.mar
+                4 -> monthlyAvgPrices.apr
+                5 -> monthlyAvgPrices.may
+                6 -> monthlyAvgPrices.jun
+                7 -> monthlyAvgPrices.jul
+                8 -> monthlyAvgPrices.aug
+                9 -> monthlyAvgPrices.sep
+                10 -> monthlyAvgPrices.oct
+                11 -> monthlyAvgPrices.nov
+                12 -> monthlyAvgPrices.dec
+                else -> 0.0
+            }
+        }
+        return monthlyMoneySaved.values.sum()
     }
- */
-//
+
+
+    // get average price per month (with MVA if needed)
     suspend fun getAvgEnergyPrices(
         priceZone: String,
         year: String,
@@ -135,46 +120,14 @@ class MasterRepository {
             year,
         )
     }
-//
+
     suspend fun adjustMoneyForSupport(
         priceZone: String,
-        price: Double,
-        isResidency: Boolean,
+        price: Double
     ):Double {
-        return if (isResidency) {
-            energyPriceRepository.subtractSupportYearly(
-                priceZone,
-                price
-            )
-        } else {
+        return energyPriceRepository.subtractSupportYearly(
+            priceZone,
             price
-        }
+        )
     }
-
-//    suspend fun getYearlyAvgPrice(
-//        priceZone: String,
-//        year: String,
-//        prices: MonthlyAvgPerYear
-//    ): Double {
-//        return energyPriceRepository.yearAvgPrice(priceZone, prices)
-//    }
-
-    /*suspend fun subtractSupport(
-        priceZone: String,
-
-    )*/
-
-//    suspend fun getMonthlyMoneySaved(
-//        priceZone: String,
-//        year: String,
-//        isResidency: Boolean
-//    ): Double {
-//
-//        return energyPriceRepository.monthlyAvgPricesPerYear(
-//            priceZone,
-//            year,
-//            isResidency
-//        )
-//    }
-
 }
