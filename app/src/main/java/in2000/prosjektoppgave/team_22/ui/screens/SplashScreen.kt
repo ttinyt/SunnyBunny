@@ -37,8 +37,6 @@ fun SplashScreen(navController: NavHostController) {
         //Preload the Map
         MapsInitializer.initialize(context)
 
-        delay(2000)
-
         val prefs = context.dataStore.data.first()
         val onboardingSeen = prefs[booleanPreferencesKey("onboarding_completed")] ?: false
 
