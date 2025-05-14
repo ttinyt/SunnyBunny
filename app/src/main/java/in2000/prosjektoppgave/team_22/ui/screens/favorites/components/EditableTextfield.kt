@@ -23,6 +23,7 @@ import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextStyle
@@ -65,10 +66,10 @@ fun EditableTextField(
         ){
         BasicTextField(
             value = currentFavoriteName,
+            cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
             onValueChange = {
                 if (isEditable) currentFavoriteName = it
             },
-
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = {
                 isDone = true

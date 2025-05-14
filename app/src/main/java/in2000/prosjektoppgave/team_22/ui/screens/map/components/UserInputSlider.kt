@@ -33,6 +33,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.SoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -128,6 +129,7 @@ fun UserInputSlider(
             ) {
                 BasicTextField(
                     value = direction?.let { "%.0f".format(it) + "°" } ?: "",
+                    cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
                     onValueChange = { newDirection ->
                         val cleanedDirection = newDirection.replace("°", "")
                         // Ensures direction can never be more than 360 degrees.

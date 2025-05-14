@@ -47,6 +47,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
@@ -188,6 +189,7 @@ fun UserInputForCalculation(
                 ) {
                     BasicTextField(
                         value = roofName,
+                        cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
                         onValueChange = { roofName = it },
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                         keyboardActions = KeyboardActions(onDone = {
@@ -250,6 +252,7 @@ fun UserInputForCalculation(
                 {
                     BasicTextField(
                         value = if (area != "") "$area m²" else "",
+                        cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
                         onValueChange = { newArea ->
                             val cleanedArea = newArea.replace("m²", "")
                             area = cleanedArea
