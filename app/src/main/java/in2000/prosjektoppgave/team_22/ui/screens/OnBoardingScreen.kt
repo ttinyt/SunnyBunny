@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
@@ -41,8 +42,8 @@ import in2000.prosjektoppgave.team_22.viewModel.OnboardingViewModel
 import kotlinx.coroutines.launch
 
 @Composable
-fun OnBoardingScreen (navController: NavController, onboardingViewModel: OnboardingViewModel){
-
+fun OnBoardingScreen (navController: NavController){
+    val onboardingViewModel: OnboardingViewModel = hiltViewModel()
     //List with all the onBoardingPage objects used in the HorizontalPager
     //in the screen
     val onBoardingPages = listOf(
