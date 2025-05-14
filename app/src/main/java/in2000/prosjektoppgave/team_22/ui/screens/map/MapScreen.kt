@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -52,7 +51,6 @@ import in2000.prosjektoppgave.team_22.ui.screens.map.components.UseAddress
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.UserInputForCalculation
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.checkInternet
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.keyboardVisibility
-import in2000.prosjektoppgave.team_22.utils.ManifestUtils.getApiKeyFromManifest
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
