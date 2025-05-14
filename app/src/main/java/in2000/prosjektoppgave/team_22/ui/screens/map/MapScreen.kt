@@ -112,8 +112,6 @@ fun MapScreen(
 
     // State for checking if map is currently clicked
     var mapClicked by remember {
-        //estimatedPowerProduction = -1
-        //estimatedSavedMoney = -1
         mutableStateOf(false)
     }
 
@@ -325,8 +323,6 @@ fun MapScreen(
                         }
 
                         if (yearlySavings >= 0 && yearlyProduction >= 0) {
-                            //estimatedPowerProduction = yearlyProduction.toInt()
-                            //estimatedSavedMoney = yearlySavings.toInt() // EGENTLIG energyprice (the avg) istedenfor 1.5, vil ikke bli banned
                             hideAllOnScreenComponents()
                             showSavedMoneyComponent = true
                             keyboardController?.hide()

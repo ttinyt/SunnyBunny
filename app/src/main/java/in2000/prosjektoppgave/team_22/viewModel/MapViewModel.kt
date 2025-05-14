@@ -208,21 +208,17 @@ class MapViewModel @Inject constructor(
             }
 
             val monthlyAvgPrices = monthlyAvg.await()
-            Log.i("TESTINGHKS", monthlyAvgPrices.toString())
+            //Log.i("TESTINGHKS", monthlyAvgPrices.toString())
             val avgYearlyPrice = masterRepository.getYearlyAvgPrice(priceZone, monthlyAvgPrices)
-            Log.i("TESTINGHKS", avgYearlyPrice.toString())
             val estimatedProduction = yearlyProduction.await()
-            Log.i("TESTINGHKS", estimatedProduction.toString())
             val estimatedEarnings = estimatedProduction*avgYearlyPrice
-            Log.i("TESTINGHKS", estimatedEarnings.toString())
 
+            _monthlyPowerPrices.value = monthlyAvgPrices
             _yearlyMoneySaving.value = estimatedEarnings
             _yearlyPowerProduction.value = estimatedProduction
             onResult(avgYearlyPrice)
 
         }
-
-
 
     }
 
@@ -248,6 +244,7 @@ class MapViewModel @Inject constructor(
         }
     }
 
+    /*
     fun getMonthlyAvgPrices(
         priceZone: String,
         year: String,
@@ -264,20 +261,8 @@ class MapViewModel @Inject constructor(
             )
             onResult(_monthlyPowerPrices.value)
         }
-
     }
-    // Get average energy price for given parameters
-    fun getYearlyAvgPrice(
-        priceZone: String,
-        monthlyValues: MonthlyAvgPerYear,
-        onResult: (Double) -> Unit
-    ) {
-        Log.d("PowerZone", "PowerZone is $priceZone")
-        viewModelScope.launch(Dispatchers.IO) {
-            val result = masterRepository.getYearlyAvgPrice(priceZone, monthlyValues)
-            onResult(result)
-        }
-    }
+    */
 
     // Function that returns powerzone of a given location as a String. Ex "N01".
     fun getPowerZone(latitude: Double, longitude: Double): String {
