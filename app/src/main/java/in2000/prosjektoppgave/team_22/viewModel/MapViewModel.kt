@@ -55,7 +55,7 @@ class MapViewModel @Inject constructor(
 
 
     private val _monthlyPowerPrices = MutableStateFlow(MonthlyAvgPerYear())
-    private val monthlyPowerPrices = _monthlyPowerPrices.asStateFlow()
+    val monthlyPowerPrices = _monthlyPowerPrices.asStateFlow()
 
     private val _yearlyPowerProduction = MutableStateFlow(-1.0)
     val yearlyPowerProduction = _yearlyPowerProduction.asStateFlow()
@@ -179,11 +179,13 @@ class MapViewModel @Inject constructor(
         }
     }
 
+    //resets fields used for calculation
     fun resetCalculateValues() {
         _yearlyMoneySaving.value = -1.0
         _yearlyPowerProduction.value = -1.0
     }
 
+    //does calculation when adding a new favorite
     fun calculateValues(
         latitude: Double,
         longitude: Double,
@@ -191,24 +193,26 @@ class MapViewModel @Inject constructor(
         onResult: (Double) -> Unit
     ) {
         viewModelScope.launch(Dispatchers.IO) {
+            //gets priceZone from defined areas
             val priceZone = getPowerZone(
                 latitude = latitude,
                 longitude = longitude,
             )
+            //gets deferred monthly average energy prices
             val monthlyAvg= async { masterRepository.getAvgEnergyPrices(
                 priceZone = priceZone,
                 year = "2024"
             ) }
+
+            //gets deferred monthly average energy production
             val yearlyProduction = async {
                 val grabbingElevation = fetchElevation(context, latitude, longitude)
-
                 masterRepository.calculateYearlyEnergyProductionAllPanels(
                     panels = panels, longitude = longitude, latitude = latitude, elevation = grabbingElevation
                 )
             }
 
             val monthlyAvgPrices = monthlyAvg.await()
-            //Log.i("TESTINGHKS", monthlyAvgPrices.toString())
             val avgYearlyPrice = masterRepository.getYearlyAvgPrice(priceZone, monthlyAvgPrices)
             val estimatedProduction = yearlyProduction.await()
             val estimatedEarnings = estimatedProduction*avgYearlyPrice

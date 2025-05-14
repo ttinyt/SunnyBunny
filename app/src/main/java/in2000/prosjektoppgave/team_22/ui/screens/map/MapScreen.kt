@@ -70,9 +70,6 @@ fun MapScreen(
     val googleKey = getApiKeyFromManifest(context).toString()
     val scope = rememberCoroutineScope()
 
-    // ViewModels
-//    val mapViewModel: MapViewModel = hiltViewModel()
-//    val sharedViewModel: MenuScreenViewModel = hiltViewModel()
 
     val cameraPositionState = rememberCameraPositionState()
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -100,15 +97,12 @@ fun MapScreen(
     var navigateToFavoritesDialog by remember{mutableStateOf(false)}
 
     // Temporary storage for calculation results
-    //var estimatedPowerProduction by remember { mutableIntStateOf(-1) }
-    //var estimatedSavedMoney by remember { mutableIntStateOf(-1) }
-
     val yearlySavings by mapViewModel.yearlyMoneySaving.collectAsState()
     val yearlyProduction by mapViewModel.yearlyPowerProduction.collectAsState()
+    val monthlyPowerPrices by mapViewModel.monthlyPowerPrices.collectAsState()
 
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
     var avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }
-    var monthlyAvgPerYear by remember { mutableStateOf(MonthlyAvgPerYear()) }
 
     // State for checking if map is currently clicked
     var mapClicked by remember {
@@ -430,7 +424,7 @@ fun MapScreen(
                             powerGenerated = yearlyProduction, //estimatedPowerProduction.toDouble(),
                             moneySaved = yearlySavings, // estimatedSavedMoney.toDouble(),
                             panels = savedPanelList,
-                            monthlyAvgPrices = monthlyAvgPerYear,
+                            monthlyAvgPrices = monthlyPowerPrices,
                             yearlyAvgPowerPrice = avgYearlyPrice
                         )
                         favoritesViewModel.addFavorite(saveFavorite)
