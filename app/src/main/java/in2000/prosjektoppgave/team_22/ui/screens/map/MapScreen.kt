@@ -82,6 +82,7 @@ fun MapScreen(
     val lastMapLocation = mapDataStore.getLastMapPosition.collectAsState("").value
     // 1) One-time flag
     var loadedInitialPosition by remember { mutableStateOf(false) }
+    var checkIfCameraMovementIsDone by remember { mutableStateOf(false)}
 
     // State for selecting map type. NORMAL // SATELLITE // HYBRID
     val mapType by remember { mutableStateOf(MapType.NORMAL) }
@@ -154,21 +155,35 @@ fun MapScreen(
         }
     }
 
-    LaunchedEffect(navFromFavorites) {
-        if (navFromFavorites) {
-            mapDataStore.setLastMapPosition("${chosenFav.latitude}|${chosenFav.longitude}")
-            showUserInputForCalculationComponent = true
-        }
-    }
-
-    // Animate camera only once when selectedLocation changes
     LaunchedEffect(selectedLocation) {
-        selectedLocation?.let {
+        selectedLocation?.let { newLocation ->
+            val currentLocation = cameraPositionState.position.target
+            val distance = mapViewModel.distanceCalculator(currentLocation, newLocation.latLng)
+
+            // Duration settings
+            val totalDuration = when {
+                distance < 100 -> 600L
+                distance < 500 -> 1000L
+                distance < 1000 -> 1400L
+                else -> 1800L
+            }
+            var stepDuration = totalDuration / 2
+
+            if (totalDuration <= 1000) {
+            stepDuration = totalDuration / 2
+                }
+            if (totalDuration > 1000) {
+                stepDuration = totalDuration / 3
+            }
+            val zoomInLevel = 15f
+
+            // Zoom back to the original zoom level
             cameraPositionState.animate(
-                update = CameraUpdateFactory.newLatLngZoom(it.latLng, 15f),
-                durationMs = 800
+                update = CameraUpdateFactory.newLatLngZoom(newLocation.latLng, zoomInLevel), // Return to the current zoom level
+                durationMs = stepDuration.toInt()
             )
         }
+        checkIfCameraMovementIsDone = true
     }
 
     // Function for hiding all on-screen components.
@@ -201,8 +216,7 @@ fun MapScreen(
                 MapUiSettings(
                     zoomGesturesEnabled = true,
                     scrollGesturesEnabled = true,
-                    tiltGesturesEnabled = true,
-                    zoomControlsEnabled = false
+                    tiltGesturesEnabled = true
                 )
             }
 
@@ -276,23 +290,31 @@ fun MapScreen(
                 }
             )
 
-            // Show address confirmation dialog.
-            if (showUseAddressComponent) {
-                //make sure savedPanelList is new
-                favoritesViewModel.resetPanelList()
-                selectedLocation?.let {
-                    UseAddress(
-                        address = it.address,
-                        onCloseComponentClick = { hideAllOnScreenComponents() },
-                        onUseAddressClicked = {
-                            hideAllOnScreenComponents()
-                            showUserInputForCalculationComponent = true
+            when (checkIfCameraMovementIsDone) {
+                true -> {
+                    // Show address confirmation dialog.
+                    if (showUseAddressComponent) {
+                        // make sure savedPanelList is new
+                        favoritesViewModel.resetPanelList()
+                        selectedLocation?.let {
+                            UseAddress(
+                                address = it.address,
+                                onCloseComponentClick = { hideAllOnScreenComponents() },
+                                onUseAddressClicked = {
+                                    hideAllOnScreenComponents()
+                                    showUserInputForCalculationComponent = true
+                                    checkIfCameraMovementIsDone = false
+                                }
+                            )
                         }
-                    )
+                    }
+                }
+                false -> {
+                    // Do nothing or add optional logic if needed
                 }
             }
-        }
-        // Show calculation input form.
+
+                    // Show calculation input form.
         if (showUserInputForCalculationComponent) {
             if (navFromFavorites) favoritesViewModel.resetPanelList()
             selectedLocation?.let {
@@ -469,4 +491,5 @@ fun MapScreen(
         }
 
     }
+}
 }
