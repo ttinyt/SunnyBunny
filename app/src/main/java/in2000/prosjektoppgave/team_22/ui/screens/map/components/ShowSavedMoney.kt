@@ -34,11 +34,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 import in2000.prosjektoppgave.team_22.ui.theme.CustomPadding
 
@@ -118,7 +120,7 @@ fun ShowSavedMoney(
                 tint = Color(0xFFFFA000)
             )
             Text(
-                text = "Forventet årlig produksjon:",
+                text = stringResource(R.string.expected_annual_production)+":",
                 style = TextStyle(
                     fontSize = 16.sp,
                     lineHeight = 24.sp,
@@ -145,7 +147,7 @@ fun ShowSavedMoney(
                 tint = MaterialTheme.colorScheme.tertiary
             )
             Text(
-                text = "Forventet årlig sparing:",
+                text = stringResource(R.string.expected_annual_savings)+":",
                 style = TextStyle(
                     fontSize = 16.sp,
                     lineHeight = 24.sp,
@@ -180,7 +182,7 @@ fun ShowSavedMoney(
                     horizontalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        text = "Lagre favoritt  ",
+                        text = stringResource(R.string.save_favorite),
                         style = TextStyle(
                             fontSize = 16.sp,
                             lineHeight = 24.sp,

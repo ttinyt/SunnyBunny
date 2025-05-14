@@ -27,11 +27,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.generic_components.Animation
 import in2000.prosjektoppgave.team_22.ui.generic_components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.generic_components.DeleteDialog
@@ -110,9 +112,9 @@ fun FavoritesScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
 
-                    FavoriteInfo(topText = "Forventet årlig strøm", bottomText = "${chosenFavorite.value.powerGenerated.toInt()} kWh")
+                    FavoriteInfo(topText = stringResource(R.string.expected_annual_power), bottomText = "${chosenFavorite.value.powerGenerated.toInt()} kWh")
                     Spacer(Modifier.padding(8.dp))
-                    FavoriteInfo(topText = "Forventet årlig sparing",  bottomText = "${chosenFavorite.value.moneySaved.toInt()} KR")
+                    FavoriteInfo(topText = stringResource(R.string.expected_annual_savings),  bottomText = "${chosenFavorite.value.moneySaved.toInt()} KR")
 
                 }
 
@@ -131,7 +133,7 @@ fun FavoritesScreen(
 
                     FavoriteButton(
                         onClick = { navController.navigate("EditRoofsScreen") },
-                        buttonText = "Rediger",
+                        buttonText = stringResource(R.string.edit),
                         color = MaterialTheme.colorScheme.onBackground,
                         icon = Icons.Outlined.Edit,
                         description = "Rediger-Ikon"
@@ -142,7 +144,7 @@ fun FavoritesScreen(
 
                     FavoriteButton(
                         onClick = { showPowerDialog = true },
-                        buttonText = "Kan brukes til",
+                        buttonText = stringResource(R.string.used_for),
                         color = MaterialTheme.colorScheme.onBackground,
                         icon = Icons.Outlined.Power,
                         description = "Hva kan strøm brukes til "
@@ -152,7 +154,7 @@ fun FavoritesScreen(
 
                     FavoriteButton(
                         onClick = { openDeleteDialog.value = true },
-                        buttonText = "Slett",
+                        buttonText = stringResource(R.string.delete),
                         color = Color.Red,
                         icon = Icons.Default.Delete,
                         description = "Slett-Ikon"
@@ -182,7 +184,7 @@ fun FavoritesScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Du har ingen lagrede favoritter.",
+                    text = stringResource(R.string.no_favorites_message),
                     color = MaterialTheme.colorScheme.onBackground,
                     fontSize = 20.sp,
                     textAlign = TextAlign.Center)
@@ -205,14 +207,18 @@ fun FavoritesScreen(
                 openConfirmationDialog.value = true
 
             },
-            dialogTitle = "Slett \"${chosenFavorite.value.savedName}\"",
-            dialogText = "Er du sikker på at du vil slette denne favoritten?",
-            confirmButtonText = "Slett"
+            dialogTitle = stringResource(R.string.delete)+" \"${chosenFavorite.value.savedName}\"",
+            dialogText = stringResource(R.string.delete_favorite_message),
+            confirmButtonText = stringResource(R.string.delete)
+
         )
     }
 
     if (openConfirmationDialog.value) {
-        ConfirmationDialog(onDismissRequest = { openConfirmationDialog.value = false }, text = "Favoritt slettet.")
+        ConfirmationDialog(
+            onDismissRequest = { openConfirmationDialog.value = false },
+            text = stringResource(R.string.favorite_deleted)
+        )
     }
 }
 

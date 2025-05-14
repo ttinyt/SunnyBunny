@@ -134,7 +134,7 @@ fun UserInputForCalculation(
     ) {
         Column(
             Modifier
-                .heightIn(min = 450.dp, max = 650.dp)
+                .heightIn(min = 500.dp, max = 650.dp)
                 .widthIn(max = 400.dp)
                 .fillMaxHeight(0.9f)
                 .clickable(
@@ -277,7 +277,7 @@ fun UserInputForCalculation(
                     )
                 }
 
-                Spacer(Modifier.weight(0.2f))
+                Spacer(Modifier.weight(0.1f))
 
                 // Button for drawing polygon on map
                 Button(
@@ -338,7 +338,7 @@ fun UserInputForCalculation(
             )
 
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(6.dp))
 
             // Row for bottom buttons
             Row(

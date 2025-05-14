@@ -9,6 +9,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import in2000.prosjektoppgave.team_22.R
 
 @Composable
 fun DeleteDialog(
@@ -52,7 +54,7 @@ fun DeleteDialog(
                     onDismissRequest()
                 }
             ) {
-                Text("Avbryt", color = MaterialTheme.colorScheme.onBackground)
+                Text(stringResource(R.string.cancel), color = MaterialTheme.colorScheme.onBackground)
             }
         },
         containerColor = containerColor
