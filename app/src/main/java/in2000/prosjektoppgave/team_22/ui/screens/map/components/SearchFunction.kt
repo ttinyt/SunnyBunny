@@ -78,8 +78,6 @@ fun SearchFunction(
     val coroutineScope = rememberCoroutineScope()
     val focusRequester = remember { FocusRequester() }
 
-    val apiKey = getApiKeyFromManifest(context).toString()
-
     // State for search text and suggestions
     var searchText by remember { mutableStateOf("") }
     var previousSearchText by remember { mutableStateOf("") }
@@ -97,6 +95,7 @@ fun SearchFunction(
             searchText = it
             previousSearchText = it
         }
+        focusManager.clearFocus()
     }
 
     // Function to update suggestions
@@ -217,10 +216,17 @@ fun SearchFunction(
                                 searchText = ""
                             }
 
-                            // Code that runs when serachfield loses focus.
-                            if (wasPreviouslyFocused && !focusState.isFocused && searchText.isBlank()) {
-                                // Recovers old search text.
-                                searchText = previousSearchText
+                            // Code that runs when search field loses focus.
+                            if (wasPreviouslyFocused && !focusState.isFocused) {
+                                // Clears focus
+                                focusManager.clearFocus()
+                                // Hides keyboard
+                                keyboardController?.hide()
+                                // Restores text if empty
+                                if (searchText.isBlank()) {
+                                    searchText = previousSearchText
+                                }
+                                suggestions.clear()
                             }
 
                             // Updates suggestions when field has focus.
