@@ -7,4 +7,5 @@ data class SavedPanel(
     val angle: Double = 0.0,
     val direction: Double = 0.0,
     var yearlyPower: Double = 0.0,
+    var monthlyProduction: Map<Int, Double> = emptyMap()
 )
