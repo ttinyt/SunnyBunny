@@ -18,6 +18,14 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
     private val supportPercentage: Double = 0.90
 
 
+    private fun addMVA(priceZone: String, price: Double): Double {
+        return if (priceZone != "NO4") {
+            price * mva
+        } else {
+            price
+        }
+    }
+
     // gets average daily price
     suspend fun dayAvgPrice(priceZone: String, day: String, month: String, year: String) : Double {
 
@@ -99,41 +107,32 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         )
     }
 
-    // gets average yearly price in NOK/kWh
-    suspend fun yearAvgPrice(priceZone: String, year: String) : Double {
-
-        val yearValues = monthlyAvgPricesPerYear(priceZone = priceZone, year = year)
-        val sum = yearValues.toList().fold(0.0) { sum, item ->
-            sum + item
-        }
-
-        return sum/12
-    }
-
-
-    private fun addMVA(priceZone: String, price: Double): Double {
-        return if (priceZone != "NO4") {
-            price * mva
-        } else {
-            price
-        }
-    }
 
     // Support only subtracted if plot is a residence
-//    fun subtractSupportMonthly(priceZone: String, prices: List<MonthlyAvgPerYear>)
-//    : List<MonthlyAvgPerYear> {
-//
-//        val threshold: Double = if (priceZone == "NO4") supportThreshold else supportThresholdMVA
-//
-//        return  { price ->
-//            if (price > threshold) {
-//                val support = (price - threshold) * supportPercentage
-//                price.copy(price - support)
-//            } else {
-//                price
-//            }
-//        }
-//    }
+    fun subtractSupportMonthly(priceZone: String, prices: MonthlyAvgPerYear)
+    : MonthlyAvgPerYear {
+
+        val threshold: Double = if (priceZone == "NO4") supportThreshold else supportThresholdMVA
+
+        fun applySupport(price: Double, threshold: Double): Double {
+            return price - (price - threshold) * supportPercentage
+        }
+        return MonthlyAvgPerYear(
+            jan = applySupport(prices.jan, threshold),
+            feb = applySupport(prices.feb, threshold),
+            mar = applySupport(prices.mar, threshold),
+            apr = applySupport(prices.apr, threshold),
+            may = applySupport(prices.may, threshold),
+            jun = applySupport(prices.jun, threshold),
+            jul = applySupport(prices.jul, threshold),
+            aug = applySupport(prices.aug, threshold),
+            sep = applySupport(prices.sep, threshold),
+            oct = applySupport(prices.oct, threshold),
+            nov = applySupport(prices.nov, threshold),
+            dec = applySupport(prices.dec, threshold)
+        )
+
+    }
 
 
     fun subtractSupportYearly(priceZone: String, price: Double): Double {
