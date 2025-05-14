@@ -16,9 +16,13 @@ import com.google.maps.android.compose.CameraPositionState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import in2000.prosjektoppgave.team_22.data.MasterRepository
+import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.MonthlyAvgPerYear
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.getElevation
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -29,6 +33,7 @@ class MapViewModel @Inject constructor(
     private val fusedLocationClient: FusedLocationProviderClient,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
+
     private val masterRepository: MasterRepository = MasterRepository()
     private val geocoder by lazy { Geocoder(context) }
 
@@ -48,8 +53,20 @@ class MapViewModel @Inject constructor(
     private val _userLatLng = mutableStateOf(LatLng(0.0,0.0))
     val userLatLng: State<LatLng> = _userLatLng
 
+
+    private val _monthlyPowerPrices = MutableStateFlow(MonthlyAvgPerYear())
+    val monthlyPowerPrices = _monthlyPowerPrices.asStateFlow()
+
+    private val _yearlyPowerProduction = MutableStateFlow(-1.0)
+    val yearlyPowerProduction = _yearlyPowerProduction.asStateFlow()
+
+    private val _yearlyMoneySaving = MutableStateFlow(-1.0)
+    val yearlyMoneySaving = _yearlyMoneySaving.asStateFlow()
+
     // Elevation variable
     private var elevation: Double = 0.0
+
+
 
     // Initializes the FrostApi if there is internet
     fun initializeIfNeeded() {
@@ -162,6 +179,53 @@ class MapViewModel @Inject constructor(
         }
     }
 
+    //resets fields used for calculation
+    fun resetCalculateValues() {
+        _yearlyMoneySaving.value = -1.0
+        _yearlyPowerProduction.value = -1.0
+    }
+
+    //does calculation when adding a new favorite
+    fun calculateValues(
+        latitude: Double,
+        longitude: Double,
+        panels: MutableList<SavedPanel>,
+        onResult: (Double) -> Unit
+    ) {
+        viewModelScope.launch(Dispatchers.IO) {
+            //gets priceZone from defined areas
+            val priceZone = getPowerZone(
+                latitude = latitude,
+                longitude = longitude,
+            )
+            //gets deferred monthly average energy prices
+            val monthlyAvg= async { masterRepository.getAvgEnergyPrices(
+                priceZone = priceZone,
+                year = "2024"
+            ) }
+
+            //gets deferred monthly average energy production
+            val yearlyProduction = async {
+                val grabbingElevation = fetchElevation(context, latitude, longitude)
+                masterRepository.calculateYearlyEnergyProductionAllPanels(
+                    panels = panels, longitude = longitude, latitude = latitude, elevation = grabbingElevation
+                )
+            }
+
+            val monthlyAvgPrices = monthlyAvg.await()
+            val avgYearlyPrice = masterRepository.getYearlyAvgPrice(priceZone, monthlyAvgPrices)
+            val estimatedProduction = yearlyProduction.await()
+            val estimatedEarnings = estimatedProduction*avgYearlyPrice
+
+            _monthlyPowerPrices.value = monthlyAvgPrices
+            _yearlyMoneySaving.value = estimatedEarnings
+            _yearlyPowerProduction.value = estimatedProduction
+            onResult(avgYearlyPrice)
+
+        }
+
+    }
+
     // Calculate yearly energy production for solar panels
     fun calculateYearlyEnergyProductionAllPanels(
         panels: MutableList<SavedPanel>,
@@ -184,29 +248,25 @@ class MapViewModel @Inject constructor(
         }
     }
 
-   
-
-    // Get average energy price for given parameters
-    fun getYearlyAvgPrice(
+    /*
+    fun getMonthlyAvgPrices(
         priceZone: String,
-        //day: String,
-        //month: String,
         year: String,
-        onResult: (Double) -> Unit
+        onResult: (MonthlyAvgPerYear) -> Unit
     ) {
-        Log.d("PowerZone", "PowerZone is $priceZone")
         viewModelScope.launch(Dispatchers.IO) {
             if (!initialized.value) {
                 initializeIfNeeded()
                 // optionally wait until _initialized flips true, or just proceed
             }
-            val result = masterRepository.getAvgEnergyPrice(
+            _monthlyPowerPrices.value = masterRepository.getAvgEnergyPrices(
                 priceZone = priceZone,
                 year = year
             )
-            onResult(result)
+            onResult(_monthlyPowerPrices.value)
         }
     }
+    */
 
     // Function that returns powerzone of a given location as a String. Ex "N01".
     fun getPowerZone(latitude: Double, longitude: Double): String {

@@ -12,7 +12,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -21,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.google.android.gms.maps.model.CameraPosition
@@ -35,6 +33,7 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.R
+import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.MonthlyAvgPerYear
 import in2000.prosjektoppgave.team_22.data.room.MapDataStore
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
@@ -71,9 +70,6 @@ fun MapScreen(
     val googleKey = getApiKeyFromManifest(context).toString()
     val scope = rememberCoroutineScope()
 
-    // ViewModels
-//    val mapViewModel: MapViewModel = hiltViewModel()
-//    val sharedViewModel: MenuScreenViewModel = hiltViewModel()
 
     val cameraPositionState = rememberCameraPositionState()
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -101,22 +97,22 @@ fun MapScreen(
     var navigateToFavoritesDialog by remember{mutableStateOf(false)}
 
     // Temporary storage for calculation results
-    var estimatedPowerProduction by remember { mutableIntStateOf(-1) }
-    var estimatedSavedMoney by remember { mutableIntStateOf(-1) }
+    val yearlySavings by mapViewModel.yearlyMoneySaving.collectAsState()
+    val yearlyProduction by mapViewModel.yearlyPowerProduction.collectAsState()
+    val monthlyPowerPrices by mapViewModel.monthlyPowerPrices.collectAsState()
+
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
     var avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }
 
     // State for checking if map is currently clicked
     var mapClicked by remember {
-        estimatedPowerProduction = -1
-        estimatedSavedMoney = -1
         mutableStateOf(false)
     }
 
     //for adding panels
     val savedPanelList by favoritesViewModel.savedPanelList.collectAsState()
-    val navFromFavorites = favoritesViewModel.navFromFavorites.collectAsState()
-    val chosenFav = favoritesViewModel.chosenFavorite.collectAsState()
+    val navFromFavorites by favoritesViewModel.navFromFavorites.collectAsState()
+    val chosenFav by favoritesViewModel.chosenFavorite.collectAsState()
 
     //confirmation text
     val confirmationPanelAdded = stringResource(R.string.panel_added)
@@ -156,9 +152,9 @@ fun MapScreen(
         }
     }
 
-    LaunchedEffect(navFromFavorites.value) {
-        if (navFromFavorites.value) {
-            mapDataStore.setLastMapPosition("${chosenFav.value.latitude}|${chosenFav.value.longitude}")
+    LaunchedEffect(navFromFavorites) {
+        if (navFromFavorites) {
+            mapDataStore.setLastMapPosition("${chosenFav.latitude}|${chosenFav.longitude}")
             showUserInputForCalculationComponent = true
         }
     }
@@ -285,14 +281,14 @@ fun MapScreen(
         }
         // Show calculation input form.
         if (showUserInputForCalculationComponent) {
-            if (navFromFavorites.value) favoritesViewModel.resetPanelList()
+            if (navFromFavorites) favoritesViewModel.resetPanelList()
             selectedLocation?.let {
                 UserInputForCalculation(
                     initialArea = calculatedArea?.let { String.format("%.0f", it) } ?: "",
                     onBackClick = {
                         hideAllOnScreenComponents()
 
-                        if (navFromFavorites.value) {
+                        if (navFromFavorites) {
                             favoritesViewModel.setNavFlag(false)
                             navigateToFavorites()
                         } else {
@@ -311,22 +307,16 @@ fun MapScreen(
                         showSavedMoneyComponent = true
                     },
                     onCalculateClicked = {
-                        /* mapViewModel.getYearlyAvgPrice(
-                            priceZone = priceZone = mapViewModel.getPowerZone(
-                                    latitude = it.latLng.latitude,
-                                    longitude = it.latLng.longitude
-                                ),
-                            year = "2024"
-                        ) { energyPrice -> */
-                        avgYearlyPrice = 0.7//energyPrice
-                        mapViewModel.calculateYearlyEnergyProductionAllPanels(
-                            panels = savedPanelList,
+                        mapViewModel.resetCalculateValues()
+                        mapViewModel.calculateValues(
+                            latitude = it.latLng.latitude,
                             longitude = it.latLng.longitude,
-                            latitude = it.latLng.latitude
-                        ) {
-                            result ->
-                            estimatedPowerProduction = result.toInt()
-                            estimatedSavedMoney = (result * avgYearlyPrice).toInt() // EGENTLIG energyprice (the avg) istedenfor 1.5, vil ikke bli banned
+                            panels = savedPanelList
+                        ) { yearlyAvg ->
+                            avgYearlyPrice = yearlyAvg
+                        }
+
+                        if (yearlySavings >= 0 && yearlyProduction >= 0) {
                             hideAllOnScreenComponents()
                             showSavedMoneyComponent = true
                             keyboardController?.hide()
@@ -347,7 +337,7 @@ fun MapScreen(
                         buttonText = confirmButtonText
                         hideAllOnScreenComponents()
 
-                        if (navFromFavorites.value) {
+                        if (navFromFavorites) {
                             favoritesViewModel.setWaitingFlag(true)
                             favoritesViewModel.setNavFlag(false)
 
@@ -356,7 +346,7 @@ fun MapScreen(
                                 longitude = it.latLng.longitude,
                                 latitude = it.latLng.latitude
                             ) {
-                                favoritesViewModel.recalculateYearlyPower(chosenFav.value)
+                                favoritesViewModel.recalculateYearlyPower(chosenFav)
                             }
                             navigateToFavoritesDialog = true
                         } else {
@@ -364,8 +354,8 @@ fun MapScreen(
                             showUserInputForCalculationComponent = true
                         }
                     },
-                    panelListCount = if (navFromFavorites.value) chosenFav.value.panels.size else savedPanelList.size,
-                    navFromFavorites = navFromFavorites.value
+                    panelListCount = if (navFromFavorites) chosenFav.panels.size else savedPanelList.size,
+                    navFromFavorites = navFromFavorites
                 )
             }
         }
@@ -390,14 +380,14 @@ fun MapScreen(
 
         // Show calculation results.
         if (showSavedMoneyComponent) {
-            if (estimatedSavedMoney < 0) {
+            if (yearlySavings < 0) {
                 Animation()
             } else {
                 selectedLocation?.let {
                     ShowSavedMoney(
                         address = it.address,
-                        estimatedPowerProduction = estimatedPowerProduction,
-                        estimatedSavedMoney = estimatedSavedMoney,
+                        estimatedPowerProduction = yearlyProduction.toInt(), //estimatedPowerProduction,
+                        estimatedSavedMoney = yearlySavings.toInt(), //estimatedSavedMoney,
                         onBackClick = {
                             hideAllOnScreenComponents()
                             showUserInputForCalculationComponent = true
@@ -431,9 +421,10 @@ fun MapScreen(
                             isResidency = isResidency,
                             longitude = it.latLng.longitude,
                             latitude = it.latLng.latitude,
-                            powerGenerated = estimatedPowerProduction.toDouble(),
-                            moneySaved = estimatedSavedMoney.toDouble(),
+                            powerGenerated = yearlyProduction, //estimatedPowerProduction.toDouble(),
+                            moneySaved = yearlySavings, // estimatedSavedMoney.toDouble(),
                             panels = savedPanelList,
+                            monthlyAvgPrices = monthlyPowerPrices,
                             yearlyAvgPowerPrice = avgYearlyPrice
                         )
                         favoritesViewModel.addFavorite(saveFavorite)

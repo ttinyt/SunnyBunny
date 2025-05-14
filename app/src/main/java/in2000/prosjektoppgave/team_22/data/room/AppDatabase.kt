@@ -7,7 +7,7 @@ import androidx.room.TypeConverters
 
 
 @Database(entities = [SavedFavorite::class], version = 4)
-@TypeConverters(ConvertSavedPanel::class)
+@TypeConverters(AppTypeConverters::class)
 abstract class AppDatabase : RoomDatabase() {
 
     // One abstract method per DAO class
