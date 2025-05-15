@@ -110,7 +110,6 @@ fun MapScreen(
     // Temporary storage for address info
     var addressIsResidency by remember { mutableStateOf(false) }
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
-    val avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }
 
     // For adding panels
     val savedPanelList by favoritesViewModel.savedPanelList.collectAsState()
@@ -183,6 +182,7 @@ fun MapScreen(
         }
         checkIfCameraMovementIsDone = true
     }
+
 
     LaunchedEffect(navFromFavorites) {
         if (navFromFavorites) {
@@ -331,7 +331,8 @@ fun MapScreen(
                         },
                     onCloseComponentClick = {
                         hideAllOnScreenComponents()
-                        favoritesViewModel.setNavFlag(false)},
+                        favoritesViewModel.setNavFlag(false)
+                    },
                     onDrawOnMapClicked = {
                         hideAllOnScreenComponents()
                         showDrawPolygonComponent = true
@@ -388,23 +389,23 @@ fun MapScreen(
             }
         }
 
-        // Show polygon drawing component
-        if (showDrawPolygonComponent) {
-            selectedLocation?.let {
-                DrawPolygon(
-                    initialPosition = it.latLng,
-                    onBackClick = {
-                        hideAllOnScreenComponents()
-                        showUserInputForCalculationComponent = true
-                    },
-                    onAreaSelected = { area ->
-                        calculatedArea = area
-                        hideAllOnScreenComponents()
-                        showUserInputForCalculationComponent = true
-                    }
-                )
+            // Show polygon drawing component
+            if (showDrawPolygonComponent) {
+                selectedLocation?.let {
+                    DrawPolygon(
+                        initialPosition = it.latLng,
+                        onBackClick = {
+                            hideAllOnScreenComponents()
+                            showUserInputForCalculationComponent = true
+                        },
+                        onAreaSelected = { area ->
+                            calculatedArea = area
+                            hideAllOnScreenComponents()
+                            showUserInputForCalculationComponent = true
+                        }
+                    )
+                }
             }
-        }
 
         // Show calculation results.
         if (showSavedMoneyComponent) {
@@ -434,8 +435,7 @@ fun MapScreen(
                                 powerGenerated = yearlyProduction, //estimatedPowerProduction.toDouble(),
                                 moneySaved = yearlySavings, // estimatedSavedMoney.toDouble(),
                                 panels = savedPanelList,
-                                monthlyAvgPrices = monthlyPowerPrices,
-                                yearlyAvgPowerPrice = avgYearlyPrice
+                                monthlyAvgPrices = monthlyPowerPrices
                             )
 
                             //Log.i("TESTINGHKS", saveFavorite.toString())

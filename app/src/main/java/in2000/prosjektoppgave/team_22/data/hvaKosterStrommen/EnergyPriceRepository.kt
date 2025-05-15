@@ -45,7 +45,6 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         calendar.set(Calendar.MONTH, month.toInt() - 1)
         calendar.set(Calendar.DAY_OF_MONTH, 1)
 
-        var dayCount = 0
         val results = mutableListOf<Deferred<Double>>()
 
         coroutineScope {
@@ -59,16 +58,14 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
                     )
                 }
                 calendar.add(Calendar.DAY_OF_MONTH, 4) // from every 4th day for performance
-                dayCount++
-
                 results.add(result)
             }
         }
 
-        val final = results.awaitAll()
-        val sum = final.filterNot { it.isNaN() }.sum()
+        val final = results.awaitAll().filterNot { it.isNaN() }
+        val sum = final.sum()
 
-        return addMVA(priceZone, sum/dayCount)
+        return addMVA(priceZone, sum/final.size)
     }
 
     // gets average monthly price in NOK/kWh throghout a year
@@ -115,7 +112,12 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         val threshold: Double = if (priceZone == "NO4") supportThreshold else supportThresholdMVA
 
         fun applySupport(price: Double, threshold: Double): Double {
-            return price - (price - threshold) * supportPercentage
+            return if (price >= threshold) {
+                price - (price - threshold) * supportPercentage
+            } else {
+                price
+            }
+
         }
         return MonthlyAvgPerYear(
             jan = applySupport(prices.jan, threshold),

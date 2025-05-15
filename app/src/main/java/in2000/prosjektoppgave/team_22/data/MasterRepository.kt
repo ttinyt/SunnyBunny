@@ -85,6 +85,7 @@ class MasterRepository {
         return monthlyPanelEnergy
     }
 
+    // finds out how much money you could save each yearly based on power production/price each month
     fun getYearlyMoneySaved(
         monthlyAvgPrices: MonthlyAvgPerYear,
         monthlyPanelEnergy: Map<Int, Double>,
@@ -133,7 +134,7 @@ class MasterRepository {
         }
     }
 
-
+    //subtracts support from monthly prices if necessary
     fun monthlySupport(
         powerZone: String,
         prices: MonthlyAvgPerYear
