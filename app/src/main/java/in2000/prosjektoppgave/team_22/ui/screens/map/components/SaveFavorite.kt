@@ -35,8 +35,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -50,7 +48,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
@@ -306,48 +303,3 @@ fun SaveFavorite(
 }
 
 
-@Composable
-fun RadioButtonRow(
-    icon: ImageVector,
-    contentDescription: String? = null,
-    label: String,
-    isSelected: Boolean,
-    onClick: () -> Unit
-) {
-    val accentColor = MaterialTheme.colorScheme.onBackground //used for text, borders and icons
-
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable{ onClick()}
-    ) {
-        RadioButton(
-            selected = isSelected,
-            onClick = onClick,
-            colors = RadioButtonDefaults.colors(
-                selectedColor = MaterialTheme.colorScheme.tertiary,
-                unselectedColor = accentColor
-            )
-        )
-        Icon(
-            imageVector = icon,
-            contentDescription = contentDescription,
-            modifier = Modifier
-                .size(33.dp)
-                .padding(end = 8.dp),
-
-            tint = accentColor
-        )
-        Text(
-            text = label,
-            style = TextStyle(
-                fontSize = 15.sp,
-                lineHeight = 22.sp,
-                fontWeight = FontWeight(400),
-                textAlign = TextAlign.Center,
-                color = accentColor
-            )
-        )
-    }
-}
