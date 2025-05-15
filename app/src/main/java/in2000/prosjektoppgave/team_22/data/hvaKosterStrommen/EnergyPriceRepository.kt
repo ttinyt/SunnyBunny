@@ -1,7 +1,6 @@
 package in2000.prosjektoppgave.team_22.data.hvaKosterStrommen
 
 import android.annotation.SuppressLint
-import android.util.Log
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async

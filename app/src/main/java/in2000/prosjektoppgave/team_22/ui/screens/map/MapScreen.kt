@@ -2,7 +2,6 @@ package in2000.prosjektoppgave.team_22.ui.screens.map
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
@@ -108,7 +107,6 @@ fun MapScreen(
     val monthlyPowerPrices by energyCalculationViewModel.monthlyPowerPrices.collectAsState()
 
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
-    var avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }
 
     // For adding panels
     val savedPanelList by favoritesViewModel.savedPanelList.collectAsState()
@@ -464,9 +462,7 @@ fun MapScreen(
                             moneySaved = yearlySavings,
                             panels = savedPanelList,
                             monthlyAvgPrices = price,
-                            yearlyAvgPowerPrice = avgYearlyPrice
                         )
-                        Log.i("TESTINGHKS", saveFavorite.toString())
                         favoritesViewModel.addFavorite(saveFavorite)
                         favoritesViewModel.resetPanelList()
 

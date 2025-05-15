@@ -41,7 +41,6 @@ import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.FavoriteBu
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.FavoriteDropdownMenu
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.FavoriteInfo
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.WhatCanPowerBeUsedForAlert
-import in2000.prosjektoppgave.team_22.viewModel.EnergyCalculationViewModel
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -101,7 +100,7 @@ fun FavoritesScreen(
 
             item {
                 Text(
-                    "${chosenFavorite.value.address}",
+                    chosenFavorite.value.address,
                     color = Color.Gray,
                     textAlign = TextAlign.Center
                 )
