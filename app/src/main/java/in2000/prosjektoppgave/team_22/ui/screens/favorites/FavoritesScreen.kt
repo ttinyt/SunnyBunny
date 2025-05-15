@@ -51,7 +51,6 @@ fun FavoritesScreen(
     modifier: Modifier,
     navController: NavController,
     roomViewModel: FavoritesViewModel = hiltViewModel(),
-    calculationViewModel: EnergyCalculationViewModel = hiltViewModel()
 ) {
     roomViewModel.getAllAddresses()
 
