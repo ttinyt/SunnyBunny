@@ -51,7 +51,7 @@
     <string name="solarpanels">Solceller</string>
     <string name="the_calculation">Utregningen</string>
     <string name="about_us">Om oss</string>
-    <string name="onboarding">Onboarding</string>
+    <string name="onboarding">Hvordan bruke app</string>
     <string name="dark_mode">Dark mode</string>
 <!--    For ElectricitySubsidyScreen.kt -->
     <string name="read_more_at_Enova">"Les mer på Enova"</string>
