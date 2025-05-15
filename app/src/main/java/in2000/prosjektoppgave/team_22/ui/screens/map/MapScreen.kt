@@ -2,6 +2,7 @@ package in2000.prosjektoppgave.team_22.ui.screens.map
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
@@ -78,14 +79,15 @@ fun MapScreen(
 
     // Last map location
     val lastMapLocation = mapDataStore.getLastMapPosition.collectAsState("").value
-    // 1) One-time flag
     var loadedInitialPosition by remember { mutableStateOf(false) }
     var checkIfCameraMovementIsDone by remember { mutableStateOf(false)}
     val defaultPosition = LatLng(64.4720, 8.4689) // Defaults position to Norway
 
+    // State for camera position
     val cameraPositionState = rememberCameraPositionState {
         position = CameraPosition.fromLatLngZoom(defaultPosition, 3f) // Zoom 5 = country level
     }
+
     // State for selecting map type. NORMAL // SATELLITE // HYBRID
     val mapType by remember { mutableStateOf(MapType.NORMAL) }
 
@@ -294,28 +296,20 @@ fun MapScreen(
                 }
             )
 
-            when (checkIfCameraMovementIsDone) {
-                true -> {
-                    // Show address confirmation dialog.
-                    if (showUseAddressComponent) {
-                        // make sure savedPanelList is new
-                        favoritesViewModel.resetPanelList()
-                        selectedLocation?.let {
-                            UseAddress(
-                                address = it.address,
-                                onCloseComponentClick = { hideAllOnScreenComponents() },
-                                onUseAddressClicked = { isResidency ->
-                                    addressIsResidency = isResidency
-                                    hideAllOnScreenComponents()
-                                    showUserInputForCalculationComponent = true
-                                    checkIfCameraMovementIsDone = false
-                                }
-                            )
+            if (checkIfCameraMovementIsDone and showUseAddressComponent) {
+                // Show address confirmation dialog.
+                favoritesViewModel.resetPanelList()
+                selectedLocation?.let {
+                    UseAddress(
+                        address = it.address,
+                        onCloseComponentClick = { hideAllOnScreenComponents() },
+                        onUseAddressClicked = { isResidency ->
+                            addressIsResidency = isResidency
+                            hideAllOnScreenComponents()
+                            showUserInputForCalculationComponent = true
+                            checkIfCameraMovementIsDone = false
                         }
-                    }
-                }
-                false -> {
-                    // Do nothing or add optional logic if needed
+                    )
                 }
             }
 
@@ -327,14 +321,15 @@ fun MapScreen(
                         initialArea = calculatedArea?.let { String.format("%.0f", it) } ?: "",
                         onBackClick = {
                             hideAllOnScreenComponents()
+                            checkIfCameraMovementIsDone = true
 
-                        if (navFromFavorites) {
-                            favoritesViewModel.setNavFlag(false)
-                            navigateToFavorites()
-                        } else {
-                            showUseAddressComponent = true
-                        }
-                    },
+                            if (navFromFavorites) {
+                                favoritesViewModel.setNavFlag(false)
+                                navigateToFavorites()
+                            } else {
+                                showUseAddressComponent = true
+                            }
+                        },
                     onCloseComponentClick = {
                         hideAllOnScreenComponents()
                         favoritesViewModel.setNavFlag(false)},
@@ -411,55 +406,6 @@ fun MapScreen(
                 )
             }
         }
-
-//        // Show save favorite dialog.
-//        if (showSaveFavouriteComponent) {
-//            selectedLocation?.let {
-//                SaveFavorite(
-//                    address = it.address,
-//                    onBackClick = {
-//                        hideAllOnScreenComponents()
-//                        showUserInputForCalculationComponent = true
-//                    },
-//                    onCloseComponentClick = {
-//                        hideAllOnScreenComponents()
-//                    },
-//                    onSaveFavouriteWithPropertyTypeClicked = { isResidency, favoriteName ->
-//
-//                        val saveFavorite = SavedFavorite(
-//                            savedName = favoriteName,
-//                            address = it.address,
-//                            isResidency = isResidency,
-//                            longitude = it.latLng.longitude,
-//                            latitude = it.latLng.latitude,
-//                            powerGenerated = yearlyProduction, //estimatedPowerProduction.toDouble(),
-//                            moneySaved = yearlySavings, // estimatedSavedMoney.toDouble(),
-//                            panels = savedPanelList,
-//                            monthlyAvgPrices = monthlyPowerPrices,
-//                            yearlyAvgPowerPrice = avgYearlyPrice
-//                        )
-//                        Log.i("TESTINGHKS", saveFavorite.toString())
-//
-//                        addressInfo = saveFavorite
-//                        //favoritesViewModel.addFavorite(saveFavorite)
-//                        //favoritesViewModel.resetPanelList()
-//
-//                        //updates to add support to calculations
-////                        favoritesViewModel.setLoadingState(true)
-////                        energyCalculationViewModel.updateCalculation(chosenFav) { recalculatedFavorite ->
-////                            favoritesViewModel.editFavorite(recalculatedFavorite)
-////                        }
-//
-//                        confirmationDialogText = confirmationFavoriteSaved
-//                        buttonText = confirmationSavedFavoriteButtonText
-//
-//                        //navigateToFavoritesDialog = true
-//                        hideAllOnScreenComponents()
-//                        showSavedMoneyComponent = true
-//                    }
-//                )
-//            }
-//        }
 
         // Show calculation results.
         if (showSavedMoneyComponent) {
