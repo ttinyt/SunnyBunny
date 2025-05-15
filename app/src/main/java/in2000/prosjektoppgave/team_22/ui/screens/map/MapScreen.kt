@@ -111,6 +111,8 @@ fun MapScreen(
     val monthlyPowerPrices by energyCalculationViewModel.monthlyPowerPrices.collectAsState()
     //val isLoadingValues by favoritesViewModel.isLoadingValues.collectAsState()
 
+    // Temporary storage for address info
+    var addressInfo by remember { mutableStateOf<SavedFavorite?>(null) }
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
     var avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }
 
@@ -380,7 +382,6 @@ fun MapScreen(
                             energyCalculationViewModel.updateCalculation(chosenFav) { recalculatedFavorite ->
                                 favoritesViewModel.editFavorite(recalculatedFavorite)
                             }
-
                             navigateToFavoritesDialog = true
                         } else {
                             showConfirmationDialog = true
@@ -410,6 +411,7 @@ fun MapScreen(
                 )
             }
         }
+
         // Show save favorite dialog.
         if (showSaveFavouriteComponent) {
             selectedLocation?.let {
@@ -440,8 +442,10 @@ fun MapScreen(
                             yearlyAvgPowerPrice = avgYearlyPrice
                         )
                         Log.i("TESTINGHKS", saveFavorite.toString())
-                        favoritesViewModel.addFavorite(saveFavorite)
-                        favoritesViewModel.resetPanelList()
+
+                        addressInfo = saveFavorite
+                        //favoritesViewModel.addFavorite(saveFavorite)
+                        //favoritesViewModel.resetPanelList()
 
                         //updates to add support to calculations
                         favoritesViewModel.setLoadingState(true)
@@ -476,15 +480,22 @@ fun MapScreen(
                         },
                         onCloseComponentClick = { hideAllOnScreenComponents() },
                         onSaveFavoriteClicked = {
+
+                            //Log.i("TESTINGHKS", saveFavorite.toString())
+                            addressInfo?.let { favoritesViewModel.addFavorite(it) }
+                            favoritesViewModel.resetPanelList()
+
+                            confirmationDialogText = confirmationFavoriteSaved
+                            buttonText = confirmationSavedFavoriteButtonText
+
+                            //navigateToFavoritesDialog = true
                             hideAllOnScreenComponents()
                             navigateToFavoritesDialog = true
-                        },
+                        }
                     )
                 }
             }
         }
-
-
 
 
 
