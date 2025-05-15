@@ -155,11 +155,6 @@ fun UserInputSlider(
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(focusRequester)
-                        .onFocusChanged { focusState ->
-                            if (focusState.isFocused && value != null) {
-                                // Ikke sett value til null, la brukeren skrive
-                            }
-                        }
                 )
             }
             directionText?.let {
