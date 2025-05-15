@@ -134,14 +134,4 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
 
     }
 
-
-    fun subtractSupportYearly(priceZone: String, price: Double): Double {
-        val threshold: Double = if (priceZone == "NO4") supportThreshold else supportThresholdMVA
-
-        return if (price > threshold ) {
-            (price - threshold)*supportPercentage
-        } else {
-            price
-        }
-    }
 }
