@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
@@ -38,6 +39,15 @@ fun RoofInfo(
     focusManager: FocusManager,
 ) {
     var isEditable by remember { mutableStateOf(false) }
+    val directionInDegrees = panel.direction
+    val directionInText = when (directionInDegrees) {
+        in 0.0..44.9, in 315.0..359.9 -> stringResource(R.string.north)
+        in 45.0..134.9 -> stringResource(R.string.east)
+        in 135.0..224.9 -> stringResource(R.string.south)
+        in 225.0..314.9 -> stringResource(R.string.west)
+        else -> ""
+    }
+
 
     Column(
         modifier = Modifier
@@ -49,7 +59,7 @@ fun RoofInfo(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(5.dp),
+                .padding(4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -72,7 +82,6 @@ fun RoofInfo(
 
         //Buttons
         Row (
-            modifier = Modifier.padding(3.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
 
@@ -85,8 +94,9 @@ fun RoofInfo(
                 onClick = {
                     isEditable = true
 
-                })
-
+                }
+            )
+            Spacer(Modifier.width(4.dp))
 
             //delete button
             SquareButton(
@@ -117,7 +127,8 @@ fun RoofInfo(
             fontSize = 16.sp
         )
         Spacer(Modifier.padding(2.dp))
-        Text(stringResource(R.string.direction_deg, panel.direction.toInt()),
+        Text(
+            text = "Retning: ${panel.direction.toInt()}° $directionInText",
             modifier = Modifier
                 .padding(start = 12.dp),
             fontSize = 16.sp

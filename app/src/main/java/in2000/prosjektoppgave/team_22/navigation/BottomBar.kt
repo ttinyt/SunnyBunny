@@ -12,15 +12,13 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.currentBackStackEntryAsState
 
 @Composable
 fun BottomBar(navController: NavHostController) {
@@ -30,32 +28,34 @@ fun BottomBar(navController: NavHostController) {
         NavBarItem("Info", Icons.Filled.Info, "MenuScreen")
     )
 
-    // Remember the current selected index (optional: use navController.currentBackStackEntry)
-    var selectedItemIndex by remember { mutableIntStateOf(1) }
-    var lastSelectedItemIndex by remember { mutableIntStateOf(-1)} // Last visited
+    // Get current back stack entry as a State
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    // Get current route, handling null case
+    val currentRoute = backStackEntry?.destination?.route
+
+    // Compute selected item index based on current route
+    val selectedItemIndex = items.indexOfFirst { it.route == currentRoute }.coerceAtLeast(0)
 
     NavigationBar(
         containerColor = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.shadow(
-                elevation = 30.dp,
-        ambientColor = Color.Black,
-        spotColor = Color.Black,
-        shape = MaterialTheme.shapes.medium
+        modifier = Modifier.shadow(
+            elevation = 30.dp,
+            ambientColor = Color.Black,
+            spotColor = Color.Black,
+            shape = MaterialTheme.shapes.medium
         )
-    )
-        {
+    ) {
         items.forEachIndexed { index, item ->
             NavigationBarItem(
                 selected = selectedItemIndex == index,
                 onClick = {
-                    if (selectedItemIndex != index) {
-                        selectedItemIndex = index
+                    // Only navigate if not already on the target route
+                    if (currentRoute != item.route) {
                         navController.navigate(item.route) {
                             popUpTo(navController.graph.startDestinationId) { saveState = true }
                             launchSingleTop = true
                             restoreState = true
                         }
-                        lastSelectedItemIndex = selectedItemIndex // Updates last index.
                     }
                 },
                 icon = { Icon(imageVector = item.icon, contentDescription = item.label) },

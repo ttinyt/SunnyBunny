@@ -223,7 +223,7 @@ fun EditRoofsScreen(
                 openConfirmationDialog.value = true
 
             },
-            dialogTitle = stringResource(R.string.delete)+ "\${chosenRoof.value.name}\"",
+            dialogTitle = stringResource(R.string.delete)+ "\"${chosenRoof.value.name}\"",
             dialogText = stringResource(R.string.delete_roof_dialog_text),
             confirmButtonText = stringResource(R.string.delete)
         )

@@ -30,7 +30,6 @@ fun SolarPanelInfoScreen (modifier: Modifier, navController: NavController) {
         stringResource(R.string.can_i_sell_power_title) to stringResource(R.string.can_i_sell_power_body),
         stringResource(R.string.solarpanel_in_winter_title) to stringResource(R.string.solarpanel_in_winter_body),
         stringResource(R.string.environment_solar_title) to stringResource(R.string.environment_solar_body),
-        stringResource(R.string.solkonto_title) to stringResource(R.string.solkonto_body)
     )
 
     Column(

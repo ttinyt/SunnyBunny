@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MapStyleOptions
@@ -64,7 +65,7 @@ fun MapScreen(
     favoritesViewModel: FavoritesViewModel,
     navigateToFavorites: () -> Unit,
     mapDataStore: MapDataStore
-    ) {
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -73,7 +74,6 @@ fun MapScreen(
     val sharedViewModel: MenuScreenViewModel = hiltViewModel()
     val energyCalculationViewModel: EnergyCalculationViewModel = hiltViewModel()
 
-    val cameraPositionState = rememberCameraPositionState()
     val keyboardController = LocalSoftwareKeyboardController.current
     val isKeyboardVisible by keyboardVisibility()
     val selectedLocation by mapViewModel.selectedLocation
@@ -81,7 +81,14 @@ fun MapScreen(
 
     // Last map location
     val lastMapLocation = mapDataStore.getLastMapPosition.collectAsState("").value
+    // 1) One-time flag
+    var loadedInitialPosition by remember { mutableStateOf(false) }
+    var checkIfCameraMovementIsDone by remember { mutableStateOf(false)}
+    val defaultPosition = LatLng(64.4720, 8.4689)
 
+    val cameraPositionState = rememberCameraPositionState {
+        position = CameraPosition.fromLatLngZoom(defaultPosition, 3f) // Zoom 5 = country level
+    }
     // State for selecting map type. NORMAL // SATELLITE // HYBRID
     val mapType by remember { mutableStateOf(MapType.NORMAL) }
 
@@ -153,11 +160,33 @@ fun MapScreen(
         }
     }
 
-    LaunchedEffect(navFromFavorites) {
-        if (navFromFavorites) {
-            mapDataStore.setLastMapPosition("${chosenFav.latitude}|${chosenFav.longitude}")
-            showUserInputForCalculationComponent = true
+    LaunchedEffect(selectedLocation) {
+        selectedLocation?.let { newLocation ->
+            val currentLocation = cameraPositionState.position.target
+            val distance = mapViewModel.distanceCalculator(currentLocation, newLocation.latLng)
+
+            // Duration settings
+            val totalDuration = when {
+                distance < 4000 -> 600L
+                distance < 20000 -> 1400L
+                distance < 30000 -> 1800L
+                distance < 60000 -> 2500L
+                else -> 4000L
+            }
+
+            val stepDuration =
+                if (totalDuration <= 1000)
+                    { totalDuration / 2 }
+                else
+                    { totalDuration / 3 }
+
+            // Zoom into the selected location
+            cameraPositionState.animate(
+                update = CameraUpdateFactory.newLatLngZoom(newLocation.latLng, 15f), // Return to the current zoom level
+                durationMs = stepDuration.toInt()
+            )
         }
+        checkIfCameraMovementIsDone = true
     }
 
     // Function for hiding all on-screen components.
@@ -188,8 +217,9 @@ fun MapScreen(
         if (isInternetAvailable) {
             val mapUiSettings = remember {
                 MapUiSettings(
-                    zoomControlsEnabled = true,
-                    zoomGesturesEnabled = true
+                    zoomGesturesEnabled = true,
+                    scrollGesturesEnabled = true,
+                    tiltGesturesEnabled = true
                 )
             }
 
@@ -197,7 +227,7 @@ fun MapScreen(
                 MapProperties(
                     mapType = mapType,
                     isBuildingEnabled = true,
-                    minZoomPreference = 5f,
+                    minZoomPreference = 3f,
                     maxZoomPreference = 20f,
                     mapStyleOptions = mapStyleOptions
                 )
@@ -207,41 +237,40 @@ fun MapScreen(
                 modifier = Modifier.fillMaxSize(),
                 cameraPositionState = cameraPositionState,
                 onMapLoaded = {
-                    if (lastMapLocation != "" && lastMapLocation != "N/A") {
-                        val split = lastMapLocation.split("|")
-                        mapViewModel.updateSelectedLocation(latLng = LatLng(split[0].toDouble(), split[1].toDouble()))
+                    if (!loadedInitialPosition) {
+                        loadedInitialPosition = true
+
+                        // Restore last map position if set
+                        if (lastMapLocation.isNotEmpty() && lastMapLocation != "N/A") {
+                            val split = lastMapLocation.split("|")
+                            if (split.size == 2) {
+                                val latLng = LatLng(split[0].toDouble(), split[1].toDouble())
+                                mapViewModel.updateSelectedLocation(latLng)
+                            }
+                        }
                     }
                 },
                 onMapClick = { latLng ->
-                    hideAllOnScreenComponents() // Hide all components when map is clicked
-
+                    // Save map position and update UI state
+                    hideAllOnScreenComponents()
                     scope.launch {
                         mapDataStore.setLastMapPosition("${latLng.latitude}|${latLng.longitude}")
                     }
-
                     if (isKeyboardVisible) {
                         keyboardController?.hide()
                     } else {
                         mapViewModel.updateSelectedLocation(latLng)
-                        mapClicked = true
                     }
                 },
                 uiSettings = mapUiSettings,
-                properties = mapProperties,
+                properties = mapProperties
             ) {
-                // Show marker at selected location
                 selectedLocation?.let { location ->
                     Marker(
                         state = MarkerState(position = location.latLng),
                         title = "Marker",
                         snippet = "Selected location"
                     )
-                    // Center camera if not from user click
-                    if (!mapClicked) {
-                        cameraPositionState.position =
-                            CameraPosition.fromLatLngZoom(location.latLng, 15f)
-                    }
-                    mapClicked = false
                 }
             }
 
@@ -264,23 +293,31 @@ fun MapScreen(
                 }
             )
 
-            // Show address confirmation dialog.
-            if (showUseAddressComponent) {
-                //make sure savedPanelList is new
-                favoritesViewModel.resetPanelList()
-                selectedLocation?.let {
-                    UseAddress(
-                        address = it.address,
-                        onCloseComponentClick = { hideAllOnScreenComponents() },
-                        onUseAddressClicked = {
-                            hideAllOnScreenComponents()
-                            showUserInputForCalculationComponent = true
+            when (checkIfCameraMovementIsDone) {
+                true -> {
+                    // Show address confirmation dialog.
+                    if (showUseAddressComponent) {
+                        // make sure savedPanelList is new
+                        favoritesViewModel.resetPanelList()
+                        selectedLocation?.let {
+                            UseAddress(
+                                address = it.address,
+                                onCloseComponentClick = { hideAllOnScreenComponents() },
+                                onUseAddressClicked = {
+                                    hideAllOnScreenComponents()
+                                    showUserInputForCalculationComponent = true
+                                    checkIfCameraMovementIsDone = false
+                                }
+                            )
                         }
-                    )
+                    }
+                }
+                false -> {
+                    // Do nothing or add optional logic if needed
                 }
             }
-        }
-        // Show calculation input form.
+
+                    // Show calculation input form.
         if (showUserInputForCalculationComponent) {
             if (navFromFavorites) favoritesViewModel.resetPanelList()
             selectedLocation?.let {
@@ -462,4 +499,5 @@ fun MapScreen(
         }
 
     }
+}
 }
