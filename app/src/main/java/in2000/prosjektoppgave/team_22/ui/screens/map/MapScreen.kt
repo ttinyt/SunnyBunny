@@ -2,7 +2,6 @@ package in2000.prosjektoppgave.team_22.ui.screens.map
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
@@ -111,7 +110,7 @@ fun MapScreen(
     // Temporary storage for address info
     var addressIsResidency by remember { mutableStateOf(false) }
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
-    var avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }
+    val avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }
 
     // For adding panels
     val savedPanelList by favoritesViewModel.savedPanelList.collectAsState()
