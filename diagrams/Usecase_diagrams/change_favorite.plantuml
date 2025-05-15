@@ -1,0 +1,36 @@
+@startuml change favorite
+
+left to right direction
+actor "Bruker" as Bruker
+
+rectangle FavoritesScreen {
+  usecase "Rediger" as rediger
+  usecase "Nedtrekkspil" as Nedtrekkspil
+  usecase "Kan brukes til" as brukesTil
+  usecase "Slett" as slett
+
+  usecase "Bekreft sletting" as bekreftSlett
+  usecase "Hva Kan Strøm Brukes Til Varsling" as strømVarsling
+
+  rectangle RedigeringsValg {
+  usecase "Rediger navn på boligen"as redigerBoligen
+  usecase "Rediger Tak Navn" as redigerTakNavn
+  usecase "Slett Tak" as slettTak
+  usecase "Legg til et takflate" as leggTilTak
+  }
+}
+
+Bruker --> Nedtrekkspil
+Bruker --> rediger
+Bruker --> brukesTil
+Bruker --> slett
+
+rediger --> leggTilTak
+rediger --> slettTak
+rediger --> redigerTakNavn
+rediger --> redigerBoligen
+
+slett --> bekreftSlett
+brukesTil --> strømVarsling
+
+@enduml
