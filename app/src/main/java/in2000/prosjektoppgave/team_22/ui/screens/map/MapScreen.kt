@@ -179,6 +179,13 @@ fun MapScreen(
         checkIfCameraMovementIsDone = true
     }
 
+    LaunchedEffect(navFromFavorites) {
+        if (navFromFavorites) {
+            mapDataStore.setLastMapPosition("${chosenFav.latitude}|${chosenFav.longitude}")
+            showUserInputForCalculationComponent = true
+        }
+    }
+
     // Function for hiding all on-screen components.
     fun hideAllOnScreenComponents() {
         showUseAddressComponent = false
