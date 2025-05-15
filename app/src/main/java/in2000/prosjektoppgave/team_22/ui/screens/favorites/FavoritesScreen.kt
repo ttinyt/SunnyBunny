@@ -62,7 +62,6 @@ fun FavoritesScreen(
     val chosenFavorite = roomViewModel.chosenFavorite.collectAsState()
     val allFavorites = roomViewModel.allFavorites.collectAsState()
 
-    val waitingForRecalculation = calculationViewModel.waitingForRecalculation.collectAsState()
     val isLoadingValues = roomViewModel.isLoadingValues.collectAsState()
 
 
@@ -83,7 +82,7 @@ fun FavoritesScreen(
     }
 
     //Screen
-    if (allFavorites.value.isNotEmpty() && !isLoadingValues.value ) { // !waitingForRecalculation.value
+    if (allFavorites.value.isNotEmpty() && !isLoadingValues.value ) {
         LazyColumn(
             modifier = modifier
                 .fillMaxSize()
@@ -172,7 +171,7 @@ fun FavoritesScreen(
 
         }
 
-    } else if (isLoadingValues.value) { // waitingForRecalculation.value
+    } else if (isLoadingValues.value) {
             Animation(borderColor = MaterialTheme.colorScheme.background)
     } else{
         Column(

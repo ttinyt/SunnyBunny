@@ -35,7 +35,6 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import in2000.prosjektoppgave.team_22.R
-import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.MonthlyAvgPerYear
 import in2000.prosjektoppgave.team_22.data.room.MapDataStore
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
@@ -102,7 +101,6 @@ fun MapScreen(
     val yearlySavings by energyCalculationViewModel.yearlyMoneySaving.collectAsState()
     val yearlyProduction by energyCalculationViewModel.yearlyPowerProduction.collectAsState()
     val monthlyPowerPrices by energyCalculationViewModel.monthlyPowerPrices.collectAsState()
-    //val isLoadingValues by favoritesViewModel.isLoadingValues.collectAsState()
 
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
     var avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }

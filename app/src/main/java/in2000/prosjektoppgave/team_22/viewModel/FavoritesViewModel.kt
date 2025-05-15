@@ -45,29 +45,17 @@ class FavoritesViewModel @Inject constructor (
         }
     }
 
+    //sets if
     fun setLoadingState(bool: Boolean) {
         _isLoadingValues.value = bool
     }
 
+    //switches navigation flag
     fun setNavFlag(bool: Boolean) {
         _navigatedFromFavorites.value = bool
     }
 
-
-    /*
-    fun recalculateYearlyPower(favorite: SavedFavorite) {
-        _waitingForRecalculation.value = true
-        viewModelScope.launch {
-            //favorite.powerGenerated = favorite.panels.sumOf {it.yearlyPower}
-            //favorite.moneySaved = favorite.powerGenerated*favorite.yearlyAvgPowerPrice
-
-
-            editFavorite(favorite)
-            _waitingForRecalculation.value = false
-        }
-    }
-    */
-
+    //adds new panel to a favorite
     fun addPanelToFavorite(panel: SavedPanel) {
         _savedPanelList.value.add(panel)
 
@@ -76,6 +64,7 @@ class FavoritesViewModel @Inject constructor (
         }
     }
 
+    //removes a panel saved in a favorite
     fun removePanelFromFavorite(panel: SavedPanel, onResult: (SavedFavorite) -> Unit) {
         val updatedPanels = _chosenFavorite.value.panels.toMutableList().apply {
             remove(panel)
@@ -90,13 +79,14 @@ class FavoritesViewModel @Inject constructor (
         _savedPanelList.value = mutableListOf()
     }
 
-
+    //selects a current active roof for editing
     fun selectRoof(panel: SavedPanel) {
         viewModelScope.launch {
             _chosenRoof.value = panel
         }
     }
 
+    //selects a current active favorite (for favoriteScreen and for editing)
     fun selectFavorite(favorite: SavedFavorite) {
         viewModelScope.launch {
             //_chosenFavorite.value = repository.getAddress(name)
@@ -105,6 +95,7 @@ class FavoritesViewModel @Inject constructor (
         }
     }
 
+    //recollects favorites from database to update state
     fun getAllAddresses() {
         //handle empty
         viewModelScope.launch {
@@ -127,7 +118,7 @@ class FavoritesViewModel @Inject constructor (
         }
     }
 
-    //makes new one?
+    //edits existing favorite
     fun editFavorite(favorite: SavedFavorite) {
         viewModelScope.launch {
             repository.updateAddress(favorite)

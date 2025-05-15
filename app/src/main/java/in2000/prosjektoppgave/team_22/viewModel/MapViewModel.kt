@@ -3,7 +3,6 @@ package in2000.prosjektoppgave.team_22.viewModel
 import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Geocoder
-import android.util.Log
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.content.ContextCompat
@@ -16,13 +15,7 @@ import com.google.maps.android.compose.CameraPositionState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import in2000.prosjektoppgave.team_22.data.MasterRepository
-import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.MonthlyAvgPerYear
-import in2000.prosjektoppgave.team_22.data.room.SavedPanel
-import in2000.prosjektoppgave.team_22.ui.screens.map.components.getElevation
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -54,11 +47,6 @@ class MapViewModel @Inject constructor(
     val userLatLng: State<LatLng> = _userLatLng
 
 
-    // Elevation variable
-    //private var elevation: Double = 0.0
-
-
-
     // Initializes the FrostApi if there is internet
     fun initializeIfNeeded() {
         if (_initialized.value) return
@@ -83,8 +71,6 @@ class MapViewModel @Inject constructor(
             }
         }
     }
-
-    // Fetch the evaluation of the selected place
 
     // Fetch user's current location if permission granted
     fun fetchUserLocation() {
