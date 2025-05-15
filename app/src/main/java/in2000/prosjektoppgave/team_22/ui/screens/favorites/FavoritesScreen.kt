@@ -51,7 +51,6 @@ fun FavoritesScreen(
     modifier: Modifier,
     navController: NavController,
     roomViewModel: FavoritesViewModel = hiltViewModel(),
-    calculationViewModel: EnergyCalculationViewModel = hiltViewModel()
 ) {
     roomViewModel.getAllAddresses()
 
@@ -102,7 +101,7 @@ fun FavoritesScreen(
 
             item {
                 Text(
-                    "${chosenFavorite.value.address}",
+                    chosenFavorite.value.address,
                     color = Color.Gray,
                     textAlign = TextAlign.Center
                 )
@@ -204,10 +203,6 @@ fun FavoritesScreen(
             onConfirmation = {
                 roomViewModel.deleteFavorite(chosenFavorite.value)
                 openDeleteDialog.value = false
-                val rest = allFavorites.value.filterNot{it.uid == chosenFavorite.value.uid }
-                if (rest.isNotEmpty()) {
-                    roomViewModel.selectFavorite(rest[0])
-                }
                 openConfirmationDialog.value = true
 
             },
