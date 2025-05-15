@@ -182,6 +182,14 @@ fun MapScreen(
         checkIfCameraMovementIsDone = true
     }
 
+
+    LaunchedEffect(navFromFavorites) {
+        if (navFromFavorites) {
+            mapDataStore.setLastMapPosition("${chosenFav.latitude}|${chosenFav.longitude}")
+            showUserInputForCalculationComponent = true
+        }
+    }
+
     // Function for hiding all on-screen components.
     fun hideAllOnScreenComponents() {
         showUseAddressComponent = false
@@ -441,6 +449,7 @@ fun MapScreen(
                         hideAllOnScreenComponents()
                     },
                     onSaveFavouriteWithPropertyTypeClicked = { isResidency, favoriteName ->
+
                         val price = if (isResidency) {
                             energyCalculationViewModel.addMonthlySupport(prices = monthlyPowerPrices)
                         } else monthlyPowerPrices
@@ -451,8 +460,8 @@ fun MapScreen(
                             isResidency = isResidency,
                             longitude = it.latLng.longitude,
                             latitude = it.latLng.latitude,
-                            powerGenerated = yearlyProduction, //estimatedPowerProduction.toDouble(),
-                            moneySaved = yearlySavings, // estimatedSavedMoney.toDouble(),
+                            powerGenerated = yearlyProduction,
+                            moneySaved = yearlySavings,
                             panels = savedPanelList,
                             monthlyAvgPrices = price,
                             yearlyAvgPowerPrice = avgYearlyPrice
