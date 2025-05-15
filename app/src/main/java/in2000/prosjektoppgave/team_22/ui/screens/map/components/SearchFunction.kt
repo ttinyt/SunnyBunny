@@ -1,6 +1,5 @@
 package in2000.prosjektoppgave.team_22.ui.screens.map.components
 
-import android.util.Log
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -57,7 +56,6 @@ import com.google.android.libraries.places.api.net.FindAutocompletePredictionsRe
 import com.google.maps.android.compose.CameraPositionState
 import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
-import in2000.prosjektoppgave.team_22.utils.ManifestUtils.getApiKeyFromManifest
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -96,6 +94,11 @@ fun SearchFunction(
             previousSearchText = it
         }
         focusManager.clearFocus()
+    }
+
+    LaunchedEffect(cameraPositionState.isMoving) {
+        focusManager.clearFocus()
+        suggestions.clear()
     }
 
     // Function to update suggestions

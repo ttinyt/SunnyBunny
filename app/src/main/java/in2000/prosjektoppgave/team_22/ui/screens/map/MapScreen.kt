@@ -40,7 +40,6 @@ import in2000.prosjektoppgave.team_22.data.room.MapDataStore
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import in2000.prosjektoppgave.team_22.ui.generic_components.Animation
-import in2000.prosjektoppgave.team_22.ui.generic_components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.generic_components.GenericAlertDialog
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.CheckMark
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.DrawPolygon
@@ -81,10 +80,9 @@ fun MapScreen(
 
     // Last map location
     val lastMapLocation = mapDataStore.getLastMapPosition.collectAsState("").value
-    // 1) One-time flag
     var loadedInitialPosition by remember { mutableStateOf(false) }
     var checkIfCameraMovementIsDone by remember { mutableStateOf(false)}
-    val defaultPosition = LatLng(64.4720, 8.4689)
+    val defaultPosition = LatLng(64.4720, 8.4689) // Defaults position to Norway
 
     val cameraPositionState = rememberCameraPositionState {
         position = CameraPosition.fromLatLngZoom(defaultPosition, 3f) // Zoom 5 = country level
@@ -112,17 +110,12 @@ fun MapScreen(
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
     var avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }
 
-    // State for checking if map is currently clicked
-    var mapClicked by remember {
-        mutableStateOf(false)
-    }
-
-    //for adding panels
+    // For adding panels
     val savedPanelList by favoritesViewModel.savedPanelList.collectAsState()
     val navFromFavorites by favoritesViewModel.navFromFavorites.collectAsState()
     val chosenFav by favoritesViewModel.chosenFavorite.collectAsState()
 
-    //confirmation text
+    // Confirmation text
     val confirmationPanelAdded = stringResource(R.string.panel_added)
     val confirmationFavoriteSaved= stringResource(R.string.favorite_is_saved)
     val confirmationSavedFavoriteButtonText = stringResource(R.string.go_to_favorites)
@@ -312,19 +305,20 @@ fun MapScreen(
                         }
                     }
                 }
+
                 false -> {
                     // Do nothing or add optional logic if needed
                 }
             }
 
-                    // Show calculation input form.
-        if (showUserInputForCalculationComponent) {
-            if (navFromFavorites) favoritesViewModel.resetPanelList()
-            selectedLocation?.let {
-                UserInputForCalculation(
-                    initialArea = calculatedArea?.let { String.format("%.0f", it) } ?: "",
-                    onBackClick = {
-                        hideAllOnScreenComponents()
+            // Show calculation input form.
+            if (showUserInputForCalculationComponent) {
+                if (navFromFavorites) favoritesViewModel.resetPanelList()
+                selectedLocation?.let {
+                    UserInputForCalculation(
+                        initialArea = calculatedArea?.let { String.format("%.0f", it) } ?: "",
+                        onBackClick = {
+                            hideAllOnScreenComponents()
 
                         if (navFromFavorites) {
                             favoritesViewModel.setNavFlag(false)
@@ -335,7 +329,8 @@ fun MapScreen(
                     },
                     onCloseComponentClick = {
                         hideAllOnScreenComponents()
-                        favoritesViewModel.setNavFlag(false)},
+                        favoritesViewModel.setNavFlag(false)
+                    },
                     onDrawOnMapClicked = {
                         hideAllOnScreenComponents()
                         showDrawPolygonComponent = true
@@ -391,47 +386,47 @@ fun MapScreen(
             }
         }
 
-        // Show polygon drawing component
-        if (showDrawPolygonComponent) {
-            selectedLocation?.let {
-                DrawPolygon(
-                    initialPosition = it.latLng,
-                    onBackClick = {
-                        hideAllOnScreenComponents()
-                        showUserInputForCalculationComponent = true
-                    },
-                    onAreaSelected = { area ->
-                        calculatedArea = area
-                        hideAllOnScreenComponents()
-                        showUserInputForCalculationComponent = true
-                    }
-                )
-            }
-        }
-
-        // Show calculation results.
-        if (showSavedMoneyComponent) {
-            if (yearlySavings < 0) {
-                Animation()
-            } else {
+            // Show polygon drawing component
+            if (showDrawPolygonComponent) {
                 selectedLocation?.let {
-                    ShowSavedMoney(
-                        address = it.address,
-                        estimatedPowerProduction = yearlyProduction.toInt(), //estimatedPowerProduction,
-                        estimatedSavedMoney = yearlySavings.toInt(), //estimatedSavedMoney,
+                    DrawPolygon(
+                        initialPosition = it.latLng,
                         onBackClick = {
                             hideAllOnScreenComponents()
                             showUserInputForCalculationComponent = true
                         },
-                        onCloseComponentClick = { hideAllOnScreenComponents() },
-                        onSaveFavoriteClicked = {
+                        onAreaSelected = { area ->
+                            calculatedArea = area
                             hideAllOnScreenComponents()
-                            showSaveFavouriteComponent = true
-                        },
+                            showUserInputForCalculationComponent = true
+                        }
                     )
                 }
             }
-        }
+
+            // Show calculation results.
+            if (showSavedMoneyComponent) {
+                if (yearlySavings < 0) {
+                    Animation()
+                } else {
+                    selectedLocation?.let {
+                        ShowSavedMoney(
+                            address = it.address,
+                            estimatedPowerProduction = yearlyProduction.toInt(), //estimatedPowerProduction,
+                            estimatedSavedMoney = yearlySavings.toInt(), //estimatedSavedMoney,
+                            onBackClick = {
+                                hideAllOnScreenComponents()
+                                showUserInputForCalculationComponent = true
+                            },
+                            onCloseComponentClick = { hideAllOnScreenComponents() },
+                            onSaveFavoriteClicked = {
+                                hideAllOnScreenComponents()
+                                showSaveFavouriteComponent = true
+                            },
+                        )
+                    }
+                }
+            }
 
         // Show save favorite dialog.
         if (showSaveFavouriteComponent) {
@@ -482,22 +477,22 @@ fun MapScreen(
         }
 
 
-        if (showConfirmationDialog) {
-            ConfirmationDialog(
-                text = confirmationDialogText,
-                onDismissRequest = {
-                    showConfirmationDialog = false
-                }
-            )
+            if (showConfirmationDialog) {
+                GenericAlertDialog(
+                    titleText = confirmationDialogText,
+                    buttonText = buttonText,
+                    onDismissRequest = {
+                        showConfirmationDialog = false
+                    }
+                )
+            }
+            if (navigateToFavoritesDialog) {
+                GenericAlertDialog(
+                    titleText = confirmationDialogText,
+                    onDismissRequest = { navigateToFavorites() },
+                    buttonText = buttonText
+                )
+            }
         }
-        if (navigateToFavoritesDialog) {
-            GenericAlertDialog(
-                titleText = confirmationDialogText,
-                onDismissRequest = { navigateToFavorites()},
-                buttonText = buttonText
-            )
-        }
-
     }
-}
 }
