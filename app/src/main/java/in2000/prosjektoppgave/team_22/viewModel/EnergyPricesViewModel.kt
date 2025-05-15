@@ -3,11 +3,11 @@ package in2000.prosjektoppgave.team_22.viewModel
 import android.content.Context
 import android.util.Log
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.google.android.gms.location.FusedLocationProviderClient
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import in2000.prosjektoppgave.team_22.data.MasterRepository
@@ -39,16 +39,10 @@ class EnergyCalculationViewModel @Inject constructor(
     private val _yearlyMoneySaving = MutableStateFlow(-1.0)
     val yearlyMoneySaving = _yearlyMoneySaving.asStateFlow()
 
-    private val _waitingForRecalculation = MutableStateFlow(false)
-    val waitingForRecalculation = _waitingForRecalculation.asStateFlow()
 
-
-    private var elevation by  mutableStateOf(0.0)
+    private var elevation by  mutableDoubleStateOf(0.0)
     private var priceZone by mutableStateOf("")
 
-    fun setWaitingFlag(bool: Boolean) {
-        _waitingForRecalculation.value = bool
-    }
 
     //resets fields used for calculation
     fun resetCalculateValues() {
@@ -56,28 +50,12 @@ class EnergyCalculationViewModel @Inject constructor(
         _yearlyPowerProduction.value = -1.0
     }
 
-    /*
-    fun recalculateYearlyPower(favorite: SavedFavorite) {
-        _waitingForRecalculation.value = true
-        viewModelScope.launch {
-            //favorite.powerGenerated = favorite.panels.sumOf {it.yearlyPower}
-            //favorite.moneySaved = favorite.powerGenerated*favorite.yearlyAvgPowerPrice
-
-
-            //editFavorite(favorite)
-            //_waitingForRecalculation.value = false
-        }
-    }
-    */
-
+    //updates calculations for an existing favorite after deletion/adding of a roof, or after powerSupport has been added
     fun updateCalculation(
         favorite: SavedFavorite,
         onResult: (SavedFavorite) -> Unit
     ) {
-        _waitingForRecalculation.value = true;
-
         viewModelScope.launch(Dispatchers.IO) {
-            Log.i("TESTINGHKS", favorite.panels.toString())
             //gets deferred monthly average energy production
             val yearlyProduction = async {
                 val grabbingElevation = fetchElevation(context, favorite.latitude, favorite.longitude)
@@ -90,12 +68,10 @@ class EnergyCalculationViewModel @Inject constructor(
             }
 
             val estimatedProduction = yearlyProduction.await()
-            Log.i("TESTINGHKS", estimatedProduction.toString())
 
             val moneySaved = favorite.panels.sumOf {
                 masterRepository.getYearlyMoneySaved(favorite.monthlyAvgPrices, it.monthlyProduction)
             }
-            Log.i("TESTINGHKS", moneySaved.toString())
 
             favorite.powerGenerated = masterRepository.getYearlyEnergyProduction(estimatedProduction)
             favorite.moneySaved = moneySaved
@@ -103,7 +79,6 @@ class EnergyCalculationViewModel @Inject constructor(
             onResult(favorite)
 
         }
-        _waitingForRecalculation.value = false;
     }
 
     //does calculation when adding a new favorite (only the first time)
@@ -147,27 +122,7 @@ class EnergyCalculationViewModel @Inject constructor(
         }
     }
 
-    // Calculate yearly energy production for solar panels
-    fun calculateYearlyEnergyProductionAllPanels(
-        panels: MutableList<SavedPanel>,
-        longitude: Double,
-        latitude: Double,
-        onResult: (Double) -> Unit
-    ) {
-
-        viewModelScope.launch(Dispatchers.IO) {
-
-            val grabbingElevation = fetchElevation(context, latitude, longitude)
-
-            val result = masterRepository.calculateYearlyEnergyProductionAllPanels(
-                panels = panels, longitude = longitude, latitude = latitude, elevation = grabbingElevation
-            )
-            onResult(result.values.sum())
-        }
-    }
-
-
-
+    //adds energy support to favorites that are recidencies
     fun addMonthlySupport(
         priceZone: String = "",
         prices: MonthlyAvgPerYear
@@ -176,35 +131,15 @@ class EnergyCalculationViewModel @Inject constructor(
     }
 
 
-
-    /*
-     fun getMonthlyAvgPrices(
-         priceZone: String,
-         year: String,
-         onResult: (MonthlyAvgPerYear) -> Unit
-     ) {
-         viewModelScope.launch(Dispatchers.IO) {
-             if (!initialized.value) {
-                 initializeIfNeeded()
-                 // optionally wait until _initialized flips true, or just proceed
-             }
-             _monthlyPowerPrices.value = masterRepository.getAvgEnergyPrices(
-                 priceZone = priceZone,
-                 year = year
-             )
-             onResult(_monthlyPowerPrices.value)
-         }
-     }
-     */
-
     // Function that returns powerzone of a given location as a String. Ex "N01".
-    fun getPowerZone(latitude: Double, longitude: Double): String {
+    private fun getPowerZone(latitude: Double, longitude: Double): String {
         return masterRepository.getPowerZone(latitude, longitude)
     }
 
-    suspend fun fetchElevation(context: Context, latitude: Double, longitude: Double): Double {
+    // Fetch the evaluation of the selected place
+    private suspend fun fetchElevation(context: Context, latitude: Double, longitude: Double): Double {
         elevation = getElevation(context, latitude, longitude)
-        //Log.d("Elevation Value:", "Elevation Value is $elevation")
+        Log.d("Elevation Value:", "Elevation Value is $elevation")
         return elevation
     }
 }

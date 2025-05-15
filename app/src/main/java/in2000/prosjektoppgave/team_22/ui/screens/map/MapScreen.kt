@@ -107,7 +107,6 @@ fun MapScreen(
     val yearlySavings by energyCalculationViewModel.yearlyMoneySaving.collectAsState()
     val yearlyProduction by energyCalculationViewModel.yearlyPowerProduction.collectAsState()
     val monthlyPowerPrices by energyCalculationViewModel.monthlyPowerPrices.collectAsState()
-    //val isLoadingValues by favoritesViewModel.isLoadingValues.collectAsState()
 
     // Temporary storage for address info
     var addressInfo by remember { mutableStateOf<SavedFavorite?>(null) }
