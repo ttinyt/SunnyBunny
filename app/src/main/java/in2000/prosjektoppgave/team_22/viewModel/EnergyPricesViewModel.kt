@@ -4,7 +4,6 @@ import android.content.Context
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -120,15 +119,6 @@ class EnergyCalculationViewModel @Inject constructor(
         }
     }
 
-    //adds energy support to favorites that are recidencies
-//    fun addMonthlySupport(
-//        priceZone: String = "",
-//        prices: MonthlyAvgPerYear
-//    ) : MonthlyAvgPerYear {
-//       return masterRepository.monthlySupport(priceZone, prices)
-//    }
-
-
     // Function that returns powerzone of a given location as a String. Ex "N01".
     private fun getPowerZone(latitude: Double, longitude: Double): String {
         return masterRepository.getPowerZone(latitude, longitude)
@@ -137,7 +127,6 @@ class EnergyCalculationViewModel @Inject constructor(
     // Fetch the evaluation of the selected place
     private suspend fun fetchElevation(context: Context, latitude: Double, longitude: Double): Double {
         elevation = getElevation(context, latitude, longitude)
-        Log.d("Elevation Value:", "Elevation Value is $elevation")
         return elevation
     }
 }

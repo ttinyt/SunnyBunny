@@ -11,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -183,7 +182,6 @@ fun MapScreen(
         checkIfCameraMovementIsDone = true
     }
 
-
     LaunchedEffect(navFromFavorites) {
         if (navFromFavorites) {
             mapDataStore.setLastMapPosition("${chosenFav.latitude}|${chosenFav.longitude}")
@@ -331,8 +329,7 @@ fun MapScreen(
                         },
                     onCloseComponentClick = {
                         hideAllOnScreenComponents()
-                        favoritesViewModel.setNavFlag(false)
-                    },
+                        favoritesViewModel.setNavFlag(false)},
                     onDrawOnMapClicked = {
                         hideAllOnScreenComponents()
                         showDrawPolygonComponent = true
@@ -371,7 +368,6 @@ fun MapScreen(
                         hideAllOnScreenComponents()
 
                         if (navFromFavorites) {
-                            //energyCalculationViewModel.setWaitingFlag(true)
                             favoritesViewModel.setLoadingState(true)
                             favoritesViewModel.setNavFlag(false)
                             energyCalculationViewModel.updateCalculation(chosenFav) { recalculatedFavorite ->
@@ -389,23 +385,23 @@ fun MapScreen(
             }
         }
 
-            // Show polygon drawing component
-            if (showDrawPolygonComponent) {
-                selectedLocation?.let {
-                    DrawPolygon(
-                        initialPosition = it.latLng,
-                        onBackClick = {
-                            hideAllOnScreenComponents()
-                            showUserInputForCalculationComponent = true
-                        },
-                        onAreaSelected = { area ->
-                            calculatedArea = area
-                            hideAllOnScreenComponents()
-                            showUserInputForCalculationComponent = true
-                        }
-                    )
-                }
+        // Show polygon drawing component
+        if (showDrawPolygonComponent) {
+            selectedLocation?.let {
+                DrawPolygon(
+                    initialPosition = it.latLng,
+                    onBackClick = {
+                        hideAllOnScreenComponents()
+                        showUserInputForCalculationComponent = true
+                    },
+                    onAreaSelected = { area ->
+                        calculatedArea = area
+                        hideAllOnScreenComponents()
+                        showUserInputForCalculationComponent = true
+                    }
+                )
             }
+        }
 
         // Show calculation results.
         if (showSavedMoneyComponent) {
@@ -432,20 +428,18 @@ fun MapScreen(
                                 isResidency = addressIsResidency,
                                 longitude = it.latLng.longitude,
                                 latitude = it.latLng.latitude,
-                                powerGenerated = yearlyProduction, //estimatedPowerProduction.toDouble(),
-                                moneySaved = yearlySavings, // estimatedSavedMoney.toDouble(),
+                                powerGenerated = yearlyProduction,
+                                moneySaved = yearlySavings,
                                 panels = savedPanelList,
-                                monthlyAvgPrices = monthlyPowerPrices
+                                monthlyAvgPrices = monthlyPowerPrices,
                             )
 
-                            //Log.i("TESTINGHKS", saveFavorite.toString())
                             favoritesViewModel.addFavorite(saveFavorite)
                             favoritesViewModel.resetPanelList()
 
                             confirmationDialogText = confirmationFavoriteSaved
                             buttonText = confirmationSavedFavoriteButtonText
 
-                            //navigateToFavoritesDialog = true
                             hideAllOnScreenComponents()
                             navigateToFavoritesDialog = true
                         }
@@ -453,7 +447,6 @@ fun MapScreen(
                 }
             }
         }
-
 
 
             if (showConfirmationDialog) {

@@ -33,6 +33,7 @@ class MasterRepository {
         return powerZoneLocator.findZone(latitude, longitude)
     }
 
+    // gets yearly power for all panels
     suspend fun calculateYearlyEnergyProductionAllPanels(
         panels: MutableList<SavedPanel>,
         longitude: Double,
@@ -55,12 +56,15 @@ class MasterRepository {
                 .mapValues { it.value.sum() }
     }
 
+    //takes a Map of panels / their energy production and returns sum
     fun getYearlyEnergyProduction(
         monthlyEnergy: Map<Int, Double>
         ): Double {
         return monthlyEnergy.values.sum()
     }
 
+
+    //calculates monthly energy production for a roof
     private suspend fun getMonthlyEnergyProduction(
         latitude: Double,
         longitude: Double,
@@ -80,12 +84,14 @@ class MasterRepository {
             panel.area,
             panel.direction
         )
+
+        //also updates panel's production per month and yearly production
         panel.monthlyProduction = monthlyPanelEnergy
         panel.yearlyPower =  monthlyPanelEnergy.values.sum()
         return monthlyPanelEnergy
     }
 
-    // finds out how much money you could save each yearly based on power production/price each month
+    // uses already fetched monthly average prices and power productions to calculate earnings per month
     fun getYearlyMoneySaved(
         monthlyAvgPrices: MonthlyAvgPerYear,
         monthlyPanelEnergy: Map<Int, Double>,
@@ -134,8 +140,8 @@ class MasterRepository {
         }
     }
 
-    //subtracts support from monthly prices if necessary
-    fun monthlySupport(
+    //adds power support if necessary
+    private fun monthlySupport(
         powerZone: String,
         prices: MonthlyAvgPerYear
     ) : MonthlyAvgPerYear {

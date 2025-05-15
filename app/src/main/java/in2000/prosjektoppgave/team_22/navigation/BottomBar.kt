@@ -42,7 +42,6 @@ fun BottomBar(navController: NavHostController) {
             elevation = 30.dp,
             ambientColor = Color.Black,
             spotColor = Color.Black,
-            shape = MaterialTheme.shapes.medium
         )
     ) {
         items.forEachIndexed { index, item ->

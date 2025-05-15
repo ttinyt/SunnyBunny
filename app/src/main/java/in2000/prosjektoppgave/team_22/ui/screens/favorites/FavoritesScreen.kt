@@ -202,10 +202,6 @@ fun FavoritesScreen(
             onConfirmation = {
                 roomViewModel.deleteFavorite(chosenFavorite.value)
                 openDeleteDialog.value = false
-                val rest = allFavorites.value.filterNot{it.uid == chosenFavorite.value.uid }
-                if (rest.isNotEmpty()) {
-                    roomViewModel.selectFavorite(rest[0])
-                }
                 openConfirmationDialog.value = true
 
             },
