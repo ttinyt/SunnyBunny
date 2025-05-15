@@ -111,11 +111,13 @@ fun UseAddress(
                 )
             )
 
+            Spacer(modifier = Modifier.padding(8.dp))
+
             // Row for radio buttons
             Box(modifier = Modifier.fillMaxWidth(0.7f), contentAlignment = Alignment.Center) {
                 Column(
                     horizontalAlignment = Alignment.Start,
-                    modifier = Modifier.padding(top = 10.dp, bottom = 10.dp)
+                    modifier = Modifier.padding(start = 35.dp, top = 10.dp, bottom = 10.dp)
                 ) {
                     RadioButtonRow(
                         icon = Icons.Outlined.House,
@@ -133,7 +135,7 @@ fun UseAddress(
                     )
                 }
             }
-            Spacer(modifier = Modifier.padding(16.dp))
+            Spacer(modifier = Modifier.padding(8.dp))
 
             // Button for confirming address.
             Button(
