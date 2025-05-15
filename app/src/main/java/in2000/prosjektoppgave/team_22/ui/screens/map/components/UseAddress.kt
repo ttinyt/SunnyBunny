@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -54,9 +55,9 @@ fun UseAddress(
     onUseAddressClicked: (Boolean) -> Unit
 ) {
     val secondaryColor = MaterialTheme.colorScheme.secondary
+
     //if true, the user has selected "Bolig" and if false, the user has selected "Fritidsbolig"
     var isResidency by remember { mutableStateOf(true) }
-
 
     // Box for all content of component
     Box(
@@ -109,6 +110,8 @@ fun UseAddress(
                     color = MaterialTheme.colorScheme.onBackground,
                 )
             )
+
+            // Row for radio buttons
             Box(modifier = Modifier.fillMaxWidth(0.7f), contentAlignment = Alignment.Center) {
                 Column(
                     horizontalAlignment = Alignment.Start,
@@ -121,7 +124,6 @@ fun UseAddress(
                         isSelected = isResidency,
                         onClick = { isResidency = true }
                     )
-
                     RadioButtonRow(
                         icon = Icons.Outlined.Forest,
                         contentDescription = "Trees",
@@ -131,6 +133,7 @@ fun UseAddress(
                     )
                 }
             }
+            Spacer(modifier = Modifier.padding(16.dp))
 
             // Button for confirming address.
             Button(
