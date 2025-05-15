@@ -1,0 +1,61 @@
+@startuml test
+skinparam linetype ortho
+top to bottom direction
+
+package "Components" {
+  [SearchFunction.kt]
+  [UseAddress.kt]
+  [ShowSavedMoney.kt]
+  [UserInputForCalculations.kt]
+}
+
+package "Screens" {
+  [MapScreen.kt]
+  [MenuScreen.kt]
+}
+
+package "SubScreens" {
+  [AboutUsScreen.kt]
+  [ElectricitySubsidyScreen.kt]
+}
+
+package "ViewModels" {
+  [MapViewModel.kt]
+  [MenuScreenViewModel.kt]
+}
+
+package "Repositories" {
+  [MasterRepository.kt]
+  [ClimateRepository.kt] -up-> [MasterRepository.kt]
+  [HistoricSunrayRepository.kt]  -up-> [MasterRepository.kt]
+  [EnergyPriceRepository.kt]  -up-> [MasterRepository.kt]
+  [HouseholdEnergyRepository.kt]  -up-> [MasterRepository.kt]
+  [MunicipalityRepository.kt]  -up-> [MasterRepository.kt]
+}
+
+package "DataSource" {
+  [ClimateDataSource.kt] -up-> [ClimateRepository.kt]
+  [HistoricSunrayDataSource.kt] -up-> [HistoricSunrayRepository.kt]
+  [EnergyPriceDataSource.kt] -up-> [EnergyPriceRepository.kt]
+  [HouseholdEnergyDataSource.kt] -up-> [HouseholdEnergyRepository.kt]
+  [MunicipalityDataSource.kt] -up-> [MunicipalityRepository.kt]
+}
+
+' Arrows from MasterRepo to ViewModels.
+[MasterRepository.kt] -up-> [MapViewModel.kt]
+[MasterRepository.kt] -up-> [MenuScreenViewModel.kt]
+
+' Arrows from screens to ViewModels
+[MapScreen.kt] -down-> [MapViewModel.kt]
+[MenuScreen.kt] -down-> [MenuScreenViewModel.kt]
+
+' Arrows rom components to screens.
+[SearchFunction.kt] -down-> [MapScreen.kt]
+[UseAddress.kt] -down-> [MapScreen.kt]
+[ShowSavedMoney.kt] -down-> [MapScreen.kt]
+[UserInputForCalculations.kt] -down-> [MapScreen.kt]
+
+' Arrows from MenuScreen to screens
+[AboutUsScreen.kt] -down-> [MenuScreen.kt]
+[ElectricitySubsidyScreen.kt] -down-> [MenuScreen.kt]
+@enduml

@@ -1,0 +1,47 @@
+@startuml UserInputForCalculation
+
+left to right direction
+actor "Bruker" as Bruker
+
+rectangle UserInputForCalculation {
+  usecase "Legg til tak på tomt" as leggTilTak
+  usecase "Beregn resultat for tomt" as beregn
+  usecase "Se Resultater og Lagre som Favoritt" as lagreFavoritt
+
+  rectangle Taknavn {
+    usecase "Før inn Taknavn" as forInnTaknavn
+  }
+
+  rectangle Areal {
+    usecase "Skriv inn areal manuelt" as forInnAreal
+    
+    rectangle DrawPolygon {
+      usecase "Tegn på kartet" as tegnPåKart
+    }
+  }
+
+  rectangle Takvinkel {
+    usecase "Skriv inn takvinkel manuelt" as settTakvinkel
+    usecase "Bruk slider for å velge takvinkel" as settTakvinkelSlider
+  }
+
+  rectangle Himmelretning {
+    usecase "Skriv inn himmelretning manuelt" as settHimmelretning
+    usecase "Bruk slider for å velge himmelretning" as settHimmelretningSlider
+  }
+}
+
+Bruker --> Taknavn
+Bruker --> Areal
+Bruker --> Takvinkel
+Bruker --> Himmelretning
+
+Bruker --> leggTilTak
+Bruker --> beregn
+
+Areal --> forInnAreal
+Areal --> tegnPåKart
+
+beregn --> lagreFavoritt
+
+@enduml
