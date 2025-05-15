@@ -408,6 +408,8 @@ fun MapScreen(
 
         // Show calculation results.
         if (showSavedMoneyComponent) {
+            calculatedArea = null // Resets the area for the next calculation.
+
             if (yearlySavings < 0) {
                 Animation()
             } else {
