@@ -41,8 +41,6 @@ class EnergyCalculationViewModel @Inject constructor(
 
 
     private var elevation by  mutableDoubleStateOf(0.0)
-    private var priceZone by mutableStateOf("")
-
 
     //resets fields used for calculation
     fun resetCalculateValues() {
@@ -86,14 +84,12 @@ class EnergyCalculationViewModel @Inject constructor(
         latitude: Double,
         longitude: Double,
         panels: MutableList<SavedPanel>,
-        prices: MonthlyAvgPerYear? = null
+        prices: MonthlyAvgPerYear? = null,
+        isResidency: Boolean
     ) {
         viewModelScope.launch(Dispatchers.IO) {
 
-            val priceZone = getPowerZone(
-                latitude = latitude,
-                longitude = longitude,
-            )
+            val priceZone = getPowerZone(latitude, longitude)
 
             //gets deferred monthly average energy production
             val yearlyProduction = async {
@@ -107,10 +103,12 @@ class EnergyCalculationViewModel @Inject constructor(
             val monthlyAvgPrices = if (prices == null) {
                 val monthlyAvg= async { masterRepository.getAvgEnergyPrices(
                     priceZone = priceZone,
-                    year = "2024"
+                    year = "2024",
+                    isResidency
                 ) }
                 monthlyAvg.await()
             } else prices
+
 
             val estimatedProduction = yearlyProduction.await()
             val estimatedEarnings = masterRepository.getYearlyMoneySaved(monthlyAvgPrices, estimatedProduction)
@@ -123,12 +121,12 @@ class EnergyCalculationViewModel @Inject constructor(
     }
 
     //adds energy support to favorites that are recidencies
-    fun addMonthlySupport(
-        priceZone: String = "",
-        prices: MonthlyAvgPerYear
-    ) : MonthlyAvgPerYear {
-       return masterRepository.monthlySupport(priceZone, prices)
-    }
+//    fun addMonthlySupport(
+//        priceZone: String = "",
+//        prices: MonthlyAvgPerYear
+//    ) : MonthlyAvgPerYear {
+//       return masterRepository.monthlySupport(priceZone, prices)
+//    }
 
 
     // Function that returns powerzone of a given location as a String. Ex "N01".

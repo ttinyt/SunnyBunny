@@ -115,23 +115,24 @@ class MasterRepository {
     suspend fun getAvgEnergyPrices(
         priceZone: String,
         year: String,
+        isResidency: Boolean
     ): MonthlyAvgPerYear {
-        return energyPriceRepository.monthlyAvgPricesPerYear(
-            priceZone,
-            year,
-        )
+        return if (isResidency) {
+            monthlySupport(
+                priceZone,
+                energyPriceRepository.monthlyAvgPricesPerYear(
+                    priceZone,
+                    year,
+                )
+            )
+        } else{
+            energyPriceRepository.monthlyAvgPricesPerYear(
+                priceZone,
+                year,
+            )
+        }
     }
 
-    /*
-    suspend fun adjustMoneyForSupport(
-        priceZone: String,
-        price: Double
-    ):Double {
-        return energyPriceRepository.subtractSupportYearly(
-            priceZone,
-            price
-        )
-    } */
 
     fun monthlySupport(
         powerZone: String,
