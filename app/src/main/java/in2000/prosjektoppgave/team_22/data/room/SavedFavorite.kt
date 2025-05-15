@@ -15,13 +15,10 @@ data class SavedFavorite(
     val longitude : Double = 0.0,
     val latitude : Double = 0.0,
     val address: String = "", //or save postnr, city, street etc. separately
-    val elevation: Double = 0.0,
-    val powerZone: String = "",
     val panels: MutableList<SavedPanel> = mutableListOf(),
     var powerGenerated: Double = 0.0,
     var moneySaved : Double = 0.0,
     var monthlyAvgPrices: MonthlyAvgPerYear = MonthlyAvgPerYear(),
-    var yearlyAvgPowerPrice: Double = 0.0
 )
 
 

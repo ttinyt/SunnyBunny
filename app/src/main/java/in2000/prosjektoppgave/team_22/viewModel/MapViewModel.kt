@@ -48,10 +48,6 @@ class MapViewModel @Inject constructor(
     val userLatLng: State<LatLng> = _userLatLng
 
 
-    // Elevation variable
-    private var elevation: Double = 0.0
-
-
 
     // Initializes the FrostApi if there is internet
     fun initializeIfNeeded() {

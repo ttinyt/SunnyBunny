@@ -89,7 +89,6 @@ class FavoritesViewModel @Inject constructor (
     //selects a current active favorite (for favoriteScreen and for editing)
     fun selectFavorite(favorite: SavedFavorite) {
         viewModelScope.launch {
-            //_chosenFavorite.value = repository.getAddress(name)
             _chosenFavorite.value = favorite
 
         }

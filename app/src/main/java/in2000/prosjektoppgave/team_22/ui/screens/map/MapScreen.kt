@@ -11,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -110,7 +109,6 @@ fun MapScreen(
     // Temporary storage for address info
     var addressIsResidency by remember { mutableStateOf(false) }
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
-    val avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }
 
     // For adding panels
     val savedPanelList by favoritesViewModel.savedPanelList.collectAsState()
@@ -370,7 +368,6 @@ fun MapScreen(
                         hideAllOnScreenComponents()
 
                         if (navFromFavorites) {
-                            //energyCalculationViewModel.setWaitingFlag(true)
                             favoritesViewModel.setLoadingState(true)
                             favoritesViewModel.setNavFlag(false)
                             energyCalculationViewModel.updateCalculation(chosenFav) { recalculatedFavorite ->
@@ -431,21 +428,18 @@ fun MapScreen(
                                 isResidency = addressIsResidency,
                                 longitude = it.latLng.longitude,
                                 latitude = it.latLng.latitude,
-                                powerGenerated = yearlyProduction, //estimatedPowerProduction.toDouble(),
-                                moneySaved = yearlySavings, // estimatedSavedMoney.toDouble(),
+                                powerGenerated = yearlyProduction,
+                                moneySaved = yearlySavings,
                                 panels = savedPanelList,
                                 monthlyAvgPrices = monthlyPowerPrices,
-                                yearlyAvgPowerPrice = avgYearlyPrice
                             )
 
-                            //Log.i("TESTINGHKS", saveFavorite.toString())
                             favoritesViewModel.addFavorite(saveFavorite)
                             favoritesViewModel.resetPanelList()
 
                             confirmationDialogText = confirmationFavoriteSaved
                             buttonText = confirmationSavedFavoriteButtonText
 
-                            //navigateToFavoritesDialog = true
                             hideAllOnScreenComponents()
                             navigateToFavoritesDialog = true
                         }
@@ -453,7 +447,6 @@ fun MapScreen(
                 }
             }
         }
-
 
 
             if (showConfirmationDialog) {
