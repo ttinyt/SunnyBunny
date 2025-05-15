@@ -2,7 +2,6 @@ package in2000.prosjektoppgave.team_22.ui.screens.map
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
@@ -44,7 +43,6 @@ import in2000.prosjektoppgave.team_22.ui.generic_components.GenericAlertDialog
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.CheckMark
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.DrawPolygon
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.NoInternetBanner
-import in2000.prosjektoppgave.team_22.ui.screens.map.components.SaveFavorite
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.SearchFunction
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.ShowSavedMoney
 import in2000.prosjektoppgave.team_22.ui.screens.map.components.UseAddress
@@ -109,7 +107,7 @@ fun MapScreen(
     val monthlyPowerPrices by energyCalculationViewModel.monthlyPowerPrices.collectAsState()
 
     // Temporary storage for address info
-    var addressInfo by remember { mutableStateOf<SavedFavorite?>(null) }
+    var addressIsResidency by remember { mutableStateOf(false) }
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
     var avgYearlyPrice by remember { mutableDoubleStateOf(0.0) }
 
@@ -306,7 +304,8 @@ fun MapScreen(
                             UseAddress(
                                 address = it.address,
                                 onCloseComponentClick = { hideAllOnScreenComponents() },
-                                onUseAddressClicked = {
+                                onUseAddressClicked = { isResidency ->
+                                    addressIsResidency = isResidency
                                     hideAllOnScreenComponents()
                                     showUserInputForCalculationComponent = true
                                     checkIfCameraMovementIsDone = false
@@ -345,19 +344,21 @@ fun MapScreen(
                     },
                     updateBooleanValues = {
                         hideAllOnScreenComponents()
-                        showSaveFavouriteComponent = true
+                        showSavedMoneyComponent = true
                     },
                     onCalculateClicked = {
                         energyCalculationViewModel.resetCalculateValues()
+
                         energyCalculationViewModel.calculateValues(
                             latitude = it.latLng.latitude,
                             longitude = it.latLng.longitude,
-                            panels = savedPanelList
+                            panels = savedPanelList,
+                            isResidency = addressIsResidency
                         )
 
                         if (yearlySavings >= 0 && yearlyProduction >= 0) {
                             hideAllOnScreenComponents()
-                            showSaveFavouriteComponent = true
+                            showSavedMoneyComponent = true
                             keyboardController?.hide()
                         }
                     },
@@ -411,57 +412,54 @@ fun MapScreen(
             }
         }
 
-        // Show save favorite dialog.
-        if (showSaveFavouriteComponent) {
-            selectedLocation?.let {
-                SaveFavorite(
-                    address = it.address,
-                    onBackClick = {
-                        hideAllOnScreenComponents()
-                        showUserInputForCalculationComponent = true
-                    },
-                    onCloseComponentClick = {
-                        hideAllOnScreenComponents()
-                    },
-                    onSaveFavouriteWithPropertyTypeClicked = { isResidency, favoriteName ->
-                        val price = if (isResidency) {
-                            energyCalculationViewModel.addMonthlySupport(prices = monthlyPowerPrices)
-                        } else monthlyPowerPrices
-
-                        val saveFavorite = SavedFavorite(
-                            savedName = favoriteName,
-                            address = it.address,
-                            isResidency = isResidency,
-                            longitude = it.latLng.longitude,
-                            latitude = it.latLng.latitude,
-                            powerGenerated = yearlyProduction, //estimatedPowerProduction.toDouble(),
-                            moneySaved = yearlySavings, // estimatedSavedMoney.toDouble(),
-                            panels = savedPanelList,
-                            monthlyAvgPrices = price,
-                            yearlyAvgPowerPrice = avgYearlyPrice
-                        )
-                        Log.i("TESTINGHKS", saveFavorite.toString())
-
-                        addressInfo = saveFavorite
-                        //favoritesViewModel.addFavorite(saveFavorite)
-                        //favoritesViewModel.resetPanelList()
-
-                        //updates to add support to calculations
-                        favoritesViewModel.setLoadingState(true)
-                        energyCalculationViewModel.updateCalculation(chosenFav) { recalculatedFavorite ->
-                            favoritesViewModel.editFavorite(recalculatedFavorite)
-                        }
-
-                        confirmationDialogText = confirmationFavoriteSaved
-                        buttonText = confirmationSavedFavoriteButtonText
-
-                        //navigateToFavoritesDialog = true
-                        hideAllOnScreenComponents()
-                        showSavedMoneyComponent = true
-                    }
-                )
-            }
-        }
+//        // Show save favorite dialog.
+//        if (showSaveFavouriteComponent) {
+//            selectedLocation?.let {
+//                SaveFavorite(
+//                    address = it.address,
+//                    onBackClick = {
+//                        hideAllOnScreenComponents()
+//                        showUserInputForCalculationComponent = true
+//                    },
+//                    onCloseComponentClick = {
+//                        hideAllOnScreenComponents()
+//                    },
+//                    onSaveFavouriteWithPropertyTypeClicked = { isResidency, favoriteName ->
+//
+//                        val saveFavorite = SavedFavorite(
+//                            savedName = favoriteName,
+//                            address = it.address,
+//                            isResidency = isResidency,
+//                            longitude = it.latLng.longitude,
+//                            latitude = it.latLng.latitude,
+//                            powerGenerated = yearlyProduction, //estimatedPowerProduction.toDouble(),
+//                            moneySaved = yearlySavings, // estimatedSavedMoney.toDouble(),
+//                            panels = savedPanelList,
+//                            monthlyAvgPrices = monthlyPowerPrices,
+//                            yearlyAvgPowerPrice = avgYearlyPrice
+//                        )
+//                        Log.i("TESTINGHKS", saveFavorite.toString())
+//
+//                        addressInfo = saveFavorite
+//                        //favoritesViewModel.addFavorite(saveFavorite)
+//                        //favoritesViewModel.resetPanelList()
+//
+//                        //updates to add support to calculations
+////                        favoritesViewModel.setLoadingState(true)
+////                        energyCalculationViewModel.updateCalculation(chosenFav) { recalculatedFavorite ->
+////                            favoritesViewModel.editFavorite(recalculatedFavorite)
+////                        }
+//
+//                        confirmationDialogText = confirmationFavoriteSaved
+//                        buttonText = confirmationSavedFavoriteButtonText
+//
+//                        //navigateToFavoritesDialog = true
+//                        hideAllOnScreenComponents()
+//                        showSavedMoneyComponent = true
+//                    }
+//                )
+//            }
+//        }
 
         // Show calculation results.
         if (showSavedMoneyComponent) {
@@ -475,13 +473,26 @@ fun MapScreen(
                         estimatedSavedMoney = yearlySavings.toInt(), //estimatedSavedMoney,
                         onBackClick = {
                             hideAllOnScreenComponents()
-                            showSaveFavouriteComponent = true
+                            showUserInputForCalculationComponent = true
                         },
                         onCloseComponentClick = { hideAllOnScreenComponents() },
                         onSaveFavoriteClicked = {
 
+                            val saveFavorite = SavedFavorite(
+                                savedName = it.address,
+                                address = it.address,
+                                isResidency = addressIsResidency,
+                                longitude = it.latLng.longitude,
+                                latitude = it.latLng.latitude,
+                                powerGenerated = yearlyProduction, //estimatedPowerProduction.toDouble(),
+                                moneySaved = yearlySavings, // estimatedSavedMoney.toDouble(),
+                                panels = savedPanelList,
+                                monthlyAvgPrices = monthlyPowerPrices,
+                                yearlyAvgPowerPrice = avgYearlyPrice
+                            )
+
                             //Log.i("TESTINGHKS", saveFavorite.toString())
-                            addressInfo?.let { favoritesViewModel.addFavorite(it) }
+                            favoritesViewModel.addFavorite(saveFavorite)
                             favoritesViewModel.resetPanelList()
 
                             confirmationDialogText = confirmationFavoriteSaved
