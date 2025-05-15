@@ -41,8 +41,8 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.R
-import in2000.prosjektoppgave.team_22.ui.generic_components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.generic_components.DeleteDialog
+import in2000.prosjektoppgave.team_22.ui.generic_components.GenericAlertDialog
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.EditableTextField
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.RoofInfo
 import in2000.prosjektoppgave.team_22.viewModel.EnergyCalculationViewModel
@@ -230,6 +230,12 @@ fun EditRoofsScreen(
     }
 
     if (openConfirmationDialog.value) {
-        ConfirmationDialog(onDismissRequest = { openConfirmationDialog.value = false }, text = dialogText.value)
+        GenericAlertDialog(
+            titleText = dialogText.value,
+            buttonText = stringResource(R.string.ok_upper_case),
+            onDismissRequest = {
+                openConfirmationDialog.value = false
+            }
+        )
     }
 }

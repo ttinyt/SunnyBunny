@@ -51,7 +51,7 @@
     <string name="solarpanels">Solceller</string>
     <string name="the_calculation">Utregningen</string>
     <string name="about_us">Om oss</string>
-    <string name="onboarding">Onboarding</string>
+    <string name="onboarding">Hvordan bruke app</string>
     <string name="dark_mode">Dark mode</string>
 <!--    For ElectricitySubsidyScreen.kt -->
     <string name="read_more_at_Enova">"Les mer på Enova"</string>
@@ -100,9 +100,9 @@
     <string name="electricity_production_info_body"><![CDATA[Vi summerer den justerte strømproduksjonen for hver måned for å gi deg et estimat på årlig strømproduksjon i kilowattimer (kWh)]]>.</string>
 
     <string name="money_saved_info_title">5. Penger spart</string>
-    <string name="money_saved_info_body"><![CDATA[Gjennomsnittlige strømprisen og om du har strømstøtte sjekker vi på adressen din. Basert på denne gjennomsnittlige strømprisen og strømmproduksjonen den måneden, kan vi beregne hvor mye du sparer i året.<br/><i>For eksempel: 1 kWh produsert og brukt selv = én kWh du slipper å kjøpe</i>]]></string>
+    <string name="money_saved_info_body"><![CDATA[Vi sjekker gjennomsnittlig strømpris og strømstøtte for adressen du oppgir. Basert på strømregion, den gjennomsnittlige strømprisen og strømproduksjonen for hver måned, kan vi beregne hvor mye du sparer i året.<br/><i>For eksempel: 1 kWh produsert og brukt selv = én kWh du slipper å kjøpe</i>]]></string>
 <!--    For AboutUsScreen.kt -->
-    <string name="about_us_text">Vi er en gruppe studenter ved Institutt for informatikk ved Universitetet i Oslo. Denne appen er laget i forbindelse med kurset IN2000 - Software Engineering. Denne appen lar brukeren regne ut hvor mye energi og penger man sparer ved å installere solcellepaneler på hjem eller fritidsbolig. Appen er laget i samråd med erfarne brukere av solcellepaneler.</string>
+    <string name="about_us_text">Vi er en gruppe studenter ved Institutt for informatikk ved Universitetet i Oslo. Denne appen er laget i forbindelse med kurset IN2000 - Software Engineering. Denne appen lar brukeren regne ut hvor mye energi og penger man sparer ved å installere solcellepaneler på hjem eller fritidsbolig. Appen er laget i samråd med erfarne brukere av solcellepaneler. Har du spørsmål, ta kontakt med oss på SunnyBunnyApp@protonmail.com</string>
 <!--    For OnboardingScreen.kt -->
     <string name="onboarding_choose_address">Velg adresse</string>
     <string name="onboarding_choose_address_text">Velg adressen du ønsker å installere solcellepanel på</string>

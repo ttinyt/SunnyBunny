@@ -49,20 +49,19 @@ fun GenericAlertDialog(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 // Title
+                Spacer(modifier = Modifier.padding(8.dp))
                 Text(
                     text = titleText,
                     style = MaterialTheme.typography.titleMedium,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(bottom = 16.dp)
                 )
-
                 Spacer(modifier = Modifier.padding(8.dp))
-                // Confirm-button
+
                 AlertOKButton(
                     onDismissRequest = onDismissRequest,
                     buttonText = buttonText
                 )
-
             }
         }
     }

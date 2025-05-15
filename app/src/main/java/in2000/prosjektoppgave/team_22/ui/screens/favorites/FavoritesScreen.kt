@@ -35,8 +35,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.generic_components.Animation
-import in2000.prosjektoppgave.team_22.ui.generic_components.ConfirmationDialog
 import in2000.prosjektoppgave.team_22.ui.generic_components.DeleteDialog
+import in2000.prosjektoppgave.team_22.ui.generic_components.GenericAlertDialog
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.FavoriteButton
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.FavoriteDropdownMenu
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.FavoriteInfo
@@ -220,9 +220,12 @@ fun FavoritesScreen(
     }
 
     if (openConfirmationDialog.value) {
-        ConfirmationDialog(
-            onDismissRequest = { openConfirmationDialog.value = false },
-            text = stringResource(R.string.favorite_deleted)
+        GenericAlertDialog(
+            titleText = stringResource(R.string.favorite_deleted),
+            buttonText = stringResource(R.string.ok_upper_case),
+            onDismissRequest = {
+                openConfirmationDialog.value = false
+            }
         )
     }
 }
