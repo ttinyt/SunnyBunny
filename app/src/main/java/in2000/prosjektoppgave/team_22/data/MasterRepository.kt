@@ -1,20 +1,32 @@
 package in2000.prosjektoppgave.team_22.data
 
+import android.content.Context
+import androidx.datastore.preferences.core.edit
+import dagger.hilt.android.qualifiers.ApplicationContext
 import in2000.prosjektoppgave.team_22.data.energyCalculations.EnergyCalculationRepository
 import in2000.prosjektoppgave.team_22.data.frost.ApiInitializer
 import in2000.prosjektoppgave.team_22.data.frost.ClimateRepository
 import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.EnergyPriceRepository
 import in2000.prosjektoppgave.team_22.data.hvaKosterStrommen.MonthlyAvgPerYear
 import in2000.prosjektoppgave.team_22.data.photovoltaic.MonthlyIrradiationRepository
+import in2000.prosjektoppgave.team_22.data.room.FavoriteRepository
+import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
+import kotlinx.coroutines.flow.StateFlow
 import timber.log.Timber
+import javax.inject.Inject
 
-class MasterRepository {
+class MasterRepository @Inject constructor(
+    @ApplicationContext private val appcontext: Context
+)  {
     private val climateRepository = ClimateRepository()
     private val monthlyIrradiationRepository = MonthlyIrradiationRepository()
     private val energyCalculationRepository = EnergyCalculationRepository(monthlyIrradiationRepository, climateRepository)
     private val energyPriceRepository = EnergyPriceRepository()
+    private val favoritesRepository = FavoriteRepository(appcontext)
     private val powerZoneLocator = PowerZoneLocator()
+    private val onBoardingRepository = OnboardingRepository(appcontext)
+    private val menuScreenRepository = MenuScreenRepository(appcontext)
 
     /* Changed Init block to a function because if the user had no internet from the beginning the app would crash because the it would try and
        fetch the FrostAPI. And Since it does that with no internet the app crashes. Thus I have made it into a function and initialized it
@@ -147,4 +159,46 @@ class MasterRepository {
     ) : MonthlyAvgPerYear {
         return energyPriceRepository.subtractSupportMonthly(powerZone, prices)
     }
+
+
+//functions for ROOM database
+
+    suspend fun getAllAddresses() : List<SavedFavorite> {
+        return favoritesRepository.getAllAddresses()
+    }
+
+    suspend fun insertAddress(address: SavedFavorite)  {
+        favoritesRepository.insertAddress(address)
+    }
+
+    suspend fun deleteAddress(address: SavedFavorite)  {
+        favoritesRepository.deleteAddress(address)
+    }
+
+    suspend fun updateAddress(address: SavedFavorite) {
+        favoritesRepository.updateAddress(address)
+    }
+
+    //onboarding
+    suspend fun setOnboardingCompleted(completed: Boolean){
+        onBoardingRepository.setOnboardingCompleted(completed)
+    }
+
+
+    //menuScreen
+
+    val isDarkTheme = menuScreenRepository.isDarkTheme
+
+    suspend fun setDarkTheme(enabled: Boolean){
+        menuScreenRepository.setDarkTheme(enabled)
+    }
+
+
+
 }
+
+
+
+
+
+

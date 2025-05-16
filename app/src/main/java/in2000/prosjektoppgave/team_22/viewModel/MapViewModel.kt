@@ -29,10 +29,11 @@ import kotlin.math.sqrt
 @HiltViewModel
 class MapViewModel @Inject constructor(
     private val fusedLocationClient: FusedLocationProviderClient,
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val masterRepository: MasterRepository
 ) : ViewModel() {
 
-    private val masterRepository: MasterRepository = MasterRepository()
+
     private val geocoder by lazy { Geocoder(context) }
 
     // State to hold selected location data (coordinates + address)

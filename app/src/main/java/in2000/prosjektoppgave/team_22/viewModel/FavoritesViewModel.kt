@@ -4,7 +4,7 @@ package in2000.prosjektoppgave.team_22.viewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import in2000.prosjektoppgave.team_22.data.room.FavoriteRepository
+import in2000.prosjektoppgave.team_22.data.MasterRepository
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +14,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class FavoritesViewModel @Inject constructor (
-    private val repository: FavoriteRepository,
+    private val repository: MasterRepository,
 ) : ViewModel() {
 
 
