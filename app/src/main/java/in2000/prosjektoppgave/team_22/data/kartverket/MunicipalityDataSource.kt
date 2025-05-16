@@ -3,6 +3,7 @@ package in2000.prosjektoppgave.team_22.data.kartverket
 import in2000.prosjektoppgave.team_22.data.client
 import io.ktor.client.call.body
 import io.ktor.client.request.get
+import timber.log.Timber
 
 // This function takes the latitude and longitude of the user and returns the municipality ID
 suspend fun fetchMunicipalityIdFromAPI(latitude: Double, longitude: Double): String {
@@ -13,7 +14,7 @@ suspend fun fetchMunicipalityIdFromAPI(latitude: Double, longitude: Double): Str
             .body()
         municipalityResult.kommunenummer
     } catch(e: Exception) {
-        println("Error: ${e.message}")
+        Timber.e(e,"Error fetching municipality ID for coordinates: Lat=$latitude, Lon=$longitude")
         ""
     }
 }

@@ -64,6 +64,7 @@ import in2000.prosjektoppgave.team_22.ui.generic_components.GenericAlertDialog
 import in2000.prosjektoppgave.team_22.ui.generic_components.HowToUseAlert
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 import in2000.prosjektoppgave.team_22.ui.theme.CustomPadding
+import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 import in2000.prosjektoppgave.team_22.ui.theme.Tertiary
 
 @Composable
@@ -439,13 +440,15 @@ fun UserInputForCalculation(
 @Preview
 @Composable
 fun UserInputForCalculationPreview() {
-    UserInputForCalculation(
-        initialArea = "",
-        onBackClick = {},
-        onCloseComponentClick = {},
-        onDrawOnMapClicked = {},
-        updateBooleanValues = {},
-        onCalculateClicked = {},
-        addRoofButtonClicked = {_, _, _, _ ->}
-    )
+    Team_22Theme {
+        UserInputForCalculation(
+            initialArea = "",
+            onBackClick = {},
+            onCloseComponentClick = {},
+            onDrawOnMapClicked = {},
+            updateBooleanValues = {},
+            onCalculateClicked = {},
+            addRoofButtonClicked = {_, _, _, _ ->}
+        )
+    }
 }

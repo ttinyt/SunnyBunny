@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,6 +54,7 @@ import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MapViewModel
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 @SuppressLint("DefaultLocale")
 @Composable
@@ -107,7 +109,7 @@ fun MapScreen(
     val monthlyPowerPrices by energyCalculationViewModel.monthlyPowerPrices.collectAsState()
 
     // Temporary storage for address info
-    var addressIsResidency by remember { mutableStateOf(false) }
+    var addressIsResidency by rememberSaveable { mutableStateOf(false) }
     var calculatedArea by remember { mutableStateOf<Double?>(null) }
 
     // For adding panels
@@ -413,8 +415,8 @@ fun MapScreen(
                 selectedLocation?.let {
                     ShowSavedMoney(
                         address = it.address,
-                        estimatedPowerProduction = yearlyProduction.toInt(), //estimatedPowerProduction,
-                        estimatedSavedMoney = yearlySavings.toInt(), //estimatedSavedMoney,
+                        estimatedPowerProduction = yearlyProduction.roundToInt(), //estimatedPowerProduction,
+                        estimatedSavedMoney = yearlySavings.roundToInt(), //estimatedSavedMoney,
                         onBackClick = {
                             hideAllOnScreenComponents()
                             showUserInputForCalculationComponent = true

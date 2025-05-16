@@ -20,7 +20,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
-import kotlin.math.*
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.pow
+import kotlin.math.sin
+import kotlin.math.sqrt
 
 @HiltViewModel
 class MapViewModel @Inject constructor(
@@ -117,6 +121,7 @@ class MapViewModel @Inject constructor(
     private suspend fun getAddressFromLatLng(latLng: LatLng): String {
         return withContext(Dispatchers.IO) {
             try {
+                @Suppress("DEPRECATION")
                 geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
                     ?.firstOrNull()
                     ?.getAddressLine(0)
@@ -133,14 +138,13 @@ class MapViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 val addresses = withContext(Dispatchers.IO) {
+                    @Suppress("DEPRECATION")
                     geocoder.getFromLocationName(selectedPlace, 1)
                 }
                 addresses?.firstOrNull()?.let { address ->
                     val latLng = LatLng(address.latitude, address.longitude)
                     val addressLine = address.getAddressLine(0) ?: "No address found"
                     _selectedLocation.value = LocationData(latLng, addressLine)
-                } ?: run {
-                    Timber.tag("MapScreen").e("No location found for the selected place.")
                 }
             } catch (e: Exception) {
                 Timber.e("Geocoding error: ${e.localizedMessage}")
@@ -159,7 +163,6 @@ class MapViewModel @Inject constructor(
     // Center camera on remembered location
     fun zoomToRememberedLocation(cameraPositionState: CameraPositionState) {
         _selectedLocation.value?.let { rememberedLocation ->
-            Timber.tag("zoomToRememberedLocation").d("Zooms in at ${cameraPositionState.position}")
             cameraPositionState.position = CameraPosition.fromLatLngZoom(rememberedLocation.latLng, 15f)
         }
     }

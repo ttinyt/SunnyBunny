@@ -25,11 +25,11 @@ object LossCalculations {
 
         // Polynomial-based loss calculation
         val baseLoss = when {
-            snowDepth <= 5 -> dailyLoss * 30 * (snowDepth / 5)  // Scale from 0% to 2% monthly
-            snowDepth <= 15 -> dailyLoss * 30 * (0.5 + (snowDepth - 5) / 15.0) // 1% - 2%
-            snowDepth <= 30 -> dailyLoss * 30 * (1 + ((snowDepth - 15) / 15.0).pow(1.5)) // 2% - 3.5%
-            snowDepth <= 50 -> dailyLoss * 30 * (1.5 + ((snowDepth - 30) / 20.0).pow(1.8)) // 3.5% - 5%
-            else -> dailyLoss * 30 * 5  // Cap at 5%
+            snowDepth <= 5 -> dailyLoss * 30 * (snowDepth / 5)  // Linearly scales from 0-1x dailyLoss (i.e., 0%–1%) for snow depths 0–5 cm
+            snowDepth <= 15 -> dailyLoss * 30 * (0.5 + (snowDepth - 5) / 15.0) //from 1-2x dailyLoss for 5–15 cm
+            snowDepth <= 30 -> dailyLoss * 30 * (1 + ((snowDepth - 15) / 15.0).pow(1.5)) //nonlinearly from 2-3.5x for 15–30 cm
+            snowDepth <= 50 -> dailyLoss * 30 * (1.5 + ((snowDepth - 30) / 20.0).pow(1.8)) //nonlinearly from 3.5-5x for 30–50 cm
+            else -> dailyLoss * 30 * 5  // Cap at 5 x dailyLoss for >50 cm
         }
 
         // Reduce loss if temperature is above freezing
@@ -45,10 +45,10 @@ object LossCalculations {
 
         // Determine efficiency penalty for north-facing modules
         val northFacingPenalty = when {
-            tilt <= 10 -> 0.08 // Shallow roofs (e.g., 1/12 pitch)
-            tilt <= 20 -> 0.16 // Moderate roofs (e.g., 2/12 pitch)
-            tilt <= 30 -> 0.29 // Steeper roofs (e.g., 4/12 pitch)
-            else -> 0.57 // Very steep roofs (e.g., 10/12 pitch)
+            tilt <= 10 -> 0.08 // Shallow roofs
+            tilt <= 20 -> 0.16 // Moderate roofs
+            tilt <= 30 -> 0.29 // Steeper roofs
+            else -> 0.57 // Very steep roofs
         }
 
         return when {
@@ -77,8 +77,8 @@ object LossCalculations {
         tilt: Double
     ): Map<Int, Double> {
         return irradiationData.mapValues { (month, values) ->
-            val temp = tempMap[month] ?: 0.4
-            val cloudFraction = cloudMap[month] ?: 3.0  // Default medium cloud cover (4/8)
+            val temp = tempMap[month] ?: 0.4 // Median temperature ( 0.4°C in Norway)
+            val cloudFraction = cloudMap[month] ?: 3.0  // Default medium cloud cover (3/8)
             val snowDepth = snowMap[month] ?: 0.0
 
             // Adjust irradiance using cloud cover model

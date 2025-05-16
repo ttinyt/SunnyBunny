@@ -1,7 +1,6 @@
 package in2000.prosjektoppgave.team_22.data.hvaKosterStrommen
 
 import android.annotation.SuppressLint
-import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -45,30 +44,26 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         calendar.set(Calendar.MONTH, month.toInt() - 1)
         calendar.set(Calendar.DAY_OF_MONTH, 1)
 
-        var dayCount = 0
-        val results = mutableListOf<Deferred<Double>>()
+        val days = mutableListOf<String>()
+        while (calendar.get(Calendar.MONTH) == month.toInt() - 1) {
+            val day = String.format("%02d", calendar.get(Calendar.DAY_OF_MONTH))
+            days.add(day)
+            calendar.add(Calendar.DAY_OF_MONTH, 4)
+        }
 
-        coroutineScope {
-            while (calendar.get(Calendar.MONTH) == month.toInt()-1) {
-
-                val result = async(Dispatchers.IO) {
-                    dayAvgPrice(
-                        priceZone = priceZone,
-                        day = String.format("%02d", calendar.get(Calendar.DAY_OF_MONTH)),
-                        month = month, year = year
-                    )
+        val results = coroutineScope {
+            days.map { day ->
+                async(Dispatchers.IO) {
+                    val price = dayAvgPrice(priceZone, day, month, year)
+                    price
                 }
-                calendar.add(Calendar.DAY_OF_MONTH, 4) // from every 4th day for performance
-                dayCount++
-
-                results.add(result)
             }
         }
 
-        val final = results.awaitAll()
-        val sum = final.filterNot { it.isNaN() }.sum()
+        val final = results.awaitAll().filterNot { it.isNaN() }
+        val sum = final.sum()
 
-        return addMVA(priceZone, sum/dayCount)
+        return addMVA(priceZone, sum/final.size)
     }
 
     // gets average monthly price in NOK/kWh throghout a year
@@ -107,7 +102,6 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         )
     }
 
-
     // Support only subtracted if plot is a residence
     fun subtractSupportMonthly(priceZone: String, prices: MonthlyAvgPerYear)
             : MonthlyAvgPerYear {
@@ -120,7 +114,6 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             } else {
                 price
             }
-
         }
         return MonthlyAvgPerYear(
             jan = applySupport(prices.jan, threshold),
@@ -136,6 +129,5 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             nov = applySupport(prices.nov, threshold),
             dec = applySupport(prices.dec, threshold)
         )
-
     }
 }

@@ -14,25 +14,23 @@ class EnergyPriceDataSource {
 
     private val ktorclient = client
 
-
     suspend fun getPriceResponse(priceZone: String, day: String, month: String, year: String) : DailyEnergyPrices {
         val gson = Gson()
         try {
             val response:  HttpResponse = ktorclient.get("https://www.hvakosterstrommen.no/api/v1/prices/${year}/${month}-${day}_${priceZone}.json")
 
             if (response.status != HttpStatusCode.OK) {
-                Timber.tag("PowerZone").d("Failed :(")
                 throw IllegalStateException("Failed request with status: ${response.status}")
             }
 
             val body = response.bodyAsText()
-
             val type = object : TypeToken<List<EnergyPriceHour>>() {}.type
             val entries: List<EnergyPriceHour> = gson.fromJson(body, type)
 
             return DailyEnergyPrices(priceZone=priceZone, entries = entries)
 
         } catch(e: Exception) {
+            Timber.e("Error fetching energy prices: ${e.message}")
             return DailyEnergyPrices()
         }
     }

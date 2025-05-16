@@ -1,6 +1,7 @@
 package in2000.prosjektoppgave.team_22.data.photovoltaic
 
 import kotlinx.coroutines.coroutineScope
+import timber.log.Timber
 
 class MonthlyIrradiationRepository{
     private val dataSource = MonthlyIrradiationDataSource()
@@ -24,7 +25,7 @@ class MonthlyIrradiationRepository{
             )
         }
         catch(e: Exception){
-            println("Error fetching monthly irradiation data: ${e.message}")
+            Timber.e("Error fetching monthly irradiation data: ${e.message}")
             emptyList()
         }
     }
@@ -48,7 +49,7 @@ class MonthlyIrradiationRepository{
             )
             calculateMonthlyAverages(data)
         } catch (e: Exception) {
-            println("Error fetching monthly irradiation data: ${e.message}")
+            Timber.e("Error fetching monthly irradiation data: ${e.message}")
             emptyMap()
         }
     }
