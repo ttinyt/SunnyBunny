@@ -23,8 +23,7 @@ This data enables personalized calculations.
 ## How to run the app
 Prerequisites
 * Android Studios
-* Android SDK version 1.9+
-* An emulator or physical Android device
+* An emulator or physical Android device with API-level 24 or higher
 
 Steps
 1. Clone the repository
