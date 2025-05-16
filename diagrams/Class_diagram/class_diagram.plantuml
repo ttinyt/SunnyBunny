@@ -376,7 +376,10 @@ package "Repositories" {
     - monthlyIrradiationRepository: MonthlyIrradiationRepository
     - energyCalculationRepository: EnergyCalculationRepository
     - energyPriceRepository: EnergyPriceRepository
+    - favoritesRepository: FavoriteRepository
     - powerZoneLocator: PowerZoneLocator
+    - onBoardingRepository: OnboardingRepository
+    - menuScreenRepository: MenuScreenRepository
 
     + initializeFrostApi()
     + getPowerZone(latitude: Double, longitude: Double): String
@@ -386,6 +389,13 @@ package "Repositories" {
     + getYearlyMoneySaved(monthlyAvgPrices: MonthlyAvgPerYear, monthlyPanelEnergy: Map<Int, Double>): Double
     + getAvgEnergyPrices(priceZone: String, year: String, isResidency: Boolean): MonthlyAvgPerYear
     - monthlySupport(powerZone: String, prices: MonthlyAvgPerYear): MonthlyAvgPerYear
+
+    + getAllAddresses(): List<SavedFavorite>
+    + insertAddress(address: SavedFavorite)
+    + deleteAddress(address: SavedFavorite)
+    + updateAddress(address: SavedFavorite)
+    + setOnboardingCompleted(completed: Boolean)
+    + setDarkTheme(enabled: Boolean): StateFlow<Boolean>
   }
 
   class ClimateRepository {
@@ -436,12 +446,8 @@ package "Repositories" {
     - convertCoordinatesToPoints(coordinates: Array<Array<Double>>): List<PointF>
   }
 
-  class OnboardingRepository {
-    - context: Context
-    + setOnboardingCompleted(completed: Boolean)
-  }
-
   class FavoriteRepository {
+    - appcontext: Context
     - dao: AppDatabase
     - allAddresses: List<SavedFavorite>
 
@@ -449,6 +455,93 @@ package "Repositories" {
     + insertAddress(address: SavedFavorite)
     + deleteAddress(address: SavedFavorite)
     + updateAddress(address: SavedFavorite)
+  }
+
+  class OnboardingRepository {
+    - context: Context
+
+    + setOnboardingCompleted(completed: Boolean)
+  }
+}
+
+' Package for all ViewModels
+package "ViewModels" {
+  class MapViewModel {
+    - fusedLocationClient: FusedLocationProviderClient
+    - context: Context
+    - masterRepository: MasterRepository
+    - geocoder: Geocoder
+    - _selectedLocation: mutableStateOf<LocationData?>
+    - _permissionRequest: mutableStateOf<Boolean>
+    - _initialized: mutableStateOf<Boolean>
+    - _userLatLng: mutableStateOf<LatLng>
+    - _elevation: mutableStateOf<Double?>
+    + initializeIfNeeded()
+    + checkLocationPermission()
+    + fetchElevation(apiKey: String): Double?
+    + fetchUserLocation()
+    + selectLocation(selectedPlace: String)
+    + updateSelectedLocation(latLng: LatLng)
+    + zoomToRememberedLocation(cameraPositionState: CameraPositionState)
+    + calculateYearlyEnergyProductionAllPanels(panels: MutableList<SavedPanel>, longitude: Double, latitude: Double, onResult: (Double) -> Unit)
+    + getYearlyAvgPrice(priceZone: String, year: String, onResult: (Double) -> Unit)
+    + getPowerZone(latitude: Double, longitude: Double): String
+  }
+
+  class MenuScreenViewModel {
+      - masterRepository: MasterRepository
+
+      + isDarkTheme: StateFlow<Boolean>
+      + toggleDarkMode()
+  }
+
+  class FavoritesViewModel {
+      - repository: MasterRepository
+
+      - _allFavorites: MutableStateFlow<MutableList<SavedFavorite>>
+      + allFavorites: StateFlow<MutableList<SavedFavorite>>
+
+      - _chosenFavorite: MutableStateFlow<SavedFavorite>
+      + chosenFavorite: StateFlow<SavedFavorite>
+
+      - _savedPanelList: MutableStateFlow<MutableList<SavedPanel>>
+      + savedPanelList: StateFlow<MutableList<SavedPanel>>
+
+      - _isLoadingValues: MutableStateFlow<Boolean>
+      + isLoadingValues: StateFlow<Boolean>
+
+      - _chosenRoof: MutableStateFlow<SavedPanel>
+      + chosenRoof: StateFlow<SavedPanel>
+
+      - _navigatedFromFavorites: MutableStateFlow<Boolean>
+      + navFromFavorites: StateFlow<Boolean>
+
+      + setLoadingState(bool: Boolean)
+      + setNavFlag(bool: Boolean)
+      + addPanelToFavorite(panel: SavedPanel)
+      + removePanelFromFavorite(panel: SavedPanel, onResult: (SavedFavorite) -> Unit)
+      + resetPanelList()
+      + selectRoof(panel: SavedPanel)
+      + selectFavorite(favorite: SavedFavorite)
+      + getAllAddresses()
+      + addFavorite(favorite: SavedFavorite)
+      + deleteFavorite(favorite: SavedFavorite)
+      + editFavorite(favorite: SavedFavorite)
+      + getFavoritesCount(): Int
+  }
+
+  class OnboardingViewModel {
+      - masterRepository: MasterRepository
+
+      + setOnboardingCompleted()
+  }
+
+  class EnergyCalculationViewModel {
+  + resetCalculateValues()
+  + updateCalculation(favorite: SavedFavorite, onResult: (SavedFavorite) -> Unit)
+  + calculateValues(latitude: Double, longitude: Double, panels: MutableList<SavedPanel>, prices: MonthlyAvgPerYear? = null, isResidency: Boolean)
+  - getPowerZone(latitude: Double, longitude: Double): String
+  - fetchElevation(context: Context, latitude: Double, longitude: Double): Double
   }
 }
 

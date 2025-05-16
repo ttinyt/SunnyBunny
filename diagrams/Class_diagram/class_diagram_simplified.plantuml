@@ -92,6 +92,7 @@ package "Repositories" {
   class PowerZoneLocator
   class OnboardingRepository
   class FavoriteRepository
+  class MenuScreenRepository
 }
 
 package "DataSource" {
@@ -116,12 +117,14 @@ PVcalcRepository -up-> MasterRepository
 PowerZoneLocator -up-> MasterRepository
 OnboardingRepository -up-> MasterRepository
 FavoriteRepository -up-> MasterRepository
+MenuScreenRepository -up-> MasterRepository
 
 ' Arrows from MasterRepo to ViewModels.
 MasterRepository -up-> MapViewModel
 MasterRepository -up-> MenuScreenViewModel
 MasterRepository -up-> EnergyCalculationViewModel
 MasterRepository -up-> FavoritesViewModel
+MasterRepository -up-> OnboardingViewModel
 
 ' Arrows from screens to ViewModels
 MapScreen -down-> MapViewModel
