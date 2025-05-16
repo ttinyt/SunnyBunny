@@ -1,6 +1,5 @@
 package in2000.prosjektoppgave.team_22.data.frost
 
-import android.util.Log
 import com.google.gson.JsonParser
 import in2000.prosjektoppgave.team_22.data.client
 import io.ktor.client.call.body
@@ -23,7 +22,7 @@ var meanSurfaceSnowThicknessStations = listOf<String>()
 val formatter = DecimalFormat("#.##")
 
 /* Initializer. This fetches all stations in Norway that have data for our specific
-element ids the last 10 years. This only has to run once when opening app, then never again.
+element ids the last 1 year. This only has to run once when opening app, then never again.
 Placed into an init block so the function is only called once during lifetime of app.
 */
 object ApiInitializer {

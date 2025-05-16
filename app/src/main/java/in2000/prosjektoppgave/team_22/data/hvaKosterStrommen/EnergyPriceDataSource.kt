@@ -3,16 +3,16 @@ package in2000.prosjektoppgave.team_22.data.hvaKosterStrommen
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import in2000.prosjektoppgave.team_22.data.client
+import io.ktor.client.request.get
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
-import io.ktor.client.request.get
 import io.ktor.http.HttpStatusCode
+import timber.log.Timber
 
 
 class EnergyPriceDataSource {
 
     private val ktorclient = client
-
 
     suspend fun getPriceResponse(priceZone: String, day: String, month: String, year: String) : DailyEnergyPrices {
         val gson = Gson()
@@ -24,14 +24,13 @@ class EnergyPriceDataSource {
             }
 
             val body = response.bodyAsText()
-
             val type = object : TypeToken<List<EnergyPriceHour>>() {}.type
             val entries: List<EnergyPriceHour> = gson.fromJson(body, type)
 
             return DailyEnergyPrices(priceZone=priceZone, entries = entries)
 
         } catch(e: Exception) {
-            //handle empty?
+            Timber.e("Error fetching energy prices: ${e.message}")
             return DailyEnergyPrices()
         }
     }

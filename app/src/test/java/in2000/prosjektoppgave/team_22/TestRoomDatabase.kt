@@ -1,10 +1,11 @@
 package in2000.prosjektoppgave.team_22
 
 import android.content.Context
+import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import in2000.prosjektoppgave.team_22.data.room.FavoriteDAO
 import in2000.prosjektoppgave.team_22.data.room.AppDatabase
-import in2000.prosjektoppgave.team_22.data.room.ConvertSavedPanel
+import in2000.prosjektoppgave.team_22.data.room.AppTypeConverters
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import kotlinx.coroutines.runBlocking
@@ -18,49 +19,30 @@ import org.robolectric.RobolectricTestRunner
 @RunWith(RobolectricTestRunner::class)
 class TestRoomDatabase {
 
-    private val converter = ConvertSavedPanel()
+    private val converter = AppTypeConverters()
 
-    private val panelliste : List<SavedPanel>  = listOf(
+    private val panelList : MutableList<SavedPanel>  = mutableListOf(
         SavedPanel(id = "1", area = 5.0, angle = 0.0, direction = 24.0),
         SavedPanel(id = "2", area = 3.0, angle = 0.0, direction = 74.0),
     )
 
-    private val address1 : SavedFavorite = SavedFavorite(uid = 1, savedName = "hytte", isResidency = false, address = "skog/fjell", panels = panelliste)
+    private val address1 : SavedFavorite = SavedFavorite(uid = 1, savedName = "hytte", isResidency = false, address = "skog/fjell", panels = panelList)
     private val address2 : SavedFavorite = SavedFavorite(uid = 2, savedName = "hjem", isResidency = true, address = "hjemme")
 
     //Converter tests
     @Test
-    fun `test converter toString`() = runBlocking {
-        val list = listOf(SavedPanel(id="1", area=3.0, angle= 35.0, direction = 90.0))
-        val expectedString = "[{\"id\":\"1\",\"area\":3.0,\"angle\":35.0,\"direction\":90.0}]"
+    fun `test panel converters`() = runBlocking {
+        val list = mutableListOf(SavedPanel(id="1", area=3.0, angle= 35.0, direction = 90.0))
         val stringResult = converter.fromSavedPanelList(list)
-        println(stringResult)
-        assertEquals(expectedString, stringResult)
+        val newList = converter.toSavedPanelList(stringResult)
+        assertEquals(list, newList)
 
         // 2
-        val stringResult2 = converter.fromSavedPanelList(panelliste)
-        val expectedString2 = "[{\"id\":\"1\",\"area\":5.0,\"angle\":0.0,\"direction\":24.0},{\"id\":\"2\",\"area\":3.0,\"angle\":0.0,\"direction\":74.0}]"
-        assertEquals(stringResult2, expectedString2)
-    }
 
-    @Test
-    fun `test converter toPanel`() = runBlocking {
-        val string = "[{\"id\":\"1\",\"area\":3.0,\"angle\":35.0,\"direction\":90.0}]"
+        val stringResult2 = converter.fromSavedPanelList(panelList)
+        val newPanelList = converter.toSavedPanelList(stringResult2)
 
-        val panelResult : List<SavedPanel>? = converter.toSavedPanelList(string)
-
-        if (panelResult != null) {
-            assertEquals(panelResult.size, 1 )
-            assertEquals(panelResult[0].id, "1")
-        }
-
-        val string2 = "[{\"id\":\"1\",\"area\":5.0,\"angle\":0.0,\"direction\":24.0},{\"id\":\"2\",\"area\":3.0,\"angle\":0.0,\"direction\":74.0}]"
-        val panelResult2 = converter.toSavedPanelList(string2)
-        if (panelResult2 != null) {
-            assertEquals(panelResult2.size, 2 )
-            assertEquals(panelResult2[0].id, "1")
-            assertEquals(panelResult2[1].id, "2")
-        }
+        assertEquals(panelList, newPanelList)
     }
 
 
@@ -70,8 +52,9 @@ class TestRoomDatabase {
     @Before
     fun setUp() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        //db = inMemoryDatabaseBuilder(context, AddressDatabase::class.java).build()
-        db = AppDatabase.getDataBase(context)
+        db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
         dao = db.addressDao()
     }
 
@@ -105,7 +88,5 @@ class TestRoomDatabase {
         dao.insertAll((address3)) // uses same uid and should overwrite
         assertEquals(dao.getAll()[0].savedName, "ny")
 
-        //update
-
-    }
+        }
 }

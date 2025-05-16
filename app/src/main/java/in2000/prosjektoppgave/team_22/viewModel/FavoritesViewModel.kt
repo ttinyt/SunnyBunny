@@ -4,7 +4,7 @@ package in2000.prosjektoppgave.team_22.viewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import in2000.prosjektoppgave.team_22.data.room.FavoriteRepository
+import in2000.prosjektoppgave.team_22.data.MasterRepository
 import in2000.prosjektoppgave.team_22.data.room.SavedFavorite
 import in2000.prosjektoppgave.team_22.data.room.SavedPanel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,49 +14,90 @@ import javax.inject.Inject
 
 @HiltViewModel
 class FavoritesViewModel @Inject constructor (
-    private val repository: FavoriteRepository,
+    private val repository: MasterRepository,
 ) : ViewModel() {
 
 
-    private val _allFavorites = MutableStateFlow<List<SavedFavorite>>(emptyList())
+    private val _allFavorites = MutableStateFlow<MutableList<SavedFavorite>>(mutableListOf())
     val allFavorites = _allFavorites.asStateFlow()
 
     private val _chosenFavorite = MutableStateFlow(SavedFavorite(savedName = ""))
     val chosenFavorite = _chosenFavorite.asStateFlow()
 
+    private val _savedPanelList = MutableStateFlow<MutableList<SavedPanel>>(mutableListOf())
+    val savedPanelList = _savedPanelList.asStateFlow()
 
-//Testing purposes
-    private val panelliste : List<SavedPanel>  = listOf(
-        SavedPanel(id = "1", area = 5.0, angle = 0.0, direction = 24.0),
-        SavedPanel(id = "2", area = 3.0, angle = 0.0, direction = 74.0),
-    )
+    private val _isLoadingValues = MutableStateFlow(false)
+    val isLoadingValues = _isLoadingValues.asStateFlow()
 
-    private val address1 : SavedFavorite = SavedFavorite(uid = 1, savedName = "hytte men tester langt navn", city= "Alvdal", postcode = "2560", isResidency = false, address = "Hytteveien 43", panels = mutableListOf(panelliste[0], panelliste[1]), powerGenerated = 11832.9, moneySaved = 3450.9)
-    private val address2 : SavedFavorite = SavedFavorite(uid = 2, savedName = "hjem", city = "Oslo", postcode = "0152", isResidency = true, address = "Storbygata 33", powerGenerated = 14832.9, moneySaved = 4420.2)
+    //for EditRoofScreen
+    private val _chosenRoof = MutableStateFlow(SavedPanel())
+    val chosenRoof = _chosenRoof.asStateFlow()
+
+    //to add another roof
+    private val _navigatedFromFavorites = MutableStateFlow(false)
+    val navFromFavorites = _navigatedFromFavorites.asStateFlow()
 
 
     init {
         viewModelScope.launch {
-
-            //!Remove these later
-            addFavorite(address1)
-            addFavorite(address2)
             getAllAddresses()
         }
     }
 
-    fun selectFavorite(favorite: SavedFavorite) {
-        viewModelScope.launch {
-            //_chosenFavorite.value = repository.getAddress(name)
-            _chosenFavorite.value = favorite
+    //sets if
+    fun setLoadingState(bool: Boolean) {
+        _isLoadingValues.value = bool
+    }
 
+    //switches navigation flag
+    fun setNavFlag(bool: Boolean) {
+        _navigatedFromFavorites.value = bool
+    }
+
+    //adds new panel to a favorite
+    fun addPanelToFavorite(panel: SavedPanel) {
+        _savedPanelList.value.add(panel)
+
+        if (_navigatedFromFavorites.value) {
+            _chosenFavorite.value.panels.add(panel)
         }
     }
 
-    private fun getAllAddresses() {
+    //removes a panel saved in a favorite
+    fun removePanelFromFavorite(panel: SavedPanel, onResult: (SavedFavorite) -> Unit) {
+        val updatedPanels = _chosenFavorite.value.panels.toMutableList().apply {
+            remove(panel)
+        }
+        _chosenFavorite.value = _chosenFavorite.value.copy(panels = updatedPanels)
+        onResult(_chosenFavorite.value)
+        getAllAddresses()
+    }
+
+    //for new address
+    fun resetPanelList() {
+        _savedPanelList.value = mutableListOf()
+    }
+
+    //selects a current active roof for editing
+    fun selectRoof(panel: SavedPanel) {
+        viewModelScope.launch {
+            _chosenRoof.value = panel
+        }
+    }
+
+    //selects a current active favorite (for favoriteScreen and for editing)
+    fun selectFavorite(favorite: SavedFavorite) {
+        viewModelScope.launch {
+            _chosenFavorite.value = favorite
+        }
+    }
+
+    //recollects favorites from database to update state
+    fun getAllAddresses() {
         //handle empty
         viewModelScope.launch {
-            _allFavorites.value = repository.getAllAddresses()
+            _allFavorites.value = repository.getAllAddresses().toMutableList()
         }
 
     }
@@ -71,15 +112,29 @@ class FavoritesViewModel @Inject constructor (
     fun deleteFavorite(favorite: SavedFavorite) {
         viewModelScope.launch {
             repository.deleteAddress(favorite)
+            _allFavorites.value.remove(_chosenFavorite.value)
+            //val rest = allFavorites.value.filterNot{it.uid == chosenFavorite.value.uid }
+            if (_allFavorites.value.isNotEmpty()) {
+                selectFavorite(_allFavorites.value[0])
+            } else {
+                _chosenFavorite.value = SavedFavorite(savedName = "")
+            }
+
             getAllAddresses()
         }
     }
 
-    //makes new one?
+    //edits existing favorite
     fun editFavorite(favorite: SavedFavorite) {
         viewModelScope.launch {
             repository.updateAddress(favorite)
             getAllAddresses()
+            _isLoadingValues.value = false
         }
+    }
+
+    //Function to return size of allFavorties
+    suspend fun getFavoritesCount() : Int{
+        return repository.getAllAddresses().size
     }
 }

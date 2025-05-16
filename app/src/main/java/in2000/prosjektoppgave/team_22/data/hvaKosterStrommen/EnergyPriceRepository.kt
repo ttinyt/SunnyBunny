@@ -1,85 +1,72 @@
 package in2000.prosjektoppgave.team_22.data.hvaKosterStrommen
 
 import android.annotation.SuppressLint
-import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import java.text.DecimalFormat
 import java.util.Calendar
-
 
 
 class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = EnergyPriceDataSource()) {
 
-    val decimalFormat = DecimalFormat("#.00")
     private val mva: Double = 1.25
-
     // Threshold is 0.75, 0.9375 with MVA
     private val supportThreshold: Double = 0.75
     private val supportThresholdMVA: Double = 0.9375
     private val supportPercentage: Double = 0.90
 
-    suspend fun energyPrices24Hours(priceZone: String, day: String, month: String, year: String): DailyEnergyPrices {
-        return dataSource.getPriceResponse(priceZone = priceZone, day=day, month=month, year=year)
-    }
 
-    //gets average daily price
-    suspend fun dayAvg(
-        priceZone: String,
-        day: String,
-        month: String,
-        year: String): Double {
-
-        val prices = dataSource.getPriceResponse(priceZone = priceZone, day=day, month=month, year=year)
-
-        val sum = prices.entries.fold(0.0) { sum, entry ->
-            sum + entry.nokPerKWh
+    fun addMVA(priceZone: String, price: Double): Double {
+        return if (priceZone != "NO4") {
+            price * mva
+        } else {
+            price
         }
-        return sum / prices.entries.size
-        //the game
     }
 
-    //gets average monthly price
+    // gets average daily price
+    suspend fun dayAvgPrice(priceZone: String, day: String, month: String, year: String) : Double {
+
+        val prices = dataSource.getPriceResponse(
+            priceZone=priceZone, day=day, month=month, year=year
+        )
+        //average for the day in NOK/kWh
+        return prices.entries.map { it.nokPerKWh }.average()
+    }
+
+    // gets average monthly price in NOK/kWh
     @SuppressLint("DefaultLocale")
-    suspend fun monthAvg(priceZone: String, month: String, year: String): Double {
+    suspend fun monthAvgPrice(priceZone: String, month: String, year: String) : Double {
 
         val calendar = Calendar.getInstance()
         calendar.set(Calendar.YEAR, year.toInt())
         calendar.set(Calendar.MONTH, month.toInt() - 1)
         calendar.set(Calendar.DAY_OF_MONTH, 1)
 
-        //val dayCount = calendar.getActualMaximum(Calendar.DAY_OF_MONTH)
-        var dayCount = 0;
-        val results = mutableListOf<Deferred<Double>>()
+        val days = mutableListOf<String>()
+        while (calendar.get(Calendar.MONTH) == month.toInt() - 1) {
+            val day = String.format("%02d", calendar.get(Calendar.DAY_OF_MONTH))
+            days.add(day)
+            calendar.add(Calendar.DAY_OF_MONTH, 4)
+        }
 
-        //var sum = 0.0;
-        coroutineScope {
-            while (calendar.get(Calendar.MONTH) == month.toInt()-1) {
-
-                val result = async(Dispatchers.IO) {
-                    dayAvg(
-                        priceZone = priceZone,
-                        day = String.format("%02d", calendar.get(Calendar.DAY_OF_MONTH)),
-                        month = month, year = year
-                    )
+        val results = coroutineScope {
+            days.map { day ->
+                async(Dispatchers.IO) {
+                    val price = dayAvgPrice(priceZone, day, month, year)
+                    price
                 }
-                calendar.add(Calendar.DAY_OF_MONTH, 4)
-                dayCount++;
-
-                results.add(result)
             }
         }
 
-        val final = results.awaitAll()
+        val final = results.awaitAll().filterNot { it.isNaN() }
+        val sum = final.sum()
 
-        val sum = final.filterNot { it.isNaN() }.sum()
-
-        return sum/dayCount
-
+        return addMVA(priceZone, sum/final.size)
     }
 
+    // gets average monthly price in NOK/kWh throghout a year
     @SuppressLint("DefaultLocale")
     suspend fun monthlyAvgPricesPerYear(priceZone: String, year: String) : MonthlyAvgPerYear {
 
@@ -88,64 +75,59 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         calendar.set(Calendar.MONTH, Calendar.JANUARY)
         calendar.set(Calendar.DAY_OF_MONTH, 1)
 
-        val monthlyAverageList = mutableListOf<Double>()
+        val monthlyAverages = mutableListOf<Double>()
 
         while (calendar.get(Calendar.YEAR) == year.toInt()) {
-            monthlyAverageList.add(monthAvg(
+            monthlyAverages.add(monthAvgPrice(
                 priceZone = priceZone,
                 month= String.format("%02d", calendar.get(Calendar.MONTH)+1),
-                year=year))
+                year=year
+            ))
             calendar.add(Calendar.MONTH, 1)
         }
 
         return MonthlyAvgPerYear(
-            jan = monthlyAverageList[0],
-            feb = monthlyAverageList[1],
-            mar = monthlyAverageList[2],
-            apr = monthlyAverageList[3],
-            may = monthlyAverageList[4],
-            jun = monthlyAverageList[5],
-            jul = monthlyAverageList[6],
-            aug = monthlyAverageList[7],
-            sep = monthlyAverageList[8],
-            oct = monthlyAverageList[9],
-            nov = monthlyAverageList[10],
-            dec = monthlyAverageList[11]
+            jan = monthlyAverages[0],
+            feb = monthlyAverages[1],
+            mar = monthlyAverages[2],
+            apr = monthlyAverages[3],
+            may = monthlyAverages[4],
+            jun = monthlyAverages[5],
+            jul = monthlyAverages[6],
+            aug = monthlyAverages[7],
+            sep = monthlyAverages[8],
+            oct = monthlyAverages[9],
+            nov = monthlyAverages[10],
+            dec = monthlyAverages[11]
         )
     }
 
-    suspend fun yearlyAvg(priceZone: String, year: String) : Double {
-
-        val yearValues = monthlyAvgPricesPerYear(priceZone = priceZone, year= year)
-        val sum = yearValues.toList().fold(0.0) { sum, item ->
-            sum + item
-        }
-        return sum/12
-    }
-
-    fun addMva(priceZone: String, prices: List<EnergyPriceHour>): List<EnergyPriceHour> {
-        if (priceZone != "NO4") {
-            prices.map {
-                it.nokPerKWh *= mva
-            }
-        }
-        return prices
-    }
-
-    //Support only subtracted if plot is a residence
-    fun subtractSupport(
-        priceZone: String,
-        prices: List<EnergyPriceHour>) : 
-            List<EnergyPriceHour> {
+    // Support only subtracted if plot is a residence
+    fun subtractSupportMonthly(priceZone: String, prices: MonthlyAvgPerYear)
+            : MonthlyAvgPerYear {
 
         val threshold: Double = if (priceZone == "NO4") supportThreshold else supportThresholdMVA
 
-        prices.map {
-            if (it.nokPerKWh > threshold) {
-                val powerSupport: Double = (it.nokPerKWh - threshold)*supportPercentage
-                it.nokPerKWh -= powerSupport
+        fun applySupport(price: Double, threshold: Double): Double {
+            return if (price >= threshold) {
+                price - (price - threshold) * supportPercentage
+            } else {
+                price
             }
         }
-        return prices
+        return MonthlyAvgPerYear(
+            jan = applySupport(prices.jan, threshold),
+            feb = applySupport(prices.feb, threshold),
+            mar = applySupport(prices.mar, threshold),
+            apr = applySupport(prices.apr, threshold),
+            may = applySupport(prices.may, threshold),
+            jun = applySupport(prices.jun, threshold),
+            jul = applySupport(prices.jul, threshold),
+            aug = applySupport(prices.aug, threshold),
+            sep = applySupport(prices.sep, threshold),
+            oct = applySupport(prices.oct, threshold),
+            nov = applySupport(prices.nov, threshold),
+            dec = applySupport(prices.dec, threshold)
+        )
     }
 }

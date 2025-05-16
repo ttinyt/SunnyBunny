@@ -1,0 +1,38 @@
+@startuml api_overview
+skinparam linetype ortho
+top to bottom direction
+
+package "Repositories" {
+  class MasterRepository
+  class ClimateRepository
+  class EnergyPriceRepository
+  class EnergyCalculationRepository
+  class MonthlyIrradiationRepository
+  class PVcalcRepository
+  class PowerZoneLocator
+  class OnboardingRepository
+}
+
+package "DataSource" {
+  class ClimateDataSource
+  class EnergyPriceDataSource
+  class MonthlyIrradiationDataSource
+  class PVcalcDataSource
+}
+
+' Arrows from DataSources to Repositories
+ClimateDataSource -up-> ClimateRepository
+EnergyPriceDataSource -up-> EnergyPriceRepository
+MonthlyIrradiationDataSource -up-> MonthlyIrradiationRepository
+PVcalcDataSource -up-> PVcalcRepository
+
+' Arrows from Repositories to MasterRepo
+ClimateRepository -up-> MasterRepository
+EnergyPriceRepository -up-> MasterRepository
+EnergyCalculationRepository -up-> MasterRepository
+MonthlyIrradiationRepository -up-> MasterRepository
+PVcalcRepository -up-> MasterRepository
+PowerZoneLocator -up-> MasterRepository
+OnboardingRepository -up-> MasterRepository
+
+@enduml

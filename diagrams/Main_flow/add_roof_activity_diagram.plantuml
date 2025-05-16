@@ -1,0 +1,20 @@
+@startuml add_roof_activity_diagram
+
+start
+repeat  :Skriv inn adresse eller velg sted på kartet;
+
+
+  repeat 
+    :Velg areal for takoverflate, takvinkel og himmelretning;
+  repeat while (Legg til flere tak?) is (Ja) not (Nei)
+
+  :Viser forventet strømproduksjon og penger spart;
+
+  if (Vil du lagre som favoritt?) then (Ja)
+    :Adresse med tilhørende tak lagres som favoritt i database;
+  else (Nei)
+  endif
+
+repeat while (Bruker tas tilbake til start)
+
+@enduml

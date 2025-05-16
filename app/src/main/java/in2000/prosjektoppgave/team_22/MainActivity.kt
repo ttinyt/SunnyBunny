@@ -9,14 +9,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.google.android.libraries.places.api.Places
 import dagger.hilt.android.AndroidEntryPoint
-import in2000.prosjektoppgave.team_22.ui.components.BottomBar
+import in2000.prosjektoppgave.team_22.navigation.Navigation
+import in2000.prosjektoppgave.team_22.navigation.BottomBar
 import in2000.prosjektoppgave.team_22.ui.theme.Team_22Theme
 import in2000.prosjektoppgave.team_22.utils.ManifestUtils
 import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
@@ -33,21 +35,31 @@ class MainActivity : ComponentActivity() {
             Places.initialize(applicationContext, apiKey)
         }
         enableEdgeToEdge()
+
         setContent {
             val sharedViewModel: MenuScreenViewModel = hiltViewModel()
-            val isDarkMode by sharedViewModel.isDarkTheme.collectAsState()
+            val isDarkMode by sharedViewModel.isDarkTheme.collectAsState()//(initial = intialIsDarkMode)
+
             Team_22Theme (darkTheme = isDarkMode) { // VUrder å endre til Team22
                 val navController = rememberNavController()
 
+                //Added to be able to hide bottombar when the onboardingscreen/splash screen launches.
+                val navBackStackEntry by navController.currentBackStackEntryAsState()
+                val currentRoute = navBackStackEntry?.destination?.route
+
                 Scaffold(modifier = Modifier.fillMaxSize(),
-                    bottomBar = { BottomBar(navController) }
+                    bottomBar = {
+                        if (currentRoute != "OnBoardingScreen" && currentRoute != "Splash"){
+                            BottomBar(navController)
+                        }
+                    }
                 ) { innerPadding ->
 
                     Surface(
                         modifier = Modifier.fillMaxSize(),
                         color = MaterialTheme.colorScheme.background
                     ) {
-                        Navigation(navController, Modifier.padding(innerPadding))
+                        Navigation(navController, Modifier.padding(innerPadding), "Splash") //startDestination)
                     }
                 }
             }

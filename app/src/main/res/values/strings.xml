@@ -1,3 +1,145 @@
-<resources>
-    <string name="app_name">team_22</string>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="SunnyBunny">team_22</string>
+    <string name="ok_upper_case">OK</string>
+    <string name="cancel">Avbryt</string>
+    <string name="delete">Slett</string>
+    <string name="edit">Rediger</string>
+<!--    For UserInputForCalculation.kt -->
+    <string name="warning_no_area">Du må skrive inn areal på takflate før du kan gå videre</string>
+    <string name="name_of_roof_text">Navn på tak</string>
+    <string name="area">Areal</string>
+    <string name="south">(Syd)</string>
+    <string name="north">(Nord)</string>
+    <string name="east">(Øst)</string>
+    <string name="west">(Vest)</string>
+    <string name="draw_on_map">Tegn i kart</string>
+    <string name="roof_angle">Takvinkel</string>
+    <string name="sky_direction">Himmelretning</string>
+    <string name="add_roof">Takflate</string>
+    <string name="calculate">Beregn</string>
+<!--    For UseAddress.kt -->
+    <string name="use_address">Bruk adresse</string>
+    <string name="residency_type">Type bolig</string>
+    <string name="house">Bolig</string>
+    <string name="secondary_home">Fritidsbolig</string>
+<!--    For DrawPolygon.kt -->
+    <string name="click_corners_of_roof">Trykk på hjørnene av ønsket takflate</string>
+    <string name="area_with_semicolon">Areal: </string>
+    <string name="remove_last_point">Fjern siste</string>
+    <string name="remove_all_points">Fjern alle</string>
+    <string name="use_area">Bruk areal</string>
+<!--    For AltertDialog.kt -->
+    <string name="how_to_use">Hvordan bruke?</string>
+    <string name="how_to_use_1"><![CDATA[Legg til informasjon om én takflate der du ønsker å installere panel.<br/>Dersom du ønsker å legge til flere takflater på samme tomt, bruk "+ Takflate"-knappen etter at du har lagt til en takflate.]]></string>
+    <string name="how_to_use_2"><![CDATA[<b>1. Areal: </b>Skriv inn arealet på takflaten. Er du usikker kan du trykke "Tegn i kart".]]></string>
+    <string name="how_to_use_3"><![CDATA[<b>2. Takvinkel: </b>Vanlig takvinkel er 22°. Er taket flatt setter du verdien 0°.]]></string>
+    <string name="how_to_use_4"><![CDATA[<b>3. Himmelretning: </b>Hvilken retning peker taket? Det mest ideelle er stort sett tak som peker sydover.]]></string>
+<!--    For SearchFunction.kt -->
+    <string name="search_placeholder_text">Adresse…</string>
+<!--    For MapScreen.kt -->
+    <string name="favorite_is_saved">Favoritt lagret</string>
+    <string name="go_to_favorites">Gå til favoritter</string>
+    <string name="panel_added">Tak lagt til</string>
+    <string name="dialog_title_close_without_saving">Er du sikker på at du vil lukke uten å lagre?</string>
+    <string name="dialog_confirm_close_lose_results">Resultatene dine vil gå tapt.</string>
+    <string name="dialog_confirm_close_without_saving">Lukk uten å lagre</string>
+    <string name="save_favorite">Lagre favoritt</string>
+<!--    For MenuScreen.kt -->
+    <string name="information">Informasjon</string>
+    <string name="about_electricy_subsidy">Om strømstøtte</string>
+    <string name="solarpanels">Solceller</string>
+    <string name="the_calculation">Utregningen</string>
+    <string name="about_us">Om oss</string>
+    <string name="onboarding">Hvordan bruke app</string>
+    <string name="dark_mode">Dark mode</string>
+<!--    For ElectricitySubsidyScreen.kt -->
+    <string name="read_more_at_Enova">"Les mer på Enova"</string>
+    <string name="support_question_title">Kan jeg få støtte?</string>
+    <string name="support_question_body">Enovatilskuddet gir støtte til private husholdninger som gjennomfører klimatiltak. Dette gjelder både hjemmet ditt og fritidsboligen din. Målet med ordningen er å gi privatpersoner et intivativ til å gjennomføre smarte klimatiltak.
+        <br/>\n\nDu kan få penger tilbake for installasjon av solcelleanlegg, vindmøller eller vannkraftverk i Norge, innen 12 måneder. Arbeidet må utføres av et registrert firma, med riktig dokumentasjon. Støtte er også tilgjengelig for el-produksjon ved nybygging som tilvalg.</string>
+    <string name="support_amount_title">Hva får jeg i støtte?</string>
+    <string name="support_amount_body">Du kan få inntil 32.500 kroner i støtte når du begynner å produsere din egen elektrisitet. Selve installasjonen av anlegget gir deg 7.500 kroner i støtte. Resten av støtten avhenger av hvor stor kapasitet anlegget har. Du får 1250 kroner per kWp installert effekt, opptil 20 kW.</string>
+    <string name="support_how_title">Hvordan får jeg støtte?</string>
+    <string name="support_how_body">Når solcelle-anlegget er installert og betalt, registrerer du kostnadene hos Enova. Legg ved alle relevante fakturaer som dokumentasjon. Dette må gjøres innen 12 måneder etter anlegget er innkjøpt og montert.</string>
+    <!--    For SolarPanelInfoScreen.kt -->
+    <string name="solar_panel_info_title">Solceller</string>
+    <string name="cost_title">Hva koster det?</string>
+    <string name="cost_body">Solcellerpaneler koster typisk mellom 2000 og 4000 kroner per kvadratmeter. I tillegg kommer installasjon. For nøyaktige pristilbud lønner det seg å kontakte flere ulike tilbydere.</string>
+    <string name="is_it_worth_it_title">Lønner det seg?</string>
+    <string name="is_it_worth_it_body">Det er vanskelig å si om et solcelleanlegg vil lønne seg eller ikke. Ingen kan spå fremtidens strømpriser. Typisk ser man at man kan tjene inn det man har brukt på anlegget i løpet av 15–20 år.</string>
+    <string name="can_i_sell_power_title">Kan jeg selge strøm?</string>
+    <string name="can_i_sell_power_body">Ja, du kan selge overskuddsstrøm. Typisk vil strømmen som er til overs automatisk selges til din strømleverandør og dette trekkes fra på neste strømregning. Dette kan avtales med din strømleverandør.\n\nNoen strømleverandører tilbyr også \"solkonto\". Dette lar deg lagre opptil en viss mengde overskuddstrøm som du kan velge om du vil selge, eller bruke, når du selv ønsker.</string>
+    <string name="solarpanel_in_winter_title">Solceller om vinteren</string>
+    <string name="solarpanel_in_winter_body">Solcellene vil som regel produsere vesentlig mindre strøm om vinteren. Fraværet av lys, og snø som legger seg på panelene, hindrer produksjon. Dersom snøen ikke sklir av panelene av seg selv, kan du forsøke å fjerne snø på egenhånd om det er forsvarlig.\n\nEr panelene fri for snø kan de faktisk yte bedre enn om sommeren. Solcellene yter best ved temperatur på -5 grader, og lys som reflekteres av snøen rundt kan øke produksjonen. Det største problemet med solceller på vinteren, er mangelen på lys.</string>
+    <string name="environment_solar_title">Solceller og miljø</string>
+    <string name="environment_solar_body" tools:ignore="TypographyDashes">Solceller er en ren energikilde som ikke produserer noen utslipp, og kan erstatte annen, ikke-fornybar energi. Det er imidlertid noe utslipp knyttet til produksjon av panelene. Forskning viser imidlertid at denne \"miljøkostnaden\" vil være betalt tilbake gjennom strømproduksjon i løpet av 1-3 år. Dersom solcellene har en levetid på 20-30 år vil miljøeffekten altså være veldig positiv.</string>
+
+    <!--    For CalculationInfoScreen.kt -->
+    <string name="how_we_calculate_title">Om utregningen</string>
+    <string name="how_we_calculate_solarpower_info_title">Hvordan regner vi ut strømproduksjonen og pengene du sparer?</string>
+    <string name="calculate_intro"><![CDATA[For å beregne hvor mye strøm solcellepanelet ditt kan produsere og hvor mye du potensielt sparer, henter vi inn værforholdene og solinnstrålingen på adressen din.<br/>Slik brukes de for å gi et reaslistisk estimat:]]></string>
+
+    <string name="solar_energy_info_title">1. Solinnstråling</string>
+    <string name="solar_energy_info">Vi henter månedlig data for hvor mye solenergi som treffer bakken i ditt område – både på horisontal flate og tilpasset helningen (vinkelen) på panelet ditt. Dette hentes fra databasen PVGIS som har data for hele Europa. </string>
+
+    <string name="weather_and_environment_adjustments_info_title">2. Justering for vær og omgivelser</string>
+    <string name="adjustment_intro">Vi reduserer solenergien basert på faktiske værforhold:</string>
+    <string name="cloud_cover_info"><![CDATA[<b>Skydekke</b>: Mer skyer betyr mindre sollys. Vi bruker skydekke fra 0 (klar himmel) til 8 (helt overskyet).]]></string>
+    <string name="snow_depth_info"><![CDATA[<b>Snødybde</b>: Snø på panelet reduserer produksjonen. Jo mer snø, jo mindre solstråling gjennom – med justering for temperatur, siden snøen smelter raskere i varme.]]></string>
+    <string name="temperature_info"><![CDATA[<b>Temperatur</b>: Solcellepaneler yter dårligere i høye temperaturer. Vi regner med et produksjonstap når temperaturen overstiger 25 °C.]]></string>
+    <string name="sky_direction_info"><![CDATA[<b>Himmelretning</b>: Paneler som ikke peker mot sør mister litt effektivitet. For eksempel vil paneler som peker rett nord miste opptil 35 %.]]></string>
+
+    <string name="loss_and_effectivity_info_title">3. Tap og effektivitet</string>
+    <string name="energy_loss_efficieny_info_intro"><![CDATA[Vi beregner et samlet tap ut fra faktorene over. Deretter ganger vi den justerte solenergien med:]]></string>
+    <string name="energy_loss_efficiency_power"><![CDATA[<b>Effekten på paneler typisk i Norge (i watt-peak, Wp)</b>]]></string>
+    <string name="energy_loss_efficiency_area"><![CDATA[<b>Arealet til panelet (m²)</b>]]></string>
+    <string name="energy_loss_efficiency_system"><![CDATA[<b>Systemeffektivitet</b> - dette tar hensyn til kabler, omformere, skygger og andre tekniske tap (typisk 80–90 %)]]></string>
+
+    <string name="electricity_production_info_title">4. Strømproduksjon (kWh)</string>
+    <string name="electricity_production_info_body"><![CDATA[Vi summerer den justerte strømproduksjonen for hver måned for å gi deg et estimat på årlig strømproduksjon i kilowattimer (kWh)]]>.</string>
+
+    <string name="money_saved_info_title">5. Penger spart</string>
+    <string name="money_saved_info_body"><![CDATA[Vi sjekker gjennomsnittlig strømpris og strømstøtte for adressen du oppgir. Basert på strømregion, den gjennomsnittlige strømprisen og strømproduksjonen for hver måned, kan vi beregne hvor mye du sparer i året.<br/><i>For eksempel: 1 kWh produsert og brukt selv = én kWh du slipper å kjøpe</i>]]></string>
+<!--    For AboutUsScreen.kt -->
+    <string name="about_us_text">Vi er en gruppe studenter ved Institutt for informatikk ved Universitetet i Oslo. Denne appen er laget i forbindelse med kurset IN2000 - Software Engineering. Denne appen lar brukeren regne ut hvor mye energi og penger man sparer ved å installere solcellepaneler på hjem eller fritidsbolig. Appen er laget i samråd med erfarne brukere av solcellepaneler. Har du spørsmål, ta kontakt med oss på SunnyBunnyApp@protonmail.com</string>
+<!--    For OnboardingScreen.kt -->
+    <string name="onboarding_choose_address">Velg adresse</string>
+    <string name="onboarding_choose_address_text">Velg adressen du ønsker å installere solcellepanel på</string>
+    <string name="onboarding_put_in_information" tools:ignore="Typos">Tast inn informasjon</string>
+    <string name="onboarding_information_we_need">For å beregne hvor mye strøm du produserer og penger du kan spare trenger vi areal, vinkel og himmelretning</string>
+    <string name="onboarding_you_save_this_much">Så mye sparer du</string>
+    <string name="onboarding_then_we_calculate">Dermed beregner vi hvor mye strøm du kan produsere og hvor mye penger du kan spare ved å installere solcellepanel</string>
+    <string name="skip_onboarding">Hopp over</string>
+    <string name="done">Ferdig</string>
+    <string name="next">Neste</string>
+<!--    For ShowSavedMoney.kt -->
+    <string name="expected_annual_production">Forventet årlig produksjon</string>
+    <string name="expected_annual_savings">Forventet årlig sparing</string>
+<!--    For CheckInternet.kt -->
+    <string name="no_internet_connection">No Internet Connection</string>
+<!--    For FavoritesScreen.kt -->
+    <string name="delete_favorite">Slett favoritt</string>
+    <string name="delete_favorite_message">Er du sikker på at du vil slette denne favoritten?</string>
+    <string name="favorite_deleted">Favoritt slettet.</string>
+    <string name="no_favorites_message">Du har ingen lagrede favoritter.</string>
+    <string name="used_for">Kan brukes til</string>
+    <string name="expected_annual_power">Forventet årlig strøm</string>
+<!--    For EditRoofsScreen.kt -->
+    <string name="rename_success">Byttet navn på favoritt.</string>
+    <string name="rename_error">Favoritt må ha et navn.</string>
+    <string name="edit_roof">Rediger Tak</string>
+    <string name="no_roofs">Denne favoritten har ingen lagrede tak.</string>
+    <string name="delete_roof_dialog_text">Er du sikker på at du vil slette denne takoverflaten?</string>
+    <string name="roof_deleted">Takoverflate slettet.</string>
+<!--    WhatPowerCanBeUsedFor.kt -->
+    <string name="toaster_power">Du kan riste %1$d skiver med brød.\n(0.1 kWh/skive)</string>
+    <string name="washing_machine_power">Du kan utføre %1$d klesvasker på 60C.\n(1 kWh/vask)</string>
+    <string name="watch_tv_power">Du kan se på %1$d timer tv.\n(0.3 kWh/time)</string>
+<!--    RoofInfo.kt -->
+    <string name="delete_roof">Slett Tak</string>
+    <string name="kwh_per_year">%1$d kWh</string>
+    <string name="area_m2">Areal: %1$d m²</string>
+    <string name="angle_deg">Vinkel: %1$d°</string>
+    <string name="direction_deg">Retning: %1$d°</string>
+
 </resources>

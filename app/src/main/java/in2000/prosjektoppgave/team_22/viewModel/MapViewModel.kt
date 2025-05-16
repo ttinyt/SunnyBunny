@@ -3,7 +3,6 @@ package in2000.prosjektoppgave.team_22.viewModel
 import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Geocoder
-import android.util.Log
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.content.ContextCompat
@@ -16,20 +15,25 @@ import com.google.maps.android.compose.CameraPositionState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import in2000.prosjektoppgave.team_22.data.MasterRepository
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.pow
+import kotlin.math.sin
+import kotlin.math.sqrt
 
 @HiltViewModel
 class MapViewModel @Inject constructor(
     private val fusedLocationClient: FusedLocationProviderClient,
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val masterRepository: MasterRepository
 ) : ViewModel() {
-    private val masterRepository: MasterRepository = MasterRepository()
+
+
     private val geocoder by lazy { Geocoder(context) }
 
     // State to hold selected location data (coordinates + address)
@@ -40,16 +44,52 @@ class MapViewModel @Inject constructor(
     private val _permissionRequest = mutableStateOf(false)
     val permissionRequest: State<Boolean> = _permissionRequest
 
+    // State for checking Internet
+    private val _initialized = mutableStateOf(false)
+    val initialized: State<Boolean> = _initialized
+
+    // State to remember the LatLng
+    private val _userLatLng = mutableStateOf(LatLng(0.0,0.0))
+    val userLatLng: State<LatLng> = _userLatLng
+
+
+
+    // Initializes the FrostApi if there is internet
+    fun initializeIfNeeded() {
+        if (_initialized.value) return
+
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                masterRepository.initializeFrostApi()
+            } catch (t: Throwable) {
+               // already caught in MasterRepository
+            }
+            _initialized.value = true
+        }
+    }
+
     // Check and handle location permission status
     fun checkLocationPermission() {
         viewModelScope.launch(Dispatchers.IO) {
-            if (hasLocationPermission()) {
-                fetchUserLocation()
-            } else {
-                _permissionRequest.value = true
-            }
+            _permissionRequest.value = !hasLocationPermission()
         }
     }
+
+    // Haversine formula to calculate distance between two LatLng points in meters
+    fun distanceCalculator(start: LatLng, end: LatLng): Double {
+        val earthRadius = 6371000.0 // meters
+        val dLat = Math.toRadians(end.latitude - start.latitude)
+        val dLng = Math.toRadians(end.longitude - start.longitude)
+
+        val a = sin(dLat / 2).pow(2.0) +
+                cos(Math.toRadians(start.latitude)) *
+                cos(Math.toRadians(end.latitude)) *
+                sin(dLng / 2).pow(2.0)
+
+        val c = 2 * atan2(sqrt(a), sqrt(1 - a))
+        return earthRadius * c
+    }
+
 
     // Fetch user's current location if permission granted
     fun fetchUserLocation() {
@@ -57,10 +97,10 @@ class MapViewModel @Inject constructor(
             try {
                 fusedLocationClient.lastLocation.addOnSuccessListener { location ->
                     location?.let {
-                        val userLatLng = LatLng(it.latitude, it.longitude)
+                        _userLatLng.value = LatLng(it.latitude, it.longitude)
                         viewModelScope.launch(Dispatchers.IO) {
-                            val address = getAddressFromLatLng(userLatLng)
-                            _selectedLocation.value = LocationData(userLatLng, address)
+                            val address = getAddressFromLatLng(_userLatLng.value)
+                            _selectedLocation.value = LocationData(_userLatLng.value, address)
                         }
                     }
                 }
@@ -82,6 +122,7 @@ class MapViewModel @Inject constructor(
     private suspend fun getAddressFromLatLng(latLng: LatLng): String {
         return withContext(Dispatchers.IO) {
             try {
+                @Suppress("DEPRECATION")
                 geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
                     ?.firstOrNull()
                     ?.getAddressLine(0)
@@ -98,14 +139,13 @@ class MapViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 val addresses = withContext(Dispatchers.IO) {
+                    @Suppress("DEPRECATION")
                     geocoder.getFromLocationName(selectedPlace, 1)
                 }
                 addresses?.firstOrNull()?.let { address ->
                     val latLng = LatLng(address.latitude, address.longitude)
                     val addressLine = address.getAddressLine(0) ?: "No address found"
                     _selectedLocation.value = LocationData(latLng, addressLine)
-                } ?: run {
-                    Timber.tag("MapScreen").e("No location found for the selected place.")
                 }
             } catch (e: Exception) {
                 Timber.e("Geocoding error: ${e.localizedMessage}")
@@ -124,50 +164,9 @@ class MapViewModel @Inject constructor(
     // Center camera on remembered location
     fun zoomToRememberedLocation(cameraPositionState: CameraPositionState) {
         _selectedLocation.value?.let { rememberedLocation ->
-            Timber.tag("zoomToRememberedLocation").d("Zooms in at ${cameraPositionState.position}")
             cameraPositionState.position = CameraPosition.fromLatLngZoom(rememberedLocation.latLng, 15f)
         }
     }
-
-    // Calculate yearly energy production for solar panels
-    fun calculateYearlyEnergyProduction(
-        latitude: Double,
-        longitude: Double,
-        angle: Double,
-        area: Double,
-        azimuth: Double,
-        onResult: (Double) -> Unit
-    ) {
-        viewModelScope.launch(Dispatchers.IO) {
-            val result = masterRepository.getYearlyEnergyProduction(
-                latitude = latitude,
-                longitude = longitude,
-                angle = angle,
-                areal = area,
-                azimuth = azimuth
-            )
-            Log.d("MapViewModel", "Yearly energy production: $result")
-            onResult(result)
-        }
-    }
-
-    // Get average energy price for given parameters
-    fun getYearlyAvgPrice(
-        priceZone: String,
-        //day: String,
-        //month: String,
-        year: String,
-        onResult: (Double) -> Unit
-    ) {
-        viewModelScope.launch {
-            val result = masterRepository.getAvgEnergyPrice(
-                priceZone = priceZone,
-                year = year
-            )
-            onResult(result)
-        }
-    }
-
 }
 
 // Data class holding location information

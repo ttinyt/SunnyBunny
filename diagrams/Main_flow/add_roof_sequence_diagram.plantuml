@@ -1,0 +1,33 @@
+@startuml add_roof_sequence_diagram
+
+actor Bruker
+
+note over Bruker: Åpner app
+MapScreen -> Bruker: Viser kart
+
+' Valg av adresse
+Bruker -> MapScreen: Skriver inn adresse eller velger sted på kartet
+MapScreen -> UseAddress: Last "UseAddress"-komponent over kartet
+Bruker -> UseAddress: Trykk på "Bruk Adresse"-knapp og velg type tomt
+UseAddress -> MapScreen: Gi beskjed om trykk på "Bruk Adresse"-knapp
+
+' Parametre for taket
+MapScreen -> UserInputForCalculation: Last "UserInputForCalculation"-komponent over kartet
+Bruker -> UserInputForCalculation: Skriv inn areal for takoverflate eller tegn inn på kartet
+Bruker -> UserInputForCalculation: Juster takvinkel med slider eller manuell inntasting
+Bruker -> UserInputForCalculation: Juster himmelretning med slider eller manuell inntasting
+Bruker -> UserInputForCalculation: Trykk på "Legg til tak"-knapp
+
+' Se resultater
+Bruker -> UserInputForCalculation: Trykk på "Se resultater"-knapp
+UserInputForCalculation -> MapScreen: Gi beskjed om trykk på "se resultater"-knapp
+MapScreen -> ShowSavedMoney: Last "ShowSavedMoney"-komponent over kartet
+ShowSavedMoney -> Bruker: Viser forventet strømproduksjon og penger spart
+
+' Lagre favoritt
+Bruker -> ShowSavedMoney: Trykk på "Lagre favoritt"-knapp
+ShowSavedMoney -> MapScreen: Gi beskjed om trykk på "Lagre favoritt"-knapp
+database Database
+MapScreen -> Database: Funksjonskall for å lagre favoritt i database
+
+@enduml

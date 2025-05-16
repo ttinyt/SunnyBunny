@@ -16,8 +16,52 @@ Core functionality allows users to provide their address and necessary informati
 
 ## Solution Description
 
-SunnyBunny is a multimodal solution that relies on weather data from various endpoints. We extract data from sources such as Frost, Elhub, Photovoltaic, Kartverket, and HvaKosterStrømmen. Additionally, we use MapBox for visual map display and address search functionality.
+SunnyBunny is a multimodal solution that relies on weather data from various endpoints. We extract data from sources such as Frost, Elhub, Photovoltaic, Kartverket, and HvaKosterStrømmen. Additionally, we use GoogleMap for visual map display and address search functionality.
+
+This data enables personalized calculations.
+
+## How to run the app
+Prerequisites
+* Android Studios
+* An emulator or physical Android device with API-level 24 or higher
+
+Steps
+1. Clone the repository
+2. Open the project in Android Studios
+3. Build and run the app
 
 ## The Team
 
 The team consists of six members, including four prosa students and two design students. We were well equipped to tackle the challenges presented by this project and collaborated for cohesive solutions. Based on study disciplines, we naturally divided roles into "Design" and "Prosa" during our project. The former was primarily responsible for interviews, design, and user testing, while the latter focused on data modeling.
+
+## Libraries Used
+
+Hilt - Used for dependency injection to mangage and provide the view mdodeles. It helps with
+keeping the code clean and modular.
+
+Ktor - A HTTP client we used to fetch data from APIs such as Frost, Kartverket, Hvakosterstrommen and PVGIS.
+
+Room - A database built on SGLite for storing app data locally.
+
+DataStore - Used to save key-value pair like user preferences. Modern replacement for SharedPreferences.
+
+Google Maps - Provides an interactive map and address search.
+
+Lottie - Used to add smooth, animated visual to the app. (e.g onboarding)
+
+Timber - Lightweight logging libary for bettet debug output.
+
+## Sources
+Frost API(https://frost.met.no/index.html) - Used to fetch weather data.
+
+Elhub (https://api.elhub.no/) - Used to fetch information about produced solar energy. 
+
+PVGIS (Photovoltaic Geographical Information System) (https://pvgis.com/en) - Used to fetch weather data.
+
+HvaKosterStrømmen (https://www.hvakosterstrommen.no/strompris-api) - Used to fetch energy prices.
+
+Kartverket (https://kartverket.no/api-og-data) - Used to fetch municiplaity id for an adrress.
+
+LottieFiles (https://lottiefiles.com/) - Used for the animations in the app.
+
+

@@ -1,12 +1,13 @@
 package in2000.prosjektoppgave.team_22.data.room
 
 import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class FavoriteRepository @Inject constructor(
-    appcontext: Context
+    @ApplicationContext private val appcontext: Context
 ) {
 
     private val dao = AppDatabase.getDataBase(appcontext).addressDao()
@@ -20,11 +21,6 @@ class FavoriteRepository @Inject constructor(
             return@withContext allAddresses
         }
     }
-
-    /*
-    suspend fun getAddress(name: String) : SavedFavorite = withContext(Dispatchers.IO) {
-        return@withContext dao.get(name).first()
-    } */
 
     suspend fun insertAddress(address: SavedFavorite) = withContext(Dispatchers.IO) {
         dao.insertAll(address)

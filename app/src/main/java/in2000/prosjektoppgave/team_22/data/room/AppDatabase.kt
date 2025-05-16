@@ -6,16 +6,13 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 
 
-@Database(entities = [SavedFavorite::class], version = 3)
-@TypeConverters(ConvertSavedPanel::class)
+@Database(entities = [SavedFavorite::class], version = 1, exportSchema = false)
+@TypeConverters(AppTypeConverters::class)
 abstract class AppDatabase : RoomDatabase() {
 
-    // one abstract method per DAO class
+    // One abstract method per DAO class
     abstract fun addressDao() : FavoriteDAO
 
-
-    // Thread safe singleton pattern
-    //TODO: Change to match Hilt
     companion object {
         @Volatile
         private var INSTANCE: AppDatabase? = null
@@ -26,8 +23,7 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "address_database"
-                ).fallbackToDestructiveMigration()
-                    .build()
+                ).build()
                 INSTANCE = instance
                 instance
             }

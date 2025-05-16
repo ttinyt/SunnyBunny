@@ -1,0 +1,112 @@
+package in2000.prosjektoppgave.team_22.ui.screens.menu
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Calculate
+import androidx.compose.material.icons.outlined.FormatListNumbered
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.SolarPower
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavController
+import in2000.prosjektoppgave.team_22.R
+import in2000.prosjektoppgave.team_22.ui.screens.menu.components.CustomMediumTopAppBar
+import in2000.prosjektoppgave.team_22.ui.screens.menu.components.DarkModeItem
+import in2000.prosjektoppgave.team_22.ui.screens.menu.components.SettingsItem
+import in2000.prosjektoppgave.team_22.viewModel.MenuScreenViewModel
+
+@Composable
+fun MenuScreen (modifier: Modifier, navController: NavController) {
+    val viewModel: MenuScreenViewModel = hiltViewModel()
+
+    //State for UI - used for switch
+    val isDarkMode by viewModel.isDarkTheme.collectAsState()
+
+    //The whole screen itself
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.primary),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            //Top bar - "Innstillinger"
+            CustomMediumTopAppBar(stringResource(R.string.information), navController, "", false)
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            //Column with each setting.
+            LazyColumn(
+                modifier = Modifier
+                    .padding(24.dp)
+                    .fillMaxWidth()
+            ) {
+
+                item { SettingsItem(
+                    Icons.Outlined.Info, stringResource(R.string.about_electricy_subsidy),
+                    onClick = { navController.navigate("ElectricitySubsidyScreen")}
+                    )
+                }
+
+                item { MenuDivider() }
+
+                item { SettingsItem(
+                    Icons.Outlined.SolarPower, stringResource(R.string.solarpanels),
+                    onClick = { navController.navigate("SolarPanelInfoScreen")}
+                    )
+                }
+
+                item { MenuDivider() }
+
+                item { SettingsItem(
+                    Icons.Outlined.Calculate, stringResource(R.string.the_calculation),
+                    onClick = {navController.navigate("CalculationInfoScreen")}
+                    )
+                }
+
+                item { MenuDivider() }
+
+                item { SettingsItem(
+                    Icons.Outlined.Info, stringResource(R.string.about_us),
+                    onClick = { navController.navigate("AboutUsScreen")}
+                    )
+                }
+                item { MenuDivider() }
+
+                item { SettingsItem(
+                    Icons.Outlined.FormatListNumbered, stringResource(R.string.onboarding),
+                    onClick = {navController.navigate("OnBoardingScreen")}
+                    )
+                }
+                item { MenuDivider() }
+
+                item { DarkModeItem(isDarkMode, onDarkModeToggle = { viewModel.toggleDarkMode() }) }
+            }
+        }
+    }
+
+
+@Composable
+fun MenuDivider() {
+    HorizontalDivider(
+        modifier = Modifier.padding(vertical = 4.dp),
+        thickness = 0.5.dp,
+        color = MaterialTheme.colorScheme.onBackground
+    )
+}
+
+
