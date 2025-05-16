@@ -70,8 +70,8 @@ class FavoritesViewModel @Inject constructor (
             remove(panel)
         }
         _chosenFavorite.value = _chosenFavorite.value.copy(panels = updatedPanels)
-        getAllAddresses()
         onResult(_chosenFavorite.value)
+        getAllAddresses()
     }
 
     //for new address
@@ -90,7 +90,6 @@ class FavoritesViewModel @Inject constructor (
     fun selectFavorite(favorite: SavedFavorite) {
         viewModelScope.launch {
             _chosenFavorite.value = favorite
-
         }
     }
 

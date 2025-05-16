@@ -17,6 +17,7 @@ import in2000.prosjektoppgave.team_22.ui.screens.map.components.getElevation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -103,7 +104,7 @@ class EnergyCalculationViewModel @Inject constructor(
                 val monthlyAvg= async { masterRepository.getAvgEnergyPrices(
                     priceZone = priceZone,
                     year = "2024",
-                    isResidency
+                    isResidency = isResidency
                 ) }
                 monthlyAvg.await()
             } else prices
