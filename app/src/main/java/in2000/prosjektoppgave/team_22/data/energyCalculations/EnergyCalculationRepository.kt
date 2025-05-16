@@ -12,34 +12,30 @@ class EnergyCalculationRepository(
     private val monthlyIrradiationRepository: MonthlyIrradiationRepository,
     private val climateRepository: ClimateRepository
 ) {
-    suspend fun yearlyEnergyOutput(
+    suspend fun monthlyEnergyOutput(
         latitude: Double,
         longitude: Double,
         elevation: Double,
         startyear: Int,
         endyear: Int,
-        selectrad: Int, // radiation for selected inclination angle
         angle: Double,
-        d2g: Int, // diffuse to global irr
-        peakPowerWp: Double,  // Installed effect in Wp
-        systemEfficiency: Double, // System efficiency (80-90% typically)
+        peakPowerWp: Double,  // Installed power in Wp
+        systemEfficiency: Double, // System efficiency (typically 80-90%)
         areal: Double,
         azimuth: Double
-    ): Double = coroutineScope {
+    ): Map<Int, Double> = coroutineScope {
         try {
             val peakPowerkWp = peakPowerWp / 1000
             val monthlyData = monthlyAverageIrradiationWithLosses(
-                latitude, longitude, elevation, startyear, endyear, selectrad, angle, d2g, azimuth
+                latitude, longitude, elevation, startyear, endyear, angle, azimuth
             )
-            val annualEnergy = monthlyData.values
-                .map { it.second.coerceAtLeast(0.0) }
-                .sumOf { peakPowerkWp * it * areal * systemEfficiency }
-
-            String.format(Locale.US, "%.3f", annualEnergy).toDouble()
-
+            monthlyData.mapValues { (_, irradiation) ->
+                val adjustedIrradiation = irradiation.coerceAtLeast(0.0)
+                String.format(Locale.US, "%.3f", peakPowerkWp * adjustedIrradiation * areal * systemEfficiency).toDouble()
+            }
         } catch (e: Exception) {
-            println("Error fetching yearly energy output: ${e.message}")
-            0.0
+            println("Error fetching monthly energy output: ${e.message}")
+            emptyMap()
         }
     }
 
@@ -49,17 +45,15 @@ class EnergyCalculationRepository(
         elevation: Double,
         startyear: Int,
         endyear: Int,
-        selectrad: Int,
         angle: Double,
-        d2g: Int,
         azimuth: Double
-    ): Map<Int, Triple<Double, Double, Double?>> = coroutineScope {
+    ): Map<Int, Double> = coroutineScope {
         try {
             climateRepository.getDataFromFrostDataSource(latitude, longitude)
             val weatherDataFrost = climateRepository.fetchWeatherDataFromFrostRepository()
 
             val irradiationData = monthlyIrradiationRepository.monthlyAverageIrradiation(
-                latitude, longitude, elevation, startyear, endyear, selectrad, angle, d2g
+                latitude, longitude, elevation, startyear, endyear, angle
             )
 
             val tempMap = toMonthMap(weatherDataFrost.meanAirTemperatureMonthly)
@@ -71,6 +65,7 @@ class EnergyCalculationRepository(
                 tempMap,
                 cloudMap,
                 snowMap,
+                angle,
                 azimuth
             )
         } catch (e: Exception) {
@@ -79,7 +74,7 @@ class EnergyCalculationRepository(
         }
     }
 
-    fun toMonthMap(monthlyData: Any?): Map<Int, Double?> {
+    private fun toMonthMap(monthlyData: Any?): Map<Int, Double?> {
         return when (monthlyData) {
             is MeanAirTemperatureMonthly -> mapOf(
                 1 to monthlyData.january, 2 to monthlyData.february,

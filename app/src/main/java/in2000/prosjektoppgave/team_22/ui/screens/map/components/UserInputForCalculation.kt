@@ -96,7 +96,6 @@ fun UserInputForCalculation(
     val initialDirectionText = stringResource(R.string.south)
     var directionText by remember { mutableStateOf(initialDirectionText) }
 
-
     // Variables used on-screen altert to user.
     var showErrorDialog by remember { mutableStateOf(false) } // When user attempts to continue without setting areaValue.
     var showHelpDialog by remember { mutableStateOf(false) }
@@ -109,6 +108,7 @@ fun UserInputForCalculation(
     val roofNameFocusRequester = remember { FocusRequester() }
     val areaFocusRequester = remember { FocusRequester() }
 
+    // Defines colors for easier use
     val secondaryColor = MaterialTheme.colorScheme.secondary
 
     // Show error dialog when user attempts to continue without setting areaValue
@@ -359,16 +359,15 @@ fun UserInputForCalculation(
                             //updateBooleanValues()
                             val angleValue = angle?.toDouble() ?: 0.0
                             val azimuthValue = direction?.toDouble() ?: 0.0
-                            //!!EDIT
                             if(roofName == initialRoofName || roofName.isBlank()) roofName = "Tak ${panelListCount+1}"
                             addRoofButtonClicked(areaValue, angleValue, azimuthValue, roofName)
 
                             roofName = initialRoofName
-                            area = initialArea.ifEmpty { initialAreaText }
+//                            area = initialArea.ifEmpty { initialAreaText }
+                            area = "Areal"
                             angle = 45f
                             direction = 180f
                             directionText = initialDirectionText
-
                         }
                     },
                     colors = buttonColors(Color.Transparent),

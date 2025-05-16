@@ -22,6 +22,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -56,23 +57,27 @@ fun UserInputSlider(
     initialText: String? = null,
     maxValue: Float
 ) {
-
     //val angleFocusRequester = remember { FocusRequester() }
     val focusRequester = remember { FocusRequester() }
     val smallFontsize = 12.sp
     val fontsize = 14.sp
 
-    var direction by remember { mutableStateOf<Float?>(value) }
     var directionText by remember { mutableStateOf(initialText) }
 
-    // Updates directionText based on direction
-    directionText?.let {
-        val directionForText = direction ?: 0f
-        when (directionForText) {
-            in 0.0..44.9, in 315.0..359.9 -> directionText = stringResource(R.string.north)
-            in 45.0..134.9 -> directionText = stringResource(R.string.east)
-            in 135.0..224.9 -> directionText = stringResource(R.string.south)
-            in 225.0..314.9 -> directionText = stringResource(R.string.west)
+    // String for direction
+    val northString = stringResource(R.string.north)
+    val southString = stringResource(R.string.south)
+    val eastString = stringResource(R.string.east)
+    val westString = stringResource(R.string.west)
+
+    LaunchedEffect(value) {
+        val directionForText = value ?: 0f
+        directionText = when (directionForText) {
+            in 0.0..44.9, in 315.0..359.9 -> northString
+            in 45.0..134.9 -> eastString
+            in 135.0..224.9 -> southString
+            in 225.0..314.9 -> westString
+            else -> southString
         }
     }
 
@@ -91,7 +96,7 @@ fun UserInputSlider(
         horizontalArrangement = Arrangement.spacedBy(5.dp)
     ) {
         Slider(
-            value = direction ?: 0f,
+            value = value ?: 0f,
             modifier = Modifier
                 .weight(1f)
                 .clickable(
@@ -101,15 +106,13 @@ fun UserInputSlider(
                 ),
             onValueChange = {
                 onValueChange(it)
-                direction = it
                 focusManager.clearFocus()
-                //direction = it
             },
             valueRange = 0f..maxValue,
             colors = SliderDefaults.colors(
                 thumbColor = Color.Black,
                 activeTrackColor = MaterialTheme.colorScheme.tertiary,
-                inactiveTrackColor =  MaterialTheme.colorScheme.secondary
+                inactiveTrackColor = MaterialTheme.colorScheme.secondary
             )
         )
         Column(
@@ -122,18 +125,19 @@ fun UserInputSlider(
                     .width(40.dp)
                     .border(BorderStroke(1.dp, Tertiary), shape = RoundedCornerShape(4.dp))
                     .clickable {
-                        direction = null
                         focusRequester.requestFocus()
                     },
                 contentAlignment = Alignment.Center
             ) {
                 BasicTextField(
-                    value = direction?.let { "%.0f".format(it) + "°" } ?: "",
+                    value = value?.let { "%.0f".format(it) + "°" } ?: "",
                     cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
                     onValueChange = { newDirection ->
-                        val cleanedDirection = newDirection.replace("°", "")
-                        // Ensures direction can never be more than 360 degrees.
-                        direction = cleanedDirection.toFloatOrNull()?.coerceAtMost(360f)
+                        val cleanedDirection = newDirection.replace("°", "").trim()
+                        val newValue = cleanedDirection.toFloatOrNull()?.coerceAtMost(maxValue)
+                        if (newValue != null) {
+                            onValueChange(newValue)
+                        }
                     },
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Number,
@@ -151,11 +155,6 @@ fun UserInputSlider(
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(focusRequester)
-                        .onFocusChanged { focusState ->
-                            if (focusState.isFocused && direction != null) {
-                                direction = null
-                            }
-                        }
                 )
             }
             directionText?.let {
@@ -166,7 +165,6 @@ fun UserInputSlider(
                         .fillMaxHeight(),
                     contentAlignment = Alignment.Center
                 ) {
-
                     Text(
                         text = it,
                         fontSize = smallFontsize,

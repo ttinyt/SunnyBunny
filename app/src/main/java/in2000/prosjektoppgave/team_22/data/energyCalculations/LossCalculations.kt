@@ -5,17 +5,20 @@ import kotlin.math.pow
 
 object LossCalculations {
 
+    // Calculates temperature loss based on deviation from nominal temp (25°C)
     private fun calculateTemperatureLoss(temp: Double): Double {
-        val temperatureCoeff = -0.004 // PV temperature coefficient (-0.4% per °C)
+        val temperatureCoeff = -0.004 // PV temperature coefficient (-0.4% per °c)
         return (temp - 25) * temperatureCoeff
     }
 
+    // Adjusts irradiance based on cloud cover using a polynomial model
     private fun adjustIrradianceForClouds(irradiance: Double, cloudFraction: Double?): Double {
         val fF = (cloudFraction ?: 4.0) / 8.0  // Normalize cloud fraction (default = 0.5)
         val cloudFactor = 1 - (0.75 * fF * fF * fF)  // Scaling factor (0.25 to 1.0)
         return irradiance * cloudFactor
     }
 
+    // Calculates snow loss, factoring in snow depth and temperature's effect on melt-off
     private fun calculateSnowLoss(snowDepth: Double, temperature: Double): Double {
         val maxAnnualLoss = 0.02 // 2% yearly loss
         val dailyLoss = maxAnnualLoss / 365  // Daily loss
@@ -35,16 +38,23 @@ object LossCalculations {
         return baseLoss * tempFactor
     }
 
-
-    private fun calculateAzimuthLoss(azimuth: Double): Double {
-        val optimalAzimuth = 0.0 // South-facing (0°) is optimal
+    // Calculates azimuth loss adjusted by tilt
+    private fun calculateAzimuthLoss(azimuth: Double, tilt: Double): Double {
+        val optimalAzimuth = 180.0 // South-facing (180°) is optimal
         val deviation = abs(azimuth - optimalAzimuth)  // Difference from South
 
+        // Determine efficiency penalty for north-facing modules
+        val northFacingPenalty = when {
+            tilt <= 10 -> 0.08 // Shallow roofs (e.g., 1/12 pitch)
+            tilt <= 20 -> 0.16 // Moderate roofs (e.g., 2/12 pitch)
+            tilt <= 30 -> 0.29 // Steeper roofs (e.g., 4/12 pitch)
+            else -> 0.57 // Very steep roofs (e.g., 10/12 pitch)
+        }
+
         return when {
-            deviation <= 2 -> 0.0  // No significant loss within ±10° of South
-            deviation <= 15 -> 0.01  // small deviations
-            deviation > 90 -> 0.35 // Around 35% loss at North-facing
-            else -> (0.0025 * deviation * deviation) // Quadratic scaling with higher losses
+            deviation <= 2 -> 0.0  // No significant loss within ±2° of South
+            deviation > 90 -> northFacingPenalty.coerceAtMost(0.5) // Cap north-facing loss at 50%
+            else -> (0.0025 * deviation * deviation).coerceAtMost(0.7) // Quadratic scaling with cap
         }
     }
 
@@ -59,36 +69,31 @@ object LossCalculations {
     }
 
     fun applyLosses(
-        irradiationData: Map<Int, Triple<Double, Double, Double?>>,
+        irradiationData: Map<Int, Double>,
         tempMap: Map<Int, Double?>,
         cloudMap: Map<Int, Double?>,
         snowMap: Map<Int, Double?>,
-        azimuth: Double
-    ): Map<Int, Triple<Double, Double, Double?>> {
+        azimuth: Double,
+        tilt: Double
+    ): Map<Int, Double> {
         return irradiationData.mapValues { (month, values) ->
-            val temp = tempMap[month] ?: 25.0
-            val cloudFraction = cloudMap[month] ?: 4.0  // Default medium cloud cover (4/8)
+            val temp = tempMap[month] ?: 0.4
+            val cloudFraction = cloudMap[month] ?: 3.0  // Default medium cloud cover (4/8)
             val snowDepth = snowMap[month] ?: 0.0
 
             // Adjust irradiance using cloud cover model
-            val adjustedIrradiance = adjustIrradianceForClouds(values.first, cloudFraction)
+            val adjustedIrradiance = adjustIrradianceForClouds(values, cloudFraction)
 
             // Calculate losses
-
-
             val losses = listOf(
                 calculateTemperatureLoss(temp),
                 calculateSnowLoss(snowDepth, temp),
-                calculateAzimuthLoss(azimuth)
+                calculateAzimuthLoss(azimuth, tilt)
             ).filter { it != 0.0 }
 
             val totalLossFactor = 1 - calculateTotalLoss(losses)
 
-            Triple(
-                adjustedIrradiance * totalLossFactor, // irradiance
-                values.second * totalLossFactor, // Irradiance on angle
-                values.third?.let { it * totalLossFactor } // Diffuse ratio
-            )
+            adjustedIrradiance * totalLossFactor
         }
     }
 }

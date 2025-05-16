@@ -38,12 +38,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import in2000.prosjektoppgave.team_22.R
 import in2000.prosjektoppgave.team_22.ui.generic_components.DeleteDialog
 import in2000.prosjektoppgave.team_22.ui.generic_components.GenericAlertDialog
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.EditableTextField
 import in2000.prosjektoppgave.team_22.ui.screens.favorites.components.RoofInfo
+import in2000.prosjektoppgave.team_22.viewModel.EnergyCalculationViewModel
 import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 
 
@@ -53,7 +55,8 @@ import in2000.prosjektoppgave.team_22.viewModel.FavoritesViewModel
 fun EditRoofsScreen(
     modifier: Modifier,
     navController: NavController,
-    viewModel: FavoritesViewModel
+    viewModel: FavoritesViewModel,
+    calculationViewModel: EnergyCalculationViewModel = hiltViewModel()
 ) {
 
     val chosenFavorite = viewModel.chosenFavorite.collectAsState()
@@ -207,13 +210,20 @@ fun EditRoofsScreen(
         DeleteDialog(
             onDismissRequest = {openDeleteDialog.value = false},
             onConfirmation = {
-                viewModel.removePanelFromFavorite(chosenRoof.value)
+
+                viewModel.setLoadingState(true)
+                viewModel.removePanelFromFavorite(chosenRoof.value) { updatedFavorite ->
+                    calculationViewModel.updateCalculation(updatedFavorite) { recalculatedFavorite ->
+                        viewModel.editFavorite(recalculatedFavorite)
+                    }
+                }
+
                 openDeleteDialog.value = false
                 dialogText.value = roofdeletedText
                 openConfirmationDialog.value = true
 
             },
-            dialogTitle = stringResource(R.string.delete)+ "\"${chosenRoof.value.name}\"",
+            dialogTitle = stringResource(R.string.delete)+ " \"${chosenRoof.value.name}\"",
             dialogText = stringResource(R.string.delete_roof_dialog_text),
             confirmButtonText = stringResource(R.string.delete)
         )

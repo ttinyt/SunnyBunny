@@ -30,7 +30,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -41,6 +44,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import in2000.prosjektoppgave.team_22.R
+import in2000.prosjektoppgave.team_22.ui.generic_components.DeleteDialog
 import in2000.prosjektoppgave.team_22.ui.theme.BorderColor
 import in2000.prosjektoppgave.team_22.ui.theme.CustomPadding
 
@@ -53,6 +57,20 @@ fun ShowSavedMoney(
     onCloseComponentClick: () -> Unit,
     onSaveFavoriteClicked: () -> Unit
 ) {
+    var showCloseConfirmationDialog by remember { mutableStateOf(false) }
+    if (showCloseConfirmationDialog) {
+        DeleteDialog(
+            onDismissRequest = { showCloseConfirmationDialog = false },
+            onConfirmation = {
+                showCloseConfirmationDialog = false
+                onCloseComponentClick()
+            },
+            dialogTitle = stringResource(R.string.dialog_title_close_without_saving),
+            dialogText = stringResource(R.string.dialog_confirm_close_lose_results),
+            confirmButtonText = stringResource(R.string.dialog_confirm_close_without_saving),
+            containerColor = MaterialTheme.colorScheme.onSecondary
+        )
+    }
 
     Box(
         Modifier.fillMaxSize()
@@ -93,7 +111,7 @@ fun ShowSavedMoney(
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 IconButton(
-                    onClick = {onCloseComponentClick()},
+                    onClick = {showCloseConfirmationDialog = true},
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
