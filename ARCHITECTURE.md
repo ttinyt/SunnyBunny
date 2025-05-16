@@ -7,6 +7,7 @@ Dette dokumentet er tiltenkt utviklere som skal videreutvikle applikasjonen, ent
 ## Oversikt
 
 Vår applikasjon er designet for å hjelpe brukere med å beregne potensielle besparelser ved installasjon av solcellepaneler. Applikasjonsarkitekturen er organisert ved bruk av Model-View-ViewModel (MVVM) designmønster, som sikrer en klar separasjon mellom forretningslogikk og brukergrensesnitt.
+Det er konsekvent brukt engelsk i koden, og det er tilstrekkelig kommentering i koden for å raskt sette seg inn i den.
 
 ### Data-lag
 
