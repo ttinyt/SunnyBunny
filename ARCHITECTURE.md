@@ -37,11 +37,12 @@ Det er konsekvent brukt engelsk i koden, og det er tilstrekkelig kommentering i 
 - **DataStore**: For å lagre brukerpreferanser, som for eksempel dark mode-innstillingen.
 - **PlantUML**: For å lage diagrammer (Klasse-/Sekvens-/Aktivitets- og UseCase-diagrammer).
 - **GPTUiO**: Blitt benyttet ved koding av klassediagrammer for å effektivisere prosessen og for å simplifisere fullstendig klassediagram til forenklet versjon.
-- **Gemini AI**: Brukt som del av obligatorisk oppgave om "enriching the backlog" med KI.
+- **Gemini AI**: Brukt som del av obligatorisk oppgave om refaktorering.
 
 ## Designvurderinger
 
 Vi har sikret at viktige objektorienterte prinsipper er ivaretatt:
+
 - **Lav kobling**: Komponentene samhandler minimalt med hverandre, noe som reduserer avhengigheter og potensielle påvirkninger ved endringer.
 - **Høy kohesjon**: Hver komponent og klasse har et spesifikt formål, noe som gjør det enklere å vedlikeholde og utvide applikasjonen. Vi har heller fokusert på flere mindre filer, enn få og store filer. Refaktorert større filer etter beste evne.
 - **Design Patterns**: MVVM og ensrettet dataflyt (UDF) er brukt, hvilket resulterer i organisert, testbar og vedlikeholdbar kode.

@@ -440,6 +440,16 @@ package "Repositories" {
     - context: Context
     + setOnboardingCompleted(completed: Boolean)
   }
+
+  class FavoriteRepository {
+    - dao: AppDatabase
+    - allAddresses: List<SavedFavorite>
+
+    + getAllAddresses(): List<SavedFavorite>
+    + insertAddress(address: SavedFavorite)
+    + deleteAddress(address: SavedFavorite)
+    + updateAddress(address: SavedFavorite)
+  }
 }
 
 package "DataSource" {
@@ -484,6 +494,7 @@ MonthlyIrradiationRepository -up-> MasterRepository
 PVcalcRepository -up-> MasterRepository
 PowerZoneLocator -up-> MasterRepository
 OnboardingRepository -up-> MasterRepository
+FavoriteRepository -up-> MasterRepository
 
 ' Arrows from MasterRepo to ViewModels.
 MasterRepository -up-> MapViewModel
