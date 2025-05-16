@@ -145,11 +145,25 @@ fun UserInputSlider(
                     value = fieldText,
                     cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
                     onValueChange = { newDirection ->
-                        fieldText = newDirection
                         val cleanedDirection = newDirection.replace("°", "").trim()
-                        val newValue = cleanedDirection.toFloatOrNull()?.coerceAtMost(maxValue)
+                        var newValue = cleanedDirection.toFloatOrNull()
+
+                        // Ensure value doesn't exceed maxValue
                         if (newValue != null) {
+                            if (newValue > maxValue) {
+                                newValue = maxValue
+                                // Update fieldText to reflect the capped value
+                                fieldText = "%.0f".format(newValue) + "°"
+                            } else {
+                                // Only update fieldText if we don't need to cap the value
+                                fieldText = newDirection
+                            }
+
+                            // Notify parent about the value change
                             onValueChange(newValue)
+                        } else {
+                            // If not a valid number, just update the field text
+                            fieldText = newDirection
                         }
                     },
                     keyboardOptions = KeyboardOptions(
