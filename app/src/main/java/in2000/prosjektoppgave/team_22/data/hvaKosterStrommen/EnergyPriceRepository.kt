@@ -18,7 +18,7 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
     private val supportPercentage: Double = 0.90
 
 
-    private fun addMVA(priceZone: String, price: Double): Double {
+    fun addMVA(priceZone: String, price: Double): Double {
         return if (priceZone != "NO4") {
             price * mva
         } else {
