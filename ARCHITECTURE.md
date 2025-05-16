@@ -20,7 +20,7 @@ Vår applikasjon er designet for å hjelpe brukere med å beregne potensielle be
 
 ### UI-lag
 
-- **Jetpack Compose**: Brukes til å lage brukergrensesnitt, ved å ta utgangspunkt i Material 3 designkomponenter for å sikre et moderne og helhetlig utseende.
+- **Jetpack Compose**: Brukes til å lage brukergrensesnitt ved å ta utgangspunkt i Material 3 sine designkomponenter. Dette sikrer et moderne og helhetlig utseende.
 
 ## Brukte Teknologier
 
@@ -35,23 +35,29 @@ Vår applikasjon er designet for å hjelpe brukere med å beregne potensielle be
 - **JUnit**: Rammeverk brukt for enhetstesting for å sikre funksjonalitet og systemets pålitelighet.
 - **DataStore**: For å lagre brukerpreferanser, som for eksempel dark mode-innstillingen.
 - **PlantUML**: For å lage diagrammer (Klasse-/Sekvens-/Aktivitets- og UseCase-diagrammer).
+- **GPTUiO**: Blitt benyttet ved koding av klassediagrammer for å effektivisere prosessen og for å simplifisere fullstendig klassediagram til forenklet versjon.
+- **Gemini AI**: Brukt som del av obligatorisk oppgave om "enriching the backlog" med KI.
 
 ## Designvurderinger
 
 Vi har sikret at viktige objektorienterte prinsipper er ivaretatt:
 - **Lav kobling**: Komponentene samhandler minimalt med hverandre, noe som reduserer avhengigheter og potensielle påvirkninger ved endringer.
-- **Høy kohesjon**: Hver komponent og klasse har et spesifikt formål, noe som gjør det enklere å vedlikeholde og utvide applikasjonen.
-- **Design Patterns**: MVVM og ensrettet dataflyt (UDF) mønstre veileder strukturen og informasjonsflyten gjennom hele applikasjonen, hvilket resulterer i organisert, testbar og vedlikeholdbar kode.
+- **Høy kohesjon**: Hver komponent og klasse har et spesifikt formål, noe som gjør det enklere å vedlikeholde og utvide applikasjonen. Vi har heller fokusert på flere mindre filer, enn få og store filer. Refaktorert større filer etter beste evne.
+- **Design Patterns**: MVVM og ensrettet dataflyt (UDF) er brukt, hvilket resulterer i organisert, testbar og vedlikeholdbar kode.
+- Disse designmønstrene er valgt for å oppnå en organisert struktur som gjør det mulig å håndtere applikasjonslogikken effektivt. MVVM og UDF har bidratt til klar datahåndtering og unngår sideveis dataetterspørsel og multippel lagring av samme data.
+- Et eksempel på implementasjon av UDF er hvordan all etterspørsel etter API-ene gjennom MasterRepository, som videre tilbyr denne dataen til ViewModels.
 
 ## Testframgangsmåte og Feilhåndtering
 
-- Vi har stort sett fulgt testdrevet utvikling (TDD), spesielt for API-kall. Dette innebærer at tester ble skrevet før selve koden, noe som sikrer god kvalitet og funksjonalitet.
+- Vi har stort sett fulgt testdrevet utvikling (TDD), spesielt for API-kall. Dette innebærer at tester ble skrevet før selve koden, noe som sikrer god kvalitet og funksjonalitet. Dette bidro også til å bygge forståelse om hva kallene skulle returnere, før de ble skrevet.
+- Tester for hele applikasjonen har vært kjørt for hver gang vi har pushet til Main-branchen av prosjektet. Noe som sikrer at vi alltid har bevart funksjonalitet før vi går videre til neste iterasjon.
 - For UI har vi dessverre ingen enhetstester, noe som er en svakhet.
-- Ved feil med API-kall benyttes gjennomsnittlige verdier for utregningen, hvilket gir en stabil og brukervennlig applikasjonsopplevelse.
+- Ved feil med API-kall brukes fall-back-strategier der hardkodede verdier som representerer ekte data bruke for utregningen, hvilket gir en stabil og brukervennlig applikasjonsopplevelse.
 
 ## Skalerbarhet
 
 - Projektet er enkelt å skalere opp. Å legge til nye API-kilder i DataSources og å utvide med nye ViewModels er enkelt på grunn av strukturen med MasterRepository. Hilt håndterer endring av dependencies på en enkel måte, hvilket muliggjør effektiv videreutvikling.
+- Hypotetisk fremtidig aktivitet kunne tenkes å være lagring av utregnede strømpriser i Room-databasen, noe som ville vært enkelt med vårt oppsett.
 
 ## API-nivå
 
