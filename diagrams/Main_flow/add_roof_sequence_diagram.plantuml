@@ -1,4 +1,4 @@
-@startuml sequence
+@startuml add_roof_sequence_diagram
 
 actor Bruker
 
@@ -8,7 +8,7 @@ MapScreen -> Bruker: Viser kart
 ' Valg av adresse
 Bruker -> MapScreen: Skriver inn adresse eller velger sted på kartet
 MapScreen -> UseAddress: Last "UseAddress"-komponent over kartet
-Bruker -> UseAddress: Trykk på "Bruk Adresse"-knapp
+Bruker -> UseAddress: Trykk på "Bruk Adresse"-knapp og velg type tomt
 UseAddress -> MapScreen: Gi beskjed om trykk på "Bruk Adresse"-knapp
 
 ' Parametre for taket

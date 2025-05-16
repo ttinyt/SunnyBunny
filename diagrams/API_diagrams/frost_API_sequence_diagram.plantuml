@@ -1,4 +1,4 @@
-@startuml frost
+@startuml frost_API_sequence_diagram
 
 participant MasterRepository
 participant ApiInitializer

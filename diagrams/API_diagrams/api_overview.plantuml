@@ -1,4 +1,4 @@
-@startuml simple_class_diagram
+@startuml api_overview
 skinparam linetype ortho
 top to bottom direction
 
@@ -9,6 +9,8 @@ package "Repositories" {
   class EnergyCalculationRepository
   class MonthlyIrradiationRepository
   class PVcalcRepository
+  class PowerZoneLocator
+  class OnboardingRepository
 }
 
 package "DataSource" {
@@ -30,5 +32,7 @@ EnergyPriceRepository -up-> MasterRepository
 EnergyCalculationRepository -up-> MasterRepository
 MonthlyIrradiationRepository -up-> MasterRepository
 PVcalcRepository -up-> MasterRepository
+PowerZoneLocator -up-> MasterRepository
+OnboardingRepository -up-> MasterRepository
 
 @enduml

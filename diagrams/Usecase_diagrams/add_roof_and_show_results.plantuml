@@ -1,4 +1,4 @@
-@startuml UserInputForCalculation
+@startuml add_roof_and_show_results
 
 left to right direction
 actor "Bruker" as Bruker

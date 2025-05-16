@@ -1,4 +1,4 @@
-@startuml change favorite
+@startuml change_favorite
 
 left to right direction
 actor "Bruker" as Bruker

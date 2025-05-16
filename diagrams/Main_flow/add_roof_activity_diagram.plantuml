@@ -1,4 +1,4 @@
-@startuml activity
+@startuml add_roof_activity_diagram
 
 start
 repeat  :Skriv inn adresse eller velg sted på kartet;
