@@ -19,6 +19,9 @@
     <string name="calculate">Beregn</string>
 <!--    For UseAddress.kt -->
     <string name="use_address">Bruk adresse</string>
+    <string name="residency_type">Type bolig</string>
+    <string name="house">Bolig</string>
+    <string name="secondary_home">Fritidsbolig</string>
 <!--    For DrawPolygon.kt -->
     <string name="click_corners_of_roof">Trykk på hjørnene av ønsket takflate</string>
     <string name="area_with_semicolon">Areal: </string>
@@ -33,18 +36,14 @@
     <string name="how_to_use_4"><![CDATA[<b>3. Himmelretning: </b>Hvilken retning peker taket? Det mest ideelle er stort sett tak som peker sydover.]]></string>
 <!--    For SearchFunction.kt -->
     <string name="search_placeholder_text">Adresse…</string>
-<!--    For SaveFavorite.kt -->
-    <string name="dialog_title_close_without_saving">Er du sikker på at du vil lukke uten å lagre?</string>
-    <string name="dialog_confirm_close_lose_results">Resultatene dine vil gå tapt.</string>
-    <string name="dialog_confirm_close_without_saving">Lukk uten å lagre</string>
-    <string name="residency_type">Type bolig</string>
-    <string name="house">Bolig</string>
-    <string name="secondary_home">Fritidsbolig</string>
-    <string name="save_favorite">Lagre favoritt</string>
 <!--    For MapScreen.kt -->
     <string name="favorite_is_saved">Favoritt lagret</string>
     <string name="go_to_favorites">Gå til favoritter</string>
     <string name="panel_added">Tak lagt til</string>
+    <string name="dialog_title_close_without_saving">Er du sikker på at du vil lukke uten å lagre?</string>
+    <string name="dialog_confirm_close_lose_results">Resultatene dine vil gå tapt.</string>
+    <string name="dialog_confirm_close_without_saving">Lukk uten å lagre</string>
+    <string name="save_favorite">Lagre favoritt</string>
 <!--    For MenuScreen.kt -->
     <string name="information">Informasjon</string>
     <string name="about_electricy_subsidy">Om strømstøtte</string>

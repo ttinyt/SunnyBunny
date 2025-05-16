@@ -1,7 +1,6 @@
 package in2000.prosjektoppgave.team_22.data.hvaKosterStrommen
 
 import android.annotation.SuppressLint
-import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -51,11 +50,11 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             days.add(day)
             calendar.add(Calendar.DAY_OF_MONTH, 4)
         }
+
         val results = coroutineScope {
             days.map { day ->
                 async(Dispatchers.IO) {
                     val price = dayAvgPrice(priceZone, day, month, year)
-                    println("Price for $year-$month-$day: $price")
                     price
                 }
             }
@@ -103,7 +102,6 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         )
     }
 
-
     // Support only subtracted if plot is a residence
     fun subtractSupportMonthly(priceZone: String, prices: MonthlyAvgPerYear)
             : MonthlyAvgPerYear {
@@ -116,7 +114,6 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             } else {
                 price
             }
-
         }
         return MonthlyAvgPerYear(
             jan = applySupport(prices.jan, threshold),
@@ -132,6 +129,5 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
             nov = applySupport(prices.nov, threshold),
             dec = applySupport(prices.dec, threshold)
         )
-
     }
 }

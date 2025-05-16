@@ -12,14 +12,14 @@ import javax.inject.Singleton
 class MenuScreenRepository @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
-    private val DarkThemeKey = booleanPreferencesKey("dark_theme")
+    private val darkThemeKey = booleanPreferencesKey("dark_theme")
 
     val isDarkTheme: Flow<Boolean> = context.dataStore.data
-        .map { prefs -> prefs[DarkThemeKey] ?: false}
+        .map { prefs -> prefs[darkThemeKey] ?: false}
 
     suspend fun setDarkTheme(enabled: Boolean){
         context.dataStore.edit { prefs ->
-            prefs[DarkThemeKey] = enabled
+            prefs[darkThemeKey] = enabled
         }
     }
 }
