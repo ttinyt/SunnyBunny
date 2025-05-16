@@ -7,6 +7,7 @@ Alle diagrammer er skrevet med PlantUML. Det er videre blitt generert SVG-filer 
 - **class_diagram.svg**: Fullstendig klassediagram for hele applikasjonen.
 - **class_diagram_simplified.svg**: Forenklet versjon av klassediagrammet.
 
+Disse diagrammene er inkludert for å gi et fullstendig bilde over applikasjonen. Den simplifiserte versjon tillater raskere innsetting i applikasjonen enn den fullstendige. Dog er begge viktige for å vise detaljer.
 Slik vist i vårt klassediagram følger vår applikasjon strengt MVVM-modellen.
 
 ## Diagrammer som befinner seg i "path/API_diagrams/"
@@ -19,7 +20,7 @@ Slik vist i vårt klassediagram følger vår applikasjon strengt MVVM-modellen.
 
 ## Diagrammer som befinner seg i "path/Usecase_diagrams/"
 
-Disse er kommentert i detalj for sine respektive use cases. Se nedenfor.
+Disse diagrammene tilhører use cases, og visualiserer hvordan brukeren skal interagere med applikasjonen. De er inkludert for å visualisere valg som kan tas, og følger av disse. Se nedenfor.
 
 ---
 
@@ -97,7 +98,3 @@ Use case diagram for denne ligger i "path/Usecase_diagrams/change_favorite.svg"
 
 7. **Konklusjon:**  
    Brukeren føler seg nå bedre informert både om solceller og strømstøtteordninger, og hvordan appen fungerer generelt.
-
-Andre diagrammer
-
-- Diagram som viser data-flyt for MVP befinner seg i "path/API_diagrams/MVP_data_flow.svg"
