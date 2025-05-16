@@ -128,7 +128,6 @@ class EnergyCalculationViewModel @Inject constructor(
     // Fetch the evaluation of the selected place
     private suspend fun fetchElevation(context: Context, latitude: Double, longitude: Double): Double {
         elevation = getElevation(context, latitude, longitude)
-        Log.d("Elevation Value:", "Elevation Value is $elevation")
         return elevation
     }
 }
