@@ -91,6 +91,7 @@ package "Repositories" {
   class PVcalcRepository
   class PowerZoneLocator
   class OnboardingRepository
+  class FavoriteRepository
 }
 
 package "DataSource" {
@@ -114,6 +115,7 @@ MonthlyIrradiationRepository -up-> MasterRepository
 PVcalcRepository -up-> MasterRepository
 PowerZoneLocator -up-> MasterRepository
 OnboardingRepository -up-> MasterRepository
+FavoriteRepository -up-> MasterRepository
 
 ' Arrows from MasterRepo to ViewModels.
 MasterRepository -up-> MapViewModel
