@@ -45,20 +45,19 @@ class EnergyPriceRepository(private val dataSource: EnergyPriceDataSource = Ener
         calendar.set(Calendar.MONTH, month.toInt() - 1)
         calendar.set(Calendar.DAY_OF_MONTH, 1)
 
-        val results = mutableListOf<Deferred<Double>>()
-
-        coroutineScope {
-            while (calendar.get(Calendar.MONTH) == month.toInt()-1) {
-
-                val result = async(Dispatchers.IO) {
-                    dayAvgPrice(
-                        priceZone = priceZone,
-                        day = String.format("%02d", calendar.get(Calendar.DAY_OF_MONTH)),
-                        month = month, year = year
-                    )
+        val days = mutableListOf<String>()
+        while (calendar.get(Calendar.MONTH) == month.toInt() - 1) {
+            val day = String.format("%02d", calendar.get(Calendar.DAY_OF_MONTH))
+            days.add(day)
+            calendar.add(Calendar.DAY_OF_MONTH, 4)
+        }
+        val results = coroutineScope {
+            days.map { day ->
+                async(Dispatchers.IO) {
+                    val price = dayAvgPrice(priceZone, day, month, year)
+                    println("Price for $year-$month-$day: $price")
+                    price
                 }
-                calendar.add(Calendar.DAY_OF_MONTH, 4) // from every 4th day for performance
-                results.add(result)
             }
         }
 
