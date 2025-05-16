@@ -17,6 +17,7 @@ class MenuScreenRepository @Inject constructor(
     val isDarkTheme: Flow<Boolean> = context.dataStore.data
         .map { prefs -> prefs[darkThemeKey] ?: false}
 
+
     suspend fun setDarkTheme(enabled: Boolean){
         context.dataStore.edit { prefs ->
             prefs[darkThemeKey] = enabled

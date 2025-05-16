@@ -13,15 +13,17 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object AppModule {
+    /*
     @Provides
     @Singleton
     fun provideRoomRepository(@ApplicationContext appContext: Context) : FavoriteRepository {
         return FavoriteRepository(appContext)
     }
+    */
 
     @Provides
     @Singleton
-    fun provideMasterRepository(): MasterRepository{
-        return MasterRepository()
+    fun provideMasterRepository( @ApplicationContext appContext: Context ): MasterRepository{
+        return MasterRepository( appContext )
     }
 }

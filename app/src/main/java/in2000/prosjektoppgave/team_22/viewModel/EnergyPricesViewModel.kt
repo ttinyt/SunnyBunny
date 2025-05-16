@@ -23,10 +23,11 @@ import javax.inject.Inject
 
 @HiltViewModel
 class EnergyCalculationViewModel @Inject constructor(
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val masterRepository: MasterRepository
 ) : ViewModel()  {
 
-    private val masterRepository: MasterRepository = MasterRepository()
+
 
     private val _monthlyPowerPrices = MutableStateFlow(MonthlyAvgPerYear())
     val monthlyPowerPrices = _monthlyPowerPrices.asStateFlow()
