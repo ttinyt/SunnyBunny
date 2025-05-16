@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.SoftwareKeyboardController
@@ -56,10 +57,17 @@ fun UserInputSlider(
     initialText: String? = null,
     maxValue: Float
 ) {
-    //val angleFocusRequester = remember { FocusRequester() }
     val focusRequester = remember { FocusRequester() }
     val smallFontsize = 12.sp
     val fontsize = 14.sp
+
+    // State for tracking if the field is focused
+    var isFieldFocused by remember { mutableStateOf(false) }
+
+    // Text to display in the field
+    var fieldText by remember(value) {
+        mutableStateOf(value?.let { "%.0f".format(it) + "°" } ?: "")
+    }
 
     var directionText by remember { mutableStateOf(initialText) }
 
@@ -78,10 +86,15 @@ fun UserInputSlider(
             in 225.0..314.9 -> westString
             else -> southString
         }
+
+        // Update the field text when the value changes (but not when focused)
+        if (!isFieldFocused) {
+            fieldText = value?.let { "%.0f".format(it) + "°" } ?: ""
+        }
     }
 
     Text(
-        title, // stringResource(R.string.sky_direction),
+        title,
         fontSize = fontsize,
         color = MaterialTheme.colorScheme.onBackground,
         fontWeight = FontWeight.Medium,
@@ -129,13 +142,34 @@ fun UserInputSlider(
                 contentAlignment = Alignment.Center
             ) {
                 BasicTextField(
-                    value = value?.let { "%.0f".format(it) + "°" } ?: "",
+                    value = fieldText,
                     cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
                     onValueChange = { newDirection ->
-                        val cleanedDirection = newDirection.replace("°", "").trim()
-                        val newValue = cleanedDirection.toFloatOrNull()?.coerceAtMost(maxValue)
-                        if (newValue != null) {
-                            onValueChange(newValue)
+                        // Only allow digits to be entered
+                        val filteredInput = newDirection.filter { it.isDigit() || it == '.' || it == '°' }
+
+                        // Only update the field if the filtered input matches the original input
+                        // This effectively rejects any non-numeric characters
+                        if (filteredInput == newDirection) {
+                            val cleanedDirection = newDirection.replace("°", "").trim()
+                            var newValue = cleanedDirection.toFloatOrNull()
+
+                            // Ensure value doesn't exceed maxValue
+                            if (newValue != null) {
+                                if (newValue > maxValue) {
+                                    newValue = maxValue
+                                    // Update fieldText to reflect the capped value
+                                    fieldText = "%.0f".format(newValue) + "°"
+                                } else {
+                                    // Only update fieldText if we don't need to cap the value
+                                    fieldText = newDirection
+                                }
+
+                                onValueChange(newValue)
+                            } else {
+                                // If not a valid number, just update the field text
+                                fieldText = newDirection
+                            }
                         }
                     },
                     keyboardOptions = KeyboardOptions(
@@ -154,24 +188,36 @@ fun UserInputSlider(
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(focusRequester)
+                        .onFocusChanged { focusState ->
+                            isFieldFocused = focusState.isFocused
+                            if (focusState.isFocused) {
+                                // When the field gets focus, clear the text
+                                fieldText = ""
+                            } else if (fieldText.isEmpty() || fieldText.toFloatOrNull() == null) {
+                                // When losing focus with invalid input, restore the previous value
+                                fieldText = value?.let { "%.0f".format(it) + "°" } ?: ""
+                            }
+                        }
                 )
             }
-            directionText?.let {
-                Box(
-                    modifier = Modifier
-                        .height(30.dp)
-                        .width(40.dp)
-                        .fillMaxHeight(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = it,
-                        fontSize = smallFontsize,
-                        lineHeight = 12.sp,
-                        color = MaterialTheme.colorScheme.onBackground,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth()
-                    )
+            if (maxValue == 360f) { // Makes sure text is only available for sky direction
+                directionText?.let {
+                    Box(
+                        modifier = Modifier
+                            .height(30.dp)
+                            .width(40.dp)
+                            .fillMaxHeight(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = it,
+                            fontSize = smallFontsize,
+                            lineHeight = 12.sp,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
                 }
             }
         }
